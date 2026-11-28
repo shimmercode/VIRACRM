@@ -39,6 +39,32 @@ return [
     'backup_key' => env('VIRA_BACKUP_KEY'),
 
     /*
+    | PDF encryption key.
+    |
+    | A THIRD key, separate from both above, per docs/PDF_SECURITY_POLICY.md.
+    | It protects confidential PDFs (credentials, payslip, contract) after they
+    | have left the server — the one control that survives a download.
+    |
+    | Same shape: base64-encoded 32 bytes, generated with
+    |     php artisan vira:pdf-key
+    |
+    | Leaving it unset REFUSES to produce a confidential PDF rather than
+    | emitting one without a password. A confidential document that is silently
+    | unencrypted is a leak reported as a success; an explicit refusal is a
+    | failure somebody can see.
+    */
+    'pdf_key' => env('VIRA_PDF_KEY'),
+
+    /*
+    | Whether confidential PDFs are encrypted at all.
+    |
+    | Defaults to true and exists only so the behaviour can be turned off
+    | deliberately in a deployment that cannot supply a key — never as a silent
+    | fallback. When false, confidential exports are refused, not downgraded.
+    */
+    'pdf_encryption_required' => env('VIRA_PDF_ENCRYPTION_REQUIRED', true),
+
+    /*
     | Where backup containers are written.
     |
     | storage/app/backups is gitignored (storage/app/.gitignore allows only

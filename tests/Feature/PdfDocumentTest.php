@@ -88,6 +88,24 @@ final class PdfDocumentTest extends ViraTestCase
         return new PdfEngine();
     }
 
+    /**
+     * A PdfPassword with a throwaway key.
+     *
+     * The three confidential documents now take one (WP-6), and their HTML
+     * builders do not use it — only build() does. Supplying it keeps every
+     * existing HTML assertion valid and makes the constructor signature honest.
+     */
+    private function password(): \App\Services\Pdf\PdfPassword
+    {
+        // Fixed and obviously fake: this key protects nothing real, and a random
+        // one would make a failing assertion harder to read. Exactly 32 bytes,
+        // because PdfPassword treats any other length as "no key" — a shorter
+        // placeholder would silently disable the path being tested.
+        return new \App\Services\Pdf\PdfPassword(
+            base64_encode(str_repeat('k', 32))
+        );
+    }
+
     private function contractDocumentCarriesItsOwnFacts(): void
     {
         $this->boot('pdf_contract');
@@ -108,7 +126,7 @@ final class PdfDocumentTest extends ViraTestCase
 
         $final = (new ContractFinalizer(new ContractRenderer()))->finalize($contract, $user);
 
-        $html = (new ContractPdf($this->engine()))->html($final);
+        $html = (new ContractPdf($this->engine(), $this->password()))->html($final);
 
         $this->assertTrue(str_contains($html, $final->number),
             'the document carries its own number');
@@ -136,7 +154,7 @@ final class PdfDocumentTest extends ViraTestCase
         ]);
 
         $this->assertThrows(\RuntimeException::class, function () use ($contract) {
-            (new ContractPdf($this->engine()))->build($contract);
+            (new ContractPdf($this->engine(), $this->password()))->build($contract);
         }, 'a draft has no permanent number and no frozen body; printing it looks like a binding agreement');
     }
 
@@ -162,7 +180,7 @@ final class PdfDocumentTest extends ViraTestCase
         ]);
 
         $final = (new ContractFinalizer(new ContractRenderer()))->finalize($contract, $user);
-        $html = (new ContractPdf($this->engine()))->html($final);
+        $html = (new ContractPdf($this->engine(), $this->password()))->html($final);
 
         $this->assertTrue(! str_contains($html, '<img'), 'no raw <img> reaches the renderer');
         $this->assertTrue(! str_contains($html, '<script'), 'no raw <script> reaches the renderer');
@@ -302,7 +320,7 @@ final class PdfDocumentTest extends ViraTestCase
         $this->assertTrue($vault->reveal($credA->fresh(), 'password') === $secretA,
             'the secret round-trips, so there is something to leak');
 
-        $confidential = (new CredentialPdf($this->engine(), $vault))
+        $confidential = (new CredentialPdf($this->engine(), $vault, $this->password()))
             ->html($projectA, [$credA->fresh()], 'ممیز امنیت');
 
         $this->assertTrue(str_contains($confidential, $secretA),
@@ -370,7 +388,7 @@ final class PdfDocumentTest extends ViraTestCase
             'amount' => 2_000_000,
         ]);
 
-        $html = (new PayslipPdf($this->engine()))->html($slip->fresh());
+        $html = (new PayslipPdf($this->engine(), $this->password()))->html($slip->fresh());
 
         /* REQ-07.03's item list, checked one by one — the requirement is a list
          * of fields, and a payslip missing one of them is not the document the

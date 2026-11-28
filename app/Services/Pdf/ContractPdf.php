@@ -24,8 +24,12 @@ use App\Models\Contract;
  */
 final class ContractPdf
 {
-    public function __construct(private readonly PdfEngine $engine)
-    {
+    use ProtectsConfidentialOutput;
+
+    public function __construct(
+        private readonly PdfEngine $engine,
+        private readonly PdfPassword $pdfPassword,
+    ) {
     }
 
     /**
@@ -41,11 +45,22 @@ final class ContractPdf
             );
         }
 
-        return $this->engine->render($this->html($contract), [
-            'title' => 'قرارداد ' . $contract->number,
-            'subject' => $contract->title,
-            'keywords' => 'قرارداد, ' . $contract->number,
-        ]);
+        /*
+         * Password protected — docs/PDF_SECURITY_POLICY.md §2. A contract
+         * carries the parties, the amount and the terms, which the policy
+         * classes as financial data. `ProjectPdf` deliberately stays public.
+         */
+        return $this->renderConfidential(
+            $this->engine,
+            'contract',
+            (int) $contract->id,
+            $this->html($contract),
+            [
+                'title' => 'قرارداد ' . $contract->number,
+                'subject' => $contract->title,
+                'keywords' => 'قرارداد, ' . $contract->number,
+            ],
+        );
     }
 
     public function filename(Contract $contract): string

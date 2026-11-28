@@ -115,6 +115,23 @@ final class DatabaseHarness
             ],
         ]);
 
+        /*
+         * `storage_path()`, `base_path()` and friends are methods on the
+         * Application, not on a bare Container, so the helper functions throw
+         * "Call to undefined method Illuminate\\Container\\Container::storagePath()"
+         * here.
+         *
+         * This went unnoticed because no test ever rendered a PDF: PdfDocumentTest
+         * exercises the escaping and digit helpers but never calls render().
+         * PdfEngine needs a writable temp dir under storage_path, so any test that
+         * actually builds a document hit the gap immediately. Bound explicitly to
+         * the harness's own storage root so a PDF test can never write into the
+         * application's real storage directory.
+         */
+        $container->instance('path.storage', $harness->storageRoot);
+        $container->bind('path.base', fn () => dirname(__DIR__, 2));
+        $container->bind('path.public', fn () => dirname(__DIR__, 2) . '/public');
+
         // The `hashed` model cast and Hash::make() resolve the `hash` binding.
         // Without it, any test that creates a user dies with "Target class
         // [hash] does not exist" — a harness gap, not an application bug.

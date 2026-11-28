@@ -34,9 +34,12 @@ use App\Support\JalaliDate;
  */
 final class CredentialPdf
 {
+    use ProtectsConfidentialOutput;
+
     public function __construct(
         private readonly PdfEngine $engine,
         private readonly CredentialVault $vault,
+        private readonly PdfPassword $pdfPassword,
     ) {
     }
 
@@ -45,10 +48,23 @@ final class CredentialPdf
      */
     public function build(Project $project, iterable $credentials, string $generatedBy): string
     {
-        return $this->engine->render($this->html($project, $credentials, $generatedBy), [
-            'title' => 'دسترسی‌های محرمانهٔ پروژه ' . $project->code,
-            'subject' => 'محرمانه',
-        ]);
+        /*
+         * Password protected — docs/PDF_SECURITY_POLICY.md §2. This is the one
+         * document in the product that contains passwords in clear text, so it
+         * is the one where an unencrypted export is least defensible. The
+         * password is derived from the PDF key and the project id, never stored,
+         * and never written into the file.
+         */
+        return $this->renderConfidential(
+            $this->engine,
+            'credential',
+            (int) $project->id,
+            $this->html($project, $credentials, $generatedBy),
+            [
+                'title' => 'دسترسی‌های محرمانهٔ پروژه ' . $project->code,
+                'subject' => 'محرمانه',
+            ],
+        );
     }
 
     public function filename(Project $project): string

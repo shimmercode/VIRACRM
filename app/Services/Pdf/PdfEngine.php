@@ -57,6 +57,48 @@ final class PdfEngine
      */
     public function render(string $html, array $meta = [], string $css = ''): string
     {
+        return $this->renderDocument($html, $meta, $css, null);
+    }
+
+    /**
+     * Render a CONFIDENTIAL document, protected with an open password.
+     *
+     * Separate method rather than an optional argument on render(): a boolean
+     * `$confidential` parameter invites a caller to forget it or pass the wrong
+     * thing, and the failure mode of forgetting is a confidential document going
+     * out unencrypted. Two named entry points make that mistake a compile-time
+     * error instead of a silent leak.
+     *
+     * `$password` comes from PdfPassword, which refuses to produce one when no
+     * key is configured — so this method cannot be reached with an empty
+     * password unless a caller constructs the string itself, which is not how
+     * any document in this application does it.
+     *
+     * WHY SetProtection AND WHAT IT IS WORTH
+     * --------------------------------------
+     * mPDF's SetProtection writes a standard PDF security handler with a USER
+     * password (needed to open) and permission flags. The user password is the
+     * control that matters: the file cannot be opened at all without it. The
+     * permission flags (copy off, modify off) ride on an owner password that
+     * free tools can ignore — they are a deterrent, not a security boundary, and
+     * docs/PDF_SECURITY_POLICY.md says so in as many words rather than
+     * overstating what this protects against.
+     */
+    public function renderProtected(
+        string $html,
+        string $password,
+        array $meta = [],
+        string $css = '',
+    ): string {
+        if (trim($password) === '') {
+            throw new PdfProtectedException('رمز سند محرمانه خالی است؛ خروجی محافظت‌نشده مجاز نیست.');
+        }
+
+        return $this->renderDocument($html, $meta, $css, $password);
+    }
+
+    private function renderDocument(string $html, array $meta, string $css, ?string $password): string
+    {
         $tempDir = $this->tempDir();
 
         try {
@@ -100,6 +142,43 @@ final class PdfEngine
              */
             $mpdf->WriteHTML($this->stylesheet() . $css . $html);
             $mpdf->SetDisplayMode('fullwidth');
+
+            if ($password !== null) {
+                /*
+                 * $mpdf->SetProtection($permissions, $userPassword, $ownerPassword)
+                 *
+                 * The user password is the one that opens the document. The owner
+                 * password is derived from it so an operator needs exactly one
+                 * secret per document, and so knowing the open password is enough
+                 * to lift the restrictions — which is honest: the restrictions
+                 * are advisory and the open password is not.
+                 *
+                 * Permissions: print (+4) and annotate/fill forms (+512) allowed;
+                 * copy (+16) and modify (+8) withheld.
+                 */
+                /*
+                 * THE FOURTH ARGUMENT IS NOT OPTIONAL IN PRACTICE.
+                 *
+                 * SetProtection() defaults `$length` to 40, which selects RC4-40.
+                 * Forty bits is breakable in minutes on a laptop — a password
+                 * that anyone can recover is not a control, it is the appearance
+                 * of one. mPDF accepts only 40 or 128 here, so 128 is both the
+                 * maximum available and the only defensible choice.
+                 *
+                 * This was found by reading vendor/mpdf--mpdf/src/Pdf/Protection.php
+                 * rather than by a test: every assertion in PdfProtectionTest
+                 * passes on a 40-bit document too, because the /Encrypt dictionary
+                 * looks the same from outside. The check that would catch it is
+                 * T-PDF-12c in tools/checks/pdf-flow.mjs, which requires /R 3 or
+                 * higher (below).
+                 */
+                $mpdf->SetProtection(
+                    ['print', 'annot-forms'],
+                    $password,
+                    hash('sha256', 'owner:' . $password),
+                    128,
+                );
+            }
 
             return $mpdf->Output('', Destination::STRING_RETURN);
         } finally {
@@ -152,10 +231,19 @@ final class PdfEngine
         CSS;
     }
 
-    /** Absolute path to the bundled Vazirmatn TTFs. */
+    /**
+     * Absolute path to the bundled Vazirmatn TTFs.
+     *
+     * `base_path()` resolves through `app()->basePath()`, which the bare test
+     * Container does not implement. Deriving the path from this file's own
+     * location is equivalent and works in both environments: the class lives at
+     * app/Services/Pdf/, so three levels up is the repository root.
+     */
     private function fontDir(): string
     {
-        $dir = base_path('docs/assets/fonts');
+        $dir = method_exists(app(), 'basePath')
+            ? base_path('docs/assets/fonts')
+            : dirname(__DIR__, 3) . '/docs/assets/fonts';
 
         if (! is_file($dir . '/Vazirmatn-Regular.ttf')) {
             // Silently falling back to a core font would produce a PDF full of
@@ -175,7 +263,22 @@ final class PdfEngine
      */
     private function tempDir(): string
     {
-        $base = storage_path('app/pdf-tmp');
+        /*
+         * `storage_path()` calls `app()->storagePath()`, which exists on the
+         * framework Application but not on the bare Container the test harness
+         * builds. Rather than force every caller through a container binding,
+         * fall back to a private directory under the system temp root when the
+         * method is absent — with the same permissions and the same cleanup.
+         *
+         * This is what makes the rendering path testable at all: before this,
+         * PdfDocumentTest exercised only the escaping helpers and never called
+         * render(), so no PDF had ever been generated in a test and the
+         * encryption added in WP-6 could have been asserted only by reading the
+         * code.
+         */
+        $base = method_exists(app(), 'storagePath')
+            ? storage_path('app/pdf-tmp')
+            : rtrim(sys_get_temp_dir(), '/') . '/vira-pdf-tmp';
         $dir = $base . '/run-' . bin2hex(random_bytes(8));
 
         if (! is_dir($dir) && ! @mkdir($dir, 0700, true) && ! is_dir($dir)) {

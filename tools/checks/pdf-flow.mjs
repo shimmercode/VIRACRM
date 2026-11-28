@@ -45,13 +45,30 @@ const VAULT_KEY = Buffer.from(
   Array.from({ length: 32 }, (_, i) => (i * 53 + 17) % 256),
 ).toString('base64');
 
+/**
+ * The PDF key (WP-6).
+ *
+ * Before WP-6 these exports needed no key at all. Now the three confidential
+ * documents refuse to render without one, so every check below that expects a
+ * 200 has to supply it — and the refusal itself becomes checkable, in T-PDF-12.
+ * A different constant from VAULT_KEY on purpose: the policy requires the three
+ * secrets to be independent, and using one value for both here would hide a
+ * mistake that swapped them.
+ */
+const PDF_KEY = Buffer.from(
+  Array.from({ length: 32 }, (_, i) => (i * 37 + 91) % 256),
+).toString('base64');
+
 const tok = (html) => Flow.token(html);
 const form = (o) => Object.entries(o)
   .filter(([, v]) => v !== null && v !== undefined)
   .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
   .join('&');
 
-const render = (spec) => flow.render({ ...spec, env: { VIRA_CREDENTIAL_KEY: VAULT_KEY } });
+const render = (spec) => flow.render({
+  ...spec,
+  env: { VIRA_CREDENTIAL_KEY: VAULT_KEY, VIRA_PDF_KEY: PDF_KEY },
+});
 
 /* ── login ────────────────────────────────────────────────────────────── */
 const loginPage = await render({ uri: '/login' });
@@ -334,6 +351,223 @@ if (payslipId !== '') {
     'T-PDF-11',
     viewerPayslip.status === 403,
     `a user without payroll.view is refused the payslip PDF -> ${viewerPayslip.status}`,
+  );
+}
+
+/* ══ WP-6 — encryption, proven on the bytes the browser receives ════════
+ *
+ * The unit tests prove the derivation and the engine in isolation. These prove
+ * that the three documents actually wired to it come out of the HTTP stack
+ * encrypted, and that the fourth does not — which is the only way to catch a
+ * document that was forgotten in the wiring.
+ */
+
+const encrypted = (b) => /\/Encrypt/.test(b);
+const hasHandler = (b) => /\/Filter\s*\/Standard/.test(b);
+
+/* T-PDF-12 — the contract export is encrypted. */
+check(
+  'T-PDF-12',
+  encrypted(body) && hasHandler(body),
+  `the contract PDF carries a Standard security handler (${body.length} bytes)`,
+);
+
+/* T-PDF-12c — the security handler is 128-bit, not mPDF's 40-bit default.
+ *
+ * SetProtection()'s fourth argument defaults to 40 (RC4-40, breakable in
+ * minutes). /R 2 means 40-bit and /R 3 or /R 4 means 128-bit. Every other
+ * encryption check passes on a 40-bit document, so this one is load-bearing. */
+{
+  const rev = body.match(/\/R\s+(\d+)/);
+  const r = rev ? Number(rev[1]) : 0;
+  check(
+    'T-PDF-12c',
+    r >= 3,
+    `the security handler revision is /R ${rev ? rev[1] : 'absent'} (3+ means 128-bit; 2 would be 40-bit RC4)`,
+  );
+}
+
+/* T-PDF-12b — and its permission bits deny copy and modify but allow print.
+ * Read /P out of the document rather than trusting SetProtection's arguments. */
+{
+  const m = body.match(/\/P\s+(-?\d+)/);
+  const p = m ? Number(m[1]) & 0xFFFFFFFF : 0;
+  check(
+    'T-PDF-12b',
+    m !== null && (p & 4) === 4 && (p & 8) === 0 && (p & 16) === 0,
+    `permissions /P=${m ? m[1] : 'absent'}: print allowed, modify and copy denied`,
+  );
+}
+
+/* T-PDF-12c — the public project document is NOT encrypted.
+ *
+ * The negative control. Without it, a mistake that encrypted every export
+ * would pass T-PDF-12, and a mistake that encrypted NONE would also pass a test
+ * that only checked "some document has /Encrypt". */
+check(
+  'T-PDF-13',
+  projectPdf.status === 200 && !encrypted(trim(projectPdf.body)),
+  'the PUBLIC project PDF is not encrypted — it is meant to be shareable',
+);
+
+/* T-PDF-14 — the payslip export is encrypted. */
+if (payslipId !== '') {
+  const payslipPdf = await render({ uri: `/payroll/payslips/${payslipId}/pdf` });
+  check(
+    'T-PDF-14',
+    encrypted(payslipPdf.body) && hasHandler(payslipPdf.body),
+    'the payslip PDF carries a Standard security handler',
+  );
+}
+
+/* T-PDF-15 — the credentials export is encrypted. */
+{
+  const credPage = await render({ uri: '/projects/' + projectId });
+  const credRes = await render({
+    method: 'POST',
+    uri: `/projects/${projectId}/credentials/export`,
+    body: form({ _token: tok(credPage.body) }),
+  });
+  check(
+    'T-PDF-15',
+    credRes.status === 200 && encrypted(credRes.body) && hasHandler(credRes.body),
+    `the confidential credentials PDF carries a Standard security handler -> ${credRes.status}`,
+  );
+}
+
+/* T-PDF-16 — WITH NO KEY the confidential exports are REFUSED.
+ *
+ * Policy §3.4, end to end. This is the criterion with the worst failure mode:
+ * a confidential document going out unencrypted looks exactly like success. The
+ * `env` override drops the key for this request only; the harness's own process
+ * is unaffected. */
+{
+  const noKey = await flow.render({
+    uri: `/contracts/${contractId}/pdf`,
+    env: { VIRA_CREDENTIAL_KEY: VAULT_KEY, VIRA_PDF_KEY: '' },
+  });
+  check(
+    'T-PDF-16',
+    noKey.status === 409 && !trim(noKey.body).startsWith('%PDF-'),
+    `with no VIRA_PDF_KEY the contract is refused -> ${noKey.status}, and no PDF is emitted`,
+  );
+
+  const noKeyPayslip = payslipId !== ''
+    ? await flow.render({
+      uri: `/payroll/payslips/${payslipId}/pdf`,
+      env: { VIRA_CREDENTIAL_KEY: VAULT_KEY, VIRA_PDF_KEY: '' },
+    })
+    : { status: 0, body: '' };
+  check(
+    'T-PDF-16b',
+    payslipId !== '' && noKeyPayslip.status === 409 && !trim(noKeyPayslip.body).startsWith('%PDF-'),
+    `with no VIRA_PDF_KEY the payslip is refused -> ${noKeyPayslip.status}`,
+  );
+
+  /* The PUBLIC document must still work with no PDF key: it is not
+   * confidential, and making it depend on the key would mean a missing key
+   * breaks exports that never needed one. */
+  const noKeyPublic = await flow.render({
+    uri: `/projects/${projectId}/pdf`,
+    env: { VIRA_CREDENTIAL_KEY: VAULT_KEY, VIRA_PDF_KEY: '' },
+  });
+  check(
+    'T-PDF-16c',
+    noKeyPublic.status === 200 && trim(noKeyPublic.body).startsWith('%PDF-'),
+    `with no VIRA_PDF_KEY the public project PDF still works -> ${noKeyPublic.status}`,
+  );
+}
+
+/* T-PDF-17 — neither the key nor its bytes appear in the exported document.
+ *
+ * Note what this can and cannot see. The PAGE TEXT is never searchable in an
+ * mPDF file (glyph indices, see T-PDF-03c), so this check would pass even for a
+ * document that printed the key on the page. What it does catch is the key being
+ * written into the file's own structures — metadata, an annotation, a comment —
+ * which is how a secret realistically ends up embedded. The stronger claim, that
+ * the derived password is not in the bytes, is asserted in PdfProtectionTest
+ * against a document whose only content is a marker.
+ */
+{
+  const keyBytes = Buffer.from(PDF_KEY, 'base64');
+  check(
+    'T-PDF-17',
+    !body.includes(PDF_KEY) && !Buffer.from(body, 'latin1').includes(keyBytes),
+    'neither the base64 key nor its raw bytes appear in the contract PDF',
+  );
+}
+
+/* ══ WP-6 — the password-display route (policy §4.2) ════════════════════
+ *
+ * The password is derived, never stored, so it cannot travel with the file.
+ * §4.2 allows exactly one in-app delivery channel: a POST that shows it once,
+ * `no-store`, permissioned, and audited WITHOUT the password.
+ */
+{
+  const credIndex = await render({ uri: `/projects/${projectId}/credentials` });
+  const token = tok(credIndex.body);
+  const bodyFor = (docType) => form({ _token: token, doc_type: docType });
+  const uri = `/projects/${projectId}/credentials/password`;
+
+  const shown = await render({ method: 'POST', uri, body: bodyFor('credential') });
+  const password = (shown.body.match(/data-pdf-password="credential"[\s\S]*?<code[^>]*>([^<]+)</) || [])[1] || '';
+
+  check(
+    'T-PDF-18',
+    shown.status === 200 && /^[A-Z2-7]{4}(-[A-Z2-7]{4}){4}$/.test(password),
+    `the password route shows a typable base32 password -> ${shown.status} (${password ? 'shown' : 'not found'})`,
+  );
+  check(
+    'T-PDF-19',
+    /no-store/.test(String(shown.headers['cache-control'] || '')),
+    `the password page is no-store (${shown.headers['cache-control']})`,
+  );
+
+  /* Determinism on the real route: the same document must show the same
+   * password every time, or a document issued yesterday could never be opened. */
+  const again = await render({ method: 'POST', uri, body: bodyFor('credential') });
+  const password2 = (again.body.match(/data-pdf-password="credential"[\s\S]*?<code[^>]*>([^<]+)</) || [])[1] || '';
+  check('T-PDF-20', password !== '' && password === password2, 're-deriving shows the same password');
+
+  /* A different document type must give a different password (§F7). */
+  const other = await render({ method: 'POST', uri, body: bodyFor('contract') });
+  const password3 = (other.body.match(/data-pdf-password="contract"[\s\S]*?<code[^>]*>([^<]+)</) || [])[1] || '';
+  check(
+    'T-PDF-21',
+    password3 !== '' && password3 !== password,
+    'the contract password differs from the credentials password for the same subject',
+  );
+
+  /* GET must not be a route at all: a password in a URL is a password in
+   * history and in every proxy log. */
+  const asGet = await render({ uri });
+  check('T-PDF-22', asGet.status === 405, `GET on the password route -> ${asGet.status} (405 = POST only)`);
+
+  /* An unknown doc_type must not become an oracle for arbitrary subjects. */
+  const bad = await render({ method: 'POST', uri, body: bodyFor('../../etc/passwd') });
+  check('T-PDF-23', bad.status === 422, `an unknown doc_type is rejected -> ${bad.status}`);
+
+  /* The audit row must record the ACT and never the secret (§6). This is the
+   * assertion that turns "we promise not to log it" into a fact. */
+  const row = await flow.query('select description from audit_logs order by id desc limit 1');
+  check(
+    'T-PDF-24',
+    row !== '' && !row.includes(password) && !row.includes(password2),
+    'the audit row describes the export without containing the password',
+  );
+
+  /* WITH NO KEY the route refuses rather than showing a password that would
+   * not open anything. */
+  const noKey = await flow.render({
+    method: 'POST',
+    uri,
+    body: bodyFor('credential'),
+    env: { VIRA_CREDENTIAL_KEY: VAULT_KEY, VIRA_PDF_KEY: '' },
+  });
+  check(
+    'T-PDF-25',
+    noKey.status === 409 && !noKey.body.includes('data-pdf-password'),
+    `with no key the password route refuses -> ${noKey.status}`,
   );
 }
 

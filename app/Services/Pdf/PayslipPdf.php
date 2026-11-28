@@ -28,18 +28,35 @@ use App\Support\JalaliDate;
  */
 final class PayslipPdf
 {
-    public function __construct(private readonly PdfEngine $engine)
-    {
+    use ProtectsConfidentialOutput;
+
+    public function __construct(
+        private readonly PdfEngine $engine,
+        private readonly PdfPassword $pdfPassword,
+    ) {
     }
 
     public function build(Payslip $payslip): string
     {
         $payslip->loadMissing(['employee.department', 'period', 'items.project:id,title,code', 'computedBy:id,name']);
 
-        return $this->engine->render($this->html($payslip), [
-            'title' => 'فیش حقوقی ' . ($payslip->employee?->displayName() ?? ''),
-            'subject' => 'فیش حقوقی',
-        ], self::COMPACT_CSS);
+        /*
+         * Password protected — docs/PDF_SECURITY_POLICY.md §2. A payslip is
+         * personal financial data (§6, §15); it is read by the employee, often
+         * forwarded over messaging apps, and must not open for anyone who
+         * receives it by mistake.
+         */
+        return $this->renderConfidential(
+            $this->engine,
+            'payslip',
+            (int) $payslip->id,
+            $this->html($payslip),
+            [
+                'title' => 'فیش حقوقی ' . ($payslip->employee?->displayName() ?? ''),
+                'subject' => 'فیش حقوقی',
+            ],
+            self::COMPACT_CSS,
+        );
     }
 
     public function filename(Payslip $payslip): string

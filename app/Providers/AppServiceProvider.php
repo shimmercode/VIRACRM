@@ -16,7 +16,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        /*
+         * PdfPassword takes a nullable key string, which the container cannot
+         * resolve on its own — it would try to inject null and silently produce
+         * an unconfigured instance even when the key IS set. The binding reads
+         * config, so the three confidential documents and the key command all
+         * see the same value.
+         */
+        $this->app->bind(\App\Services\Pdf\PdfPassword::class, function ($app) {
+            return new \App\Services\Pdf\PdfPassword($app['config']->get('vira.pdf_key'));
+        });
     }
 
     /**

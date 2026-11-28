@@ -630,6 +630,22 @@ Route::middleware(['auth'])->group(function () {
              */
             Route::post('/export', [ExportController::class, 'credentials'])
                 ->middleware('permission:credentials.export')->name('export');
+
+            /*
+             * WP-6 / policy §4.2 — where the user reads the open password.
+             *
+             * The password is derived, never stored, so it cannot be mailed or
+             * shown next to the file. It is shown here instead: POST only (a GET
+             * password would live in history and proxy logs), `no-store`, one
+             * permission (`credentials.export` — the same power that produced
+             * the document), and audited without the password itself (§6).
+             *
+             * A separate route from the export so the two acts stay separate:
+             * producing the file and revealing how to open it are both
+             * sensitive, and neither should be a side effect of the other.
+             */
+            Route::post('/password', [ExportController::class, 'password'])
+                ->middleware('permission:credentials.export')->name('password');
         });
     });
 });

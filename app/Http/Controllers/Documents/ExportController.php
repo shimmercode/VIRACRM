@@ -9,6 +9,8 @@ use App\Models\Project;
 use App\Models\ProjectCredential;
 use App\Services\Pdf\ContractPdf;
 use App\Services\Pdf\CredentialPdf;
+use App\Services\Pdf\PdfPassword;
+use App\Services\Pdf\PdfProtectedException;
 use App\Services\Pdf\PayslipPdf;
 use App\Services\Pdf\ProjectPdf;
 use App\Services\Security\AuditRecorder;
@@ -47,6 +49,7 @@ class ExportController extends Controller
         private readonly PayslipPdf $payslips,
         private readonly ProjectPdf $projects,
         private readonly CredentialPdf $credentials,
+        private readonly PdfPassword $passwords,
     ) {
     }
 
@@ -55,6 +58,12 @@ class ExportController extends Controller
     {
         try {
             $bytes = $this->contracts->build($contract);
+        } catch (PdfProtectedException $e) {
+            /* Caught before the generic RuntimeException below, because
+             * PdfProtectedException extends it. Both end in a refusal with a
+             * reason; this branch is separate so the missing-key case is
+             * unmistakable in the codebase. */
+            return $this->refuseUnprotected($e);
         } catch (RuntimeException $e) {
             /* The builder refuses a draft. Sending the user back with the
              * reason is right: a 500 would lose the message and look like a
@@ -68,7 +77,17 @@ class ExportController extends Controller
     /** T-PDF-10 — one payslip. */
     public function payslip(Request $request, Payslip $payslip): Response
     {
-        return $this->pdf($this->payslips->build($payslip), $this->payslips->filename($payslip));
+        try {
+            $bytes = $this->payslips->build($payslip);
+        } catch (PdfProtectedException $e) {
+            /* WP-6, policy §3.4: no key means no confidential PDF. Refusing with
+             * a reason is the whole point — an operator who has not configured
+             * VIRA_PDF_KEY gets a visible, explained failure instead of a
+             * payslip that opens for anybody who receives it. */
+            return $this->refuseUnprotected($e);
+        }
+
+        return $this->pdf($bytes, $this->payslips->filename($payslip));
     }
 
     /** T-PDF-08 — the PUBLIC project document; contains no credentials. */
@@ -90,7 +109,13 @@ class ExportController extends Controller
             return $this->refuse('این پروژه هیچ دسترسی ثبت‌شده‌ای ندارد؛ سند محرمانه‌ای برای تولید وجود ندارد.');
         }
 
-        $bytes = $this->credentials->build($project, $credentials, (string) $request->user()?->name);
+        try {
+            $bytes = $this->credentials->build($project, $credentials, (string) $request->user()?->name);
+        } catch (PdfProtectedException $e) {
+            /* No audit row here on purpose: nothing was exported, and a row
+             * saying otherwise would be a false record (§6). */
+            return $this->refuseUnprotected($e);
+        }
 
         /* §6 — exporting confidential material must be attributable. The audit
          * row is written AFTER the document is built: if rendering failed there
@@ -103,6 +128,64 @@ class ExportController extends Controller
         );
 
         return $this->pdf($bytes, $this->credentials->filename($project));
+    }
+
+    /**
+     * WP-6 / policy §4.2 — show the open password for a confidential document.
+     *
+     * WHY THIS IS A SEPARATE POST AND NOT TEXT ON THE DOWNLOAD
+     * --------------------------------------------------------
+     * The password must reach the user through a channel INDEPENDENT of the
+     * file. Putting it in the same response as the PDF — a header, a trailing
+     * page, a filename — means anyone who ends up with the file also has the
+     * password, and the encryption protects nothing.
+     *
+     * WHY THE RESPONSE IS no-store AND THE PAGE SAYS "ONCE"
+     * -----------------------------------------------------
+     * A password in HTML is a password in whatever the browser or a proxy does
+     * with that HTML. `no-store` stops the caches; the wording tells the human
+     * not to screenshot it. Neither is a guarantee, and the policy does not
+     * pretend they are.
+     *
+     * THE PASSWORD IS NOT LOGGED, NOT AUDITED, AND NOT IN THE URL.
+     * The audit row records the act (which document type, which subject, who)
+     * and never the secret — §6, and the `password` field is kept out of the
+     * recorder's input by construction rather than by remembering to filter it.
+     */
+    public function password(Request $request, Project $project): Response
+    {
+        $docType = (string) $request->input('doc_type', 'credential');
+
+        /* Only the types this application actually encrypts. A caller-supplied
+         * docType would otherwise let anyone derive passwords for arbitrary
+         * subjects, turning this route into an oracle. */
+        if (! in_array($docType, ['credential', 'payslip', 'contract'], true)) {
+            abort(422, 'نوع سند نامعتبر است.');
+        }
+
+        if (! $this->passwords->isConfigured()) {
+            return $this->refuseUnprotected(new PdfProtectedException(
+                'کلید رمزگذاری PDF تنظیم نشده است. صدور سند محرمانه بدون رمز مجاز نیست.',
+            ));
+        }
+
+        $display = $this->passwords->for($docType, (int) $project->id);
+
+        AuditRecorder::exported(
+            $project,
+            'pdf-password-shown',
+            'نمایش رمز PDF محرمانه (' . $docType . ') برای پروژهٔ ' . $project->title,
+        );
+
+        return response()->view('documents.pdf-password', [
+            'display' => $display,
+            'docType' => $docType,
+            'project' => $project,
+        ], 200, [
+            'Cache-Control' => 'no-store, private, max-age=0',
+            'Pragma' => 'no-cache',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     /**
@@ -121,6 +204,25 @@ class ExportController extends Controller
             'Pragma' => 'no-cache',
             'X-Content-Type-Options' => 'nosniff',
         ]);
+    }
+
+    /**
+     * Refuse a confidential export because the server cannot protect it.
+     *
+     * 409 rather than 500: this is a configuration state, not a crash, and it
+     * will keep happening until somebody sets VIRA_PDF_KEY. The message says so
+     * in Persian, and the log line names the document type — never the password,
+     * which does not exist yet in this branch.
+     */
+    private function refuseUnprotected(PdfProtectedException $e): Response
+    {
+        \Illuminate\Support\Facades\Log::warning('pdf.export.refused', [
+            'reason' => 'no_pdf_key',
+            'user_id' => request()->user()?->id,
+            'route' => request()->route()?->getName(),
+        ]);
+
+        return $this->refuse($e->getMessage());
     }
 
     /** A refusal is a redirect with a reason, never an empty PDF. */

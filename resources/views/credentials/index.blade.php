@@ -38,6 +38,23 @@
                             <x-icon name="download" :size="16" /> PDF محرمانه
                         </button>
                     </form>
+
+                    {{--
+                        WP-6 / policy §4.2 — the password for the file above.
+                        A separate POST, not a link and not text on the download:
+                        the password has to reach the user through a channel
+                        independent of the file, or the encryption protects
+                        nothing. Shown only to holders of `credentials.export`,
+                        the same power that produced the document.
+                    --}}
+                    <form method="POST" action="{{ route('credentials.password', $project) }}"
+                          data-confirm="رمز فایل PDF در همین صفحه نمایش داده می‌شود و در گزارش رویدادها ثبت می‌گردد. ادامه می‌دهید؟">
+                        @csrf
+                        <input type="hidden" name="doc_type" value="credential">
+                        <button type="submit" class="v-btn v-btn--ghost" data-export="pdf-password">
+                            <x-icon name="key" :size="16" /> رمز PDF
+                        </button>
+                    </form>
                 @endif
                 @if ($canManage)
                     <a href="{{ route('credentials.create', $project) }}" class="v-btn v-btn--primary">
