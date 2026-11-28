@@ -83,6 +83,85 @@ class Customer extends Model
         return $this->hasMany(CustomerContact::class);
     }
 
+    /**
+     * GAP-P2-01 — the EXTRA phone numbers, beyond `mobile` and `phone`.
+     *
+     * Named `extraPhones` rather than `phones` on purpose: a reader who sees
+     * `$customer->phones` will reasonably assume it holds all of them, and then
+     * write a page that silently omits the two columns the form has always had.
+     * `allPhones()` below is the one to call when the complete list is wanted.
+     */
+    public function extraPhones(): HasMany
+    {
+        return $this->hasMany(CustomerPhone::class);
+    }
+
+    /**
+     * Every number this customer can be reached on, primary columns first.
+     *
+     * Returns a plain array of ['number' => string, 'kind' => string,
+     * 'label' => ?string, 'is_primary' => bool] so a view can loop over it
+     * without caring whether a row came from a column or from `customer_phones`.
+     * Building the view against one or the other is what would let a number go
+     * missing from the profile after this change.
+     *
+     * Duplicates are collapsed by normalised value: if an operator adds the
+     * primary mobile again as an extra row — which they will — the profile must
+     * not show it twice.
+     *
+     * `source` is 'column' for the two original fields and 'extra' for the
+     * `customer_phones` rows. The profile filters on it. Slicing the first two
+     * entries instead would be wrong the moment a customer has no mobile: the
+     * list would shift and the first EXTRA number would be swallowed as if it
+     * were a column.
+     *
+     * @return list<array{number: string, kind: string, label: ?string, is_primary: bool, source: string}>
+     */
+    public function allPhones(): array
+    {
+        $out = [];
+        $seen = [];
+
+        foreach ([['mobile', 'mobile', 'موبایل'], ['phone', 'landline', 'تلفن ثابت']] as [$column, $kind, $label]) {
+            $value = trim((string) ($this->{$column} ?? ''));
+
+            if ($value === '') {
+                continue;
+            }
+
+            $key = self::normalizeMobile($value) ?? $value;
+            $seen[$key] = true;
+
+            $out[] = [
+                'number' => $value,
+                'kind' => $kind,
+                'label' => $label,
+                'is_primary' => $column === 'mobile',
+                'source' => 'column',
+            ];
+        }
+
+        foreach ($this->extraPhones->sortByDesc('is_primary') as $row) {
+            $key = $row->normalized ?? trim((string) $row->number);
+
+            if (isset($seen[$key])) {
+                continue;
+            }
+
+            $seen[$key] = true;
+
+            $out[] = [
+                'number' => (string) $row->number,
+                'kind' => (string) ($row->kind ?: 'other'),
+                'label' => $row->label !== null ? (string) $row->label : null,
+                'is_primary' => (bool) $row->is_primary,
+                'source' => 'extra',
+            ];
+        }
+
+        return $out;
+    }
+
     public function contracts(): HasMany
     {
         return $this->hasMany(Contract::class);
@@ -187,7 +266,7 @@ class Customer extends Model
             // mass-assignable fields.
             $customer->forceFill([
                 'normalized_mobile' => self::normalizeMobile($customer->mobile ?: $customer->phone),
-                'normalized_national_id' => self::normalizeDigits($identity),
+                'normalized_national_id' => self::normalizeIdentity($identity),
                 'search_key' => $customer->buildSearchKey(),
             ]);
         });
@@ -219,6 +298,52 @@ class Customer extends Model
         }
 
         return $digits;
+    }
+
+    /**
+     * Normalise an IDENTITY value — a national ID OR a registration number.
+     *
+     * WHY THIS IS NOT `normalizeDigits()`
+     * -----------------------------------
+     * `normalizeDigits()` strips everything that is not a digit, which is right
+     * for a phone number and WRONG for a company registration number. Iranian
+     * registration numbers routinely carry letters:
+     *
+     *     5832/ب      and   5832/الف     -> the same company? NO.
+     *     REG-1400-01 and   OTH-1400-01  -> unrelated entities.
+     *
+     * Under `normalizeDigits` each pair collapses to `5832` / `0140001`, and the
+     * duplicate guard reports a match between two unrelated companies. That is
+     * the worst direction for this guard to be wrong in: it trains staff to click
+     * through the warning, which is exactly how the guard stops working for the
+     * duplicates it was built to catch.
+     *
+     * This was found by a flow check (T-DD-06) that created two companies whose
+     * registration numbers differed only in their leading letters and saw one
+     * flagged as a duplicate of the other.
+     *
+     * The rule: fold Persian/Arabic letters and digits to a canonical form,
+     * keep letters, drop only separators and whitespace. Two identities compare
+     * equal when they differ in spacing or in Arabic-vs-Persian letterforms —
+     * which are keyboard artefacts — and NOT when they differ in actual letters.
+     *
+     * A national ID has no letters, so for natural persons this behaves exactly
+     * like normalizeDigits().
+     */
+    public static function normalizeIdentity(?string $value): ?string
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        // Persian/Arabic digits to ASCII, Arabic yeh/kaf to Persian.
+        $folded = self::foldArabicLetters(Money::toAsciiDigits($value));
+
+        // Keep letters (any script) and digits; drop everything else.
+        // \p{L} covers Persian, Arabic and Latin letters; \p{N} the digits.
+        $kept = preg_replace('/[^\p{L}\p{N}]+/u', '', $folded);
+
+        return ($kept === null || $kept === '') ? null : mb_strtolower($kept);
     }
 
     public static function normalizeDigits(?string $value): ?string
@@ -320,7 +445,7 @@ class Customer extends Model
         $candidateMobile = $candidate->normalized_mobile
             ?: self::normalizeMobile($candidate->mobile ?: $candidate->phone);
         $candidateIdentity = $candidate->normalized_national_id
-            ?: self::normalizeDigits(
+            ?: self::normalizeIdentity(
                 $candidate->type === CustomerType::Legal
                     ? $candidate->registration_number
                     : $candidate->national_id
@@ -348,6 +473,63 @@ class Customer extends Model
                 ->limit($limit)
                 ->get()
                 ->each(fn ($m) => $add($m, 'شماره تماس یکسان'));
+        }
+
+        /*
+         * GAP-P2-01 — the EXTRA numbers must feed the guard too.
+         *
+         * Without this the guard quietly weakens as the phone table fills: a
+         * number someone added as "دفتر" on an existing customer would never be
+         * found, and a second record for the same client would be created with
+         * no warning. The warning is the whole feature (§3 «تا حد امکان جلوگیری
+         * کند»), so a match that only covers two of the columns is a partial
+         * implementation pretending to be complete.
+         *
+         * Both directions are needed: numbers the candidate is being saved with
+         * (not yet persisted) and numbers already on file. The candidate's own
+         * rows arrive through the `setRelation` in StoreCustomerRequest.
+         */
+        $candidateNumbers = [];
+
+        /*
+         * The relation may be an Eloquent Collection (the request path), a plain
+         * array, or absent. `(array) $collection` is NOT the way to handle that:
+         * casting a Collection yields its internal ['items' => [...]] property,
+         * so the loop below would iterate one Collection object, read no
+         * `number` off it, and silently conclude the candidate has no extra
+         * numbers — the guard would look implemented and match nothing. That is
+         * exactly the bug this comment exists to stop someone reintroducing.
+         */
+        $pending = $candidate->getRelation('extraPhones');
+
+        if ($pending instanceof \Illuminate\Support\Collection) {
+            $pending = $pending->all();
+        }
+
+        foreach (is_array($pending) ? $pending : [] as $row) {
+            $number = is_object($row) ? ($row->number ?? null) : ($row['number'] ?? null);
+            $normalized = CustomerPhone::normalize($number);
+
+            if ($normalized !== null) {
+                $candidateNumbers[$normalized] = true;
+            }
+        }
+        if ($candidateMobile !== null) {
+            $candidateNumbers[$candidateMobile] = true;
+        }
+
+        foreach (array_keys($candidateNumbers) as $normalized) {
+            CustomerPhone::query()
+                ->where('normalized', $normalized)
+                ->where('customer_id', '!=', $candidate->id ?? 0)
+                ->with('customer')
+                ->limit($limit)
+                ->get()
+                ->each(function (CustomerPhone $row) use ($add): void {
+                    if ($row->customer) {
+                        $add($row->customer, 'شماره تماس یکسان: ' . $row->number);
+                    }
+                });
         }
 
         if ($candidate->type === CustomerType::Legal && filled($candidate->registration_number)) {

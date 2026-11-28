@@ -75,6 +75,12 @@ const PENDING_MIGRATIONS = [
    * database itself has been rebuilt from the full migration set.
    */
   '2026_03_01_000100_add_invoice_and_report_dates_to_seo_project_details',
+  /*
+   * WP-4 / GAP-P2-01 — `customer_phones`. New table, so the seeded base
+   * database has no trace of it and every flow copy would 500 on the customer
+   * form the moment it tried to save a phone number.
+   */
+  '2026_04_01_000100_create_customer_phones_table',
 ];
 
 /** Run one PHP script through the WASM CLI and return its stdout. */

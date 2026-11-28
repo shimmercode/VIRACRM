@@ -199,5 +199,96 @@ check(
   `the invoices module refuses the same user (${viewerInvoices.status}) — the dossier is not a way around it`,
 );
 
+/* ══ WP-4 / GAP-P2-01 — «شماره‌های تماس دیگر» §3 ═══════════════════════
+ *
+ * The schema had exactly two phone columns, so a third number had nowhere to go
+ * and staff either dropped it or wrote it into `notes`. These checks drive the
+ * real form: a number typed into the extra field must be stored, normalised and
+ * visible on the profile.
+ */
+{
+  /*
+   * The session opened at the top of this file is still the admin one — the
+   * role-switch further up clears the jar and logs in as a viewer, so re-open
+   * an admin session here. `login()` twice without clearing the jar fails on a
+   * stale CSRF token, hence the clear.
+   */
+  flow.jar.clear();
+  await flow.login('admin', PASSWORD);
+
+  const createPage = await flow.render({ uri: '/customers/create' });
+  /*
+   * The names are built at runtime by Alpine (`x-bind:name="'phones[' + i +
+   * '][number]'"`), so `phones[0][number]` never appears as a literal in the
+   * HTML. Asserting on it failed against a form that works — the POST below is
+   * what proves the names are right. What this check can and should prove is
+   * that the section is rendered at all.
+   */
+  check(
+    'T-CD-11',
+    createPage.status === 200
+      && createPage.body.includes('شماره‌های تماس دیگر')
+      && createPage.body.includes('phone-number-'),
+    `the customer form offers the extra-numbers section -> ${createPage.status}`,
+  );
+
+  const form = (o) => Object.entries(o)
+    .filter(([, v]) => v !== null && v !== undefined)
+    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
+    .join('&');
+
+  const token = Flow.token(createPage.body);
+  const unique = 'شرکت شماره‌های متعدد ' + Date.now().toString(36);
+
+  const stored = await flow.render({
+    method: 'POST',
+    uri: '/customers',
+    body: form({
+      _token: token,
+      type: 'legal',
+      company_name: unique,
+      status: 'active',
+      'phones[0][number]': '۰۲۱-۶۶۵۵۴۴۳۳',
+      'phones[0][kind]': 'landline',
+      'phones[0][label]': 'دفتر',
+      'phones[1][number]': '+98 912 999 8877',
+      'phones[1][kind]': 'mobile',
+      'phones[1][label]': 'منشی',
+      /* A blank third row: the form renders empty inputs on purpose, and
+       * storing those as records would fill the table with nothing. */
+      'phones[2][number]': '',
+    }),
+  });
+
+  const newId = await flow.query(`select id from customers where company_name = '${unique}'`);
+  const rowCount = await flow.query(`select count(*) from customer_phones where customer_id = ${newId}`);
+  const normalised = await flow.query(
+    `select group_concat(normalized, '|') from customer_phones where customer_id = ${newId}`,
+  );
+
+  check(
+    'T-CD-12',
+    stored.status === 302 && newId !== '' && rowCount === '2',
+    `two of three rows saved (the blank one dropped) -> POST ${stored.status}, ${rowCount} row(s)`,
+  );
+
+  /* Both normalisations in one assertion, because they are the same promise:
+   * Persian digits become ASCII, and +98 becomes a leading 0. A number stored
+   * in a form the duplicate guard cannot compare is a number that will be
+   * entered twice. */
+  check(
+    'T-CD-13',
+    normalised.includes('02166554433') && normalised.includes('09129998877'),
+    `the numbers are normalised on save (${normalised})`,
+  );
+
+  const profile = await flow.render({ uri: `/customers/${newId}` });
+  check(
+    'T-CD-14',
+    profile.status === 200 && profile.body.includes('دفتر') && profile.body.includes('منشی'),
+    'the profile shows the extra numbers with their labels — not only the two columns',
+  );
+}
+
 const ok = c.summary();
 process.exit(ok ? 0 : 1);

@@ -105,6 +105,26 @@
                             <dt>تلفن</dt>
                             <dd dir="ltr">{{ $customer->phone ? $pd($customer->phone) : '—' }}</dd>
                         </div>
+
+                        {{--
+                            GAP-P2-01 — the extra numbers, shown in the same card
+                            as the two columns rather than in a section of their
+                            own. A reader looking for "how do I reach this
+                            customer" should see every number in one place; the
+                            storage split (two columns, N rows) is an
+                            implementation detail that would otherwise leak into
+                            the page.
+                        --}}
+                        @foreach (array_values(array_filter($customer->allPhones(), fn ($p) => $p['source'] === 'extra')) as $phone)
+                            <div>
+                                <dt>
+                                    {{ $phone['label'] ?: (['mobile' => 'موبایل دیگر', 'landline' => 'تلفن دیگر'] [$phone['kind']] ?? 'شماره دیگر') }}
+                                </dt>
+                                <dd dir="ltr">
+                                    <a href="tel:{{ preg_replace('/\D+/u', '', \App\Support\Money::toAsciiDigits($phone['number'])) }}">{{ $pd($phone['number']) }}</a>
+                                </dd>
+                            </div>
+                        @endforeach
                         <div>
                             <dt>ایمیل</dt>
                             <dd dir="ltr">{{ $customer->email ?: '—' }}</dd>

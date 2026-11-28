@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Customer;
+use App\Models\CustomerPhone;
 use App\Models\CustomerWebsite;
 use App\Models\Invoice;
 use Tests\Support\DatabaseHarness;
@@ -82,6 +83,9 @@ final class CustomerDossierTest extends ViraTestCase
         $this->theOtherSearchBranchesStillWork();
         $this->aCustomerWithTwoWebsitesShowsBoth();
         $this->domainSearchDoesNotInventMatches();
+        $this->aCustomerHasMoreThanTwoNumbers();
+        $this->numbersAreMergedAndDeduplicated();
+        $this->anExtraNumberFindsTheDuplicate();
     }
 
     /**
@@ -307,5 +311,142 @@ final class CustomerDossierTest extends ViraTestCase
 
             $this->assertSame([], $found, "«{$term}» matches no domain and returns nothing");
         }
+    }
+
+    /**
+     * GAP-P2-01 — §3 allows «شماره‌های تماس دیگر».
+     *
+     * Before this, the schema had exactly two columns and a third number had
+     * nowhere to go. The failure was invisible: staff typed it into `notes` or
+     * dropped it, and nothing in the product recorded that information had been
+     * lost.
+     */
+    private function aCustomerHasMoreThanTwoNumbers(): void
+    {
+        $this->boot('dossier_phones');
+
+        $customer = Customer::create([
+            'type' => 'legal',
+            'company_name' => 'شرکت چندشماره',
+            'status' => 'active',
+            'mobile' => '09121234567',
+            'phone' => '02188776655',
+        ]);
+
+        CustomerPhone::create(['customer_id' => $customer->id, 'number' => '۰۲۱-۶۶۵۵۴۴۳۳', 'kind' => 'landline', 'label' => 'دفتر']);
+        CustomerPhone::create(['customer_id' => $customer->id, 'number' => '09129998877', 'kind' => 'mobile', 'label' => 'منشی']);
+
+        $phones = $customer->fresh()->allPhones();
+
+        $this->assertSame(4, count($phones), 'two columns and two extra rows all appear');
+        $this->assertSame(
+            ['09121234567', '02188776655', '۰۲۱-۶۶۵۵۴۴۳۳', '09129998877'],
+            array_column($phones, 'number'),
+            'columns first, then the extra rows in insertion order',
+        );
+        $this->assertSame('دفتر', $phones[2]['label'], 'the label travels with the number');
+        $this->assertSame('extra', $phones[2]['source'], 'the profile can tell a column from a row');
+
+        /* THE POINT OF THE GAP: a third and fourth number exist at all. */
+        $this->assertSame(2, $customer->fresh()->extraPhones->count(), 'both extra numbers are stored as rows');
+    }
+
+    /**
+     * A number is the same number however it is typed.
+     *
+     * Two normalisers that disagree is how a duplicate walks past the guard, so
+     * the model normalises on save and `allPhones()` compares on that value.
+     */
+    private function numbersAreMergedAndDeduplicated(): void
+    {
+        $this->boot('dossier_phone_dedup');
+
+        $customer = Customer::create([
+            'type' => 'legal',
+            'company_name' => 'شرکت تکرارشماره',
+            'status' => 'active',
+            'mobile' => '09121234567',
+        ]);
+
+        /* The SAME number, typed three ways, added as an extra row. */
+        $extra = CustomerPhone::create([
+            'customer_id' => $customer->id,
+            'number' => '+98 912 123 4567',
+            'kind' => 'mobile',
+        ]);
+
+        $this->assertSame('09121234567', $extra->fresh()->normalized,
+            'the international prefix is reduced to the local form on save');
+
+        $phones = $customer->fresh()->allPhones();
+
+        $this->assertSame(1, count($phones),
+            'the same number in two places is shown once, not twice');
+
+        /* And a genuinely different number is not swallowed by the dedup. */
+        CustomerPhone::create(['customer_id' => $customer->id, 'number' => '02188776655', 'kind' => 'landline']);
+
+        $this->assertSame(2, count($customer->fresh()->allPhones()),
+            'a different number still appears');
+    }
+
+    /**
+     * The extra numbers feed the duplicate guard.
+     *
+     * This is what makes the feature more than storage: entering a new customer
+     * with a number that already exists — as an EXTRA number on someone else —
+     * must still raise the "customer already exists" warning. If the guard only
+     * looked at `customers.mobile`, a number added through this new table would
+     * never be found, and the guard would quietly get weaker as the table filled.
+     */
+    private function anExtraNumberFindsTheDuplicate(): void
+    {
+        $this->boot('dossier_phone_guard');
+
+        $existing = Customer::create([
+            'type' => 'legal',
+            'company_name' => 'شرکت شناخته‌شده',
+            'status' => 'active',
+            'registration_number' => '12345',
+        ]);
+
+        CustomerPhone::create([
+            'customer_id' => $existing->id,
+            'number' => '02188776655',
+            'kind' => 'landline',
+        ]);
+
+        /* A new customer whose MOBILE is blank; the only link to the existing
+         * record is a number typed into the EXTRA field. This mirrors what
+         * StoreCustomerRequest does: it attaches the rows being submitted as an
+         * unsaved `extraPhones` relation before asking for duplicates. */
+        $candidate = new Customer([
+            'type' => 'legal',
+            'company_name' => 'شرکت تازه',
+        ]);
+
+        $candidate->setRelation('extraPhones', collect([
+            new CustomerPhone(['number' => '021-8877 6655', 'kind' => 'landline']),
+        ]));
+
+        $hits = Customer::duplicateCandidates($candidate);
+
+        $this->assertTrue($hits !== [],
+            'a customer already holding this number is reported as a likely duplicate');
+
+        /* The reason must name the number, not say "same name" — the names here
+         * are different, and a vague reason would hide that the match came from
+         * the phone table. */
+        $reasons = [];
+        foreach ($hits as $hit) {
+            foreach ($hit['reasons'] as $reason) {
+                $reasons[] = $reason;
+            }
+        }
+
+        $this->assertTrue(
+            array_filter($reasons, fn ($r) => str_contains($r, 'شماره')) !== [],
+            'and the reason says it was the phone number: ' . implode(' / ', $reasons),
+        );
     }
 }

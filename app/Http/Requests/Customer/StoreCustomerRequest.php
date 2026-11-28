@@ -175,6 +175,18 @@ class StoreCustomerRequest extends FormRequest
         $candidate = new Customer($this->validatedForModel());
         $candidate->setRelation('websites', collect($this->websiteModels()));
 
+        /*
+         * GAP-P2-01 — the numbers being typed right now must be checked too.
+         * They have no ids yet, so without this relation the guard would only
+         * compare the two fixed columns and miss a duplicate phone number.
+         * The rows are plain CustomerPhone instances, not saved: this is a
+         * question about what WOULD be stored, not a write.
+         */
+        $candidate->setRelation('extraPhones', collect(array_map(
+            fn (array $row) => new \App\Models\CustomerPhone($row),
+            $this->phoneRows(),
+        )));
+
         $duplicates = Customer::duplicateCandidates($candidate);
 
         if ($duplicates === []) {
@@ -215,7 +227,7 @@ class StoreCustomerRequest extends FormRequest
     /** Only the attributes that belong on the model. */
     public function validatedForModel(): array
     {
-        $data = $this->safe()->except(['websites', 'confirm_duplicate', 'type']);
+        $data = $this->safe()->except(['websites', 'phones', 'confirm_duplicate', 'type']);
 
         // Type is an enum cast; pass the backing value.
         $data['type'] = $this->input('type');
@@ -227,6 +239,42 @@ class StoreCustomerRequest extends FormRequest
         }
 
         return $data;
+    }
+
+    /**
+     * GAP-P2-01 — the extra phone rows, normalised and ready to persist.
+     *
+     * Blank rows are dropped: the form renders three empty inputs, and saving
+     * three empty records per customer would fill the table with nothing and
+     * make `allPhones()` show blank lines. The first non-empty row is marked
+     * primary so the profile has a canonical number to show.
+     */
+    public function phoneRows(): array
+    {
+        $rows = [];
+        $first = true;
+
+        foreach ((array) $this->input('phones', []) as $row) {
+            $number = trim((string) ($row['number'] ?? ''));
+
+            if ($number === '') {
+                continue;
+            }
+
+            $rows[] = [
+                'number' => $number,
+                'normalized' => \App\Models\CustomerPhone::normalize($number),
+                'kind' => in_array($row['kind'] ?? '', ['mobile', 'landline', 'other'], true)
+                    ? $row['kind']
+                    : 'other',
+                'label' => filled($row['label'] ?? null) ? trim((string) $row['label']) : null,
+                'is_primary' => $first,
+            ];
+
+            $first = false;
+        }
+
+        return $rows;
     }
 
     /** Normalised website rows, ready to persist. */

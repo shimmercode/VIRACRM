@@ -241,6 +241,64 @@
         @error('websites.*.url')<p class="v-error">{{ $message }}</p>@enderror
     </fieldset>
 
+    {{--
+        ── Section: extra phone numbers (GAP-P2-01 / CR-03-02) ──────────
+
+        §3 asks for «شماره تماس و در صورت نیاز شماره‌های تماس دیگر» — a number,
+        and if needed OTHER numbers. The form had exactly two: mobile and phone,
+        both fixed columns. A secretary's line, a second mobile, the number the
+        client actually answers on had nowhere to go.
+
+        These rows are ADDITIVE: the two fields above stay, and this list holds
+        whatever does not fit them. The profile merges both into one list
+        (`Customer::allPhones()`), so the reader sees every number in one place
+        regardless of which storage it came from.
+    --}}
+    <fieldset class="v-fsection">
+        <legend class="v-fsection__legend">شماره‌های تماس دیگر</legend>
+        <p class="v-fsection__hint">
+            اختیاری. برای شماره‌هایی که در دو فیلد بالا جا نمی‌شوند — دفتر، انبار، منشی یا موبایل دوم.
+            شماره‌ها برای تشخیص مشتری تکراری نرمال می‌شوند.
+        </p>
+
+        <div class="v-repeat" x-data="{ rows: {{ max(1, count(old('phones', $customer->extraPhones->map(fn ($p) => ['number' => $p->number, 'kind' => $p->kind, 'label' => $p->label])->all() ?: [['number' => '', 'kind' => 'other', 'label' => '']]))) }} }">
+            <template x-for="(row, i) in rows" :key="i">
+                <div class="v-repeat__row">
+                    <div class="v-field">
+                        <label class="v-label" x-bind:for="'phone-number-' + i">شماره</label>
+                        <input type="text" x-bind:name="'phones[' + i + '][number]'"
+                               x-bind:id="'phone-number-' + i"
+                               class="v-input" dir="ltr" placeholder="۰۲۱-۸۸۷۷۶۶۵۵">
+                    </div>
+                    <div class="v-field">
+                        <label class="v-label" x-bind:for="'phone-kind-' + i">نوع</label>
+                        <select x-bind:name="'phones[' + i + '][kind]'" x-bind:id="'phone-kind-' + i" class="v-input">
+                            <option value="other">سایر</option>
+                            <option value="mobile">موبایل</option>
+                            <option value="landline">تلفن ثابت</option>
+                        </select>
+                    </div>
+                    <div class="v-field">
+                        <label class="v-label" x-bind:for="'phone-label-' + i">برچسب</label>
+                        <input type="text" x-bind:name="'phones[' + i + '][label]'"
+                               x-bind:id="'phone-label-' + i"
+                               class="v-input" placeholder="دفتر">
+                    </div>
+                    <button type="button" class="v-iconbtn v-repeat__remove" x-show="rows > 1"
+                            @click="rows--" aria-label="حذف این ردیف">
+                        <x-icon name="x" :size="16" />
+                    </button>
+                </div>
+            </template>
+
+            <button type="button" class="v-btn v-btn--ghost v-btn--sm" @click="rows++">
+                <x-icon name="plus" :size="14" /> افزودن شماره
+            </button>
+        </div>
+
+        @error('phones.*.number')<p class="v-error">{{ $message }}</p>@enderror
+    </fieldset>
+
     {{-- ── Section: relationship ─────────────────────────────────────── --}}
     <fieldset class="v-fsection">
         <legend class="v-fsection__legend">شناخت مشتری</legend>

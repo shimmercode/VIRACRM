@@ -87,6 +87,13 @@ class CustomerController extends Controller
                 $customer->websites()->create($row);
             }
 
+            // GAP-P2-01: the extra numbers, same transaction — a customer saved
+            // without the numbers that were typed into the form is a silent
+            // data loss the user cannot see.
+            foreach ($request->phoneRows() as $row) {
+                $customer->extraPhones()->create($row);
+            }
+
             return $customer;
         });
 
@@ -187,6 +194,12 @@ class CustomerController extends Controller
 
             foreach ($request->websiteRows() as $row) {
                 $customer->websites()->create($row);
+            }
+
+            $customer->extraPhones()->delete();
+
+            foreach ($request->phoneRows() as $row) {
+                $customer->extraPhones()->create($row);
             }
         });
 

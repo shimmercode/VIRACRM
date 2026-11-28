@@ -51,6 +51,7 @@ final class CustomerDeduplicationTest extends ViraTestCase
         $this->findsDuplicateByNationalId();
         $this->doesNotFlagDistinctCustomers();
         $this->searchFindsByEveryDocumentedField();
+        $this->registrationNumbersThatDifferByLettersAreNotTheSameCompany();
     }
 
     private function mobileNormalisation(): void
@@ -312,5 +313,117 @@ final class CustomerDeduplicationTest extends ViraTestCase
         }
 
         return implode(' | ', $all);
+    }
+
+    /**
+     * A registration number's LETTERS are part of it.
+     *
+     * FOUND IN PRODUCTION-ADJACENT TESTING, not by a unit test: a flow check
+     * created two companies whose registration numbers differed only in their
+     * leading letters (`REG…` vs `OTH…`) and the second was reported as a
+     * duplicate of the first.
+     *
+     * The cause was `normalizeDigits()`, which keeps digits and drops everything
+     * else. Iranian registration numbers routinely carry a letter suffix
+     * (`5832/ب`, `5832/الف`), so two unrelated companies both collapsed to
+     * `5832` and collided. The guard was therefore reporting false positives —
+     * the direction that trains staff to click through the warning, after which
+     * it stops catching the real duplicates it exists for.
+     *
+     * `normalizeIdentity()` keeps letters and drops only separators. This test
+     * pins both halves: letters must separate, spacing and Arabic-vs-Persian
+     * letterforms must not.
+     */
+    private function registrationNumbersThatDifferByLettersAreNotTheSameCompany(): void
+    {
+        $this->freshDatabase();
+
+        /* The identity normaliser, directly. */
+        $this->assertTrue(
+            Customer::normalizeIdentity('5832/ب') !== Customer::normalizeIdentity('5832/الف'),
+            'two registration numbers differing in their letter are different identities',
+        );
+        $this->assertTrue(
+            Customer::normalizeIdentity('REG-1400-01') !== Customer::normalizeIdentity('OTH-1400-01'),
+            'a differing prefix is not erased',
+        );
+        $this->assertSame(
+            Customer::normalizeIdentity('5832/ب'),
+            Customer::normalizeIdentity('5832 ب'),
+            'a slash and a space are the same separator',
+        );
+        $this->assertSame(
+            Customer::normalizeIdentity('5832/ي'),
+            Customer::normalizeIdentity('5832/ی'),
+            'Arabic yeh and Persian yeh are keyboard artefacts of one identity',
+        );
+        $this->assertSame(
+            Customer::normalizeIdentity('۰۱۰۰۰۰۰۰۰۲'),
+            Customer::normalizeIdentity('0100000002'),
+            'Persian digits normalise to ASCII',
+        );
+
+        /*
+         * The STORED column must use the same normaliser as the candidate side.
+         *
+         * This assertion exists because the first version of this test passed
+         * with the bug reintroduced. When the saving hook used
+         * `normalizeDigits()` while `duplicateCandidates()` used
+         * `normalizeIdentity()`, the two sides disagreed: the stored value
+         * collapsed to `5832` and the candidate stayed `5832الف`, they never
+         * compared equal, and the guard silently stopped matching REAL duplicates
+         * — a false negative, which is quieter than the false positive that
+         * started this and just as wrong.
+         *
+         * A two-sided normalisation is only correct if both sides are the same
+         * function, so the column is asserted directly rather than inferred from
+         * the guard's behaviour.
+         */
+        /* A DIFFERENT suffix from the alpha fixture above, so this record does
+         * not itself become a second legitimate match for the check below. */
+        $stored = Customer::create([
+            'type' => 'legal',
+            'company_name' => 'شرکت گاما',
+            'registration_number' => '7710/ج',
+            'status' => 'active',
+        ]);
+
+        $this->assertSame('7710ج', $stored->fresh()->normalized_national_id,
+            'the stored identity keeps the letter suffix — normalizeDigits() would store just 5832');
+
+        /* And through the real guard, which is what the flow check saw fail. */
+        $alpha = Customer::create([
+            'type' => 'legal',
+            'company_name' => 'شرکت آلفا',
+            'registration_number' => '5832/ب',
+            'status' => 'active',
+        ]);
+
+        $candidate = new Customer([
+            'type' => 'legal',
+            'company_name' => 'شرکت بتا',
+            'registration_number' => '5832/الف',
+        ]);
+
+        $hits = Customer::duplicateCandidates($candidate);
+
+        $this->assertSame([], $hits,
+            'a different letter suffix is a different company, so no duplicate is reported');
+
+        /* The same number IS still a duplicate — the fix must not defang the guard. */
+        $same = new Customer([
+            'type' => 'legal',
+            'company_name' => 'نام دیگر',
+            'registration_number' => '5832 ب',
+        ]);
+
+        $hits2 = Customer::duplicateCandidates($same);
+
+        $this->assertTrue($hits2 !== [], 'the same registration number is still caught');
+        $this->assertSame(
+            [$alpha->id],
+            array_map(fn ($h) => $h['customer']->id, $hits2),
+            'and the match is the right company',
+        );
     }
 }
