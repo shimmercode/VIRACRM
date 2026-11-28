@@ -63,6 +63,18 @@ const FLOW_ROOT = process.env.VIRA_FLOW_ROOT || path.join(ROOT, '.arena/flows');
  */
 const PENDING_MIGRATIONS = [
   '2026_02_02_000100_add_website_url_to_seo_project_details',
+  /*
+   * WP-1 / REQ-05.08 — «تاریخ سررسید فاکتور» and «تاریخ سررسید گزارش» on the
+   * SEO project. The seeded base database predates them, so every flow copy
+   * inherits a schema without the two columns; the project form then tries to
+   * write them and every create/edit returns 500 with "no column named
+   * invoice_due_date".
+   *
+   * Adding the migration here is what makes the flow copies current. The
+   * list is not a cache to prune — a name is removed only once the seeded base
+   * database itself has been rebuilt from the full migration set.
+   */
+  '2026_03_01_000100_add_invoice_and_report_dates_to_seo_project_details',
 ];
 
 /** Run one PHP script through the WASM CLI and return its stdout. */

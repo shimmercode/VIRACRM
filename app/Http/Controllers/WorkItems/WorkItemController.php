@@ -5,6 +5,7 @@ namespace App\Http\Controllers\WorkItems;
 use App\Http\Controllers\Controller;
 use App\Models\Project;
 use App\Models\WorkItem;
+use App\Services\Projects\SeoWorkItemGenerator;
 use App\Services\Security\AuditRecorder;
 use App\Support\JalaliDate;
 use App\Support\Money;
@@ -176,9 +177,28 @@ class WorkItemController extends Controller
             'بستن مورد کارتابل: ' . $workItem->title,
         );
 
+        /*
+         * REQ-05.17 — closing a recurring obligation creates the next period's.
+         *
+         * Why here and not only in the nightly command: a manager who closes
+         * August's invoice on the 3rd should see September's obligation now, not
+         * tomorrow morning. The command exists for projects nobody touched; this
+         * covers the one the manager is looking at.
+         *
+         * generateNext is idempotent, so the command running an hour later finds
+         * the row already there and creates nothing.
+         */
+        $generated = app(SeoWorkItemGenerator::class)->generateNext($workItem->fresh(['project']));
+
+        $message = 'مورد کارتابل بسته شد.';
+
+        if ($generated['created'] && $generated['item'] !== null) {
+            $message .= ' نوبت بعدی ایجاد شد: ' . $generated['item']->title . '.';
+        }
+
         return redirect()
             ->route('work-items.index')
-            ->with('success', 'مورد کارتابل بسته شد.');
+            ->with('success', $message);
     }
 
     /** Undo a closure. Mistakes happen and the audit keeps both events. */

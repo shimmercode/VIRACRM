@@ -50,8 +50,8 @@ const check = (id, ok, detail) => c.check(id, ok, detail);
 const sha = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const sharedBefore = sha(SHARED_DB);
 
-const probe = async (dbArg, command) => {
-  const r = await php(PROBE, [dbArg, command]);
+const probe = async (dbArg, command, ...flags) => {
+  const r = await php(PROBE, [dbArg, command, ...flags]);
 
   return { out: `${r.out ?? ''}${r.err ?? ''}` };
 };
@@ -107,15 +107,30 @@ fs.rmSync(WORK, { recursive: true, force: true });
 fs.mkdirSync(WORK, { recursive: true });
 fs.writeFileSync(DB, '');
 
-// Step back one migration so the subject migration has not run yet.
+/*
+ * Step back to BEFORE the subject migration, not "back one step".
+ *
+ * `migrate:rollback` with no step count undoes the last batch, which used to be
+ * exactly the subject migration. It stopped being that the moment a newer
+ * migration was added — this suite then rolled the newcomer back, found
+ * website_url still present, and reported the subject as broken. The assertion
+ * was right; the assumption under it was not.
+ *
+ * The probe rolls back exactly one migration per call, so "back past the two
+ * newest" is two calls. When another migration lands, raise the count; the
+ * failure message names the column that was unexpectedly still there.
+ */
 const up1 = await probe(path.relative(ROOT, DB), 'migrate');
+const backNewest = await probe(path.relative(ROOT, DB), 'migrate:rollback');
 const back = await probe(path.relative(ROOT, DB), 'migrate:rollback');
 const beforeColumns = columns();
 
 check('T-MS-03', up1.out.includes('DONE') && !up1.out.includes('MIGRATION FAILED')
-  && back.out.includes('add_website_url_to_seo_project_details'),
-  `empty database migrated through the chain and stepped back one: `
-  + `${beforeColumns.includes('website_url') ? 'column still present' : 'subject column absent, as intended'}`);
+  && back.out.includes('add_website_url_to_seo_project_details')
+  && !beforeColumns.includes('website_url'),
+  `empty database migrated through the chain and stepped back to before the subject: `
+  + `${beforeColumns.includes('website_url') ? 'column still present — raise the rollback count' : 'subject column absent, as intended'}`
+  + ` [newest rolled back: ${backNewest.out.trim().split('\n')[0] || 'n/a'}]`);
 
 /* ── T-MS-05 (setup): a row that predates the column ──────────────────── */
 write(`insert into projects (id, customer_id, type, title, status, amount, start_date,
@@ -147,13 +162,24 @@ check('T-MS-05', rowIntact && rowAfter[0]?.[2] === null,
   + `(keyword_count ${rowBefore[0]?.[1]} -> ${rowAfter[0]?.[1]}) and its new column reads ${rowAfter[0]?.[2]}`);
 
 /* ── T-MS-06/07: rollback ─────────────────────────────────────────────── */
-const down = await probe(path.relative(ROOT, DB), 'migrate:rollback');
+/*
+ * The subject migration is no longer the newest, so one rollback now undoes
+ * whatever landed after it. Roll back until the subject's own down has run —
+ * the loop stops as soon as website_url is gone, and cannot silently undo the
+ * whole schema because it also stops the moment no migrations are left.
+ */
+let down = { out: '' };
+
+for (let i = 0; i < 3 && columns().includes('website_url'); i++) {
+  down = await probe(path.relative(ROOT, DB), 'migrate:rollback');
+}
+
 const downColumns = columns();
 
 check('T-MS-06', !down.out.includes('MIGRATION FAILED') && !downColumns.includes('website_url')
   && !downColumns.includes('financial_notes')
   && downColumns.includes('keyword_count') && downColumns.includes('project_id'),
-  `rollback removed website_url and nothing else: ${downColumns.join(', ')}`);
+  `rollback removed website_url and financial_notes and nothing else: ${downColumns.join(', ')}`);
 
 const rowAfterDown = sql('select project_id, keyword_count from seo_project_details where project_id = 9501');
 check('T-MS-07', rowAfterDown.length === 1 && String(rowAfterDown[0][1]) === '12',

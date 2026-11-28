@@ -36,7 +36,7 @@ class SeoProjectDetail extends Model
 
     protected $fillable = [
         'project_id', 'seo_package_id', 'keyword_count', 'website_url', 'financial_notes',
-        'recurrence', 'reminder_offset_days',
+        'recurrence', 'reminder_offset_days', 'invoice_due_date', 'report_due_date',
     ];
 
     protected function casts(): array
@@ -44,6 +44,8 @@ class SeoProjectDetail extends Model
         return [
             'keyword_count' => 'integer',
             'reminder_offset_days' => 'integer',
+            'invoice_due_date' => 'date',
+            'report_due_date' => 'date',
         ];
     }
 

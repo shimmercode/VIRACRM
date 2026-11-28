@@ -12,6 +12,7 @@ use App\Models\ProjectType;
 use App\Models\SeoPackage;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\Projects\SeoWorkItemGenerator;
 use App\Services\Security\AuditRecorder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -119,11 +120,27 @@ class ProjectController extends Controller
             return $project;
         });
 
+        /*
+         * REQ-05.08 / 05.15 / 05.26 — a project defined WITH a schedule gets its
+         * first obligations immediately.
+         *
+         * Why inside the request rather than waiting for the nightly command:
+         * §5-2 says the manager sets the dates on the project form and the
+         * system reminds them. If the کارتابل stayed empty until the next cron
+         * run, a manager who defined a project on the 24th with an invoice due
+         * on the 25th would see nothing — and the D-2 reminder would already be
+         * in the past. Generating synchronously makes the form's promise true.
+         *
+         * Idempotent by construction (UNIQUE project_id+kind+period), so a
+         * concurrent cron run cannot double it.
+         */
+        $generated = app(SeoWorkItemGenerator::class)->syncSchedule($project);
+
         AuditRecorder::created($project, 'ایجاد پروژه: ' . $project->title);
 
         return redirect()
             ->route('projects.show', $project)
-            ->with('success', 'پروژه با موفقیت ثبت شد.');
+            ->with('success', $this->withGeneratedMessage('پروژه با موفقیت ثبت شد.', $generated));
     }
 
     public function show(Request $request, Project $project): View
@@ -230,9 +247,25 @@ class ProjectController extends Controller
             AuditRecorder::updated($project, $changes, 'ویرایش پروژه: ' . $project->title);
         }
 
+        /*
+         * A5a–A5e — the dates on the form may have changed, so the obligations
+         * must follow. syncSchedule moves a PENDING item to the new date
+         * (instead of leaving an orphan plus a duplicate) and leaves DONE or
+         * CANCELLED history untouched.
+         */
+        $generated = app(SeoWorkItemGenerator::class)->syncSchedule($project);
+
+        if ($generated['moved'] > 0 || $generated['created'] > 0) {
+            AuditRecorder::updated($project, [], sprintf(
+                'همگام‌سازی موارد کارتابل پروژه: %d منتقل، %d ایجاد',
+                $generated['moved'],
+                $generated['created'],
+            ));
+        }
+
         return redirect()
             ->route('projects.show', $project)
-            ->with('success', 'تغییرات پروژه ذخیره شد.');
+            ->with('success', $this->withGeneratedMessage('تغییرات پروژه ذخیره شد.', $generated));
     }
 
     public function destroy(Project $project): RedirectResponse
@@ -245,6 +278,30 @@ class ProjectController extends Controller
         return redirect()
             ->route('projects.index')
             ->with('success', 'پروژه حذف شد.');
+    }
+
+    /**
+     * Tell the user what the schedule produced, in their own words.
+     *
+     * A project saved with no dates generates nothing, and saying nothing about
+     * that is how a manager ends up believing reminders are set up when they are
+     * not. The message therefore distinguishes "created" from "nothing to do".
+     *
+     * @param  array{moved:int, created:int, kept:int}  $generated
+     */
+    private function withGeneratedMessage(string $base, array $generated): string
+    {
+        $total = $generated['moved'] + $generated['created'];
+
+        if ($total === 0) {
+            return $base;
+        }
+
+        return $base . sprintf(
+            ' — %d مورد کارتابل ایجاد و %d مورد به‌روزرسانی شد.',
+            $generated['created'],
+            $generated['moved'],
+        );
     }
 
     // ── Option lists ─────────────────────────────────────────────────────

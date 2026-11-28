@@ -60,11 +60,57 @@ class StoreProjectRequest extends FormRequest
             'recurrence' => ['nullable', Rule::in(array_keys(\App\Models\SeoProjectDetail::RECURRENCES))],
             'reminder_offset_days' => ['nullable', 'integer', 'min:0', 'max:60'],
 
+            // REQ-05.08 / 05.15 / 05.26 — §5-2 «تاریخ‌های برنامه‌ریزی‌شدهٔ صدور/
+            // ارسال فاکتور و تهیه/ارسال گزارش». Jalali strings, parsed below;
+            // max:10 is the "1405/02/25" shape. An impossible Jalali date is a
+            // Persian validation error, not a silent rollover.
+            'invoice_due_date' => ['nullable', 'string', 'max:10'],
+            'report_due_date' => ['nullable', 'string', 'max:10'],
+
             // Design-only, ignored for SEO projects.
             'domain' => ['nullable', 'string', 'max:190'],
             'site_type' => ['nullable', 'string', 'max:48'],
             'services' => ['nullable', 'string', 'max:5000'],
         ];
+    }
+
+    /**
+     * Parse one optional Jalali date field to an ISO string, or null.
+     *
+     * `JalaliDate::parse` returns null for an impossible date (1404/12/30 —
+     * 1404 is not a leap year) AND for an empty field. Both mean "no date", but
+     * only one of them is the user's intent, so `withValidator` below rejects
+     * the impossible date separately. By the time this runs, the value is known
+     * good or absent.
+     */
+    private function jdate(string $field): ?string
+    {
+        if (! $this->filled($field)) {
+            return null;
+        }
+
+        return JalaliDate::parse((string) $this->input($field))?->toDateString();
+    }
+
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($validator): void {
+            foreach (['invoice_due_date', 'report_due_date'] as $field) {
+                $raw = (string) $this->input($field, '');
+
+                if ($raw === '') {
+                    continue;
+                }
+
+                if (JalaliDate::parse($raw) === null) {
+                    $label = $field === 'invoice_due_date'
+                        ? 'تاریخ سررسید فاکتور'
+                        : 'تاریخ سررسید گزارش';
+
+                    $validator->errors()->add($field, $label . ' معتبر نیست.');
+                }
+            }
+        });
     }
 
     public function messages(): array
@@ -289,6 +335,8 @@ class StoreProjectRequest extends FormRequest
                 : null,
             'recurrence' => $this->filled('recurrence') ? (string) $this->input('recurrence') : null,
             'reminder_offset_days' => (int) ($this->input('reminder_offset_days') ?? 2),
+            'invoice_due_date' => $this->jdate('invoice_due_date'),
+            'report_due_date' => $this->jdate('report_due_date'),
         ];
     }
 

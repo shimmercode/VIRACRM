@@ -42,6 +42,32 @@
 
     $currentType = (string) old('type', $project->type ?? 'seo');
     $seo = $project->seoDetails;
+
+    /*
+     * The two schedule dates live on seo_project_details, not on projects, so
+     * $jalali above cannot render them — it reads $project->{$field}. This is
+     * the same conversion against the detail row.
+     */
+    $seoJalali = function (string $field) use ($seo): string {
+        $old = old($field);
+        if ($old !== null && $old !== '') {
+            return (string) $old;
+        }
+
+        $date = $seo?->{$field} ?? null;
+        if ($date === null) {
+            return '';
+        }
+
+        $asCarbon = $date instanceof \DateTimeInterface
+            ? \Carbon\CarbonImmutable::instance($date)->toDateString()
+            : (string) $date;
+
+        return Money::toPersianDigits(
+            JalaliDate::fromCarbon(\Carbon\CarbonImmutable::parse($asCarbon))->formatAscii()
+        );
+    };
+
     $design = $project->designDetails;
 @endphp
 
@@ -173,6 +199,30 @@
             </div>
 
             <div class="v-field">
+                <label class="v-label" for="invoice_due_date">تاریخ سررسید فاکتور</label>
+                <input id="invoice_due_date" name="invoice_due_date" type="text"
+                       class="v-input{{ $err('invoice_due_date') }}"
+                       value="{{ $seoJalali('invoice_due_date') }}" data-jalali inputmode="numeric"
+                       placeholder="۱۴۰۵/۰۹/۲۵" aria-describedby="invoice_due_date-hint">
+                <p class="v-hint" id="invoice_due_date-hint">
+                    §5-2 — تاریخ برنامه‌ریزی‌شدهٔ صدور/ارسال فاکتور. با ذخیرهٔ پروژه، مورد کارتابل ساخته می‌شود.
+                </p>
+                @error('invoice_due_date')<p class="v-error">{{ $message }}</p>@enderror
+            </div>
+
+            <div class="v-field">
+                <label class="v-label" for="report_due_date">تاریخ سررسید گزارش</label>
+                <input id="report_due_date" name="report_due_date" type="text"
+                       class="v-input{{ $err('report_due_date') }}"
+                       value="{{ $seoJalali('report_due_date') }}" data-jalali inputmode="numeric"
+                       placeholder="۱۴۰۵/۱۰/۰۵" aria-describedby="report_due_date-hint">
+                <p class="v-hint" id="report_due_date-hint">
+                    §5-2 — مستقل از فاکتور؛ بستن یکی، دیگری را نمی‌بندد.
+                </p>
+                @error('report_due_date')<p class="v-error">{{ $message }}</p>@enderror
+            </div>
+
+            <div class="v-field">
                 <label class="v-label" for="recurrence">دورهٔ تکرار فاکتور/گزارش</label>
                 <select id="recurrence" name="recurrence" class="v-select{{ $err('recurrence') }}">
                     <option value="">— بدون تکرار —</option>
@@ -182,7 +232,18 @@
                     @endforeach
                 </select>
                 @error('recurrence')<p class="v-error">{{ $message }}</p>@enderror
-                <p class="v-hint">تعیین دوره، تولید خودکار کارهای فاکتور و گزارش را ممکن می‌کند.</p>
+                {{--
+                    This hint used to say «تعیین دوره، تولید خودکار کارهای فاکتور
+                    و گزارش را ممکن می‌کند» — which was true only of a class no
+                    request ever called. Choosing «ماهانه» produced nothing.
+                    Now it states the actual dependency: the period needs a date
+                    to step from, and the next period appears when this one is
+                    closed.
+                --}}
+                <p class="v-hint">
+                    تکرار فقط وقتی آغاز می‌شود که تاریخ سررسید ثبت شده باشد؛
+                    با بستن هر نوبت، نوبت بعدی ساخته می‌شود.
+                </p>
             </div>
 
             <div class="v-field">

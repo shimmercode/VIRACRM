@@ -105,4 +105,62 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return response()->view($view, ['exception' => $e], $status);
         });
-    })->create();
+    })
+    /*
+     * REQ-05.17 / REQ-12.05 — the recurring-obligation tick.
+     *
+     * WHAT THIS REGISTERS AND WHAT IT DOES NOT
+     * ----------------------------------------
+     * A schedule ENTRY. Nothing here fires on its own: Laravel's scheduler runs
+     * only when the host calls `php artisan schedule:run` once a minute from
+     * cron (or a supervisord timer). This repository cannot create that cron
+     * entry and the target host's cron availability is UNVERIFIED — see
+     * docs/FINAL_BLOCKER_REGISTER.md V-1 and Production Gate PG-3.
+     *
+     * So the code is complete and the entry is registered; the OPERATIONAL
+     * guarantee stays BLOCKED on the host. Calling this "automatic reminders
+     * work" before `schedule:run` is observed firing on the real host would be
+     * exactly the kind of unearned claim §1.4 forbids.
+     *
+     * WHY withSchedule AND NOT Schedule::command IN routes/console.php
+     * ---------------------------------------------------------------
+     * routes/console.php is required by the console kernel during bootstrap,
+     * before the facade root is set, so a `Schedule::` call there throws
+     * "A facade root has not been set" and takes the whole kernel down with it
+     * — every artisan command and every test harness that boots the kernel.
+     * withSchedule defers the callback until Artisan actually starts, which is
+     * the supported place for it.
+     *
+     * WHY 06:00
+     * ---------
+     * The D-2 reminder must already be in the کارتابل when the manager starts
+     * work. Rolling the day at midnight means a 06:00 run has the reminder in
+     * place before anyone looks, and a failed run is noticed the same morning.
+     */
+    /*
+     * WHY `call()` AND NOT `command()`
+     * --------------------------------
+     * `Schedule::command()` builds a shell string through
+     * Application::formatCommandString(), which ends in
+     * ProcessUtils::escapeArgument(). That path is fine on a normal host, but in
+     * the PHP-WASM test runtime `proc_open` throws SPAWN_UNSUPPORTED — so merely
+     * REGISTERING the schedule took down `schedule:list`, `migrate`,
+     * `migrate:rollback` and every other artisan command, including the ones the
+     * regression suites drive. A schedule entry must not be able to break the
+     * console.
+     *
+     * `call()` runs the command in-process through Artisan::call instead, so
+     * registration touches no process API at all. What it loses is the
+     * `schedule:list` display of the command name; what it gains is that the
+     * whole console stays usable — which is the more valuable property here.
+     */
+    ->withSchedule(function (\Illuminate\Console\Scheduling\Schedule $schedule): void {
+        $schedule->call(function (): void {
+            \Illuminate\Support\Facades\Artisan::call('vira:generate-work-items');
+        })
+            ->name('vira:generate-work-items')
+            ->dailyAt('06:00')
+            ->withoutOverlapping(30)
+            ->onOneServer();
+    })
+    ->create();

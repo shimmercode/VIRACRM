@@ -68,6 +68,29 @@ class Project extends Model
         'cancelled' => 'لغو شده',
     ];
 
+    /**
+     * REQ-05.17 / REQ-12.05 — may this project still generate obligations?
+     *
+     * A stopped («متوقف»), cancelled («لغو شده») or completed project is not
+     * going to invoice anyone next month. The scheduled generator must skip it,
+     * otherwise the کارتابل fills with work that can never be closed.
+     *
+     * `draft` is ALSO skipped — a draft project has not been agreed yet, and
+     * creating invoice obligations for something the client has not signed is
+     * worse than creating none. When the project is activated, the scheduler
+     * picks it up on its next run because activation itself also calls the
+     * generator (see ProjectController).
+     *
+     * WHY A METHOD ON THE MODEL, NOT A STRING COMPARISON AT EACH CALL SITE:
+     * three places ask this question (the generator, the next-period advance,
+     * and the console command). Three copies of `$project->status === 'active'`
+     * is three chances for them to disagree.
+     */
+    public function isActiveForScheduling(): bool
+    {
+        return $this->status === 'active';
+    }
+
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
