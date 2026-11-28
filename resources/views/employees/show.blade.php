@@ -105,10 +105,90 @@
                                         · مبلغ توافقی {{ Money::fromRial((int) $contract->agreed_amount)->formatPersian() }}
                                     @endif
                                 </p>
+                                {{-- The scan itself. Without this the row is a fact
+                                     about a document nobody can open — §6.2 forbids
+                                     an upload that has no download. --}}
+                                @if ($contract->attachment && auth()->user()?->hasPermission('files.download'))
+                                    <p class="v-timeline__meta">
+                                        <a href="{{ route('employees.contracts.download', [$employee, $contract]) }}"
+                                           class="v-btn v-btn--ghost v-btn--sm">
+                                            دریافت فایل
+                                            <span class="v-muted">({{ $contract->attachment->original_name }})</span>
+                                        </a>
+                                    </p>
+                                @endif
                             </div>
                         </li>
                     @endforeach
                 </ul>
+                </div>
+            @endif
+
+            @if (auth()->user()?->hasPermission('files.upload') && auth()->user()?->hasPermission('employees.update'))
+                <div class="v-card__body">
+                    <form method="POST" action="{{ route('employees.contracts.store', $employee) }}"
+                          enctype="multipart/form-data" class="v-form">
+                        @csrf
+                        <div class="v-grid v-grid--2">
+                            <div class="v-field">
+                                <label class="v-label" for="ec_title">
+                                    عنوان قرارداد <span class="v-req" aria-hidden="true">*</span>
+                                </label>
+                                <input id="ec_title" name="title" type="text" class="v-input" required
+                                       maxlength="190" value="{{ old('title') }}"
+                                       placeholder="مثلاً قرارداد سال ۱۴۰۴" autocomplete="off">
+                                @error('title')<p class="v-error">{{ $message }}</p>@enderror
+                            </div>
+
+                            <div class="v-field">
+                                <label class="v-label" for="ec_start">تاریخ شروع</label>
+                                <input id="ec_start" name="start_date" type="text"
+                                       class="v-input" dir="ltr" inputmode="numeric"
+                                       placeholder="۱۴۰۴/۰۱/۰۱" value="{{ old('start_date') }}"
+                                       autocomplete="off">
+                                <p class="v-hint">تاریخ شمسی، مثل ۱۴۰۴/۰۱/۰۱.</p>
+                                @error('start_date')<p class="v-error">{{ $message }}</p>@enderror
+                            </div>
+
+                            <div class="v-field">
+                                <label class="v-label" for="ec_end">تاریخ پایان</label>
+                                <input id="ec_end" name="end_date" type="text"
+                                       class="v-input" dir="ltr" inputmode="numeric"
+                                       placeholder="۱۴۰۴/۱۲/۲۹" value="{{ old('end_date') }}"
+                                       autocomplete="off">
+                                <p class="v-hint">خالی بگذارید اگر قرارداد پایان باز دارد.</p>
+                                @error('end_date')<p class="v-error">{{ $message }}</p>@enderror
+                            </div>
+
+                            <div class="v-field">
+                                <label class="v-label" for="ec_amount">مبلغ توافقی (ریال)</label>
+                                <input id="ec_amount" name="agreed_amount" type="text"
+                                       class="v-input" dir="ltr" inputmode="numeric"
+                                       placeholder="۰" value="{{ old('agreed_amount') }}"
+                                       autocomplete="off">
+                                <p class="v-hint">به ریال؛ جداکنندهٔ هزارگان مجاز است.</p>
+                                @error('agreed_amount')<p class="v-error">{{ $message }}</p>@enderror
+                            </div>
+
+                            <div class="v-field">
+                                <label class="v-label" for="ec_file">
+                                    فایل قرارداد <span class="v-req" aria-hidden="true">*</span>
+                                </label>
+                                <input id="ec_file" name="file" type="file"
+                                       class="v-input" required
+                                       accept="application/pdf,image/jpeg,image/png,image/webp">
+                                <p class="v-hint">
+                                    PDF یا تصویر (JPG، PNG، WebP)، حداکثر ۱۰ مگابایت.
+                                    نوع فایل از محتوای آن بررسی می‌شود، نه از پسوند نام.
+                                </p>
+                                @error('file')<p class="v-error">{{ $message }}</p>@enderror
+                            </div>
+                        </div>
+
+                        <div class="v-formactions">
+                            <button type="submit" class="v-btn v-btn--primary">بارگذاری قرارداد</button>
+                        </div>
+                    </form>
                 </div>
             @endif
         </section>

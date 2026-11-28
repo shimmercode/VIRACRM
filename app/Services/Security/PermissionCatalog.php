@@ -95,6 +95,12 @@ final class PermissionCatalog
         'files' => [
             'download' => ['دریافت فایل‌های پیوست', false],
             'download_confidential' => ['دریافت فایل محرمانه', true],
+            // WP-3 — the three flows §4/§5/§15 require: signed customer
+            // contract, employee contract, project invoice. Uploading is a
+            // distinct act from downloading, so it is a distinct permission;
+            // deleting is destructive and separate again.
+            'upload' => ['بارگذاری فایل قرارداد و فاکتور', false],
+            'delete' => ['حذف فایل', false],
         ],
 
         /*

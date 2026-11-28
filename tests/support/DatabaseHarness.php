@@ -12,6 +12,7 @@ use Illuminate\Database\DatabaseTransactionsManager;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Events\Dispatcher;
 use Illuminate\Support\Facades\Facade;
+use Illuminate\Filesystem\FilesystemManager;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -39,6 +40,8 @@ final class DatabaseHarness
     public Capsule $capsule;
     public Connection $connection;
     public string $path;
+
+    public string $storageRoot = '';
 
     public static function boot(string $name = 'test'): self
     {
@@ -87,6 +90,30 @@ final class DatabaseHarness
         $container->instance(ConnectionInterface::class, $connection);
         $container->instance(Connection::class, $connection);
         $container->instance('events', new Dispatcher($container));
+
+        /*
+         * Filesystem — WP-3 stores attachments on a private disk.
+         *
+         * The root is a temp directory per harness, never storage/app: a test
+         * that writes into the real private disk would leave files behind and
+         * would be racing the application. Without this binding the Storage
+         * facade throws "Target class [filesystem] does not exist", which looks
+         * like an application failure and is not one.
+         */
+        $harness->storageRoot = sys_get_temp_dir() . '/vira-storage-' . getmypid() . '-' . bin2hex(random_bytes(4));
+        @mkdir($harness->storageRoot, 0777, true);
+
+        $container->bind('filesystem', fn () => new FilesystemManager($container));
+        $container['config']->set('filesystems', [
+            'default' => 'local',
+            'disks' => [
+                'local' => [
+                    'driver' => 'local',
+                    'root' => $harness->storageRoot,
+                    'throw' => false,
+                ],
+            ],
+        ]);
 
         // The `hashed` model cast and Hash::make() resolve the `hash` binding.
         // Without it, any test that creates a user dies with "Target class

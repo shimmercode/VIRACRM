@@ -101,6 +101,63 @@
             @endif
         </section>
 
+        {{-- ── فایل صورتحساب ────────────────────────────────────────────
+             §5 «فاکتور پروژه»: the scanned invoice, attached to the work item
+             that produced it. Only invoice items take one — a monthly report has
+             no invoice to scan, and offering the control there would be a button
+             that cannot work. --}}
+        @if ($item->kind === 'invoice')
+            <section class="v-card">
+                <header class="v-card__head">
+                    <h2 class="v-card__title">فایل صورتحساب</h2>
+                </header>
+
+                @if ($item->document_attachment_id === null)
+                    <x-empty-state title="فایل صورتحساب بارگذاری نشده"
+                        description="تصویر یا PDF صورتحساب صادرشده را اینجا نگه دارید تا در گزارش‌ها قابل بازیابی باشد."
+                        icon="document" />
+                @else
+                    <div class="v-card__body">
+                        <p class="v-hint">فایل ثبت‌شده برای این صورتحساب قابل دریافت است.</p>
+                        @if (auth()->user()?->hasPermission('files.download'))
+                            <p>
+                                <a href="{{ route('work-items.invoice-file.download', $item) }}"
+                                   class="v-btn v-btn--ghost v-btn--sm">دریافت فایل صورتحساب</a>
+                            </p>
+                        @endif
+                    </div>
+                @endif
+
+                @if (auth()->user()?->hasPermission('files.upload'))
+                    <div class="v-card__body">
+                        <form method="POST" action="{{ route('work-items.invoice-file.store', $item) }}"
+                              enctype="multipart/form-data" class="v-form">
+                            @csrf
+                            <div class="v-field">
+                                <label class="v-label" for="invoice_file">
+                                    {{ $item->document_attachment_id === null ? 'بارگذاری فایل' : 'جایگزینی فایل' }}
+                                </label>
+                                <input id="invoice_file" name="file" type="file" class="v-input" required
+                                       accept="application/pdf,image/jpeg,image/png,image/webp">
+                                <p class="v-hint">
+                                    PDF یا تصویر (JPG، PNG، WebP)، حداکثر ۱۰ مگابایت.
+                                    @if ($item->document_attachment_id !== null)
+                                        فایل قبلی پس از جایگزینی بایگانی می‌شود.
+                                    @endif
+                                </p>
+                                @error('file')<p class="v-error">{{ $message }}</p>@enderror
+                            </div>
+                            <div class="v-formactions">
+                                <button type="submit" class="v-btn v-btn--primary v-btn--sm">
+                                    {{ $item->document_attachment_id === null ? 'ثبت فایل' : 'جایگزینی' }}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                @endif
+            </section>
+        @endif
+
         {{-- ── Actions ────────────────────────────────────────────────── --}}
         <section class="v-card">
             @if ($item->done_at !== null)

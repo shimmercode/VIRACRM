@@ -289,16 +289,27 @@
                 </section>
             @endif
 
-            {{-- Files: honest empty state until uploads are wired (2-D) --}}
+            {{--
+                §4 «نسخهٔ اسکن‌شدهٔ قرارداد امضاشده» — WP-3.
+
+                This card used to say «بارگذاری نسخهٔ امضاشده در مرحلهٔ بعد فعال
+                می‌شود» and there was no upload anywhere in the application:
+                `contract_files` had a table, a model and a foreign key and zero
+                writers. The copy is now true — the form below stores into
+                storage/app/private and nowhere near the document root.
+            --}}
             <section class="v-card">
                 <header class="v-card__head">
                     <h2 class="v-card__title">نسخهٔ امضاشده و فایل‌ها</h2>
+                    @if ($contract->files->isNotEmpty())
+                        <span class="v-badge">{{ $pd($contract->files->count()) }}</span>
+                    @endif
                 </header>
                 <div class="v-card__body v-card__body--flush">
                     @if ($contract->files->isEmpty())
                         <x-empty-state
                             title="فایلی بارگذاری نشده"
-                            description="بارگذاری نسخهٔ امضاشده در مرحلهٔ بعد فعال می‌شود. فایل‌ها در فضای خصوصی سرور نگهداری خواهند شد."
+                            description="نسخهٔ اسکن‌شدهٔ قرارداد امضاشده را بارگذاری کنید. فایل در فضای خصوصی سرور نگهداری می‌شود و از مسیر عمومی وب قابل دسترسی نیست."
                             icon="file"
                         />
                     @else
@@ -307,13 +318,74 @@
                                 <li class="v-list__item">
                                     <span class="v-list__main">
                                         <span class="v-list__title">{{ $file->label ?: $file->attachment?->original_name }}</span>
-                                        <span class="v-list__meta">{{ $file->attachment?->humanSize() ?? '—' }}</span>
+                                        <span class="v-list__meta">
+                                            {{ $file->attachment?->humanSize() ?? '—' }}
+                                            · {{ $file->attachment?->uploader?->name ?? '—' }}
+                                            @if ($file->attachment?->created_at)
+                                                · <x-fa-date :value="$file->attachment->created_at" />
+                                            @endif
+                                        </span>
                                     </span>
+                                    @if (auth()->user()?->hasPermission('files.download'))
+                                        <a class="v-btn v-btn--ghost v-btn--sm"
+                                           href="{{ route('contracts.files.download', [$contract, $file]) }}">
+                                            دریافت
+                                        </a>
+                                    @endif
+                                    @if (auth()->user()?->hasPermission('files.delete')
+                                         && auth()->user()?->hasPermission('contracts.update'))
+                                        {{--
+                                            Removing a scanned contract is a real
+                                            operation, so it is a form with a
+                                            confirm — not a link a stray click can
+                                            trigger. The attachment is soft-deleted
+                                            by the controller: the row and the bytes
+                                            survive until an explicit hard delete,
+                                            so an accidental removal is recoverable.
+                                        --}}
+                                        <form method="POST"
+                                              action="{{ route('contracts.files.destroy', [$contract, $file]) }}"
+                                              data-confirm="فایل «{{ $file->label ?: $file->attachment?->original_name }}» از این قرارداد حذف شود؟">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="v-btn v-btn--ghost v-btn--sm">
+                                                حذف
+                                            </button>
+                                        </form>
+                                    @endif
                                 </li>
                             @endforeach
                         </ul>
                     @endif
                 </div>
+
+                @if (auth()->user()?->hasPermission('files.upload'))
+                    <div class="v-card__body v-card__body--bordered">
+                        <form method="POST" action="{{ route('contracts.files.store', $contract) }}"
+                              enctype="multipart/form-data" class="v-form">
+                            @csrf
+                            <div class="v-field">
+                                <label class="v-label" for="file">فایل قرارداد امضاشده</label>
+                                <input id="file" name="file" type="file" class="v-input"
+                                       accept="application/pdf,image/jpeg,image/png,image/webp">
+                                <p class="v-hint">
+                                    PDF، JPEG، PNG یا WebP — حداکثر ۱۰ مگابایت.
+                                    نوع فایل از محتوای آن تشخیص داده می‌شود، نه از پسوند نام.
+                                </p>
+                                @error('file')<p class="v-error">{{ $message }}</p>@enderror
+                            </div>
+                            <div class="v-field">
+                                <label class="v-label" for="label">برچسب (اختیاری)</label>
+                                <input id="label" name="label" type="text" class="v-input" maxlength="190"
+                                       placeholder="مثلاً نسخهٔ امضاشدهٔ نهایی">
+                                @error('label')<p class="v-error">{{ $message }}</p>@enderror
+                            </div>
+                            <div class="v-form__actions">
+                                <button type="submit" class="v-btn v-btn--primary v-btn--sm">بارگذاری</button>
+                            </div>
+                        </form>
+                    </div>
+                @endif
             </section>
 
             {{-- REQ-04.08 — version history. Each row is a full snapshot of the

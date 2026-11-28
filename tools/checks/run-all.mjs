@@ -180,6 +180,16 @@ const SUITES = (() => {
    * themselves were not changed.
    */
   { id: 'contracts-flow', label: 'Contracts + template bank + finalisation (REQ-04)', kind: 'node', script: 'tools/checks/contracts-flow.mjs', required: true },
+  /*
+   * The three file flows over HTTP (§15, REQ-10.06).
+   *
+   * Required: upload is the one feature whose happy path can look fine while
+   * being completely absent — a page with a form and a table with no writer
+   * renders perfectly. This suite is the only place a real file travels through
+   * the router, the permission gate and the controller, and the only place a
+   * download is compared byte-for-byte with what was uploaded.
+   */
+  { id: 'attachments-flow', label: 'File flows: signed contract, employee contract, invoice scan (§15)', kind: 'node', script: 'tools/checks/attachments-flow.mjs', required: true },
   { id: 'template-to-pdf', label: 'Template -> contract -> finalise -> PDF, one chain (REQ-04/09.05)', kind: 'node', script: 'tools/checks/template-to-pdf.mjs', required: true },
   { id: 'pdf-flow', label: 'PDF generation: Persian, RTL, Jalali, access (REQ-09.05)', kind: 'node', script: 'tools/checks/pdf-flow.mjs', required: true },
   { id: 'payroll-flow', label: 'Payroll periods, amendments, confidentiality (REQ-08)', kind: 'node', script: 'tools/checks/payroll-flow.mjs', required: true },

@@ -176,6 +176,22 @@ if ($postBody !== '' && str_contains($contentType, 'application/x-www-form-urlen
     parse_str($postBody, $_POST);
 }
 
+/*
+ * Plain form fields alongside uploaded files.
+ *
+ * A multipart request carries its scalar fields in the same body as the file —
+ * including `_token`, which the web middleware will reject the request for
+ * lacking. `parse_str` cannot read them (multipart is not urlencoded), so the
+ * caller passes them separately as `fields` and they are installed here.
+ */
+if (is_array($spec['fields'] ?? null)) {
+    foreach ($spec['fields'] as $field => $value) {
+        if (is_string($field)) {
+            $_POST[$field] = $value;
+        }
+    }
+}
+
 if ($cookie !== '') {
     foreach (explode(';', $cookie) as $pair) {
         if (! str_contains($pair, '=')) {
@@ -192,6 +208,55 @@ try {
     $app = require $root . '/bootstrap/app.php';
     $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
 
+    /*
+     * Multipart bodies: a real uploaded file.
+     *
+     * Request::create() has no notion of an upload, and the harness could only
+     * send `application/x-www-form-urlencoded`. That was invisible while the
+     * application had no upload at all — and became the gap that mattered the
+     * moment file attachments arrived: every one of the three file flows (signed
+     * contract, employee contract, project invoice) would have shipped with its
+     * POST never once executed through the HTTP layer. A feature whose happy
+     * path has never run is not implemented, whatever the unit tests say.
+     *
+     * `files` is `{ field: { filename, content_type, base64 } }`. The bytes are
+     * written to a temp file and wrapped in an UploadedFile with `$test = true`,
+     * because `is_uploaded_file()` is false for anything this process created —
+     * it only accepts files PHP itself received through a real SAPI upload. The
+     * flag does not skip validation; it skips that one filesystem-origin check,
+     * and `getMimeType()` still sniffs the actual bytes, which is what the
+     * service trusts.
+     */
+    $uploads = [];
+
+    foreach ((array) ($spec['files'] ?? []) as $field => $fileSpec) {
+        if (! preg_match('/^[A-Za-z0-9_]+$/', (string) $field) || ! is_array($fileSpec)) {
+            continue;
+        }
+
+        $bytes = base64_decode((string) ($fileSpec['base64'] ?? ''), true);
+
+        if ($bytes === false) {
+            continue;
+        }
+
+        $tmp = tempnam(sys_get_temp_dir(), 'vira-upload-');
+
+        if ($tmp === false) {
+            continue;
+        }
+
+        file_put_contents($tmp, $bytes);
+
+        $uploads[$field] = new Illuminate\Http\UploadedFile(
+            $tmp,
+            (string) ($fileSpec['filename'] ?? 'upload.bin'),
+            (string) ($fileSpec['content_type'] ?? 'application/octet-stream'),
+            null,
+            true,
+        );
+    }
+
     $request = Illuminate\Http\Request::create(
         $uri,
         $method,
@@ -201,6 +266,13 @@ try {
         [],
         $postBody !== '' ? $postBody : null
     );
+
+    // Attached after create() because Request::create() would route the array
+    // through Symfony's FileBag, which reconstructs UploadedFile without the
+    // test flag and then fails the is_uploaded_file check.
+    foreach ($uploads as $field => $uploaded) {
+        $request->files->set($field, $uploaded);
+    }
 
     $request->headers->set('Host', $host);
     $request->headers->set('Accept', $accept);
@@ -261,7 +333,27 @@ try {
     }
 
     echo "VIRA_BODY\n";
-    echo $response->getContent();
+
+    /*
+     * Streamed responses have no content to get.
+     *
+     * `getContent()` returns false for a StreamedResponse, so every download and
+     * every generated PDF printed an empty body here — the status and headers
+     * looked right, and the bytes were never once inspected. That is how a
+     * download whose file is corrupt, truncated or a different file entirely
+     * would still pass. Downloading is the half of "upload without real
+     * download" (§6.2) that proves the other half.
+     *
+     * sendContent() runs the callback and prints to the output buffer, so it is
+     * captured the same way ordinary content is.
+     */
+    if ($response instanceof Symfony\Component\HttpFoundation\StreamedResponse) {
+        ob_start();
+        $response->sendContent();
+        echo ob_get_clean();
+    } else {
+        echo $response->getContent();
+    }
 
     $kernel->terminate($request, $response);
 } catch (Throwable $e) {

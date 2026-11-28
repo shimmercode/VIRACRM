@@ -103,6 +103,15 @@ const TABLES = {
   role: 'roles',
   keyword: 'project_keywords',
   assignment: 'project_assignments',
+  /*
+   * WP-3 — `GET /contracts/{contract}/files/{file}` takes TWO ids in one URI.
+   * `file` is a ContractFile, not a generic "file" concept, so it needs its own
+   * mapping or the route is left unfillable and never requested — which is the
+   * one thing this suite exists to prevent. The table is empty in the fixture,
+   * so the fallback `999999` is used and the resulting 404 is the assertion: the
+   * router matched, the middleware ran, binding resolved, nothing fatal.
+   */
+  file: 'contract_files',
 };
 
 const ids = {};

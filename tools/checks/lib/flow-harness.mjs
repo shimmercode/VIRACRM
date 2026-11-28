@@ -210,6 +210,14 @@ export class Flow {
       cookie: [...this.jar].map(([k, v]) => `${k}=${v}`).join('; '),
       post_body: spec.body || '',
       content_type: spec.body ? 'application/x-www-form-urlencoded' : '',
+      /*
+       * A file upload. Request bodies here are single-string urlencoded forms,
+       * which cannot express a file — so an upload is described structurally and
+       * the renderer builds it. Kept optional so every existing caller emits an
+       * identical spec.
+       */
+      ...(spec.files ? { files: spec.files } : {}),
+      ...(spec.fields ? { fields: spec.fields } : {}),
       accept: spec.accept || 'text/html',
       /*
        * Optional pass-throughs. Both default to absent, so every existing
@@ -249,7 +257,20 @@ export class Flow {
 
         const clean = out.replace(/^\[php-cli\][^\n]*\n?/gm, '');
         const status = Number((clean.match(/^VIRA_STATUS (\d+)/m) || [0, 0])[1]);
-        const bodyAt = clean.indexOf('VIRA_BODY\n');
+        /*
+         * The marker is 'VIRA_BODY' + "\n" (by the renderer's echo) and the
+         * regex strip above has already removed the php-cli banner — so the
+         * body begins at bodyAt + 'VIRA_BODY\n'.length, which is 10.
+         *
+         * This said 9. Every response body this harness has ever returned
+         * therefore began with a stray newline, and two on some paths. It went
+         * unnoticed because HTML forgives a leading newline and every existing
+         * assertion used `includes()` or a regex. Binary content does not
+         * forgive it: a byte comparison against the uploaded file was off by
+         * one character, which is what surfaced it here.
+         */
+        const bodyMarker = 'VIRA_BODY\n';
+        const bodyAt = clean.indexOf(bodyMarker);
         const head = bodyAt === -1 ? clean : clean.slice(0, bodyAt);
 
         const headers = {};
@@ -271,7 +292,7 @@ export class Flow {
         resolve({
           status,
           headers,
-          body: bodyAt === -1 ? clean : clean.slice(bodyAt + 9),
+          body: bodyAt === -1 ? clean : clean.slice(bodyAt + bodyMarker.length),
           err,
         });
       });

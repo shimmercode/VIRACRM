@@ -16,6 +16,7 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Contracts\ContractController;
 use App\Http\Controllers\Contracts\ContractTemplateController;
 use App\Http\Controllers\Credentials\CredentialController;
+use App\Http\Controllers\Files\AttachmentController;
 use App\Http\Controllers\Customers\CustomerController;
 use App\Http\Controllers\Accounting\AccountingController;
 use App\Http\Controllers\Invoices\InvoiceController;
@@ -346,7 +347,19 @@ Route::middleware(['auth'])->group(function () {
             Route::post('/{contract}/renew', [ContractController::class, 'renew'])
                 ->middleware('permission:contracts.finalize')->name('renew');
 
-
+            /*
+             * §4 «نسخهٔ اسکن‌شدهٔ قرارداد امضاشده» — the signed scan.
+             *
+             * `{file}` is a ContractFile id, and the controller asserts it
+             * belongs to `{contract}` before doing anything. Without that check
+             * the pair of ids would let a user read any file by walking ids.
+             */
+            Route::post('/{contract}/files', [AttachmentController::class, 'storeContractFile'])
+                ->middleware('permission:files.upload')->name('files.store');
+            Route::get('/{contract}/files/{file}', [AttachmentController::class, 'downloadContractFile'])
+                ->middleware('permission:files.download')->name('files.download');
+            Route::delete('/{contract}/files/{file}', [AttachmentController::class, 'destroyContractFile'])
+                ->middleware('permission:files.delete')->name('files.destroy');
         });
 
         // ── Projects (§5) ──────────────────────────────────────────────
@@ -493,6 +506,12 @@ Route::middleware(['auth'])->group(function () {
                 ->middleware('permission:personnel.update')->name('update');
             Route::delete('/{employee}', [EmployeeController::class, 'destroy'])
                 ->middleware('permission:personnel.delete')->name('destroy');
+
+            /* §15 «قرارداد پرسنل» — the employment contract file. */
+            Route::post('/{employee}/contracts', [AttachmentController::class, 'storeEmployeeContractFile'])
+                ->middleware('permission:files.upload')->name('contracts.store');
+            Route::get('/{employee}/contracts/{contract}', [AttachmentController::class, 'downloadEmployeeContractFile'])
+                ->middleware('permission:files.download')->name('contracts.download');
         });
 
         // ── حقوق و دستمزد (OD-16) ─────────────────────────────────────
@@ -543,6 +562,17 @@ Route::middleware(['auth'])->group(function () {
                 ->middleware('permission:work_items.complete')->name('reopen');
             Route::post('/{workItem}/cancel', [WorkItemController::class, 'cancel'])
                 ->middleware('permission:work_items.cancel')->name('cancel');
+
+            /*
+             * REQ-05.14 — «و در صورت نیاز فایل فاکتور را ثبت کند».
+             *
+             * `work_items.document_attachment_id` existed and nothing ever wrote
+             * to it. This is the endpoint that does.
+             */
+            Route::post('/{workItem}/invoice-file', [AttachmentController::class, 'storeInvoiceFile'])
+                ->middleware('permission:files.upload')->name('invoice-file.store');
+            Route::get('/{workItem}/invoice-file', [AttachmentController::class, 'downloadInvoiceFile'])
+                ->middleware('permission:files.download')->name('invoice-file.download');
         });
 
         // ── یادداشت و وظیفه (EXP-NOTE-001) ───────────────────────────

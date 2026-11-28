@@ -59,7 +59,26 @@ $missing = [];
 $unknown = [];
 $exemptUsed = [];
 
+/*
+ * The source of truth is PermissionCatalog, not the permissions table.
+ *
+ * The two can legitimately disagree for a moment: a new permission is added to
+ * the catalogue in code and reaches the table on the next `db:seed
+ * --class=PermissionSeeder`. Reading the TABLE made that interval a test
+ * failure — every route using the new permission was reported "unknown" even
+ * though the code was correct and the seeder ships with it. Reading the
+ * CATALOGUE asks the question this suite actually cares about: does this route
+ * name a permission the application defines?
+ *
+ * The table is still read, and a permission present in the catalogue but absent
+ * from the table is reported separately — that is a real deployment step
+ * somebody has to run, and it should be visible rather than hidden.
+ */
+$catalog = array_column(\App\Services\Security\PermissionCatalog::all(), 'code');
 $permissions = Illuminate\Support\Facades\DB::table('permissions')->pluck('code')->all();
+$notYetSeeded = array_values(array_diff($catalog, $permissions));
+
+$permissions = array_values(array_unique(array_merge($permissions, $catalog)));
 
 foreach ($routes as $route) {
     $total++;
