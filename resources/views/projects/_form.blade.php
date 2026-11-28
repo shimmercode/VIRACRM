@@ -247,12 +247,32 @@
             </div>
 
             <div class="v-field">
-                <label class="v-label" for="reminder_offset_days">یادآوری چند روز قبل</label>
-                <input id="reminder_offset_days" name="reminder_offset_days" type="number" min="0" max="60"
-                       step="1" class="v-input{{ $err('reminder_offset_days') }}" dir="ltr"
-                       value="{{ $val('reminder_offset_days') ?: ($seo->reminder_offset_days ?? 2) }}">
-                @error('reminder_offset_days')<p class="v-error">{{ $message }}</p>@enderror
-                <p class="v-hint">پیش‌فرض ۲ روز تقویمی، مطابق §5-2.</p>
+                {{--
+                    This was an editable «یادآوری چند روز قبل» number input.
+
+                    It was wrong twice over. The client document fixes the rule
+                    in four places — «دو روز تقویمی پیش از تاریخ ثبت‌شده»,
+                    §5-2 and REQ-12.01–12.02 — so the interval is not the
+                    manager's to configure; offering the control invited a
+                    setting the requirement does not permit. And the value was
+                    stored, validated, copied onto every generated work item and
+                    then read nowhere, so whatever was entered changed nothing at
+                    all.
+
+                    The column still exists and is still written on new rows; a
+                    migration to drop it is schema change on a live table and
+                    needs the authorisation §5.3 withholds. What it can no longer
+                    do is pretend to be a working setting. The behaviour now
+                    comes from WorkItem::REMINDER_DAYS, and this text states it.
+                --}}
+                <label class="v-label" for="reminder_rule_static">یادآوری</label>
+                <p class="v-input" id="reminder_rule_static" dir="rtl" aria-readonly="true">
+                    دو روز تقویمی پیش از موعد، ثابت طبق §5-2
+                </p>
+                <p class="v-hint">
+                    کارتابل و داشبورد فاکتور و گزارش را از دو روز پیش از موعد
+                    نشان می‌دهند و تا ثبت وضعیت باقی می‌مانند. این فاصله تنظیم‌شدنی نیست.
+                </p>
             </div>
         </div>
     </fieldset>

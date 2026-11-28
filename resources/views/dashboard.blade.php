@@ -73,20 +73,29 @@
 
             <div class="v-card__body v-card__body--flush">
                 @php
+                    /*
+                     * «پیش رو» is split into «یادآوری» (within the two-day
+                     * window of §5-2) and «زمان‌بندی‌شده» (further out). Both are
+                     * rendered: the requirement says a registered due date must
+                     * never be hidden from the manager, so the far-future item
+                     * keeps its place in a quieter group rather than vanishing.
+                     */
                     $groups = [
                         ['key' => 'overdue', 'label' => 'عقب‌افتاده', 'tone' => 'danger'],
                         ['key' => 'today', 'label' => 'امروز', 'tone' => 'primary'],
-                        ['key' => 'future', 'label' => 'پیش رو', 'tone' => 'neutral'],
+                        ['key' => 'reminder', 'label' => 'یادآوری (دو روز پیش از موعد)', 'tone' => 'warning'],
+                        ['key' => 'scheduled', 'label' => 'زمان‌بندی‌شده', 'tone' => 'neutral'],
                     ];
                     $hasAny = $buckets['overdue']->isNotEmpty()
                         || $buckets['today']->isNotEmpty()
-                        || $buckets['future']->isNotEmpty();
+                        || $buckets['reminder']->isNotEmpty()
+                        || $buckets['scheduled']->isNotEmpty();
                 @endphp
 
                 @if (! $hasAny)
                     <x-empty-state
                         title="کاری در کارتابل نیست"
-                        description="کارهای باز پروژه‌ها اینجا نمایش داده می‌شود."
+                        description="کارهای باز پروژه‌ها اینجا نمایش داده می‌شود. فاکتور و گزارش هر پروژه دو روز پیش از موعد در همین کارتابل ظاهر می‌شود."
                         icon="check"
                     />
                 @else
@@ -114,6 +123,22 @@
                                                 @if ($item->project)
                                                     <span class="v-task__meta">
                                                         {{ $item->project->customer?->display_name ?? '—' }}
+                                                    </span>
+                                                @endif
+                                                {{--
+                                                    §5-2 requires the amount (or the
+                                                    financial note) on the
+                                                    notification itself. Before this
+                                                    the row carried a customer, a
+                                                    project and a date and nothing
+                                                    financial at all — the manager had
+                                                    to open the project to find out
+                                                    what the invoice was supposed to
+                                                    be worth.
+                                                --}}
+                                                @if ($item->financialSummary())
+                                                    <span class="v-task__meta v-task__meta--money">
+                                                        {{ $item->financialSummary() }}
                                                     </span>
                                                 @endif
                                             </div>

@@ -55,12 +55,32 @@ class WorkItemController extends Controller
         ];
 
         $query = WorkItem::query()
-            ->with(['project:id,code,title,customer_id', 'project.customer:id,company_name,first_name,last_name', 'completedBy:id,name']);
+            ->with([
+                'project:id,code,title,customer_id,amount',
+                'project.customer:id,company_name,first_name,last_name',
+                // §5-2 needs the financial note on each notification row.
+                'project.seoDetails:id,project_id,financial_notes',
+                'completedBy:id,name',
+            ]);
 
-        // "open" is the default because that is the working set. "all" exists so
-        // a supervisor can audit what was completed and when.
+        /*
+         * "open" is the default because that is the working set, and it is the
+         * set the reminder rule defines: an obligation becomes visible two days
+         * before its due date (§5-2, REQ-12.01) and stays visible until somebody
+         * records an outcome.
+         *
+         * Applying the window here rather than at creation is what makes the
+         * reminder rule independent of the scheduler. The generator creates the
+         * row as soon as the period is known — possibly a month early — and this
+         * query decides when it is the manager's problem. No cron run has to
+         * happen for a reminder to appear, so a missed run cannot lose one.
+         *
+         * `all` and explicit state filters are deliberately NOT windowed: an
+         * auditor looking at history must see the full set, and the requirement
+         * forbids hiding a registered due date from the manager's view.
+         */
         if ($filters['state'] === 'open') {
-            $query->whereNull('done_at')->where('state', '!=', 'cancelled');
+            $query->whereNull('done_at')->where('state', '!=', 'cancelled')->inReminderWindow();
         } elseif ($filters['state'] !== '' && $filters['state'] !== 'all') {
             $query->where('state', $filters['state']);
         }
@@ -94,6 +114,17 @@ class WorkItemController extends Controller
                 'overdue' => WorkItem::query()->overdue()->count(),
                 'due_today' => WorkItem::query()->open()->whereDate('due_date', $today)->count(),
                 'open' => WorkItem::query()->open()->count(),
+                /*
+                 * Scheduled but not yet in the reminder window. Counted, not
+                 * listed — the honest counterpart to filtering the list. Without
+                 * this number an empty inbox is indistinguishable from "nothing
+                 * was ever scheduled", and a manager would have no way to tell a
+                 * quiet week from a broken generator.
+                 */
+                'scheduled' => WorkItem::query()->open()
+                    ->where('state', '!=', 'cancelled')
+                    ->whereDate('due_date', '>', $today->copy()->addDays(WorkItem::REMINDER_DAYS))
+                    ->count(),
             ],
         ]);
     }
@@ -251,7 +282,6 @@ class WorkItemController extends Controller
             'due_date' => ['required', 'string', 'max:10'],
             'period' => ['nullable', 'string', 'max:16'],
             'recurrence' => ['nullable', 'string', 'max:16'],
-            'reminder_offset_days' => ['nullable', 'integer', 'min:0', 'max:60'],
         ]);
 
         // JalaliDate::parse returns null for an impossible date (1404/12/30 —
@@ -270,7 +300,7 @@ class WorkItemController extends Controller
             'period' => $data['period'] ?? null,
             'state' => 'pending',
             'recurrence' => $data['recurrence'] ?? null,
-            'reminder_offset_days' => (int) ($data['reminder_offset_days'] ?? 2),
+            'reminder_offset_days' => WorkItem::REMINDER_DAYS,
         ]);
 
         AuditRecorder::created($item, 'ایجاد مورد کارتابل: ' . $item->title);

@@ -2167,6 +2167,24 @@ a.v-list__main:hover .v-list__title {
     white-space: nowrap;
 }
 
+/*
+ * The financial line on a کارتابل row (§5-2).
+ *
+ * Distinct from the customer line above it because it is a different kind of
+ * fact: the customer names the subject, the amount is what the manager is being
+ * asked to decide about. It uses the numeric weight so a column of amounts lines
+ * up, and it is allowed to wrap — an amount plus «ریال» plus a long financial
+ * note does not fit on one line at 320px, and an ellipsis here would truncate
+ * the number, which is the one part that must never be clipped.
+ */
+.v-task__meta--money {
+    color: var(--vira-text);
+    font-variant-numeric: tabular-nums;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+}
+
 .v-task__date {
     flex: 0 0 auto;
     font-size: var(--vira-text-xs);

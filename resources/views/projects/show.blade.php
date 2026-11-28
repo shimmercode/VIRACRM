@@ -198,13 +198,18 @@
                                 </dd>
                             </div>
                             <div>
+                                {{--
+                                    Was: «{{ reminder_offset_days }} روز تقویمی» — a
+                                    per-project number read straight from the column.
+                                    Nothing consulted that column when deciding when a
+                                    reminder appears, so the page promised a schedule
+                                    the system did not keep. The rule is fixed by
+                                    §5-2, so the page now states the rule.
+                                --}}
                                 <dt>یادآوری پیش از موعد</dt>
                                 <dd>
-                                    @if ($project->seoDetails)
-                                        {{ Money::toPersianDigits((string) $project->seoDetails->reminder_offset_days) }} روز تقویمی
-                                    @else
-                                        —
-                                    @endif
+                                    دو روز تقویمی
+                                    <span class="v-muted">(ثابت، §5-2)</span>
                                 </dd>
                             </div>
                         </dl>

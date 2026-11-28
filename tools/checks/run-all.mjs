@@ -190,6 +190,12 @@ const SUITES = (() => {
    * download is compared byte-for-byte with what was uploaded.
    */
   { id: 'attachments-flow', label: 'File flows: signed contract, employee contract, invoice scan (§15)', kind: 'node', script: 'tools/checks/attachments-flow.mjs', required: true },
+  /*
+   * The two-day reminder rule (§5-2, REQ-12.01–12.02) and the expected amount on
+   * the notification (GAP-P2-05). Both are about what the manager SEES on the
+   * landing page, which is a rendering question the unit tests cannot answer.
+   */
+  { id: 'reminder-window', label: 'Reminder window + amount on the notification (§5-2)', kind: 'node', script: 'tools/checks/reminder-window.mjs', required: true },
   { id: 'template-to-pdf', label: 'Template -> contract -> finalise -> PDF, one chain (REQ-04/09.05)', kind: 'node', script: 'tools/checks/template-to-pdf.mjs', required: true },
   { id: 'pdf-flow', label: 'PDF generation: Persian, RTL, Jalali, access (REQ-09.05)', kind: 'node', script: 'tools/checks/pdf-flow.mjs', required: true },
   { id: 'payroll-flow', label: 'Payroll periods, amendments, confidentiality (REQ-08)', kind: 'node', script: 'tools/checks/payroll-flow.mjs', required: true },

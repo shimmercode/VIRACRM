@@ -60,7 +60,15 @@ class UpdateProjectRequest extends FormRequest
             'website_url' => ['nullable', 'string', 'max:2048'],
             'financial_notes' => ['nullable', 'string', 'max:5000'],
             'recurrence' => ['nullable', Rule::in(array_keys(\App\Models\SeoProjectDetail::RECURRENCES))],
-            'reminder_offset_days' => ['nullable', 'integer', 'min:0', 'max:60'],
+            /*
+             * `reminder_offset_days` is no longer accepted from the form.
+             *
+             * §5-2 fixes the interval at two calendar days, so there is nothing
+             * for the manager to choose; the rule lives in
+             * WorkItem::REMINDER_DAYS. The column is still written below with
+             * that constant so rows carry the number that is actually in force,
+             * rather than a stale default.
+             */
 
             // Design-only, ignored for SEO projects.
             'domain' => ['nullable', 'string', 'max:190'],
@@ -294,7 +302,7 @@ class UpdateProjectRequest extends FormRequest
                 ? trim((string) $this->input('financial_notes'))
                 : null,
             'recurrence' => $this->filled('recurrence') ? (string) $this->input('recurrence') : null,
-            'reminder_offset_days' => (int) ($this->input('reminder_offset_days') ?? 2),
+            'reminder_offset_days' => \App\Models\WorkItem::REMINDER_DAYS,
         ];
     }
 

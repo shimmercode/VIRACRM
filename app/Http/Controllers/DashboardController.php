@@ -55,16 +55,38 @@ class DashboardController extends Controller
         $today = now()->startOfDay();
 
         $openItems = WorkItem::query()
-            ->with(['project.customer'])
+            // `project.seoDetails` is needed for the financial note that §5-2
+            // requires on each reminder, and `project` itself for projects.amount.
+            ->with(['project.customer', 'project.seoDetails'])
             ->whereNull('done_at')
             ->orderBy('due_date')
             ->limit(60)
             ->get();
 
+        /*
+         * Four buckets, not three.
+         *
+         * §5-2 requires the dashboard to show future, due-today and overdue
+         * clearly, AND requires that a registered due date is never hidden from
+         * the manager. Those two pull in opposite directions if "future" is one
+         * bucket: a monthly invoice scheduled for the 28th is technically a
+         * future item the day it is generated, and showing it then is exactly
+         * the noise the two-day reminder rule exists to remove.
+         *
+         * So `future` is split at the reminder window. `reminder` is what the
+         * manager has to act on now (due within REMINDER_DAYS); `scheduled` is
+         * everything further out, and it is still displayed — counted, and
+         * named — so the item never disappears. Nothing is dropped; only the
+         * label changes.
+         */
+        $reminderCutoff = $today->copy()->addDays(WorkItem::REMINDER_DAYS);
+
         $buckets = [
             'overdue' => $openItems->filter(fn (WorkItem $i) => $i->due_date->lt($today)),
             'today' => $openItems->filter(fn (WorkItem $i) => $i->due_date->equalTo($today)),
-            'future' => $openItems->filter(fn (WorkItem $i) => $i->due_date->gt($today)),
+            'reminder' => $openItems->filter(fn (WorkItem $i) => $i->due_date->gt($today)
+                && $i->due_date->lte($reminderCutoff)),
+            'scheduled' => $openItems->filter(fn (WorkItem $i) => $i->due_date->gt($reminderCutoff)),
         ];
 
         $doneThisMonth = WorkItem::query()

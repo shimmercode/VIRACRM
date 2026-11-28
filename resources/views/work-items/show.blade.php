@@ -59,8 +59,19 @@
                     <dd><x-fa-date :value="$item->due_date" /></dd>
                 </div>
                 <div>
+                    {{--
+                        Was: «{{ reminder_offset_days }} روز قبل» from the row. The
+                        stored value is a copy of a setting that was never read;
+                        displaying it presented an arbitrary number as the answer
+                        to «when will this remind me?». What actually decides is
+                        WorkItem::REMINDER_DAYS, so that is what is shown —
+                        computed here, not copied from a column that lies.
+                    --}}
                     <dt>یادآوری</dt>
-                    <dd>{{ $pd($item->reminder_offset_days) }} روز قبل</dd>
+                    <dd>
+                        {{ $pd(\App\Models\WorkItem::REMINDER_DAYS) }} روز قبل از موعد
+                        <span class="v-muted">(ثابت، §5-2)</span>
+                    </dd>
                 </div>
 
                 @if ($item->done_at)

@@ -37,6 +37,18 @@
             <span class="v-stat__label">کل باز</span>
             <span class="v-stat__value">{{ $pd($summary['open']) }}</span>
         </div>
+        {{--
+            «کل باز» counts every open obligation; the list above shows only those
+            that have entered the two-day reminder window (§5-2). Those two
+            numbers disagree by design, and without this tile the difference looks
+            like a bug or, worse, like work that was never scheduled. Naming it
+            is what lets an empty inbox read as «nothing is due», not as «the
+            generator is dead».
+        --}}
+        <div class="v-stat v-stat--static">
+            <span class="v-stat__label">زمان‌بندی‌شده (بیش از دو روز آینده)</span>
+            <span class="v-stat__value">{{ $pd($summary['scheduled']) }}</span>
+        </div>
     </section>
 
     <form class="v-filterbar" method="GET" action="{{ route('work-items.index') }}">
@@ -121,6 +133,12 @@
                                         </a>
                                         @if ($item->project->customer)
                                             <div class="v-table__sub">{{ $item->project->customer->display_name }}</div>
+                                        @endif
+                                        {{-- §5-2 «مبلغ یا توضیح مالی آن» — the row has
+                                             to carry the money before the invoice exists,
+                                             not only after it is closed. --}}
+                                        @if ($item->financialSummary())
+                                            <div class="v-table__sub">{{ $item->financialSummary() }}</div>
                                         @endif
                                     @else
                                         <span class="v-dl__value--empty">—</span>

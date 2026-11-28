@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use App\Models\Concerns\HasDomainConstraints;
 use Illuminate\Database\Eloquent\Model;
@@ -34,6 +36,15 @@ class WorkItem extends Model
             'state' => 'STATES',
         ];
     }
+
+    /**
+     * Days before the due date at which a reminder becomes visible.
+     *
+     * Fixed at 2 by §5-2 / REQ-12.01–12.02: "دو روز تقویمی پیش از تاریخ
+     * ثبت‌شده فاکتور". Not derived from `reminder_offset_days` — see
+     * isInReminderWindow() for why that column is not consulted.
+     */
+    public const REMINDER_DAYS = 2;
 
     protected $fillable = [
         'project_id', 'kind', 'due_date', 'period', 'state', 'invoice_number',
@@ -156,6 +167,140 @@ class WorkItem extends Model
 
             return $kind . ' ' . $monthLabel . ' ' . \App\Support\Money::toPersianDigits((string) $year);
         });
+    }
+
+    /**
+     * Whether this item has entered its reminder window yet.
+     *
+     * THE RULE (§5-2, REQ-12.01)
+     * --------------------------
+     * "سیستم باید دو روز تقویمی پیش از تاریخ ثبت‌شده فاکتور، یک یادآوری در
+     *  کارتابل اصلی و داشبورد مدیر ایجاد کند."
+     *
+     * Two calendar days before the due date. The client document states the
+     * number — it is not a setting. The `reminder_offset_days` column exists, is
+     * validated, is copied onto every generated row and until now was read
+     * nowhere; a configurable offset contradicts the requirement it is named
+     * after, so the column is deliberately ignored here and REMINDER_DAYS is the
+     * single source of truth. Code and UI both point at this constant.
+     *
+     * WHY A WINDOW RATHER THAN A FIRING MOMENT
+     * ----------------------------------------
+     * The کارتابل is a query over work_items, not a queue of delivered
+     * notifications — there is no reminder table and nothing is "sent". So
+     * "create a reminder two days before" means the item must be *visible* from
+     * two days before. Evaluating it on every page load, rather than flagging it
+     * once, is also what makes a broken scheduler harmless: no cron run can be
+     * missed, because there is no run to miss.
+     *
+     * The rule that follows it — "هیچ موعد فاکتور یا گزارش ثبت‌شده‌ای نباید
+     * صرفاً به دلیل گذشت تاریخ از دید مدیر پنهان شود" — is why this only ever
+     * ADDS to the open set. Days within the window, the due date itself and
+     * every overdue day all return true; nothing that was visible stops being
+     * visible because of this method.
+     */
+    public function isInReminderWindow(?CarbonInterface $today = null): bool
+    {
+        if ($this->due_date === null) {
+            return true;
+        }
+
+        $today = $today === null
+            ? now()->startOfDay()
+            : CarbonImmutable::parse($today)->startOfDay();
+
+        return $this->due_date->startOfDay()->lte($today->addDays(self::REMINDER_DAYS));
+    }
+
+    /**
+     * Open items the manager should currently be seeing: everything overdue,
+     * everything due today, and everything inside the reminder window.
+     *
+     * Expressed as SQL so it can paginate and be counted. The comparison is on
+     * whole dates, so the cutoff does not move during the day.
+     */
+    public function scopeInReminderWindow($query, ?CarbonInterface $today = null)
+    {
+        $cutoff = ($today === null
+            ? now()->startOfDay()
+            : CarbonImmutable::parse($today)->startOfDay())
+            ->addDays(self::REMINDER_DAYS)
+            ->toDateString();
+
+        return $query->whereDate('due_date', '<=', $cutoff);
+    }
+
+    /**
+     * The amount this obligation is expected to be worth, before it is closed.
+     *
+     * THE REQUIREMENT (§5-2, REQ-12.03)
+     * ---------------------------------
+     * «در اعلان مشخص باشد فاکتور مربوط به کدام مشتری و کدام پروژه است، مبلغ یا
+     *  توضیح مالی آن چیست و موعد ارسال چه تاریخی است.»
+     *
+     * The notification has to state the amount — BEFORE the invoice is sent,
+     * because that is when it is still a reminder. The application had exactly
+     * the opposite: `invoice_amount` is written when the item is completed, so
+     * the one moment the amount existed was the moment the reminder stopped
+     * being one. Every pre-due notification showed a customer, a project and a
+     * date, and no money.
+     *
+     * WHY THERE IS NO NEW COLUMN
+     * --------------------------
+     * The figure already exists one join away as `projects.amount` — the
+     * per-project fee that the invoice is raised against. Copying it onto each
+     * work item would create a second source of truth that silently goes stale
+     * the moment a project is repriced, and adding a column is a schema change
+     * this work is not authorised to make. So the expected amount is derived,
+     * and a re-priced project immediately shows the new figure on every open
+     * reminder.
+     *
+     * Once the real invoice exists, the actual figure wins: whatever
+     * `invoice_amount` holds after completion is what was really billed, and a
+     * reminder must never claim the expected number against a sent invoice.
+     */
+    public function expectedAmount(): ?int
+    {
+        if ($this->kind !== 'invoice') {
+            // A report obligation has no amount of its own; §5-2 says «مبلغ یا
+            // توضیح مالی», and for a report the financial note is the answer.
+            return null;
+        }
+
+        // The recorded invoice beats the projection, always.
+        if ($this->invoice_amount !== null) {
+            return (int) $this->invoice_amount;
+        }
+
+        $projectAmount = $this->project?->amount;
+
+        // 0 is the column default, not a price. Treating it as a real amount
+        // would print «۰ ریال» on every project that never had a fee entered,
+        // which reads as a billed zero rather than as "not recorded yet".
+        if ($projectAmount === null || (int) $projectAmount <= 0) {
+            return null;
+        }
+
+        return (int) $projectAmount;
+    }
+
+    /**
+     * One line describing the financial side of this obligation, for a
+     * notification row. Null when there is nothing truthful to say.
+     */
+    public function financialSummary(): ?string
+    {
+        $amount = $this->expectedAmount();
+
+        if ($amount !== null) {
+            $label = $this->invoice_amount !== null ? 'مبلغ فاکتور' : 'مبلغ مورد انتظار';
+
+            return $label . ' ' . \App\Support\Money::fromRial($amount)->formatPersian() . ' ریال';
+        }
+
+        $notes = $this->project?->seoDetails?->financial_notes;
+
+        return is_string($notes) && trim($notes) !== '' ? trim($notes) : null;
     }
 
     public function scopeOpen($query)
