@@ -218,4 +218,80 @@ check(
   `a valid Jalali date must be accepted; status=${goodRes.status}`,
 );
 
+/* ══ REQ-05.09 — creating the same obligation twice must be refused ═════
+ *
+ * Driven through the real form, because the two defects it closes lived in the
+ * controller and only appeared on the second click:
+ *
+ *   WITH a period  — unhandled 500 from UNIQUE(project_id, kind, period)
+ *   WITHOUT one    — no guard at all; SQL treats NULLs as distinct, so three
+ *                    clicks made three identical work items
+ */
+{
+  const indexPage = await flow.render({ uri: '/work-items' });
+  const indexToken = token(indexPage.body);
+  const projectId = await flow.query('select id from projects order by id limit 1');
+
+  const post = (fields) => flow.render({
+    method: 'POST',
+    uri: '/work-items',
+    body: new URLSearchParams({ _token: indexToken, ...fields }).toString(),
+  });
+
+  /* ── with a period ── */
+  const withPeriod = {
+    project_id: projectId,
+    kind: 'invoice',
+    due_date: '1405/06/20',
+    period: '1405-06',
+  };
+
+  const first = await post(withPeriod);
+  const second = await post(withPeriod);
+
+  const periodRows = await flow.query(
+    `select count(*) from work_items where project_id = ${projectId} `
+    + "and kind = 'invoice' and period = '1405-06' and state != 'cancelled'",
+  );
+
+  check(
+    'T-WI-14',
+    first.status === 302 && second.status === 302 && periodRows === '1',
+    `a repeated period is refused with a message, not a 500 (${first.status} then ${second.status}, ${periodRows} row)`,
+  );
+
+  /* ── without a period: the case the database cannot catch ── */
+  const noPeriod = {
+    project_id: projectId,
+    kind: 'report',
+    due_date: '1405/06/21',
+  };
+
+  const a = await post(noPeriod);
+  const b = await post(noPeriod);
+  const d = await post(noPeriod);
+
+  const nullRows = await flow.query(
+    `select count(*) from work_items where project_id = ${projectId} `
+    + "and kind = 'report' and period is null and state != 'cancelled'",
+  );
+
+  check(
+    'T-WI-15',
+    a.status === 302 && b.status === 302 && d.status === 302 && nullRows === '1',
+    `three clicks with NO period make one item, not three (${nullRows} row(s))`,
+  );
+
+  /* The refusal must actually say something — a silent redirect that creates
+   * nothing is indistinguishable from a bug. */
+  const refused = await flow.render({ uri: '/work-items' });
+  const flashed = refused.body.includes('از قبل وجود دارد');
+
+  check(
+    'T-WI-16',
+    flashed,
+    `the refusal explains itself in Persian (message present: ${flashed})`,
+  );
+}
+
 process.exit(c.summary() ? 0 : 1);

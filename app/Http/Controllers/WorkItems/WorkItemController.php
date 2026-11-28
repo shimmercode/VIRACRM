@@ -293,6 +293,55 @@ class WorkItemController extends Controller
             return back()->withInput()->withErrors(['due_date' => 'تاریخ سررسید معتبر نیست.']);
         }
 
+        /*
+         * REQ-05.09 / §14 — «پس از تغییر تاریخ، یادآور تکراری ساخته نشود».
+         *
+         * TWO DEFECTS THIS CLOSES, both found by driving the real form twice.
+         *
+         * 1. WITH A PERIOD, the second click was an unhandled 500. The table's
+         *    UNIQUE(project_id, kind, period) caught it, but as a database
+         *    exception rather than a message — so the operator saw a stack-trace
+         *    page and no way to tell whether the item had been created (it had).
+         *
+         * 2. WITHOUT A PERIOD, the guard did not exist at all. SQLite — like
+         *    every SQL database — treats NULLs as distinct in a unique index, so
+         *    `UNIQUE(project_id, kind, NULL)` never collides. Three clicks
+         *    produced three identical work items, three entries in the cartable
+         *    and three reminders for the same obligation.
+         *
+         * The generator (`GenerateWorkItems`) has its own existence check before
+         * creating, which is why the scheduled path never showed this. The manual
+         * path had none, and the two paths must agree about what "the same
+         * obligation" means.
+         *
+         * A cancelled item does not count: cancelling is how an operator says
+         * "this should not happen", so the same obligation must be creatable
+         * again afterwards. Done items DO count — the obligation was discharged,
+         * and creating it a second time would be a duplicate reminder for work
+         * already finished.
+         */
+        $period = $data['period'] ?? null;
+
+        $duplicate = WorkItem::query()
+            ->where('project_id', (int) $data['project_id'])
+            ->where('kind', $data['kind'])
+            ->when(
+                $period === null,
+                fn ($q) => $q->whereNull('period'),
+                fn ($q) => $q->where('period', $period),
+            )
+            ->where('state', '!=', 'cancelled')
+            ->exists();
+
+        if ($duplicate) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'period' => 'برای این پروژه، یک مورد ' . (WorkItem::KINDS[$data['kind']] ?? $data['kind'])
+                        . ' با همین دوره از قبل وجود دارد. برای ایجاد مورد جدید، دوره را عوض کنید.',
+                ]);
+        }
+
         $item = WorkItem::create([
             'project_id' => (int) $data['project_id'],
             'kind' => $data['kind'],
