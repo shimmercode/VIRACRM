@@ -85,6 +85,8 @@ final class BackupRestoreTest extends ViraTestCase
         $this->testGcmIsActuallyAvailableHere();
         $this->testKeysAreIndependentByConfiguration();
         $this->testRoundTripRestoresEveryRow();
+        $this->testPrivateAttachmentFilesSurviveTheRoundTrip();
+        $this->testFilesAtTheStorageRootAreArchivedNotOnlyTheOldSubdirectories();
         $this->testPreviousDatabaseIsMovedAsideNotOverwritten();
         $this->testVerifyWritesNothing();
         $this->testTamperedCiphertextIsRefused();
@@ -340,6 +342,221 @@ final class BackupRestoreTest extends ViraTestCase
             (string) file_get_contents($this->work . '/restore-here/public/media/logo.svg'),
         );
         $this->assertSame((int) $result['files'], (int) $restored['files']);
+    }
+
+    /**
+     * PG-5 — §10 «پشتیبان … از پایگاه داده و فایل‌های بارگذاری‌شده».
+     *
+     * THE PROOF THE PLAN ASKS FOR
+     * ---------------------------
+     *   1 upload three files
+     *   2 back up (the archive must contain them)
+     *   3 delete them
+     *   4 restore
+     *   5 every file's sha256 must equal what it was
+     *   6 on a throwaway database and disk, never the shared ones
+     *
+     * WHY THE EXISTING ROUND-TRIP TEST IS NOT ENOUGH
+     * ----------------------------------------------
+     * `testRoundTripRestoresEveryRow` restores two hand-written files and checks
+     * their CONTENTS by string comparison. That proves bytes travel; it does not
+     * prove the file that arrives is the file that left. This test uses the real
+     * AttachmentService — the code that runs in production — writes three files
+     * into different category directories, records their hashes, destroys the
+     * originals, and compares hashes after the restore.
+     *
+     * It also asserts the database rows come back, because a restored file with
+     * no row is an orphan the pruner would later delete.
+     */
+    private function testPrivateAttachmentFilesSurviveTheRoundTrip(): void
+    {
+        /*
+         * The service writes through the Storage facade, and DatabaseHarness
+         * binds the `local` disk to its own per-harness temp root — NOT to
+         * `$this->storageRoot`, which the other backup tests use. Pointing the
+         * builder at the wrong root is how this scenario first failed: three
+         * files stored correctly, rows recorded, and the archive contained none
+         * of them. Nothing here touches the shared storage/app/private.
+         */
+        $serviceRoot = $this->db->storageRoot;
+        $service = new \App\Services\Files\AttachmentService;
+
+        $samples = [];
+
+        foreach ([
+            ['contracts', 'قرارداد-امضاشده.pdf'],
+            ['employees', 'employment-contract.pdf'],
+            ['invoices', 'invoice-1405-08.pdf'],
+        ] as $index => [$category, $name]) {
+            /*
+             * A structurally valid PDF: magic bytes, catalog, page, trailer. The
+             * service parses the structure, so a bare `%PDF-1.4` would be refused
+             * and the test would then prove nothing about archiving.
+             */
+            $pdf = implode("\n", [
+                '%PDF-1.4',
+                '1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj',
+                '2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj',
+                '3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj',
+                'trailer<</Root 1 0 R>>',
+                '%%EOF',
+                'unique-marker-' . $index . '-' . bin2hex(random_bytes(8)),
+            ]);
+
+            $tmp = $this->work . '/upload-' . $index . '.pdf';
+            file_put_contents($tmp, $pdf);
+
+            $uploaded = new \Illuminate\Http\UploadedFile($tmp, $name, 'application/pdf', null, true);
+            $attachment = $service->store($uploaded, ['category' => $category], null);
+
+            $samples[] = [
+                'path' => (string) $attachment->path,
+                'sha256' => (string) $attachment->sha256,
+            ];
+        }
+
+        $this->assertSame(3, count($samples), 'three attachments were stored through the real service');
+
+        foreach ($samples as $sample) {
+            $this->assertSame(
+                $sample['sha256'],
+                hash_file('sha256', $serviceRoot . '/' . $sample['path']),
+                'the stored file matches the hash on its row, before the backup',
+            );
+        }
+
+        $rowsBefore = (int) $this->db->connection->table('attachments')->count();
+        $this->assertSame(3, $rowsBefore, 'and each attachment has a row');
+
+        /* 2 — back up, over the root the service actually wrote to. */
+        $result = (new BackupBuilder(
+            new BackupCipher(base64_decode($this->backupKey, true)),
+            new SqliteSnapshotSource($this->db->path),
+            $serviceRoot,
+        ))->build($this->work . '/backups');
+
+        // The shim has assertGreaterThan(expected, actual), not >=.
+        $this->assertGreaterThan(2, (int) $result['files'], 'the archive contains the three uploaded files');
+
+        /* 3 — destroy the originals. The bytes are really gone. */
+        foreach ($samples as $sample) {
+            @unlink($serviceRoot . '/' . $sample['path']);
+            $this->assertTrue(
+                ! is_file($serviceRoot . '/' . $sample['path']),
+                'the original was deleted before the restore',
+            );
+        }
+
+        /* 4 — restore into a throwaway database and a throwaway disk. */
+        $destination = $this->destinationDatabase();
+        $restoreRoot = $this->work . '/restore-storage';
+        $restored = $this->restorer()->restore($result['path'], $destination, $restoreRoot);
+
+        $this->assertSame(3, (int) $restored['files'], 'the restore installed three files');
+
+        /* 5 — the same bytes, by hash. */
+        foreach ($samples as $sample) {
+            $target = $restoreRoot . '/' . $sample['path'];
+
+            $this->assertTrue(is_file($target), "restored file exists at {$sample['path']}");
+            $this->assertSame(
+                $sample['sha256'],
+                hash_file('sha256', $target),
+                "sha256 of {$sample['path']} is identical after the round trip",
+            );
+        }
+
+        /* 6 — the database half came back too, so no restored file is orphaned. */
+        $restoredDb = new \PDO('sqlite:' . $destination);
+
+        $this->assertSame(
+            $rowsBefore,
+            (int) $restoredDb->query('select count(*) from attachments')->fetchColumn(),
+            'the restored database has the same three attachment rows',
+        );
+
+        $this->assertSame(
+            array_column($samples, 'path'),
+            $restoredDb->query('select path from attachments order by id')->fetchAll(\PDO::FETCH_COLUMN),
+            'and every restored file still has the row that points at it',
+        );
+    }
+
+    /**
+     * THE ROOT-LAYOUT REGRESSION — the bug that made PG-5 necessary.
+     *
+     * `config/filesystems.php` sets the `local` disk root to
+     * `storage_path('app/private')`, and AttachmentService stores
+     * `contracts/2026/11/<uuid>.pdf` relative to it. The file therefore lands at
+     * `storage/app/private/contracts/...`, one level ABOVE
+     * `storage/app/private/private/...`.
+     *
+     * The old collector looked only inside `{storagePath}/private` and
+     * `{storagePath}/public`. Every attachment was written outside both, so the
+     * archive contained zero uploaded files while reporting success. The earlier
+     * tests did not catch it because their fixtures were written into
+     * `{storagePath}/private/docs` by hand — the fixture was placed exactly where
+     * the broken collector looked, so fixture and bug agreed with each other.
+     *
+     * This test writes at the storage root, where production writes, and fails
+     * against the old implementation.
+     */
+    private function testFilesAtTheStorageRootAreArchivedNotOnlyTheOldSubdirectories(): void
+    {
+        $root = $this->work . '/root-layout';
+        mkdir($root . '/contracts/2026/11', 0700, true);
+        mkdir($root . '/invoices/2026/11', 0700, true);
+        mkdir($root . '/backups', 0700, true);
+
+        $contract = $root . '/contracts/2026/11/abc.pdf';
+        $invoice = $root . '/invoices/2026/11/def.pdf';
+        file_put_contents($contract, "%PDF-1.4\ncontract\n%%EOF\n");
+        file_put_contents($invoice, "%PDF-1.4\ninvoice\n%%EOF\n");
+
+        /* Residue that must never be archived. */
+        file_put_contents($root . '/backups/previous.vbk1', 'not-a-real-container');
+        file_put_contents($root . '/invoices/2026/11/half.pdf.partial', 'partial write');
+
+        $result = (new BackupBuilder(
+            new BackupCipher(base64_decode($this->backupKey, true)),
+            new SqliteSnapshotSource($this->db->path),
+            $root,
+        ))->build($this->work . '/backups');
+
+        $this->assertGreaterThan(
+            1,
+            (int) $result['files'],
+            'files sitting directly under the disk root are archived — the old collector found none of them',
+        );
+
+        $destination = $this->destinationDatabase();
+        $restoreRoot = $this->work . '/root-restore';
+        $this->restorer()->restore($result['path'], $destination, $restoreRoot);
+
+        foreach (['contracts/2026/11/abc.pdf', 'invoices/2026/11/def.pdf'] as $relative) {
+            $this->assertTrue(
+                is_file($restoreRoot . '/' . $relative),
+                "{$relative} was archived and restored from the storage root",
+            );
+        }
+
+        $this->assertSame(
+            hash_file('sha256', $contract),
+            hash_file('sha256', $restoreRoot . '/contracts/2026/11/abc.pdf'),
+            'and the restored contract is byte-identical',
+        );
+
+        /* A backup inside the root must not be archived, or each run doubles. */
+        $this->assertFalse(
+            is_file($restoreRoot . '/backups/previous.vbk1'),
+            'the previous container was not archived into this one',
+        );
+
+        /* Neither should a half-written temp file. */
+        $this->assertFalse(
+            is_file($restoreRoot . '/invoices/2026/11/half.pdf.partial'),
+            'a .partial file is not restored as if it were real',
+        );
     }
 
     /**

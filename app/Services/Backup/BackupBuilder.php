@@ -256,34 +256,72 @@ final class BackupBuilder
     }
 
     /**
-     * Everything under storage/app/private and storage/app/public, skipping
-     * backups themselves — a backup containing the previous backup would grow
-     * without bound.
+     * Every uploaded file, skipping the backup directory itself.
      *
-     * @return array<string,string> absolute => relative
+     * THE BUG THIS REPLACES
+     * ---------------------
+     * The previous version walked `{storagePath}/private/` and
+     * `{storagePath}/public/`, where storagePath is `storage/app`. That is one
+     * directory TOO DEEP for the way the application actually stores files.
+     *
+     * `config/filesystems.php` sets the `local` disk root to
+     * `storage_path('app/private')`, and AttachmentService writes paths like
+     * `contracts/2026/11/<uuid>.pdf` relative to that root. So a real uploaded
+     * contract lives at `storage/app/private/contracts/...` and the collector
+     * was looking in `storage/app/private/private/` — which never exists.
+     *
+     * The result was a backup that reported success, included zero attachment
+     * files, and restored a database whose rows pointed at bytes that were never
+     * in the archive. §10 requires «پشتیبان … از پایگاه داده و فایل‌های
+     * بارگذاری‌شده», and this satisfied the first half while silently failing
+     * the second. Every earlier backup test passed because they wrote their
+     * fixture files by hand into `{storagePath}/private/docs`, which is exactly
+     * where the broken collector looked — the fixture agreed with the bug.
+     *
+     * The walk therefore starts at the storage root and skips the backup
+     * directory by name, rather than assuming a fixed pair of subdirectories.
+     *
+     * @return array<string,string> absolute => path recorded in the archive
      */
     private function collectStorageFiles(): array
     {
+        $root = rtrim($this->storagePath, '/');
+
+        if (! is_dir($root)) {
+            return [];
+        }
+
         $found = [];
 
-        foreach (['private', 'public'] as $sub) {
-            $root = rtrim($this->storagePath, '/') . '/' . $sub;
-            if (! is_dir($root)) {
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
+            \RecursiveIteratorIterator::SELF_FIRST,
+        );
+
+        foreach ($iterator as $file) {
+            if (! $file->isFile()) {
                 continue;
             }
 
-            $iterator = new \RecursiveIteratorIterator(
-                new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS)
-            );
+            $absolute = $file->getPathname();
+            $relative = ltrim(str_replace($root, '', $absolute), '/\\');
 
-            foreach ($iterator as $file) {
-                if (! $file->isFile()) {
-                    continue;
-                }
-                $absolute = $file->getPathname();
-                $relative = ltrim(str_replace($root, '', $absolute), '/\\');
-                $found[$absolute] = $sub . '/' . $relative;
+            /*
+             * Never archive a backup, and never archive a temp/partial file.
+             * A container that contains the previous container grows without
+             * bound; a `.partial` is a failed write nobody wants restored.
+             */
+            $topSegment = explode('/', str_replace('\\', '/', $relative))[0];
+
+            if ($topSegment === 'backups') {
+                continue;
             }
+
+            if (str_ends_with($relative, '.partial')) {
+                continue;
+            }
+
+            $found[$absolute] = $relative;
         }
 
         ksort($found);
