@@ -94,6 +94,24 @@ class Customer extends Model
     }
 
     /**
+     * §3 «تمام قراردادها، پروژه‌ها، فاکتورها، سوابق و یادداشت‌های مرتبط با او در
+     * آن قابل مشاهده باشد».
+     *
+     * The central dossier listed contracts, projects, notes and work items and
+     * had `grep -c invoice` = 0. The invoices existed — `invoices.customer_id`
+     * has been there all along — but the one page that is supposed to be the
+     * customer's whole story omitted the money.
+     *
+     * Kept as a relation rather than a join in the controller so the dossier can
+     * eager-load it and the permission check stays where the other finance blocks
+     * already put it.
+     */
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
+    /**
      * §7: notes attached to this customer.
      *
      * NAMED `noteEntries` ON PURPOSE. The `customers` table also has a TEXT
@@ -405,8 +423,35 @@ class Customer extends Model
      */
     private const MIN_SEARCH_DIGITS = 4;
 
+    public static function normalizeDomain(string $value): string
+    {
+        $value = strtolower(trim($value));
+
+        // Strip the scheme and any path: people paste what the browser shows.
+        $value = preg_replace('~^[a-z][a-z0-9+.\-]*://~', '', $value) ?? $value;
+        $value = explode('/', $value)[0];
+        $value = explode('?', $value)[0];
+
+        // A leading www. is noise nobody types into a search box.
+        return preg_replace('~^www\.~', '', $value) ?? $value;
+    }
+
     public function scopeSearch(Builder $query, string $term): Builder
     {
+        /*
+         * §3 requires search by «دامنه وب‌سایت». Copying a URL out of a browser
+         * bar gives `https://www.example.com/page`, and searching for that
+         * verbatim matched nothing even though `example.com` was on file: the
+         * stored domain is normalised (`example.com`) and the query was not.
+         * So the domain branch normalises the term the same way the column was.
+         *
+         * Only the DOMAIN branch uses this. The text branches keep the raw term,
+         * because a company name containing a slash or a capital letter must not
+         * be folded into a hostname.
+         */
+        $domain = self::normalizeDomain($term);
+        $domainLike = strlen($domain) >= 3 && str_contains($domain, '.') ? $domain : null;
+
         $normalized = self::normalizePersianText($term);
         $digits = self::normalizeMobile($term);
 
@@ -414,17 +459,23 @@ class Customer extends Model
             $digits = null;
         }
 
-        if ($normalized === '' && $digits === null) {
+        if ($normalized === '' && $digits === null && $domainLike === null) {
             return $query;
         }
 
-        return $query->where(function (Builder $q) use ($normalized, $digits, $term): void {
+        return $query->where(function (Builder $q) use ($normalized, $digits, $term, $domainLike): void {
             if ($normalized !== '') {
                 $q->where('search_key', 'like', '%' . self::escapeLike($normalized) . '%')
                     ->orWhere('first_name', 'like', '%' . $term . '%')
                     ->orWhere('last_name', 'like', '%' . $term . '%')
                     ->orWhere('company_name', 'like', '%' . $term . '%')
                     ->orWhereHas('websites', fn (Builder $w) => $w->where('domain', 'like', '%' . $normalized . '%'));
+            }
+
+            // A pasted URL or a `www.` prefix, matched against the normalised
+            // domain column rather than the raw text columns above.
+            if ($domainLike !== null) {
+                $q->orWhereHas('websites', fn (Builder $w) => $w->where('domain', 'like', '%' . self::escapeLike($domainLike) . '%'));
             }
 
             if ($digits !== null && $digits !== '') {

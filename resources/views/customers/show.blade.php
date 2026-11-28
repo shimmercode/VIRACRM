@@ -222,6 +222,100 @@
                 </div>
             </section>
 
+            {{--
+                §3 «تمام قراردادها، پروژه‌ها، فاکتورها، سوابق و یادداشت‌های مرتبط با
+                او در آن قابل مشاهده باشد».
+
+                This card did not exist. `grep -c invoice` on this file was 0 while
+                contracts, projects, notes and work items were all here — the
+                customer's money was the one part of their story missing from the
+                page that is supposed to hold all of it, and the only way to see it
+                was to leave the dossier.
+
+                Gated on invoices.view, and the controller does not even fetch the
+                rows without it — hiding markup is not access control.
+            --}}
+            @if ($canSeeInvoices)
+                <section class="v-card">
+                    <header class="v-card__head">
+                        <h2 class="v-card__title">فاکتورها</h2>
+                        @if ($invoiceStats['total'] > 0)
+                            <a class="v-card__link" href="{{ route('invoices.index', ['customer_id' => $customer->id]) }}">
+                                همه <x-icon name="chevron" :size="14" />
+                            </a>
+                        @endif
+                    </header>
+                    <div class="v-card__body v-card__body--flush">
+                        @if ($customer->invoices->isEmpty())
+                            <x-empty-state title="فاکتوری ثبت نشده" icon="file"
+                                description="فاکتورهای این مشتری پس از صدور اینجا نمایش داده می‌شوند. فاکتور از کارتابل یا بخش فاکتورها صادر می‌شود.">
+                                @if (auth()->user()->hasPermission('invoices.create'))
+                                    <a href="{{ route('invoices.create', ['customer_id' => $customer->id]) }}"
+                                       class="v-btn v-btn--ghost v-btn--sm">
+                                        <x-icon name="plus" :size="14" /> ثبت فاکتور
+                                    </a>
+                                @endif
+                            </x-empty-state>
+                        @else
+                            <ul class="v-list">
+                                @foreach ($customer->invoices as $invoice)
+                                    <li class="v-list__item">
+                                        <a class="v-list__main" href="{{ route('invoices.show', $invoice) }}">
+                                            <span class="v-list__title" dir="ltr">
+                                                {{ $invoice->number ?: 'پیش‌نویس #' . \App\Support\Money::toPersianDigits((string) $invoice->id) }}
+                                            </span>
+                                            <span class="v-list__meta">
+                                                <x-fa-date :value="$invoice->issue_date" />
+                                                · <span>{{ Money::fromRial((int) $invoice->total)->formatPersian() }} ریال</span>
+                                            </span>
+                                        </a>
+                                        {{--
+                                            Explicit badges, matching the invoices
+                                            list. `x-status-badge` has no `invoice`
+                                            domain: passing one silently falls
+                                            through to the customer branch and
+                                            renders a customer status on an
+                                            invoice row. Two badges because an
+                                            invoice has two independent states —
+                                            draft/issued/void and unpaid/partial/paid.
+                                        --}}
+                                        <span class="v-list__aside">
+                                            @if ($invoice->status === 'issued')
+                                                <span class="v-badge v-badge--success">صادرشده</span>
+                                            @elseif ($invoice->status === 'void')
+                                                <span class="v-badge v-badge--danger">ابطال‌شده</span>
+                                            @else
+                                                <span class="v-badge v-badge--neutral">پیش‌نویس</span>
+                                            @endif
+                                            @if ($invoice->status !== 'void')
+                                                @if ($invoice->payment_state === 'paid')
+                                                    <span class="v-badge v-badge--success">تسویه</span>
+                                                @elseif ($invoice->payment_state === 'partial')
+                                                    <span class="v-badge v-badge--warning">جزئی</span>
+                                                @else
+                                                    <span class="v-badge v-badge--neutral">پرداخت‌نشده</span>
+                                                @endif
+                                            @endif
+                                        </span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </div>
+                    @if ($invoiceStats['total'] > 0)
+                        <div class="v-card__body v-card__body--bordered">
+                            <p class="v-hint">
+                                {{ \App\Support\Money::toPersianDigits((string) $invoiceStats['total']) }} فاکتور،
+                                {{ \App\Support\Money::toPersianDigits((string) $invoiceStats['unpaid']) }} پرداخت‌نشده
+                                @if ($invoiceStats['total'] > $customer->invoices->count())
+                                    · {{ \App\Support\Money::toPersianDigits((string) $customer->invoices->count()) }} مورد آخر نمایش داده شده است
+                                @endif
+                            </p>
+                        </div>
+                    @endif
+                </section>
+            @endif
+
             {{-- Projects (§3 — the dossier is the hub for everything related) --}}
             <section class="v-card">
                 <header class="v-card__head">

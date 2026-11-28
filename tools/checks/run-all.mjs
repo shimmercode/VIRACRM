@@ -196,6 +196,12 @@ const SUITES = (() => {
    * landing page, which is a rendering question the unit tests cannot answer.
    */
   { id: 'reminder-window', label: 'Reminder window + amount on the notification (§5-2)', kind: 'node', script: 'tools/checks/reminder-window.mjs', required: true },
+  /*
+   * §3 customer dossier: invoices in the central profile, domain search, and the
+   * permission gate that stops the dossier becoming a way to read financials a
+   * user is otherwise refused (§6).
+   */
+  { id: 'customer-dossier', label: 'Customer dossier: invoices, domain search, financial gate (§3)', kind: 'node', script: 'tools/checks/customer-dossier.mjs', required: true },
   { id: 'template-to-pdf', label: 'Template -> contract -> finalise -> PDF, one chain (REQ-04/09.05)', kind: 'node', script: 'tools/checks/template-to-pdf.mjs', required: true },
   { id: 'pdf-flow', label: 'PDF generation: Persian, RTL, Jalali, access (REQ-09.05)', kind: 'node', script: 'tools/checks/pdf-flow.mjs', required: true },
   { id: 'payroll-flow', label: 'Payroll periods, amendments, confidentiality (REQ-08)', kind: 'node', script: 'tools/checks/payroll-flow.mjs', required: true },

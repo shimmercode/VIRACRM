@@ -99,14 +99,34 @@ class CustomerController extends Controller
 
     public function show(Customer $customer): View
     {
-        $customer->load([
+        /*
+         * §6 «داده‌های مالی و رمزها محدود شوند». The invoice block is gated on
+         * `invoices.view`, the same permission that guards the invoices module —
+         * a customer dossier must not become a way to read figures that the
+         * invoices page itself would refuse.
+         *
+         * Gated in the CONTROLLER rather than only in Blade, so the query never
+         * runs for a user who may not see the result. Hiding a rendered row is
+         * not access control; not fetching it is.
+         */
+        $user = auth()->user();
+        $canSeeInvoices = $user !== null && $user->hasPermission('invoices.view');
+
+        $relations = [
             'websites',
             'contacts',
             'owner',
             'contracts' => fn ($q) => $q->orderByDesc('start_date')->limit(10),
             'projects' => fn ($q) => $q->orderByDesc('created_at')->limit(10),
             'noteEntries' => fn ($q) => $q->orderByDesc('created_at')->limit(10),
-        ]);
+        ];
+
+        if ($canSeeInvoices) {
+            // §3 names invoices among the things the central dossier must show.
+            $relations['invoices'] = fn ($q) => $q->orderByDesc('issue_date')->limit(10);
+        }
+
+        $customer->load($relations);
 
         // §3 requires a central profile: counts for every relationship, taken in
         // one query each rather than per row.
@@ -117,11 +137,28 @@ class CustomerController extends Controller
             'notes' => $customer->noteEntries()->where('status', 'open')->count(),
         ];
 
+        // Counted only for users who may see them: an invoice count is itself
+        // financial information — "this customer has 14 invoices" says something
+        // even without the amounts.
+        $invoiceStats = null;
+
+        if ($canSeeInvoices) {
+            // The columns are `status` (draft|issued|void) and `payment_state`
+            // (unpaid|partial|paid) — there is no issued_at/paid_at timestamp.
+            $invoiceStats = [
+                'total' => $customer->invoices()->count(),
+                'issued' => $customer->invoices()->where('status', 'issued')->count(),
+                'unpaid' => $customer->invoices()->where('payment_state', '!=', 'paid')->count(),
+            ];
+        }
+
         $totalValue = $customer->contracts()->live()->sum('amount');
 
         return view('customers.show', [
             'customer' => $customer,
             'stats' => $stats,
+            'invoiceStats' => $invoiceStats,
+            'canSeeInvoices' => $canSeeInvoices,
             'totalValue' => \App\Support\Money::fromRial((int) $totalValue),
             'auditTrail' => $this->recentAudit($customer),
         ]);

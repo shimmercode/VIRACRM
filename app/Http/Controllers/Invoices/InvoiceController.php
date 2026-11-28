@@ -50,6 +50,13 @@ class InvoiceController extends Controller
             'status' => (string) $request->query('status', ''),
             'payment' => (string) $request->query('payment', ''),
             'overdue' => (string) $request->query('overdue', ''),
+            /*
+             * §3: the customer dossier links here with `?customer_id=N` so
+             * «همه فاکتورها» means "this customer's invoices". Without this filter
+             * the link would have silently shown every customer's invoices — a
+             * broken link that looks like a working one, which §6.2 forbids.
+             */
+            'customer_id' => (string) $request->query('customer_id', ''),
         ];
 
         $query = Invoice::query()
@@ -66,6 +73,10 @@ class InvoiceController extends Controller
 
         if ($filters['overdue'] === '1') {
             $query->overdue();
+        }
+
+        if ($filters['customer_id'] !== '' && ctype_digit($filters['customer_id'])) {
+            $query->where('customer_id', (int) $filters['customer_id']);
         }
 
         if ($filters['q'] !== '') {

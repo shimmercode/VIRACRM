@@ -39,6 +39,15 @@
     </div>
 
     <form class="v-filterbar" method="GET" action="{{ route('invoices.index') }}">
+        {{--
+            The customer scope is carried through every filter change. Without
+            this, arriving from a customer dossier with ?customer_id=7 and then
+            changing the status dropdown would silently drop the scope and list
+            every customer's invoices — the filter looks applied and is not.
+        --}}
+        @if (($filters['customer_id'] ?? '') !== '')
+            <input type="hidden" name="customer_id" value="{{ $filters['customer_id'] }}">
+        @endif
         <div class="v-filterbar__search">
             <x-icon name="search" :size="18" class="v-filterbar__icon" />
             <input type="search" name="q" value="{{ $filters['q'] }}" placeholder="شماره یا عنوان فاکتور…" aria-label="جست‌وجوی فاکتور">
