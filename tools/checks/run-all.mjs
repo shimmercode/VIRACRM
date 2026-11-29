@@ -213,6 +213,9 @@ const SUITES = (() => {
   // journeys rather than per-module, to catch what breaks at the seams.
   { id: 'e2e-workflows', label: 'End-to-end user journeys (10 flows)', kind: 'node', script: 'tools/checks/e2e-workflows.mjs', required: true },
   { id: 'css-audit', label: 'Token discipline', kind: 'node', script: 'tools/checks/css-audit.mjs', required: true },
+  /* The bundle the browser loads is generated and gitignored. A source fix that
+   * was never built is invisible at runtime, and only this check can see that. */
+  { id: 'css-built', label: 'CSS bundle matches the stylesheet sources', kind: 'node', script: 'tools/build-assets.mjs', args: ['--check'], required: true },
   { id: 'contrast', label: 'Contrast', kind: 'node', script: 'tools/checks/contrast.mjs', required: true },
   { id: 'unstyled', label: 'Unstyled classes', kind: 'node', script: 'tools/checks/unstyled.mjs', required: true },
   { id: 'tokens', label: 'Undefined tokens', kind: 'node', script: 'tools/checks/tokens.mjs', required: true },
@@ -259,7 +262,8 @@ const SUITES = (() => {
 function run(suite) {
   return new Promise((resolve) => {
     const child = spawn(NODE, [suite.kind === 'php' ? 'docs/tools/php-cli.mjs' : suite.script,
-      ...(suite.kind === 'php' ? [suite.script] : [])], {
+      ...(suite.kind === 'php' ? [suite.script] : []),
+      ...(suite.args || [])], {
       cwd: ROOT,
       env: {
         ...process.env,
