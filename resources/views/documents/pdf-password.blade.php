@@ -6,10 +6,6 @@
     <nav class="v-breadcrumb" aria-label="مسیر">
         <a href="{{ route('dashboard') }}">داشبورد</a>
         <x-icon name="chevron" :size="12" />
-        <a href="{{ route('projects.index') }}">پروژه‌ها</a>
-        <x-icon name="chevron" :size="12" />
-        <a href="{{ route('projects.show', $project) }}">{{ $project->title }}</a>
-        <x-icon name="chevron" :size="12" />
         <span aria-current="page">رمز PDF</span>
     </nav>
 
@@ -17,8 +13,9 @@
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">رمز فایل PDF محرمانه</h1>
             <p class="v-pagehead__desc">
-                این رمز، سندِ محرمانهٔ <strong>{{ $project->title }}</strong> را باز می‌کند.
-                فایل بدون این رمز باز نمی‌شود.
+                این رمز، سندِ محرمانهٔ
+                <strong>{{ ['credential' => 'دسترسی‌های پروژه', 'payslip' => 'فیش حقوقی', 'contract' => 'قرارداد'][$docType] ?? $docType }}</strong>
+                را باز می‌کند. فایل بدون این رمز باز نمی‌شود.
             </p>
         </div>
     </header>
@@ -53,9 +50,7 @@
             </x-alert>
 
             <div class="v-pagehead__actions" style="margin-block-start:1rem">
-                <a href="{{ route('credentials.index', $project) }}" class="v-btn v-btn--ghost">
-                    بازگشت به دسترسی‌ها
-                </a>
+                <a href="javascript:history.back()" class="v-btn v-btn--ghost">بازگشت</a>
             </div>
         </div>
     </div>

@@ -87,11 +87,21 @@ class CustomerController extends Controller
                 $customer->websites()->create($row);
             }
 
-            // GAP-P2-01: the extra numbers, same transaction — a customer saved
-            // without the numbers that were typed into the form is a silent
-            // data loss the user cannot see.
-            foreach ($request->phoneRows() as $row) {
-                $customer->extraPhones()->create($row);
+            /* GAP-P2-01: the extra numbers, same transaction — a customer saved
+             * without the numbers that were typed into the form is a silent data
+             * loss the user cannot see.
+             *
+             * SKIPPED WHEN THE TABLE IS ABSENT. Decision C-4 authorises the
+             * design and forbids the migration, so a host can legitimately be
+             * running this code without `customer_phones`. Writing would throw
+             * "no such table" and roll back the WHOLE customer — so a host that
+             * has not run the migration would be unable to create customers at
+             * all, which is far worse than losing an optional number. The form
+             * does not offer the field in that state either (see `_form`). */
+            if (Customer::extraPhonesAvailable()) {
+                foreach ($request->phoneRows() as $row) {
+                    $customer->extraPhones()->create($row);
+                }
             }
 
             return $customer;
@@ -196,10 +206,12 @@ class CustomerController extends Controller
                 $customer->websites()->create($row);
             }
 
-            $customer->extraPhones()->delete();
+            if (Customer::extraPhonesAvailable()) {
+                $customer->extraPhones()->delete();
 
-            foreach ($request->phoneRows() as $row) {
-                $customer->extraPhones()->create($row);
+                foreach ($request->phoneRows() as $row) {
+                    $customer->extraPhones()->create($row);
+                }
             }
         });
 

@@ -56,13 +56,40 @@ return [
     'pdf_key' => env('VIRA_PDF_KEY'),
 
     /*
-    | Whether confidential PDFs are encrypted at all.
+    | Retired PDF keys, newest first, comma-separated.
     |
-    | Defaults to true and exists only so the behaviour can be turned off
-    | deliberately in a deployment that cannot supply a key — never as a silent
-    | fallback. When false, confidential exports are refused, not downgraded.
+    | WHY THIS EXISTS
+    | ---------------
+    | A PDF carries its password baked into its bytes when it is written.
+    | Rotating VIRA_PDF_KEY does NOT re-encrypt documents already delivered: they
+    | still need the password derived from the key that was active at the time.
+    | Without the old key there is no way to recompute it — the derivation is a
+    | one-way HMAC — so a rotation would strand every document ever sent, with the
+    | file intact and nobody able to open it.
+    |
+    | Put the outgoing key here when you rotate, e.g.:
+    |     VIRA_PDF_KEY=<new>
+    |     VIRA_PDF_KEY_RETIRED=<old>
+    |
+    | Keep a retired key for as long as documents it protected may need opening.
+    | Removing one is a deliberate act: it makes those files unopenable for good.
+    | Retired keys are NEVER used to issue a new document — only the active key
+    | encrypts, so a rotation takes effect immediately for everything new.
     */
-    'pdf_encryption_required' => env('VIRA_PDF_ENCRYPTION_REQUIRED', true),
+    'pdf_key_retired' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env('VIRA_PDF_KEY_RETIRED', '')),
+    ))),
+
+    /*
+    | When the CURRENT key became active (ISO-8601 date, optional).
+    |
+    | Used to answer "this file was downloaded in August, which password opens
+    | it?" without storing a password per file. Only needed once a rotation has
+    | happened; when unset the newest key is assumed to have always been active,
+    | which is correct for a deployment that has never rotated.
+    */
+    'pdf_key_active_since' => env('VIRA_PDF_KEY_ACTIVE_SINCE'),
 
     /*
     | Where backup containers are written.

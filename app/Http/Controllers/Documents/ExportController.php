@@ -14,6 +14,7 @@ use App\Services\Pdf\PdfProtectedException;
 use App\Services\Pdf\PayslipPdf;
 use App\Services\Pdf\ProjectPdf;
 use App\Services\Security\AuditRecorder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use RuntimeException;
@@ -152,15 +153,60 @@ class ExportController extends Controller
      * and never the secret — §6, and the `password` field is kept out of the
      * recorder's input by construction rather than by remembering to filter it.
      */
-    public function password(Request $request, Project $project): Response
+    public function credentialPassword(Request $request, Project $project): Response
     {
-        $docType = (string) $request->input('doc_type', 'credential');
+        return $this->showPassword('credential', (int) $project->id, $project);
+    }
 
-        /* Only the types this application actually encrypts. A caller-supplied
-         * docType would otherwise let anyone derive passwords for arbitrary
-         * subjects, turning this route into an oracle. */
-        if (! in_array($docType, ['credential', 'payslip', 'contract'], true)) {
-            abort(422, 'نوع سند نامعتبر است.');
+    /**
+     * The password for one contract — policy §4.2.
+     *
+     * THE SUBJECT ID IS THE CONTRACT'S, NOT THE PROJECT'S. `ContractPdf` derives
+     * its password from `$contract->id`; deriving anything else here would show a
+     * well-formed password that opens nothing. The first version of this feature
+     * had exactly that bug, and it survived a green test suite because every
+     * assertion checked the password's shape rather than whether it opened the
+     * file.
+     */
+    public function contractPassword(Request $request, Contract $contract): Response
+    {
+        /* The contract is the audit subject: it is the thing whose secret was
+         * revealed, and it exists by the time this method is reached (the route
+         * model binding guarantees it). Hanging the row on the customer instead
+         * would lose which contract's password was shown. */
+        return $this->showPassword('contract', (int) $contract->id, $contract);
+    }
+
+    /** The password for one payslip — keyed by `$payslip->id`, like `PayslipPdf`. */
+    public function payslipPassword(Request $request, Payslip $payslip): Response
+    {
+        return $this->showPassword('payslip', (int) $payslip->id, $payslip);
+    }
+
+    /**
+     * Show the open password for a confidential document.
+     *
+     * WHY THIS IS A SEPARATE POST AND NOT TEXT ON THE DOWNLOAD
+     * --------------------------------------------------------
+     * The password must reach the user through a channel INDEPENDENT of the
+     * file. Putting it in the same response as the PDF — a header, a trailing
+     * page, a filename — means anyone who ends up with the file also has the
+     * password, and the encryption protects nothing.
+     *
+     * ONE SUBJECT PER CALL. `$subjectId` is passed by the route-bound method
+     * above, so this helper cannot pick the wrong one: the only caller that knows
+     * the contract id is the contract route.
+     *
+     * THE PASSWORD IS NOT LOGGED, NOT AUDITED, AND NOT IN THE URL.
+     * The audit row records the act (which document type, which subject, who)
+     * and never the secret — §6, and the `password` field is kept out of the
+     * recorder's input by construction rather than by remembering to filter it.
+     */
+    private function showPassword(string $docType, int $subjectId, Model $auditSubject): Response
+    {
+        if (! PdfPassword::supports($docType)) {
+            // Not user input: the docType is a literal in the caller above.
+            abort(500, 'نوع سند نامعتبر.');
         }
 
         if (! $this->passwords->isConfigured()) {
@@ -169,18 +215,29 @@ class ExportController extends Controller
             ));
         }
 
-        $display = $this->passwords->for($docType, (int) $project->id);
+        /*
+         * The password for documents ALREADY ISSUED must come from the key that
+         * was active then, not from today's key. `forIssuedAt()` handles the
+         * common case (never rotated) by returning the active password, and the
+         * rotated case by picking the key that was live on the issue date.
+         *
+         * Here the caller is about to issue or has just issued a document, so
+         * "now" is the right date — which selects the active key.
+         */
+        $display = $this->passwords->for($docType, $subjectId);
 
+        /* §6: the record names WHICH document's password was revealed, never the
+         * password. The audit subject is the document itself, not the customer —
+         * two contracts for the same customer are different secrets. */
         AuditRecorder::exported(
-            $project,
+            $auditSubject,
             'pdf-password-shown',
-            'نمایش رمز PDF محرمانه (' . $docType . ') برای پروژهٔ ' . $project->title,
+            'نمایش رمز PDF محرمانه (' . $docType . ') — شناسهٔ سند ' . $subjectId,
         );
 
         return response()->view('documents.pdf-password', [
             'display' => $display,
             'docType' => $docType,
-            'project' => $project,
         ], 200, [
             'Cache-Control' => 'no-store, private, max-age=0',
             'Pragma' => 'no-cache',

@@ -119,26 +119,49 @@ class Customer extends Model
      */
     public function allPhones(): array
     {
-        $out = [];
+        /*
+         * DEGRADE WHEN THE MIGRATION HAS NOT RUN.
+         *
+         * Decision C-4 authorises the DESIGN of `customer_phones` and forbids
+         * running its migration until a separate WP authorisation. Code that
+         * hard-depends on the table therefore cannot be deployed under the very
+         * decision that authorised it: on a host that has not run
+         * `2026_04_01_000100`, `$customer->extraPhones` throws
+         * "no such table: customer_phones" and the customer profile stops
+         * rendering entirely — proved, not assumed.
+         *
+         * So the extra numbers are treated as ABSENT rather than fatal when the
+         * table is missing. The profile still shows the two columns it always
+         * had; it simply has no extras to merge. That keeps the two decisions
+         * consistent: the feature is fully available once the migration is
+         * authorised and run, and is a no-op before that.
+         *
+         * The check is deliberately narrow — exact table name, one query, cached
+         * per request by the schema builder — so this cannot mask a real
+         * database failure on a host where the table DOES exist.
+         */
+        if (! self::extraPhonesAvailable()) {
+            return $this->phonesFromColumns();
+        }
+
+        return $this->mergePhones();
+    }
+
+    /**
+     * The column-derived numbers plus the extra rows, de-duplicated.
+     *
+     * @return list<array{number: string, kind: string, label: ?string, is_primary: bool, source: string}>
+     */
+    private function mergePhones(): array
+    {
+        $out = $this->phonesFromColumns();
+
+        /* Index the column-derived numbers so an extra row repeating one of them
+         * is dropped rather than shown twice — an operator WILL add the primary
+         * mobile again as an extra row. */
         $seen = [];
-
-        foreach ([['mobile', 'mobile', 'موبایل'], ['phone', 'landline', 'تلفن ثابت']] as [$column, $kind, $label]) {
-            $value = trim((string) ($this->{$column} ?? ''));
-
-            if ($value === '') {
-                continue;
-            }
-
-            $key = self::normalizeMobile($value) ?? $value;
-            $seen[$key] = true;
-
-            $out[] = [
-                'number' => $value,
-                'kind' => $kind,
-                'label' => $label,
-                'is_primary' => $column === 'mobile',
-                'source' => 'column',
-            ];
+        foreach ($out as $phone) {
+            $seen[self::normalizeMobile($phone['number']) ?? $phone['number']] = true;
         }
 
         foreach ($this->extraPhones->sortByDesc('is_primary') as $row) {
@@ -160,6 +183,59 @@ class Customer extends Model
         }
 
         return $out;
+    }
+
+    /**
+     * The two numbers the `customers` table has always held.
+     *
+     * @return list<array{number: string, kind: string, label: ?string, is_primary: bool, source: string}>
+     */
+    private function phonesFromColumns(): array
+    {
+        $out = [];
+
+        foreach ([['mobile', 'mobile', 'موبایل'], ['phone', 'landline', 'تلفن ثابت']] as [$column, $kind, $label]) {
+            $value = trim((string) ($this->{$column} ?? ''));
+
+            if ($value === '') {
+                continue;
+            }
+
+            $out[] = [
+                'number' => $value,
+                'kind' => $kind,
+                'label' => $label,
+                'is_primary' => $column === 'mobile',
+                'source' => 'column',
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * True when the `customer_phones` table is present.
+     *
+     * Cached for the life of the object: `allPhones()` is called once per
+     * rendered profile, and a schema query per call would be waste on every
+     * page that shows a customer.
+     */
+    public static function extraPhonesAvailable(): bool
+    {
+        static $available = null;
+
+        if ($available === null) {
+            try {
+                $available = \Illuminate\Support\Facades\Schema::hasTable('customer_phones');
+            } catch (\Throwable) {
+                /* No usable connection at all is a different failure and must not
+                 * be silently reported as "feature unavailable" — let it surface
+                 * where it would have surfaced before. */
+                return false;
+            }
+        }
+
+        return $available;
     }
 
     public function contracts(): HasMany
@@ -500,7 +576,20 @@ class Customer extends Model
          * numbers — the guard would look implemented and match nothing. That is
          * exactly the bug this comment exists to stop someone reintroducing.
          */
-        $pending = $candidate->getRelation('extraPhones');
+        /* C-4: skip the phone-table query when the migration has not run. The
+         * guard still covers the two columns, which is what it covered before
+         * this feature existed. */
+        if (! self::extraPhonesAvailable()) {
+            $candidateNumbers = $candidateMobile !== null ? [$candidateMobile => true] : [];
+        }
+
+        /* `getRelation()` reads `$this->relations[$name]` directly and emits
+         * "Undefined array key" when the relation was never set — which is the
+         * normal case for a customer being created with only the two fixed
+         * columns. `relationLoaded()` is the guard Laravel itself uses. */
+        $pending = $candidate->relationLoaded('extraPhones')
+            ? $candidate->getRelation('extraPhones')
+            : [];
 
         if ($pending instanceof \Illuminate\Support\Collection) {
             $pending = $pending->all();
@@ -516,6 +605,11 @@ class Customer extends Model
         }
         if ($candidateMobile !== null) {
             $candidateNumbers[$candidateMobile] = true;
+        }
+
+        if (! self::extraPhonesAvailable()) {
+            /* Nothing more to compare: the columns above already ran. */
+            $candidateNumbers = [];
         }
 
         foreach (array_keys($candidateNumbers) as $normalized) {

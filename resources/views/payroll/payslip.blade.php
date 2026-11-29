@@ -37,6 +37,15 @@
                data-export="pdf">
                 <x-icon name="download" :size="16" /> دانلود PDF
             </a>
+
+            {{-- WP-6 / policy §4.2 — the payslip PDF is password protected. --}}
+            <form method="POST" action="{{ route('payroll.payslip.pdf.password', $payslip) }}"
+                  data-confirm="رمز فایل PDF در همین صفحه نمایش داده می‌شود و در گزارش رویدادها ثبت می‌گردد. ادامه می‌دهید؟">
+                @csrf
+                <button type="submit" class="v-btn v-btn--ghost" data-export="pdf-password">
+                    <x-icon name="key" :size="16" /> رمز PDF
+                </button>
+            </form>
             @if ($isLocked)
                 <x-badge tone="success" :dot="true">دورهٔ منتشرشده</x-badge>
             @endif

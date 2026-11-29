@@ -329,6 +329,19 @@ Route::middleware(['auth'])->group(function () {
                 ->middleware('permission:contracts.view_financials')
                 ->name('pdf');
 
+            /*
+             * The password for THAT contract — policy §4.2.
+             *
+             * Bound to `{contract}`, so the derivation subject is the contract's
+             * own id, the same one ContractPdf uses. The project-scoped route
+             * this replaces could only ever derive from a project id and so
+             * showed a password that opened nothing.
+             */
+            Route::post('/{contract}/pdf/password', [ExportController::class, 'contractPassword'])
+                ->middleware('permission:contracts.view')
+                ->middleware('permission:contracts.view_financials')
+                ->name('pdf.password');
+
             Route::get('/{contract}', [ContractController::class, 'show'])
                 ->middleware('permission:contracts.view')->name('show');
             Route::get('/{contract}/edit', [ContractController::class, 'edit'])
@@ -538,6 +551,12 @@ Route::middleware(['auth'])->group(function () {
             // REQ-07.03 / T-PDF-10 — the printable payslip.
             Route::get('/payslips/{payslip}/pdf', [ExportController::class, 'payslip'])
                 ->middleware('permission:payroll.view')->name('payslip.pdf');
+
+            /* The password for THAT payslip — bound to `{payslip}`, so the
+             * derivation subject is the payslip's own id. See the contract route
+             * above for why this is per-document rather than project-scoped. */
+            Route::post('/payslips/{payslip}/pdf/password', [ExportController::class, 'payslipPassword'])
+                ->middleware('permission:payroll.view')->name('payslip.pdf.password');
             Route::put('/payslips/{payslip}', [PayrollController::class, 'updatePayslip'])
                 ->middleware('permission:payroll.manage')->name('payslip.update');
             Route::post('/payslips/{payslip}/items', [PayrollController::class, 'storeItem'])
@@ -632,19 +651,24 @@ Route::middleware(['auth'])->group(function () {
                 ->middleware('permission:credentials.export')->name('export');
 
             /*
-             * WP-6 / policy §4.2 — where the user reads the open password.
+             * WP-6 / policy §4.2 — the open password for the CREDENTIALS export.
              *
-             * The password is derived, never stored, so it cannot be mailed or
-             * shown next to the file. It is shown here instead: POST only (a GET
-             * password would live in history and proxy logs), `no-store`, one
-             * permission (`credentials.export` — the same power that produced
-             * the document), and audited without the password itself (§6).
+             * THE FIRST VERSION OF THIS ROUTE WAS WRONG, and every test passed.
+             * It took only `doc_type` and always derived from the PROJECT id. For
+             * `credential` that is correct, because `CredentialPdf` is keyed by
+             * the project. For `payslip` and `contract` it was not: those
+             * documents are keyed by their own ids, so the password shown was a
+             * perfectly well-formed string that opened nothing.
              *
-             * A separate route from the export so the two acts stay separate:
-             * producing the file and revealing how to open it are both
-             * sensitive, and neither should be a side effect of the other.
+             * The fix is structural rather than a lookup: each document now has
+             * its own password route bound to the model whose id is in the
+             * derivation. A route cannot then derive from the wrong subject,
+             * because it has no other subject to hand.
+             *
+             * POST only (a GET password would live in history and proxy logs),
+             * `no-store`, and audited without the password itself (§6).
              */
-            Route::post('/password', [ExportController::class, 'password'])
+            Route::post('/password', [ExportController::class, 'credentialPassword'])
                 ->middleware('permission:credentials.export')->name('password');
         });
     });

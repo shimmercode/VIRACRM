@@ -254,6 +254,11 @@
         (`Customer::allPhones()`), so the reader sees every number in one place
         regardless of which storage it came from.
     --}}
+    {{-- C-4: the migration for `customer_phones` is design-authorised but not
+         yet run on hosts that have not received the WP authorisation. Offering a
+         field that cannot be saved would silently discard what the user types,
+         so the section is hidden until the table exists. --}}
+    @if (\App\Models\Customer::extraPhonesAvailable())
     <fieldset class="v-fsection">
         <legend class="v-fsection__legend">شماره‌های تماس دیگر</legend>
         <p class="v-fsection__hint">
@@ -298,6 +303,7 @@
 
         @error('phones.*.number')<p class="v-error">{{ $message }}</p>@enderror
     </fieldset>
+    @endif
 
     {{-- ── Section: relationship ─────────────────────────────────────── --}}
     <fieldset class="v-fsection">

@@ -62,7 +62,17 @@ const form = (o) => Object.entries(o)
   .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
   .join('&');
 
-const render = (spec) => flow.render({ ...spec, env: { VIRA_CREDENTIAL_KEY: VAULT_KEY } });
+/** A throwaway PDF key (WP-6). The confidential export refuses without one, so a
+ *  check that expects a 200 has to supply it — the refusal itself is proven in
+ *  pdf-flow (T-PDF-16). */
+const PDF_KEY = Buffer.from(
+  Array.from({ length: 32 }, (_, i) => (i * 41 + 7) % 256),
+).toString('base64');
+
+const render = (spec) => flow.render({
+  ...spec,
+  env: { VIRA_CREDENTIAL_KEY: VAULT_KEY, VIRA_PDF_KEY: PDF_KEY },
+});
 const trim = (s) => String(s ?? '').replace(/^\s+|\s+$/g, '');
 
 /* ── login as the superadmin fixture user ─────────────────────────────── */

@@ -59,6 +59,8 @@ final class PdfProtectionTest extends ViraTestCase
         $this->permissionBitsMatchThePolicy();
         $this->passwordIsNeverEmbeddedInTheDocument();
         $this->confidentialServicesPropagateTheRefusal();
+        $this->rotatingTheKeyKeepsOldDocumentsOpenable();
+        $this->anUnknownDocumentTypeIsRefused();
     }
 
     // ─── F1 ───────────────────────────────────────────────────────────────
@@ -389,6 +391,82 @@ final class PdfProtectionTest extends ViraTestCase
             PdfProtectedException::class,
             fn () => (new PdfEngine())->renderProtected('<p>x</p>', '   '),
             'a whitespace password is treated as no password',
+        );
+    }
+
+    /**
+     * KEY ROTATION — the reason versioned key management exists.
+     *
+     * A PDF carries its password baked into its bytes when written. Rotating
+     * VIRA_PDF_KEY does NOT re-encrypt files already sent out: they still need
+     * the password derived from the key active at the time. Because the
+     * derivation is a one-way HMAC, that password CANNOT be recomputed once the
+     * old key is gone — so without a record of retired keys a rotation silently
+     * strands every document ever issued. The file stays intact; nobody can open
+     * it; nothing reports an error.
+     *
+     * The first version of WP-6 had no retired-key concept at all. This test
+     * locks the behaviour in both directions: old documents stay openable with
+     * the old derivation, and NEW documents use the new key.
+     */
+    private function rotatingTheKeyKeepsOldDocumentsOpenable(): void
+    {
+        $this->boot('pdf_rotation');
+
+        $old = base64_encode(str_repeat('A', 32));
+        $new = base64_encode(str_repeat('B', 32));
+
+        $before = new PdfPassword($old);
+        $oldPassword = $before->for('contract', 77);
+
+        /* --- the rotation --- */
+        $after = new PdfPassword($new, [$old]);
+
+        $this->assertTrue($after->isConfigured(), 'the rotated instance still has a live key');
+        $this->assertTrue($after->isRotated(), 'and knows that a rotation has happened');
+
+        /* New documents use the NEW key. */
+        $newPassword = $after->for('contract', 77);
+        $this->assertTrue($newPassword !== $oldPassword,
+            'a newly issued document no longer uses the old key');
+
+        /* Old documents are still openable: the old derivation is still
+         * computable, and still differs from the new one. */
+        $candidates = $after->candidates('contract', 77);
+        $this->assertSame(2, count($candidates), 'both derivations are available');
+        $this->assertSame($newPassword, $candidates[0], 'the active key comes first');
+        $this->assertSame($oldPassword, $candidates[1],
+            'and the retired key reproduces exactly the password the old document needs');
+
+        /* Without the retired key the old password is LOST — this is the state a
+         * rotation with no history would leave every issued document in. */
+        $noHistory = new PdfPassword($new);
+        $this->assertTrue(
+            ! in_array($oldPassword, $noHistory->candidates('contract', 77), true),
+            'dropping the retired key really does make the old password unrecoverable',
+        );
+    }
+
+    /**
+     * An unknown document type is a programming error, and must not silently
+     * derive a password in a namespace nobody owns.
+     */
+    private function anUnknownDocumentTypeIsRefused(): void
+    {
+        $this->boot('pdf_unknown_type');
+
+        $p = new PdfPassword($this->key());
+
+        $this->assertTrue(PdfPassword::supports('credential'), 'credential is supported');
+        $this->assertTrue(PdfPassword::supports('payslip'), 'payslip is supported');
+        $this->assertTrue(PdfPassword::supports('contract'), 'contract is supported');
+        $this->assertTrue(! PdfPassword::supports('project'),
+            'the public project document is NOT a confidential type');
+
+        $this->assertThrows(
+            PdfProtectedException::class,
+            fn () => $p->for('contract/x', 1),
+            'an invented type is refused rather than deriving a password',
         );
     }
 }

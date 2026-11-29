@@ -357,5 +357,92 @@ check(
   );
 }
 
+/* ══ C-4 — the feature must not require a migration that is not authorised ═
+ *
+ * THE PROBLEM THIS PROVES AGAINST
+ * -------------------------------
+ * Decision C-4 authorised the DESIGN of `customer_phones` and forbade running
+ * its migration. The commit that implemented the design nevertheless merged code
+ * that hard-depended on the table: on a host that had not run
+ * `2026_04_01_000100`, `allPhones()` threw "no such table", the customer profile
+ * stopped rendering and creating a customer failed inside its transaction.
+ *
+ * That is the decision contradicted by its own implementation. The fix degrades:
+ * without the table the form hides the field, creation succeeds, and the profile
+ * shows the two columns. This check drops the table and drives the real routes.
+ *
+ * It runs LAST, because it leaves the flow database without the table.
+ */
+{
+  const { execFileSync } = await import('node:child_process');
+  execFileSync('python3', ['-c',
+    `import sqlite3;c=sqlite3.connect('${flow.db}');c.execute('DROP TABLE IF EXISTS customer_phones');c.commit()`]);
+
+  const create = await flow.render({ uri: '/customers/create' });
+  const offered = create.body.includes('phone-number-');
+
+  check(
+    'T-DD-09',
+    create.status === 200 && !offered,
+    `without the migration the form hides the extra-numbers section (offered: ${offered})`,
+  );
+
+  const token = Flow.token(create.body);
+  const name = `شرکت بدون مایگریشن ${Date.now().toString(36)}`;
+
+  const posted = await flow.render({
+    method: 'POST',
+    uri: '/customers',
+    body: form({
+      _token: token,
+      type: 'legal',
+      company_name: name,
+      status: 'active',
+      /* A number no earlier check used: T-DD-02 already claimed 02155443322,
+       * and the duplicate guard would (correctly) refuse this create before the
+       * missing-table behaviour could be observed at all. */
+      phone: '02155667788',
+    }),
+  });
+
+  const id = await flow.query(`select id from customers where company_name = '${name}'`);
+
+  /* Follow the redirect rather than assuming success: a 302 to
+   * /customers/create means the form re-rendered with an error and nothing was
+   * stored, which is exactly the failure mode being tested for. */
+  const landed = posted.headers.location || '';
+  /* Capture the validation errors, so a failure here names its cause instead of
+   * requiring another round of probes. */
+  if (posted.status === 302 && landed.endsWith('/customers/create')) {
+    const back = await flow.render({ uri: '/customers/create' });
+    const errs = [...back.body.matchAll(/class="v-error"[^>]*>([^<]+)</g)].map((m) => m[1].trim());
+    if (back.body.includes('مشتری مشابه یافت شد')) errs.push('[duplicate warning fired]');
+    // eslint-disable-next-line no-console
+    console.log('    DEBUG T-DD-10 validation errors:', errs.length ? errs.join(' / ') : 'none rendered');
+  }
+
+  const created = posted.status === 302 && !landed.endsWith('/customers/create') && id !== '';
+
+  check(
+    'T-DD-10',
+    created,
+    `without the migration a customer is still created `
+      + `(POST ${posted.status} -> ${landed || 'no redirect'}, id=${id || 'none'})`,
+  );
+
+  /* Only meaningful if the record exists — an id of '' would fetch the index. */
+  if (created) {
+    const profile = await flow.render({ uri: `/customers/${id}` });
+
+    check(
+      'T-DD-11',
+      profile.status === 200 && profile.body.includes('۵۵۶۶۷۷۸۸'),
+      `and the profile renders the column numbers it always had (${profile.status})`,
+    );
+  } else {
+    check('T-DD-11', false, 'no customer was created, so the profile cannot be checked');
+  }
+}
+
 const ok = c.summary();
 process.exit(ok ? 0 : 1);

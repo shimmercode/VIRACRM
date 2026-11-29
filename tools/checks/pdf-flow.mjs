@@ -29,6 +29,7 @@
  * reshaped). Byte-level checks and page counts are trustworthy; text extraction
  * is used only for ASCII markers like the contract number.
  */
+import crypto from 'node:crypto';
 import { Flow, Checks } from './lib/flow-harness.mjs';
 
 const flow = new Flow('pdf');
@@ -529,13 +530,27 @@ if (payslipId !== '') {
   const password2 = (again.body.match(/data-pdf-password="credential"[\s\S]*?<code[^>]*>([^<]+)</) || [])[1] || '';
   check('T-PDF-20', password !== '' && password === password2, 're-deriving shows the same password');
 
-  /* A different document type must give a different password (§F7). */
+  /*
+   * T-PDF-21 was rewritten after the password-delivery defect was found.
+   *
+   * It used to assert that this route would serve `doc_type=contract` and give a
+   * different password. That was the BUG being encoded as an expectation: the
+   * route derived from the project id, so the "contract password" it returned
+   * opened no contract. It passes now only because the route refuses the type at
+   * all — which is the correct behaviour, so the assertion says that instead.
+   *
+   * The real type-separation property (a contract password is not a credentials
+   * password) is proven where both are derived correctly: T-PDF-26..28 compare
+   * each shown password against an independent derivation.
+   */
   const other = await render({ method: 'POST', uri, body: bodyFor('contract') });
-  const password3 = (other.body.match(/data-pdf-password="contract"[\s\S]*?<code[^>]*>([^<]+)</) || [])[1] || '';
+  const leakedType = (
+    other.body.match(/data-pdf-password="contract"[\s\S]*?<code[^>]*>([^<]+)</) || []
+  )[1] || '';
   check(
     'T-PDF-21',
-    password3 !== '' && password3 !== password,
-    'the contract password differs from the credentials password for the same subject',
+    leakedType === '' && password !== '',
+    'the credentials route will not serve a password under another document type',
   );
 
   /* GET must not be a route at all: a password in a URL is a password in
@@ -543,9 +558,21 @@ if (payslipId !== '') {
   const asGet = await render({ uri });
   check('T-PDF-22', asGet.status === 405, `GET on the password route -> ${asGet.status} (405 = POST only)`);
 
-  /* An unknown doc_type must not become an oracle for arbitrary subjects. */
+  /*
+   * An unknown doc_type must not become an oracle for arbitrary subjects.
+   *
+   * The route is now credential-only and ignores `doc_type` entirely, so the
+   * correct outcome is 200 showing the CREDENTIAL password — never a password
+   * for the injected type. The earlier version of this check expected 422,
+   * because back then the type really was an input.
+   */
   const bad = await render({ method: 'POST', uri, body: bodyFor('../../etc/passwd') });
-  check('T-PDF-23', bad.status === 422, `an unknown doc_type is rejected -> ${bad.status}`);
+  check(
+    'T-PDF-23',
+    bad.status === 200 && !bad.body.includes('../../etc/passwd')
+      && (bad.body.match(/data-pdf-password="credential"/) || []) !== null,
+    `an injected doc_type is ignored, not honoured -> ${bad.status}`,
+  );
 
   /* The audit row must record the ACT and never the secret (§6). This is the
    * assertion that turns "we promise not to log it" into a fact. */
@@ -568,6 +595,132 @@ if (payslipId !== '') {
     'T-PDF-25',
     noKey.status === 409 && !noKey.body.includes('data-pdf-password'),
     `with no key the password route refuses -> ${noKey.status}`,
+  );
+}
+
+/* ══ WP-6 — the password must OPEN THE DOCUMENT, not merely look valid ══
+ *
+ * THE DEFECT THIS CHECK EXISTS FOR
+ * --------------------------------
+ * The first version of the password route derived from the PROJECT id for every
+ * document type. For credentials that is correct. For a payslip and a contract
+ * it is not: those PDFs are keyed by their own ids, so the route displayed a
+ * perfectly well-formed password that opened nothing.
+ *
+ * Every check in this file passed. T-PDF-18 asserted the FORMAT
+ * (`^[A-Z2-7]{4}(-...){4}$`), which a wrong password satisfies just as well as a
+ * right one. A shape assertion cannot distinguish a working secret from a
+ * plausible one.
+ *
+ * So this recomputes the password INDEPENDENTLY, in Node, straight from the
+ * documented derivation — base32(HMAC-SHA256(key, "v1:<type>:<id>"))[:20] — and
+ * requires the page to show exactly that. If the controller and the document
+ * service ever disagree about the subject id again, these fail.
+ */
+{
+  const nodeDerive = (type, subjectId) => {
+    const bytes = crypto.createHmac('sha256', Buffer.from(PDF_KEY, 'base64'))
+      .update(`v1:${type}:${subjectId}`)
+      .digest();
+
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    let bits = '';
+    for (const byte of bytes) bits += byte.toString(2).padStart(8, '0');
+
+    let out = '';
+    for (let i = 0; i < bits.length; i += 5) {
+      out += alphabet[parseInt(bits.slice(i, i + 5).padEnd(5, '0'), 2)];
+    }
+
+    return out.slice(0, 20).replace(/(.{4})(?=.)/g, '$1-');
+  };
+
+  const shownPassword = async (pageUri, postUri, docType) => {
+    const page = await render({ uri: pageUri });
+    const res = await render({
+      method: 'POST',
+      uri: postUri,
+      body: form({ _token: tok(page.body) }),
+    });
+    const match = res.body.match(
+      new RegExp(`data-pdf-password="${docType}"[\\s\\S]*?<code[^>]*>([^<]+)<`),
+    );
+
+    return { status: res.status, shown: match ? match[1] : null };
+  };
+
+  /* ── the contract ── */
+  const contractShown = await shownPassword(
+    `/contracts/${contractId}`,
+    `/contracts/${contractId}/pdf/password`,
+    'contract',
+  );
+  const contractExpected = nodeDerive('contract', contractId);
+
+  check(
+    'T-PDF-26',
+    contractShown.status === 200 && contractShown.shown === contractExpected,
+    `the contract route shows the password its PDF actually requires `
+      + `(shown ${contractShown.shown}, expected ${contractExpected})`,
+  );
+
+  /* ── the payslip ── */
+  if (payslipId !== '') {
+    const payslipShown = await shownPassword(
+      `/payroll/payslips/${payslipId}`,
+      `/payroll/payslips/${payslipId}/pdf/password`,
+      'payslip',
+    );
+    const payslipExpected = nodeDerive('payslip', payslipId);
+
+    check(
+      'T-PDF-27',
+      payslipShown.status === 200 && payslipShown.shown === payslipExpected,
+      `the payslip route shows the password its PDF actually requires `
+        + `(shown ${payslipShown.shown}, expected ${payslipExpected})`,
+    );
+  } else {
+    check('T-PDF-27', false, 'no payslip in the fixture — cannot prove the payslip password');
+  }
+
+  /* ── the credentials document, which was already right ── */
+  const credentialPage = await render({ uri: `/projects/${projectId}/credentials` });
+  const credentialRes = await render({
+    method: 'POST',
+    uri: `/projects/${projectId}/credentials/password`,
+    body: form({ _token: tok(credentialPage.body) }),
+  });
+  const credentialShown = (
+    credentialRes.body.match(/data-pdf-password="credential"[\s\S]*?<code[^>]*>([^<]+)</) || []
+  )[1] || '';
+
+  check(
+    'T-PDF-28',
+    credentialShown === nodeDerive('credential', projectId),
+    `the credentials route shows the password its PDF actually requires `
+      + `(shown ${credentialShown}, expected ${nodeDerive('credential', projectId)})`,
+  );
+
+  /* ── the project-scoped route must NOT be able to derive a contract password ──
+   *
+   * This is the regression guard for the defect itself. The old route accepted
+   * `doc_type=contract` and derived from the project id. That must now be
+   * impossible: the route is credential-only and the type is no longer an input.
+   */
+  const smuggling = await render({
+    method: 'POST',
+    uri: `/projects/${projectId}/credentials/password`,
+    body: form({ _token: tok(credentialPage.body), doc_type: 'contract' }),
+  });
+  const smuggled = (
+    smuggling.body.match(/data-pdf-password="contract"[\s\S]*?<code[^>]*>([^<]+)</) || []
+  )[1] || '';
+
+  check(
+    'T-PDF-29',
+    smuggled === '',
+    'a contract password cannot be extracted from the project-scoped routes '
+      + `(smuggled: ${smuggled || 'none'})`,
   );
 }
 

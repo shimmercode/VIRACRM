@@ -59,6 +59,19 @@
                    data-export="pdf">
                     <x-icon name="download" :size="16" /> دانلود PDF
                 </a>
+
+                {{--
+                    WP-6 / policy §4.2 — the contract PDF is password protected,
+                    so the password needs a way to reach the reader. POST, not a
+                    link: a password in a URL is a password in history.
+                --}}
+                <form method="POST" action="{{ route('contracts.pdf.password', $contract) }}"
+                      data-confirm="رمز فایل PDF در همین صفحه نمایش داده می‌شود و در گزارش رویدادها ثبت می‌گردد. ادامه می‌دهید؟">
+                    @csrf
+                    <button type="submit" class="v-btn v-btn--ghost" data-export="pdf-password">
+                        <x-icon name="key" :size="16" /> رمز PDF
+                    </button>
+                </form>
             @endif
             @if ($canEdit)
                 <a href="{{ route('contracts.edit', $contract) }}" class="v-btn v-btn--ghost">

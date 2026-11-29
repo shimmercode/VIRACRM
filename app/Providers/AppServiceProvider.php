@@ -24,7 +24,22 @@ class AppServiceProvider extends ServiceProvider
          * see the same value.
          */
         $this->app->bind(\App\Services\Pdf\PdfPassword::class, function ($app) {
-            return new \App\Services\Pdf\PdfPassword($app['config']->get('vira.pdf_key'));
+            $config = $app['config'];
+
+            $retired = (array) $config->get('vira.pdf_key_retired', []);
+            $activeSince = $config->get('vira.pdf_key_active_since');
+
+            /* The active key's "since" date, then one date per retired key.
+             * A retired key has no date of its own — it was retired at the moment
+             * the next-newer key became active, which is exactly the boundary
+             * `forIssuedAt()` compares against. */
+            $since = [self::parseDate($activeSince)];
+
+            foreach ($retired as $ignored) {
+                $since[] = self::parseDate($activeSince);
+            }
+
+            return new \App\Services\Pdf\PdfPassword($config->get('vira.pdf_key'), $retired, $since);
         });
     }
 
@@ -44,5 +59,21 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(Contract::class, ContractPolicy::class);
         Gate::policy(Project::class, ProjectPolicy::class);
+    }
+
+    /** Parse an ISO date, or null when absent/unparseable. */
+    private static function parseDate(mixed $value): ?\DateTimeInterface
+    {
+        if (! is_string($value) || trim($value) === '') {
+            return null;
+        }
+
+        try {
+            return new \DateTimeImmutable($value);
+        } catch (\Throwable) {
+            /* An unparseable date must not break PDF exports. Null means
+             * "unknown", which the selector treats as the active key. */
+            return null;
+        }
     }
 }
