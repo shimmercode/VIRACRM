@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T22:13:32.848Z",
+  "generatedAt": "2026-11-29T18:15:11.834Z",
   "caveat": "Node reverse proxy + PHP-WASM. Characterises URL resolution, not Apache/cPanel/mod_rewrite behaviour. Production compatibility remains unverified.",
   "results": [
     {
@@ -8,7 +8,7 @@
       "assetUrl": "/",
       "expectedWorks": true,
       "dom": {
-        "href": "/build/css/app.css?v=1795639720",
+        "href": "/build/css/app.css?v=1795973299",
         "sheetsLoaded": true,
         "font": "Vazirmatn"
       },
@@ -27,7 +27,7 @@
       "assetUrl": "/",
       "expectedWorks": false,
       "dom": {
-        "href": "/build/css/app.css?v=1795639720",
+        "href": "/build/css/app.css?v=1795973299",
         "sheetsLoaded": true,
         "font": "\"Times New Roman\""
       },
@@ -46,7 +46,7 @@
       "assetUrl": "/crm",
       "expectedWorks": true,
       "dom": {
-        "href": "/crm/build/css/app.css?v=1795639720",
+        "href": "/crm/build/css/app.css?v=1795973299",
         "sheetsLoaded": true,
         "font": "Vazirmatn"
       },

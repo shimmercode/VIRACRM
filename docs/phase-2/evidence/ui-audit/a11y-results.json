@@ -10,6 +10,11 @@
     "detail": "sign-out reachable"
   },
   {
+    "id": "T-MENU-desktop-1440",
+    "ok": true,
+    "detail": "profile menu announces its state: aria-expanded false -> true"
+  },
+  {
     "id": "T-LOGOUT-desktop-1440",
     "ok": true,
     "detail": "sign-out reachable"
