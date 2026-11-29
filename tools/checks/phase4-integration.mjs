@@ -132,7 +132,17 @@ const finalized = await flow.render({
   }),
 });
 
-const pdf = await flow.render({ uri: `/contracts/${contractId}/pdf` });
+/* WP-6: the contract PDF is password protected, so producing it needs a PDF key.
+ * Without one the export correctly refuses with 409 — which is not a phase-4
+ * failure, so the key is supplied here the same way pdf-flow does. */
+const PDF_KEY = Buffer.from(
+  Array.from({ length: 32 }, (_, i) => (i * 43 + 11) % 256),
+).toString('base64');
+
+const pdf = await flow.render({
+  uri: `/contracts/${contractId}/pdf`,
+  env: { VIRA_PDF_KEY: PDF_KEY },
+});
 // The renderer's output carries leading whitespace, so the magic test has to
 // trim first — pdf-flow.mjs does the same and a raw startsWith() reads empty.
 const pdfBody = String(pdf.body).trim();

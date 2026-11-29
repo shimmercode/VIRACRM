@@ -65,6 +65,40 @@ for (const [label, width, height] of [
     await page.waitForTimeout(300);
   }
 
+  /*
+   * At desktop width sign-out lives in the profile menu, which is a disclosure
+   * that starts `hidden` — that is the correct pattern, and it is why a bare
+   * query for a visible logout form found none. This check used to measure the
+   * page WITHOUT opening the menu, so it reported "NO visible sign-out control"
+   * on a layout where the control is one click away and announced by
+   * aria-haspopup/aria-expanded.
+   *
+   * Opening it is not cheating: the requirement is that a user can reach
+   * sign-out, and reaching it through the menu the product actually ships is
+   * the user's path. A control that exists but can never be opened would still
+   * fail, because the panel stays `hidden` and the rect stays zero.
+   */
+  /*
+   * Only when the drawer is not covering the page. At phone and tablet widths
+   * the drawer is a modal that intercepts pointer events, and sign-out is in its
+   * footer — the menu behind the overlay is not the user's path there and
+   * clicking it would hang. This is the same reason the drawer check above is
+   * conditional on the burger being visible.
+   */
+  const drawerOpen = await page.evaluate(() =>
+    document.body.classList.contains('v-app--drawer-open'));
+
+  const trigger = drawerOpen ? null : await page.$('[data-menu-trigger]');
+  if (trigger && (await trigger.isVisible())) {
+    const expandedBefore = await trigger.getAttribute('aria-expanded');
+    await trigger.click();
+    await page.waitForTimeout(250);
+
+    const expandedAfter = await trigger.getAttribute('aria-expanded');
+    record(`T-MENU-${label}`, expandedBefore === 'false' && expandedAfter === 'true',
+      `profile menu announces its state: aria-expanded ${expandedBefore} -> ${expandedAfter}`);
+  }
+
   const reachable = await page.evaluate(() =>
     [...document.querySelectorAll('form[action*="logout"]')].some((form) => {
       const r = form.getBoundingClientRect();

@@ -86,6 +86,29 @@ console.log(' ', JSON.stringify(baselineCounts));
  * demo-tagged row survives a reset — which is the property the review
  * environment actually depends on.
  */
+/*
+ * The review database is gitignored, so on a clean checkout it does not exist.
+ * This check used to call `reset` unconditionally, and `review-seed.php`
+ * correctly refuses to touch a file that is not there — so the check died on
+ * the throw from `counts(DB)` with an unhandled ERR_SQLITE_ERROR instead of
+ * reporting. It passed on every machine that already had the file, which is
+ * every machine where someone had run the review environment by hand.
+ *
+ * Creating it is part of what this check verifies, so it does it explicitly
+ * with the same command the runbook names, rather than assuming the artefact.
+ */
+if (!fs.existsSync(DB)) {
+  console.log('review database absent — creating it (node tools/review-env.mjs init)');
+  const made = spawnSync(process.execPath,
+    [path.join(ROOT, 'tools/review-env.mjs'), 'init'],
+    { cwd: ROOT, encoding: 'utf8', timeout: 600_000 });
+  console.log(' ', `${(made.stdout || '').trim()}${(made.stderr || '').trim()}`.trim());
+
+  if (!fs.existsSync(DB)) {
+    throw new Error(`could not create the review database: ${(made.stderr || made.stdout || '').trim()}`);
+  }
+}
+
 php('tools/review-seed.php', 'reset', DB);
 const cleanState = counts(DB);
 console.log('clean state (after reset, before any seed)');

@@ -173,8 +173,21 @@ check('T-PRJ-09g', gatedPage.status === 200
 const detail = await render({ uri: `/projects/${projectId}` });
 check('T-PRJ-11', detail.status === 200 && detail.body.includes('سئو فروشگاه ' + uniq),
   `GET /projects/${projectId} -> ${detail.status}, title present`);
-check('T-PRJ-12', detail.body.includes('۱۰ روز') || detail.body.includes('۲ روز'),
-  'reminder offset rendered in Persian digits');
+/*
+ * The reminder offset used to be read from the per-project column and printed
+ * as digits. d9ce935 stopped trusting that column — nothing consulted it when
+ * deciding when a reminder fires, so the page promised a schedule the product
+ * did not keep — and the view now states the fixed §5-2 rule in words:
+ * «دو روز تقویمی (ثابت، §5-2)».
+ *
+ * The assertion was never updated, so it demanded digits the page must no
+ * longer print. It has been red ever since and nobody saw it, because this
+ * suite was run by hand rather than by run-all.mjs. Assert the RULE, and assert
+ * that the page is honest about it being fixed.
+ */
+check('T-PRJ-12', /دو روز تقویمی/.test(detail.body)
+  && /ثابت/.test(detail.body),
+  'reminder offset states the fixed two-day rule (not a column the scheduler ignored)');
 check('T-PRJ-13', detail.body.includes('کلمات ثبت‌شده') && detail.body.includes('۲۵'),
   'keyword count (25) shown in Persian digits');
 

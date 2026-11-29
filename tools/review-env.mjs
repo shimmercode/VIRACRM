@@ -62,7 +62,24 @@ switch (command) {
       console.log(`existing review database moved to ${path.relative(ROOT, backup)}`);
     }
     fs.copyFileSync(BASELINE_DB, REVIEW_DB);
-    const kb = Math.round(fs.statSync(REVIEW_DB).size / 1024);
+
+    /*
+     * Copying an empty baseline produces an empty review database, and an empty
+     * SQLite file is not "an empty database" — it is a file with no schema, and
+     * every `select count(*)` against it fails with SQL logic error. That failed
+     * silently here once and cost real time to trace, because `init` printed a
+     * cheerful "created … (0 KB)" over a file that could not be used.
+     */
+    const bytes = fs.statSync(REVIEW_DB).size;
+
+    if (bytes < 1024) {
+      fs.rmSync(REVIEW_DB, { force: true });
+      console.error(`baseline copy is empty (${bytes} bytes) — refusing to leave an unusable review database`);
+      console.error(`baseline: ${path.relative(ROOT, BASELINE_DB)}`);
+      process.exit(1);
+    }
+
+    const kb = Math.round(bytes / 1024);
     console.log(`created ${path.relative(ROOT, REVIEW_DB)} (${kb} KB) from the baseline schema`);
     console.log('the baseline database itself was only read, never written');
     break;

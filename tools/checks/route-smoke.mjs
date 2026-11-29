@@ -43,6 +43,11 @@ import { Flow, Checks } from './lib/flow-harness.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 const c = new Checks('route-smoke');
+
+/* A key of the right size for the PDF routes swept below. Never a real one. */
+const PDF_KEY = Buffer.from(
+  Array.from({ length: 32 }, (_, i) => (i * 61 + 7) % 256),
+).toString('base64');
 const check = (id, ok, detail) => c.check(id, ok, detail);
 
 /* ── read the route table from the running application ─────────────────── */
@@ -161,7 +166,13 @@ for (const route of getRoutes) {
 
   let res;
   try {
-    res = await flow.render({ uri });
+    /*
+     * WP-6: the confidential PDFs refuse to render without a key (409). This
+     * sweep exists to prove every GET route MOUNTS AND RUNS, and a 409 never
+     * reaches the renderer — so a key is supplied, and the PDF routes are
+     * exercised for real rather than excused.
+     */
+    res = await flow.render({ uri, env: { VIRA_PDF_KEY: PDF_KEY } });
   } catch (e) {
     results.push({ name: route.name ?? route.uri, uri, status: 'THREW', note: String(e.message).slice(0, 120) });
 

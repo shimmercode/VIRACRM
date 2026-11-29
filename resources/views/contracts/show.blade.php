@@ -393,7 +393,7 @@
                                        placeholder="مثلاً نسخهٔ امضاشدهٔ نهایی">
                                 @error('label')<p class="v-error">{{ $message }}</p>@enderror
                             </div>
-                            <div class="v-form__actions">
+                            <div class="v-formactions">
                                 <button type="submit" class="v-btn v-btn--primary v-btn--sm">بارگذاری</button>
                             </div>
                         </form>

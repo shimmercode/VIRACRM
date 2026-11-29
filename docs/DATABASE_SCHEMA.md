@@ -32,8 +32,6 @@
 
 ### `users`
 
-ردیف‌های موجود در پایگاه نمونه: **2**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -72,8 +70,6 @@ users_mobile_unique	CREATE UNIQUE INDEX "users_mobile_unique" on "users" ("mobil
 
 ### `roles`
 
-ردیف‌های موجود در پایگاه نمونه: **4**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -91,8 +87,6 @@ roles_code_unique	CREATE UNIQUE INDEX "roles_code_unique" on "roles" ("code")
 ```
 
 ### `permissions`
-
-ردیف‌های موجود در پایگاه نمونه: **55**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -116,8 +110,6 @@ permissions_code_unique	CREATE UNIQUE INDEX "permissions_code_unique" on "permis
 
 ### `role_permissions`
 
-ردیف‌های موجود در پایگاه نمونه: **80**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -135,8 +127,6 @@ role_permissions_role_id_permission_id_unique	CREATE UNIQUE INDEX "role_permissi
 ```
 
 ### `user_roles`
-
-ردیف‌های موجود در پایگاه نمونه: **2**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -156,8 +146,6 @@ user_roles_user_id_role_id_unique	CREATE UNIQUE INDEX "user_roles_user_id_role_i
 
 ### `password_reset_tokens`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `email` | varchar | خیر | — | PK |
@@ -165,8 +153,6 @@ user_roles_user_id_role_id_unique	CREATE UNIQUE INDEX "user_roles_user_id_role_i
 | `created_at` | datetime | بله | — |  |
 
 ### `sessions`
-
-ردیف‌های موجود در پایگاه نمونه: **1**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -189,8 +175,6 @@ sessions_last_activity_index	CREATE INDEX "sessions_last_activity_index" on "ses
 ## مشتریان
 
 ### `customers`
-
-ردیف‌های موجود در پایگاه نمونه: **7**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -258,8 +242,6 @@ customers_normalized_national_id_index	CREATE INDEX "customers_normalized_nation
 
 ### `customer_contacts`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -283,8 +265,6 @@ customer_contacts_customer_id_index	CREATE INDEX "customer_contacts_customer_id_
 ```
 
 ### `customer_websites`
-
-ردیف‌های موجود در پایگاه نمونه: **6**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -311,8 +291,6 @@ customer_websites_domain_index	CREATE INDEX "customer_websites_domain_index" on 
 ## پروژه‌ها
 
 ### `projects`
-
-ردیف‌های موجود در پایگاه نمونه: **3**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -354,8 +332,6 @@ projects_status_index	CREATE INDEX "projects_status_index" on "projects" ("statu
 
 ### `project_types`
 
-ردیف‌های موجود در پایگاه نمونه: **2**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -372,8 +348,6 @@ project_types_code_unique	CREATE UNIQUE INDEX "project_types_code_unique" on "pr
 ```
 
 ### `project_assignments`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -402,8 +376,6 @@ project_assignments_employee_id_is_active_index	CREATE INDEX "project_assignment
 
 ### `project_keywords`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -428,8 +400,6 @@ project_keywords_normalized_index	CREATE INDEX "project_keywords_normalized_inde
 
 ### `seo_packages`
 
-ردیف‌های موجود در پایگاه نمونه: **3**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -449,8 +419,6 @@ seo_packages_code_unique	CREATE UNIQUE INDEX "seo_packages_code_unique" on "seo_
 ```
 
 ### `seo_project_details`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -472,8 +440,6 @@ seo_project_details_project_id_unique	CREATE UNIQUE INDEX "seo_project_details_p
 ```
 
 ### `design_project_details`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -497,8 +463,6 @@ design_project_details_project_id_unique	CREATE UNIQUE INDEX "design_project_det
 ## قراردادها
 
 ### `contracts`
-
-ردیف‌های موجود در پایگاه نمونه: **5**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -549,8 +513,6 @@ contracts_status_index	CREATE INDEX "contracts_status_index" on "contracts" ("st
 
 ### `contract_types`
 
-ردیف‌های موجود در پایگاه نمونه: **4**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -569,8 +531,6 @@ contract_types_code_unique	CREATE UNIQUE INDEX "contract_types_code_unique" on "
 ```
 
 ### `contract_templates`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -595,8 +555,6 @@ contract_templates_contract_type_id_is_active_index	CREATE INDEX "contract_templ
 
 ### `contract_versions`
 
-ردیف‌های موجود در پایگاه نمونه: **2**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -618,8 +576,6 @@ contract_versions_contract_id_version_unique	CREATE UNIQUE INDEX "contract_versi
 ```
 
 ### `contract_files`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -643,8 +599,6 @@ contract_files_contract_id_index	CREATE INDEX "contract_files_contract_id_index"
 ## دسترسی‌های فنی
 
 ### `project_credentials`
-
-ردیف‌های موجود در پایگاه نمونه: **2**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -672,8 +626,6 @@ project_credentials_project_id_credential_type_id_index	CREATE INDEX "project_cr
 
 ### `credential_types`
 
-ردیف‌های موجود در پایگاه نمونه: **6**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -693,8 +645,6 @@ credential_types_code_unique	CREATE UNIQUE INDEX "credential_types_code_unique" 
 
 ### `credential_values`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -713,8 +663,6 @@ credential_values_project_credential_id_field_unique	CREATE UNIQUE INDEX "creden
 ```
 
 ### `credential_requirements`
-
-ردیف‌های موجود در پایگاه نمونه: **3**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -737,8 +685,6 @@ credential_requirements_project_type_credential_type_id_unique	CREATE UNIQUE IND
 ## حسابداری
 
 ### `ledger_accounts`
-
-ردیف‌های موجود در پایگاه نمونه: **41**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -773,8 +719,6 @@ ledger_accounts_type_index	CREATE INDEX "ledger_accounts_type_index" on "ledger_
 
 ### `fiscal_periods`
 
-ردیف‌های موجود در پایگاه نمونه: **3**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -800,8 +744,6 @@ fiscal_periods_state_index	CREATE INDEX "fiscal_periods_state_index" on "fiscal_
 ```
 
 ### `journal_entries`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -843,8 +785,6 @@ journal_entries_status_index	CREATE INDEX "journal_entries_status_index" on "jou
 
 ### `journal_lines`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -879,8 +819,6 @@ journal_lines_project_idx	CREATE INDEX "journal_lines_project_idx" on "journal_l
 ```
 
 ### `invoices`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -939,8 +877,6 @@ invoices_payment_state_index	CREATE INDEX "invoices_payment_state_index" on "inv
 
 ### `invoice_items`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -956,8 +892,6 @@ invoices_payment_state_index	CREATE INDEX "invoices_payment_state_index" on "inv
 **کلیدهای خارجی:** `invoice_id.id → invoices.NO ACTION`
 
 ### `payments`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -993,8 +927,6 @@ payments_paid_on_index	CREATE INDEX "payments_paid_on_index" on "payments" ("pai
 
 ### `payment_allocations`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -1013,8 +945,6 @@ payment_allocations_payment_id_invoice_id_unique	CREATE UNIQUE INDEX "payment_al
 ```
 
 ### `cost_centers`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -1037,8 +967,6 @@ cost_centers_code_unique	CREATE UNIQUE INDEX "cost_centers_code_unique" on "cost
 ## منابع انسانی
 
 ### `employees`
-
-ردیف‌های موجود در پایگاه نمونه: **1**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -1081,8 +1009,6 @@ employees_department_id_index	CREATE INDEX "employees_department_id_index" on "e
 
 ### `departments`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -1104,8 +1030,6 @@ departments_code_unique	CREATE UNIQUE INDEX "departments_code_unique" on "depart
 ```
 
 ### `employee_contracts`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -1130,8 +1054,6 @@ employee_contracts_employee_id_index	CREATE INDEX "employee_contracts_employee_i
 
 ### `payroll_periods`
 
-ردیف‌های موجود در پایگاه نمونه: **1**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -1153,8 +1075,6 @@ payroll_periods_jalali_year_jalali_month_unique	CREATE UNIQUE INDEX "payroll_per
 ```
 
 ### `payroll_rules`
-
-ردیف‌های موجود در پایگاه نمونه: **1**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -1180,8 +1100,6 @@ payroll_rules_code_unique	CREATE UNIQUE INDEX "payroll_rules_code_unique" on "pa
 ```
 
 ### `payslips`
-
-ردیف‌های موجود در پایگاه نمونه: **1**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -1216,8 +1134,6 @@ payslips_payroll_period_id_employee_id_unique	CREATE UNIQUE INDEX "payslips_payr
 
 ### `payroll_items`
 
-ردیف‌های موجود در پایگاه نمونه: **2**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -1239,8 +1155,6 @@ payroll_items_payslip_id_index	CREATE INDEX "payroll_items_payslip_id_index" on 
 ```
 
 ### `payslip_versions`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -1264,8 +1178,6 @@ payslip_versions_payslip_id_version_unique	CREATE UNIQUE INDEX "payslip_versions
 ## اسناد و پیوست‌ها
 
 ### `attachments`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -1301,8 +1213,6 @@ attachments_sha256_index	CREATE INDEX "attachments_sha256_index" on "attachments
 ## عملیات و گزارش
 
 ### `work_items`
-
-ردیف‌های موجود در پایگاه نمونه: **9**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -1353,8 +1263,6 @@ work_items_period_idx	CREATE INDEX "work_items_period_idx" on "work_items" ("pro
 
 ### `notes`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -1399,8 +1307,6 @@ notes_assignee_idx	CREATE INDEX "notes_assignee_idx" on "notes" ("assigned_to", 
 
 ### `audit_logs`
 
-ردیف‌های موجود در پایگاه نمونه: **232**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -1430,8 +1336,6 @@ audit_logs_event_index	CREATE INDEX "audit_logs_event_index" on "audit_logs" ("e
 
 ### `scheduled_events`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -1457,8 +1361,6 @@ scheduled_events_unique_key_unique	CREATE UNIQUE INDEX "scheduled_events_unique_
 
 ### `job_runs`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -1480,8 +1382,6 @@ job_runs_job_index	CREATE INDEX "job_runs_job_index" on "job_runs" ("job")
 ```
 
 ### `settings`
-
-ردیف‌های موجود در پایگاه نمونه: **4**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -1506,8 +1406,6 @@ settings_group_index	CREATE INDEX "settings_group_index" on "settings" ("group")
 
 ### `settings_history`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -1529,8 +1427,6 @@ settings_history_key_index	CREATE INDEX "settings_history_key_index" on "setting
 
 ### `migrations`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | INTEGER | خیر | — | PK |
@@ -1538,8 +1434,6 @@ settings_history_key_index	CREATE INDEX "settings_history_key_index" on "setting
 | `batch` | INTEGER | خیر | — |  |
 
 ### `cache`
-
-ردیف‌های موجود در پایگاه نمونه: **2**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -1549,8 +1443,6 @@ settings_history_key_index	CREATE INDEX "settings_history_key_index" on "setting
 
 ### `cache_locks`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `key` | varchar | خیر | — | PK |
@@ -1558,8 +1450,6 @@ settings_history_key_index	CREATE INDEX "settings_history_key_index" on "setting
 | `expiration` | INTEGER | خیر | — |  |
 
 ### `jobs`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
@@ -1579,8 +1469,6 @@ jobs_queue_index	CREATE INDEX "jobs_queue_index" on "jobs" ("queue")
 
 ### `job_batches`
 
-ردیف‌های موجود در پایگاه نمونه: **۰**
-
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
 | `id` | varchar | خیر | — | PK |
@@ -1595,8 +1483,6 @@ jobs_queue_index	CREATE INDEX "jobs_queue_index" on "jobs" ("queue")
 | `finished_at` | INTEGER | بله | — |  |
 
 ### `failed_jobs`
-
-ردیف‌های موجود در پایگاه نمونه: **۰**
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|

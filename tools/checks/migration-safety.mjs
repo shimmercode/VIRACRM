@@ -108,7 +108,7 @@ fs.mkdirSync(WORK, { recursive: true });
 fs.writeFileSync(DB, '');
 
 /*
- * Step back to BEFORE the subject migration, not "back one step".
+ * Step back to BEFORE the subject migration, not "back N steps".
  *
  * `migrate:rollback` with no step count undoes the last batch, which used to be
  * exactly the subject migration. It stopped being that the moment a newer
@@ -116,21 +116,48 @@ fs.writeFileSync(DB, '');
  * website_url still present, and reported the subject as broken. The assertion
  * was right; the assumption under it was not.
  *
- * The probe rolls back exactly one migration per call, so "back past the two
- * newest" is two calls. When another migration lands, raise the count; the
- * failure message names the column that was unexpectedly still there.
+ * The fix is NOT a bigger constant. A hardcoded count is a clock: it is correct
+ * until the next migration lands and then lies. Twice now this suite has failed
+ * because it counted instead of observing — the second time when C-4 added
+ * `create_customer_phones_table` after the invoice migration, making two
+ * newcomers and leaving the subject two rollbacks deep.
+ *
+ * So roll until the subject's own `down()` has demonstrably run, bounded by the
+ * number of migrations in the chain. The loop stops the moment `website_url`
+ * disappears OR the subject's name appears in the output, and it can never undo
+ * the whole schema because it is bounded and reports what it saw.
  */
 const up1 = await probe(path.relative(ROOT, DB), 'migrate');
-const backNewest = await probe(path.relative(ROOT, DB), 'migrate:rollback');
-const back = await probe(path.relative(ROOT, DB), 'migrate:rollback');
+
+const chainLength = fs.readdirSync(path.join(ROOT, 'database/migrations'))
+  .filter((f) => f.endsWith('.php')).length;
+const rolledBack = [];
+let back = { out: '' };
+
+for (let i = 0; i < chainLength && columns().includes('website_url'); i++) {
+  back = await probe(path.relative(ROOT, DB), 'migrate:rollback');
+  /*
+   * The migration's own name is on the "DONE" line, not the header — Laravel
+   * prints `INFO Rolling back migrations.` first. Reading only line 1 captured
+   * "INFO Rolling back migrations." every time and made a correct rollback look
+   * like it had never touched the subject.
+   */
+  const named = back.out.split('\n')
+    .map((l) => l.trim())
+    .find((l) => l.includes('DONE') && l.includes('2026_'));
+  if (named) rolledBack.push(named.replace(/\s*\.+\s*/, ' … '));
+  // Nothing left to roll back: stop rather than spin.
+  if (!back.out.includes('Rolling back migrations')) break;
+}
+
 const beforeColumns = columns();
 
 check('T-MS-03', up1.out.includes('DONE') && !up1.out.includes('MIGRATION FAILED')
-  && back.out.includes('add_website_url_to_seo_project_details')
+  && rolledBack.some((l) => l.includes('add_website_url_to_seo_project_details'))
   && !beforeColumns.includes('website_url'),
   `empty database migrated through the chain and stepped back to before the subject: `
-  + `${beforeColumns.includes('website_url') ? 'column still present — raise the rollback count' : 'subject column absent, as intended'}`
-  + ` [newest rolled back: ${backNewest.out.trim().split('\n')[0] || 'n/a'}]`);
+  + `${beforeColumns.includes('website_url') ? `column still present after ${rolledBack.length} rollbacks` : 'subject column absent, as intended'}`
+  + ` [rolled back ${rolledBack.length}: ${rolledBack.join(' | ') || 'none'}]`);
 
 /* ── T-MS-05 (setup): a row that predates the column ──────────────────── */
 write(`insert into projects (id, customer_id, type, title, status, amount, start_date,

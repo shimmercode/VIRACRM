@@ -54,11 +54,6 @@ const sql = (q) => execFileSync(
 const tables = sql("select name from sqlite_master where type='table' and name not like 'sqlite_%' order by name")
   .split('\n').filter(Boolean);
 
-const rowsOf = (t) => {
-  const out = sql(`select count(*) from "${t}"`);
-  return Number(out) || 0;
-};
-
 const columnsOf = (t) => {
   const raw = sql(`pragma table_info("${t}")`);
   return raw.split('\n').filter(Boolean).map((line) => {
@@ -115,16 +110,26 @@ let md = `# ساختار پایگاه داده
 
 `;
 
-const emojiEmpty = (n) => (n === 0 ? '۰' : String(n));
-
+/*
+ * NO ROW COUNTS IN THIS DOCUMENT.
+ *
+ * It used to print «ردیف‌های موجود در پایگاه نمونه: N» under every table, taken
+ * from the live working database. That made a STRUCTURE document a function of
+ * MUTABLE DATA: any test or seed that inserted a row turned `--check` red, and
+ * the failure said "schema is stale" when the schema had not moved at all. It
+ * failed for real exactly that way, on three tables, with a schema diff of zero.
+ *
+ * A schema document answers "what tables and columns exist". Row counts answer
+ * "what is in this database right now", which is a different question with a
+ * different lifetime — and printing it here made the drift check meaningless as
+ * a drift check. Counts belong to a data snapshot, not to the schema.
+ */
 const dumpTable = (t) => {
   const cols = columnsOf(t);
   const fks = fksOf(t);
   const idx = indexesOf(t);
-  const count = rowsOf(t);
 
   let out = `### \`${t}\`\n\n`;
-  out += `ردیف‌های موجود در پایگاه نمونه: **${emojiEmpty(count)}**\n\n`;
   out += '| ستون | نوع | NULL مجاز | پیش‌فرض | کلید |\n|---|---|---|---|---|\n';
   for (const c of cols) {
     out += `| \`${c.name}\` | ${c.type} | ${c.notNull ? 'خیر' : 'بله'} | ${c.dflt ? '`' + c.dflt + '`' : '—'} | ${c.pk ? 'PK' : ''} |\n`;

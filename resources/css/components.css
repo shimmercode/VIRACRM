@@ -420,6 +420,15 @@
     padding: 0;
 }
 
+/*
+ * A rule above another rule inside the same card. Used where the markup wanted
+ * a divider but the modifier was never written, so the separator silently did
+ * not render and the two blocks read as one.
+ */
+.v-card__body--bordered {
+    border-top: 1px solid var(--vira-border);
+}
+
 /* ── Stat tile ───────────────────────────────────────────────────────────── */
 
 .v-stat {

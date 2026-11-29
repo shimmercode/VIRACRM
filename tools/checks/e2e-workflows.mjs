@@ -55,6 +55,12 @@ const VAULT_KEY = Buffer.from(
   Array.from({ length: 32 }, (_, i) => (i * 37 + 11) % 256),
 ).toString('base64');
 
+/* WP-6 made the confidential PDFs refuse without a key. This journey exports one
+ * and checks the audit trail it leaves, so it needs a key like any real host. */
+const PDF_KEY = Buffer.from(
+  Array.from({ length: 32 }, (_, i) => (i * 53 + 29) % 256),
+).toString('base64');
+
 const SECRET = `Wp-E2e-${Date.now().toString(36)}-Z3`;
 
 const tok = (html) => Flow.token(html);
@@ -255,7 +261,7 @@ const wpType = (crPage.body.match(/<option value="(\d+)"[^>]*>\s*وردپرس/) 
 await flow.render({
   method: 'POST',
   uri: `/projects/${projectId}/credentials`,
-  env: { VIRA_CREDENTIAL_KEY: VAULT_KEY },
+  env: { VIRA_CREDENTIAL_KEY: VAULT_KEY, VIRA_PDF_KEY: PDF_KEY },
   body: form({
     _token: tok(crPage.body),
     credential_type_id: wpType,
@@ -292,7 +298,7 @@ const credList = await flow.render({ uri: `/projects/${projectId}/credentials` }
 const credPdf = await flow.render({
   method: 'POST',
   uri: `/projects/${projectId}/credentials/export`,
-  env: { VIRA_CREDENTIAL_KEY: VAULT_KEY },
+  env: { VIRA_CREDENTIAL_KEY: VAULT_KEY, VIRA_PDF_KEY: PDF_KEY },
   body: form({ _token: tok(credList.body) }),
 });
 check(
@@ -459,13 +465,13 @@ const mDash = await mAgent.render({ uri: '/' });
 const managerReveal = await mAgent.render({
   method: 'POST',
   uri: `/projects/${projectId}/credentials/${credentialId}/reveal`,
-  env: { VIRA_CREDENTIAL_KEY: VAULT_KEY },
+  env: { VIRA_CREDENTIAL_KEY: VAULT_KEY, VIRA_PDF_KEY: PDF_KEY },
   body: form({ _token: tok(mDash.body) }),
 });
 const managerExport = await mAgent.render({
   method: 'POST',
   uri: `/projects/${projectId}/credentials/export`,
-  env: { VIRA_CREDENTIAL_KEY: VAULT_KEY },
+  env: { VIRA_CREDENTIAL_KEY: VAULT_KEY, VIRA_PDF_KEY: PDF_KEY },
   body: form({ _token: tok(mDash.body) }),
 });
 const viewerExport = await vAgent.render({

@@ -182,7 +182,18 @@ check('T-TP-07', rendered.includes(COMPANY) && rendered.includes(TITLE),
  * number made a correct filename look wrong.
  */
 const finalNumber = await q(`select number from contracts where id = ${contractId}`);
-const pdf = await flow.render({ uri: `/contracts/${contractId}/pdf` });
+/* WP-6: a contract PDF is password protected and refuses to render without a
+ * key. Supplied here so this check tests the TEMPLATE RENDERER, which is what it
+ * is for — the encryption itself is proven in pdf-flow and
+ * verify-pdf-acceptance.py. */
+const PDF_KEY = Buffer.from(
+  Array.from({ length: 32 }, (_, i) => (i * 59 + 13) % 256),
+).toString('base64');
+
+const pdf = await flow.render({
+  uri: `/contracts/${contractId}/pdf`,
+  env: { VIRA_PDF_KEY: PDF_KEY },
+});
 const pdfBody = String(pdf.body || '').replace(/^\s+/, '');
 const pdfPages = pages(pdfBody);
 
@@ -246,7 +257,10 @@ await flow.render({
     reason: 'آزمون تفاوت خروجی',
   }),
 });
-const pdf2 = await flow.render({ uri: `/contracts/${contract2}/pdf` });
+const pdf2 = await flow.render({
+  uri: `/contracts/${contract2}/pdf`,
+  env: { VIRA_PDF_KEY: PDF_KEY },
+});
 const rendered2 = await q(`select rendered_body from contracts where id = ${contract2}`);
 
 check('T-TP-10', pdf2.status === 200 && rendered2.includes(COMPANY2)

@@ -75,6 +75,33 @@ $accept = (string) ($spec['accept'] ?? 'text/html,application/xhtml+xml');
  */
 $envOverrides = is_array($spec['env'] ?? null) ? $spec['env'] : [];
 
+/*
+ * REFUSE TO RENDER AGAINST THE SHARED DATABASE BY ACCIDENT.
+ *
+ * Without DB_DATABASE this file boots against database/database.sqlite — the
+ * product's working database. A renderer that silently falls back to the shared
+ * file is a renderer that writes to it: every login attempt posts an
+ * `audit_logs` row, so a forgotten env block turns a debug script into a
+ * mutation of the shared database. That happened for real. `check403.mjs`, a
+ * phase-2 leftover nobody ran through the runner, logged a `login_failed` row
+ * into database/database.sqlite on every invocation, and the fingerprint check
+ * in run-all.mjs was the only thing that could ever have noticed.
+ *
+ * A default that mutates is the wrong default. The shared database must be
+ * named explicitly, by the caller, on purpose.
+ */
+if (! isset($envOverrides['DB_DATABASE'])) {
+    $shared = $root . '/database/database.sqlite';
+
+    if (! isset($spec['allow_shared_database']) || $spec['allow_shared_database'] !== true) {
+        fwrite(STDERR, "refusing to render without DB_DATABASE: a request may write\n");
+        fwrite(STDERR, "(sessions, audit_logs) and would do so into the shared database at\n");
+        fwrite(STDERR, "{$shared}. Pass env.DB_DATABASE, or set allow_shared_database\n");
+        fwrite(STDERR, "to true if reading the shared database is genuinely what you want.\n");
+        exit(2);
+    }
+}
+
 foreach ($envOverrides as $key => $value) {
     if (! is_string($key) || ! preg_match('/^[A-Z][A-Z0-9_]*$/', $key)) {
         fwrite(STDERR, "refusing malformed env key\n");
