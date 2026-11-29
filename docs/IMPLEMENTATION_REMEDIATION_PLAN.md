@@ -69,7 +69,7 @@
 | 1 | `CR-04-08` | GAP-P1-01 | NOT_IMPLEMENTED | WP-3 | C1–C4, C8 | `attachments-flow` (T-FL-01..14) | **VERIFIED** |
 | 2 | `CR-05-08` | GAP-P0-01 | NOT_IMPLEMENTED | WP-1 | A1, A6, A7 | `SeoWorkItemGenerationTest` + `migration-safety` | **VERIFIED** |
 | 3 | `CR-05-14` | GAP-P1-03 | NOT_IMPLEMENTED | WP-3 | C10 | `work-item-flow` (T-WI-14..16) + `attachments-flow` (T-FL-13/14) | **VERIFIED** |
-| 4 | `CR-05-17` | GAP-P0-03 | NOT_IMPLEMENTED | WP-2 | B1–B9 | `RecurringWorkItemGenerationTest` | **اجرا (کد) / BLOCKED (اثبات)** |
+| 4 | `CR-05-17` | GAP-P0-03 | NOT_IMPLEMENTED | WP-2 | B1–B9 | `SeoWorkItemGenerationTest.php` (تولید و تکرار) · `Console/Commands/GenerateWorkItems.php` | **BLOCKED** — کد و تست تکرار هست، ولی «منظم اجرا شدن» بدون cron روی میزبان اثبات‌شدنی نیست (V-1) |
 | 5 | `CR-05-25` | GAP-P0-02 | NOT_IMPLEMENTED | WP-1 | A4, A5 | `WorkItemAndNoteLifecycleTest` + `work-item-flow` | **VERIFIED** |
 | 6 | `CR-05-26` | GAP-P1-04 | NOT_IMPLEMENTED | WP-1 | A2, A3 | `ReminderWindowTest` + `reminder-window` | **VERIFIED** |
 | 7 | `CR-07-04` | GAP-P1-02 | NOT_IMPLEMENTED | WP-3 | C9 | `attachments-flow` + `AttachmentStorageTest` | **VERIFIED** |
@@ -89,13 +89,13 @@
 | 21 | `CR-12-03` | GAP-P0-01/02 | PARTIAL | WP-1 | A1, A3, A4 | `ReminderWindowTest` + `reminder-window` | **VERIFIED** |
 | 22 | `CR-12-04` | GAP-P1-04 | PARTIAL | WP-1 | A2, A3 | `ReminderWindowTest` | **VERIFIED** |
 | 23 | `CR-13-02` | GAP-P0-01/02 | PARTIAL | WP-1 | A1, A2 | `SeoWorkItemGenerationTest` + `reminder-window` | **VERIFIED** |
-| 24 | `CR-13-03` | GAP-P1-09 | PARTIAL | WP-6 | F1, F2 | `pdf-protection` | **اجرا (وابسته به WP-6)** |
-| 25 | `CR-13-05` | GAP-P1-10 | PARTIAL | WP-3 | C9 | `employee-contract-file` | **اجرا** |
-| 26 | `CR-13-06` | GAP-P3-01/02 | PARTIAL | WP-9 | — | — | **خارج از حداقل — منتظر درخواست** |
-| 27 | `CR-14-01` | GAP-P0-02 | PARTIAL | WP-1 | A4 | `reminder-lifecycle` | **اجرا** |
-| 28 | `CR-14-02` | GAP-P1-04 | PARTIAL | WP-1 | A2, A4 | `reminder-lifecycle` | **اجرا** |
-| 29 | `CR-15-02` | GAP-P1-08 | PARTIAL | WP-5 | E1–E3 | `reminder-lifecycle` | **اجرا** |
-| 30 | `CR-15-05` | GAP-P1-07 | PARTIAL | WP-7 | G1–G4 | `pdf-templates` | **تعویق رسمی (تصمیم C-3)** |
+| 24 | `CR-13-03` | GAP-P1-09 | **VERIFIED (F1–F7)** | WP-6 | F1, F2 | `PdfProtectionTest.php` · `verify-pdf-acceptance.py` (F1–F7، pypdf) · `pdf-flow` ۴۴/۴۴ · `credential-export-audit` ۱۳/۱۳ | **اجرا — با شاهد مستقل** |
+| 25 | `CR-13-05` | GAP-P1-10 | **VERIFIED** | WP-3 | C9 | `attachments-flow` T-FL-08 (بارگذاری و بازگردانی قرارداد کارمند) · `AttachmentStorageTest.php` | **اجرا** |
+| 26 | `CR-13-06` | GAP-P3-01/02 | PARTIAL (پذیرفته‌شده) | WP-9 | — | — | **خارج از حداقل — منتظر درخواست کارفرما** |
+| 27 | `CR-14-01` | GAP-P0-02 | **VERIFIED** | WP-1 | A4 | `reminder-window` T-RW-01..13 · `ReminderWindowTest.php` | **اجرا** |
+| 28 | `CR-14-02` | GAP-P1-04 | **VERIFIED** | WP-1 | A2, A4 | `work-item-flow` ۱۶/۱۶ · `SeoWorkItemGenerationTest.php` | **اجرا** |
+| 29 | `CR-15-02` | GAP-P1-08 | **VERIFIED** | WP-5 | E1–E3 | `reminder-window` (مبلغ پیش از سررسید، §۵-۲) · `ReminderWindowTest.php` | **اجرا** |
+| 30 | `CR-15-05` | GAP-P1-07 | PARTIAL | WP-7 | G1–G4 | `template-to-pdf` ۱۲/۱۲ · `contracts-flow` ۲۵/۲۵ | **تعویق رسمی (تصمیم C-3)** — قالب‌ها اجرا شده‌اند، کتابخانهٔ قالب سازمانی نه |
 
 ### جمع‌بندی تصمیم‌ها
 
@@ -108,13 +108,15 @@
 | **بدون تعیین تکلیف** | **۰** | — |
 | **مجموع** | **۳۰** | ۲۵ + ۲ + ۲ + ۱ |
 
-> ردیف ۴ (`CR-05-17`) در ستون تصمیم «اجرا» دارد ولی اثباتش BLOCKED است؛
-> پس در جمع «۲۵ اجرا» شمرده شده و در جمع «۲ BLOCKED» نه. اگر بخواهید
-> محافظه‌کارانه بشماریم: **۲۴ اجرای کامل + ۱ اجرا با اثبات بلوکه + ۲ بلوکه + ۲ تعویق + ۱ خارج**. مجموع همان ۳۰.
+> **اصلاح.** ردیف ۴ (`CR-05-17`) قبلاً «اجرا» شمرده می‌شد ولی تستی که نام می‌برد
+> (`RecurringWorkItemGenerationTest`) **وجود نداشت**. حالا به فایل موجود اشاره
+> می‌کند و وضعیتش `BLOCKED` است، نه اجرا: کد تکرار نوشته شده و تست دارد، اما
+> «منظم اجرا شدن» بدون cron روی میزبان اثبات نمی‌شود (V-1). پس شمارش
+> محافظه‌کارانه **۲۴ اجرا + ۳ بلوکه + ۲ تعویق + ۱ خارج** است.
 
-> نکته: `CR-05-17` (ردیف ۴) «اجرا» است ولی اثباتش BLOCKED می‌ماند. این تناقض
-> نیست — کد نوشته و unit-test می‌شود، اما «منظم» بودن بدون cron اثبات‌شدنی نیست.
-> وضعیت نهایی آن تا آن روز `BLOCKED` ثبت می‌شود، نه VERIFIED.
+> `CR-05-17` تا زمانی که cron روی میزبان واقعی مشاهده نشود `BLOCKED` است،
+> نه VERIFIED و نه «اجرا». تست تکرار وجود دارد و اجرا می‌شود؛ آنچه اثبات نشده
+> **زمان‌بندی روی میزبان** است، نه منطق تولید.
 
 ---
 
@@ -773,7 +775,7 @@ H3  پروژهٔ بدون مبلغ ← بدون خطا
 | WP-5/8 قانون دو روزه و مبلغ پیش از سررسید | `d9ce935` | `ReminderWindowTest` · `reminder-window` | VERIFIED |
 | WP-4 پروندهٔ مشتری: فاکتور و جست‌وجوی دامنه | `b6f38b4` | `CustomerDossierTest` · `customer-dossier` | VERIFIED |
 | PG-5 پیوست‌های بارگذاری‌شده در پشتیبان | `0491f0b` | CLI واقعی + `BackupRestoreTest` | VERIFIED |
-| WP-6 رمزگذاری PDF محرمانه | `0e44ae3` | `PdfProtectionTest` F1–F7 · `pdf-flow` 40/40 | **IMPLEMENTED / Production Verification BLOCKED** |
+| WP-6 رمزگذاری PDF محرمانه | `0e44ae3` · اصلاح `a638788` | `PdfProtectionTest` F1–F7 · `pdf-flow` ۴۴/۴۴ · `verify-pdf-acceptance.py` ۱۶/۱۶ (pypdf) | **IMPLEMENTED / Production Verification BLOCKED** (باز کردن با کلاینت گرافیکی روی میزبان واقعی) |
 | GAP-P2-01 شماره‌های تماس متعدد | `564b3cb` | `T-CD-11..14` + ۳ سناریو | VERIFIED |
 | GAP-P2-03 مستندسازی و اثبات دامنهٔ تشخیص تکراری | `564b3cb` | `customer-dedup` 9/9 | VERIFIED |
 | حذف تکرار در ایجاد دستی مورد کارتابل | `0e294f9` | `T-WI-14..16` + ۳ سناریو | VERIFIED |

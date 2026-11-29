@@ -215,6 +215,72 @@ const GATE_A = ['docs/phase-3/00-GATE-A-REPORT.md', 'docs/phase-3/README.md',
 check('T-DOC-gate-a-intact', GATE_A.every((p) => fs.existsSync(path.join(ROOT, p))),
   `${GATE_A.length} Gate A documents present`);
 
+/*
+ * EVERY ARTEFACT NAMED IN THE REMEDIATION PLAN MUST EXIST.
+ *
+ * The plan's traceability table claims, per requirement, which test PROVES it.
+ * Four of those names were scripts that had never existed — `contract-file-flow`,
+ * `seo-reminder-workflow`, `employee-contract-file`, `reminder-lifecycle` — and a
+ * fifth named `pdf-protection` as a `.mjs` when the proof is a Python file. A row
+ * that says "verified, see X" where X does not exist is worse than an empty row:
+ * it ends the search. Nobody looks for a missing test when one is named.
+ *
+ * So parse the names out of that table and require each to resolve to a file.
+ * The table is prose in Persian, but the artefact names are Latin identifiers in
+ * backticks — which makes them machine-checkable without changing the document.
+ */
+const PLAN = path.join(ROOT, 'docs/IMPLEMENTATION_REMEDIATION_PLAN.md');
+const SEARCH = [
+  'tools/checks', 'tests/Feature', 'tests/Unit', 'docs', 'app',
+];
+
+if (fs.existsSync(PLAN)) {
+  const plan = fs.readFileSync(PLAN, 'utf8');
+
+  /*
+   * Only rows of the traceability table: a line that begins with `| N |` and has
+   * at least eight pipes. Scanning the whole document would pick up illustrative
+   * names in the prose — including the correction note that lists the four
+   * broken ones on purpose.
+   */
+  const rows = plan.split('\n').filter((l) => /^\|\s*\d+\s*\|/.test(l));
+
+  const named = new Set();
+  for (const row of rows) {
+    for (const m of row.matchAll(/`([A-Za-z][\w./-]*(?:\.(?:mjs|php|py|md))?)`/g)) {
+      const token = m[1];
+      // Requirement ids and decision ids are not artefacts.
+      if (/^(CR|GAP|REQ|WP)-/.test(token)) continue;
+      // Bare words like `customer` in prose are not filenames either.
+      if (!/[.\/]/.test(token) && !/^(?![a-z])/.test(token)) continue;
+      named.add(token);
+    }
+  }
+
+  const resolves = (token) => {
+    if (token.includes('/')) {
+      if (fs.existsSync(path.join(ROOT, token))) return true;
+
+      return SEARCH.some((dir) => fs.existsSync(path.join(ROOT, dir, token)));
+    }
+    for (const dir of SEARCH) {
+      for (const ext of ['', '.mjs', '.php', '.py', '.md']) {
+        if (fs.existsSync(path.join(ROOT, dir, token + ext))) return true;
+      }
+    }
+    return false;
+  };
+
+  const dangling = [...named].filter((t) => !resolves(t));
+
+  check('T-DOC-artefacts-exist', dangling.length === 0,
+    dangling.length === 0
+      ? `every artefact named in the plan's traceability table resolves (${named.size} names)`
+      : `${dangling.length} named but absent: ${dangling.join(', ')}`);
+} else {
+  check('T-DOC-artefacts-exist', false, `${path.relative(ROOT, PLAN)} is missing`);
+}
+
 const passed = results.filter((r) => r.ok).length;
 console.log(`\n--- summary ---\n${passed}/${results.length} passed`);
 process.exit(passed === results.length ? 0 : 1);
