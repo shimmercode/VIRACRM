@@ -229,6 +229,11 @@ const SUITES = (() => {
   // cutover-runbook checks, and reaches a real screen, which only a browser
   // can prove. Kept separate from ui-shots because that suite asks about
   // layout, not about whether a specific string is on the page.
+  // The requirement counts, derived rather than quoted. Three numbers have
+  // been in circulation (137/136/97) because two documents decompose the same
+  // 15-section source differently and one of them slips a digit. Anything that
+  // states a count must be able to reproduce it.
+  { id: 'requirements-reconcile', label: 'Requirement counts derive from the artefacts (F2)', kind: 'node', script: 'tools/checks/requirements-reconcile.mjs', required: true },
   // REQ-09.06 — the XLSX the export produces, judged by a foreign reader.
   // Separate from xlsx-flow (which proves the application serves it) because
   // this asks whether the FILE is valid to an implementation that has never
