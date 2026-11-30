@@ -229,6 +229,7 @@ const SUITES = (() => {
   // cutover-runbook checks, and reaches a real screen, which only a browser
   // can prove. Kept separate from ui-shots because that suite asks about
   // layout, not about whether a specific string is on the page.
+  { id: 'pure-backup', label: 'Backup encryption and retention (PHP, real execution)', kind: 'php', script: 'tools/checks/pure-backup.php', required: true },
   /*
    * The framework-free core, driven for real.
    *
