@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-30T09:14:59.772Z",
+  "generatedAt": "2026-11-30T17:01:12.497Z",
   "baseline": {
-    "users": 0,
-    "customers": 0,
-    "contracts": 0,
-    "projects": 0,
-    "employees": 0,
+    "users": 1,
+    "customers": 6,
+    "contracts": 5,
+    "projects": 3,
+    "employees": 1,
     "project_assignments": 0,
-    "work_items": 0,
+    "work_items": 6,
     "notes": 0
   },
   "cleanState": {
@@ -51,8 +51,8 @@
   },
   "noTaggedLeft": true,
   "baselineUntouched": true,
-  "baselineHashBefore": "49bb34667594e9dee25e41b0f4826f3c10ebafac0d29790808d61417b61d2087",
-  "baselineHashAfter": "49bb34667594e9dee25e41b0f4826f3c10ebafac0d29790808d61417b61d2087",
+  "baselineHashBefore": "a05728b196871c6c38e78d1fabbb71a93873d5f225f55bfed522abc6dfc8d480",
+  "baselineHashAfter": "a05728b196871c6c38e78d1fabbb71a93873d5f225f55bfed522abc6dfc8d480",
   "finalCounts": {
     "users": 0,
     "customers": 0,
