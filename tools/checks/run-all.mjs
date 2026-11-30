@@ -229,6 +229,11 @@ const SUITES = (() => {
   // cutover-runbook checks, and reaches a real screen, which only a browser
   // can prove. Kept separate from ui-shots because that suite asks about
   // layout, not about whether a specific string is on the page.
+  // REQ-09.06 — the XLSX the export produces, judged by a foreign reader.
+  // Separate from xlsx-flow (which proves the application serves it) because
+  // this asks whether the FILE is valid to an implementation that has never
+  // seen this code. It reports BLOCKED, not green, when openpyxl is absent.
+  { id: 'xlsx-format', label: 'XLSX is valid to an independent reader (REQ-09.06)', kind: 'php', script: 'tools/checks/xlsx-format-validation.mjs', required: true },
   { id: 'version-shots', label: 'Application version visible at 6 widths (REQ-15.04)', kind: 'browser', script: 'tools/checks/version-shots.mjs', required: true },
   { id: 'overflow-1024', label: 'No overflow at 768/1024/1440', kind: 'browser', script: 'tools/checks/overflow.mjs', required: true },
     { id: 'design-system', label: 'Design System components', kind: 'browser', script: 'tools/checks/design-system.mjs', required: true },

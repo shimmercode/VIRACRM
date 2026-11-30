@@ -295,10 +295,31 @@ export class Flow {
           if (i > 0) this.jar.set(pair.slice(0, i).trim(), pair.slice(i + 1).trim());
         }
 
+        /*
+         * A binary body arrives base64-encoded (see http-render.php). Decode it
+         * here so callers get one consistent `body`, and expose the raw bytes
+         * as `buffer` — a download is the one case where the difference between
+         * a string and bytes decides whether the test means anything.
+         */
+        const encoding = (head.match(/^VIRA_ENCODING (\S+)/m) || [])[1] || null;
+
         resolve({
           status,
+          encoding,
           headers,
-          body: bodyAt === -1 ? clean : clean.slice(bodyAt + bodyMarker.length),
+          body: (() => {
+            const raw = bodyAt === -1 ? clean : clean.slice(bodyAt + bodyMarker.length);
+
+            // Binary downloads are base64 on the wire; decode to a UTF-8 string
+            // for compatibility with every existing text assertion, and keep
+            // the bytes aside for the cases that need them.
+            if (encoding !== 'base64') return raw;
+
+            return Buffer.from(raw.trim(), 'base64').toString('binary');
+          })(),
+          buffer: encoding === 'base64' && bodyAt !== -1
+            ? Buffer.from(clean.slice(bodyAt + bodyMarker.length).trim(), 'base64')
+            : null,
           err,
         });
       });

@@ -359,6 +359,23 @@ try {
         }
     }
 
+    /*
+     * Tell the caller when the body is not safe to print as text.
+     *
+     * This renderer speaks a line protocol over stdout, and the parent decodes
+     * stdout as UTF-8. A ZIP or a PDF is not UTF-8, so without this marker a
+     * download arrives as mojibake whose first two bytes are no longer "PK" —
+     * and a test that only checked `status === 200` would call that a pass.
+     * The marker puts base64 in the body instead, which IS text.
+     */
+    $binary = str_contains((string) $response->headers->get('content-type'), 'application/vnd.openxmlformats')
+        || str_contains((string) $response->headers->get('content-type'), 'application/pdf')
+        || $response->headers->get('content-disposition') !== null;
+
+    if ($binary) {
+        echo "VIRA_ENCODING base64\n";
+    }
+
     echo "VIRA_BODY\n";
 
     /*
@@ -377,10 +394,12 @@ try {
     if ($response instanceof Symfony\Component\HttpFoundation\StreamedResponse) {
         ob_start();
         $response->sendContent();
-        echo ob_get_clean();
+        $body = ob_get_clean();
     } else {
-        echo $response->getContent();
+        $body = $response->getContent();
     }
+
+    echo $binary ? base64_encode((string) $body) : $body;
 
     $kernel->terminate($request, $response);
 } catch (Throwable $e) {

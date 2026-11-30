@@ -3,6 +3,7 @@
 use App\Http\Controllers\Audit\AuditLogController;
 use App\Http\Controllers\Reports\ContractReportController;
 use App\Http\Controllers\Reports\ExpertWorkloadController;
+use App\Http\Controllers\Reports\ReportExportController;
 use App\Http\Controllers\Reports\WorkItemReportController;
 use App\Http\Controllers\Settings\AccessRequirementController;
 use App\Http\Controllers\Settings\ContractTypeController;
@@ -265,6 +266,24 @@ Route::middleware(['auth'])->group(function () {
              */
             Route::get('/work-items', [WorkItemReportController::class, 'index'])
                 ->middleware('permission:reports.view')->name('work-items');
+
+            /*
+             * §9 / REQ-09.06 — «خروجی Excel تکمیلی … نه جایگزین خروجی‌های
+             * الزامی». Each export reads the same query as the screen of the
+             * same name, so the paper total and the screen total cannot
+             * disagree. GET, because it is a read: a link is enough, and a POST
+             * would make "download this again" awkward without buying anything.
+             *
+             * The amount columns are gated separately inside the controller by
+             * `projects.view_financials`: an export is the easiest way to walk
+             * a number out of a system that would not show it on screen.
+             */
+            Route::get('/work-items/export', [ReportExportController::class, 'workItems'])
+                ->middleware('permission:reports.view')->name('work-items.export');
+            Route::get('/contracts/export', [ReportExportController::class, 'contracts'])
+                ->middleware('permission:reports.view')->name('contracts.export');
+            Route::get('/projects/export', [ReportExportController::class, 'projects'])
+                ->middleware('permission:reports.view')->name('projects.export');
         });
 
         // ── Customers (§3) ─────────────────────────────────────────────
