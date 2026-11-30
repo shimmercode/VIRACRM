@@ -324,7 +324,7 @@ print('revoked', removed)
   if (!fs.existsSync(withFile) || !fs.existsSync(withoutFile)) {
     check('T-XLSX-9b-iv', false,
       'cannot compare money cells: one of the two downloads produced no body');
-    await finance.close();
+    finance.cleanup();
   } else {
   const moneyValues = spawnSync('python3', ['-c', `
 import zipfile, re, json
@@ -344,7 +344,7 @@ print(json.dumps({'with': len(with_money), 'without': len(without_money),
     `large numeric cells: ${leak.with} with the permission, ${leak.without} without; `
     + `${leak.leaked} value(s) present in both (must be 0)`);
 
-  await finance.close();
+  finance.cleanup();
   }
 }
 

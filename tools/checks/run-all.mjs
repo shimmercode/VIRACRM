@@ -176,7 +176,11 @@ const SUITES = (() => {
   { id: 'project-keyword', label: 'Keyword CRUD + count computed from rows, not typed (REQ-05.03)', kind: 'node', script: 'tools/checks/project-keyword.mjs', required: true },
   { id: 'seo-packages', label: 'SEO package admin + keyword ceiling effect (REQ-15.01)', kind: 'node', script: 'tools/checks/seo-packages.mjs', required: true },
   { id: 'seo-website', label: 'SEO website address: valid, invalid, empty, legacy (REQ-05.02)', kind: 'node', script: 'tools/checks/seo-website.mjs', required: true },
-  { id: 'migration-safety', label: 'Migration up/down/re-up on a disposable database', kind: 'node', script: 'tools/checks/migration-safety.mjs', required: true },
+  // Needs SUITE_ENV: it renders through the app to prove the renderers refuse to
+  // boot without DB_DATABASE, and that proof only means something when
+  // DB_DATABASE is otherwise valid. Without it the refusal test passed for the
+  // wrong reason and the suite reported 13/14 from a clean environment.
+  { id: 'migration-safety', label: 'Migration up/down/re-up on a disposable database', kind: 'node', script: 'tools/checks/migration-safety.mjs', required: true, env: SUITE_ENV },
   { id: 'admin-config', label: '§15 config screens and their effects (REQ-15.01)', kind: 'node', script: 'tools/checks/admin-config.mjs', required: true },
   { id: 'work-item-report', label: 'Due/done/overdue report + project owner filter (REQ-09.04)', kind: 'node', script: 'tools/checks/work-item-report.mjs', required: true },
   { id: 'phase4-integration', label: 'Phase 4 integration scenarios A–I end to end', kind: 'node', script: 'tools/checks/phase4-integration.mjs', required: true },
@@ -336,7 +340,10 @@ const SUITES = (() => {
     // stylesheet applies, and a preview page renders. A 200 from curl says
     // none of that — the environment was unusable for a while while every
     // request returned 200.
-    { id: 'review-embed', label: 'Review environment is viewable (iframe + CSS)', kind: 'browser', script: 'tools/checks/review-embed.mjs', required: true },
+    // Needs SUITE_ENV so VIRA_REVIEW_ENABLED is set: the page it asserts on exists
+  // only while the review surface is mounted. Without it the suite reported
+  // "صفحه پیدا نشد" — a correct 404 for a surface nobody had switched on.
+  { id: 'review-embed', label: 'Review environment is viewable (iframe + CSS)', kind: 'browser', script: 'tools/checks/review-embed.mjs', required: true, env: SUITE_ENV },
     // Asset loading broke three times, each time invisibly to a status code.
     // These measure the emitted URLs and the base-path matrix rather than
     // trusting that they are right.
