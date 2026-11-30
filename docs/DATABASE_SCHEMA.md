@@ -430,6 +430,10 @@ seo_packages_code_unique	CREATE UNIQUE INDEX "seo_packages_code_unique" on "seo_
 | `reminder_offset_days` | INTEGER | خیر | `'2'` |  |
 | `created_at` | datetime | بله | — |  |
 | `updated_at` | datetime | بله | — |  |
+| `website_url` | varchar | بله | — |  |
+| `financial_notes` | TEXT | بله | — |  |
+| `invoice_due_date` | date | بله | — |  |
+| `report_due_date` | date | بله | — |  |
 
 **کلیدهای خارجی:** `seo_package_id.id → seo_packages.NO ACTION`، `project_id.id → projects.NO ACTION`
 
@@ -1499,6 +1503,18 @@ jobs_queue_index	CREATE INDEX "jobs_queue_index" on "jobs" ("queue")
 ```sql
 failed_jobs_uuid_unique	CREATE UNIQUE INDEX "failed_jobs_uuid_unique" on "failed_jobs" ("uuid")
 ```
+
+## طبقه‌بندی‌نشده
+
+این جدول‌ها در گروه‌های بالا نیستند. اگر جدولی اینجاست، یا جدید است و
+باید در `GROUPS` بایند شود، یا باقی‌ماندهٔ یک ماژول حذف‌شده است.
+
+### `domain_constraint_note`
+
+| ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
+|---|---|---|---|---|
+| `note` | TEXT | خیر | — |  |
+| `created_at` | TEXT | خیر | — |  |
 
 ## بررسی هم‌خوانی
 

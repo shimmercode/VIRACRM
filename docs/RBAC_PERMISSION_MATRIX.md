@@ -4,7 +4,7 @@
 > داده بازتولید می‌شود و `docs-integrity` هم‌خوانی‌اش را بررسی می‌کند.
 > دستی ویرایش نکنید.
 
-4 نقش، **55** مجوز، 2 کاربر (1 ابرمدیر).
+4 نقش، **57** مجوز، 1 کاربر (1 ابرمدیر).
 
 ## مدل
 
@@ -55,10 +55,12 @@
 | **departments** | | | | | |
 | `departments.delete` |  | ✅ | — | — | — |
 | `departments.manage` |  | ✅ | — | — | — |
-| `departments.view` |  | ✅ | — | — | — |
+| `departments.view` |  | ✅ | ✅ | ✅ | — |
 | **files** | | | | | |
+| `files.delete` |  | — | — | — | — |
 | `files.download` |  | ✅ | — | ✅ | — |
 | `files.download_confidential` | ⚠️ | ✅ | — | — | — |
+| `files.upload` |  | — | — | — | — |
 | **invoices** | | | | | |
 | `invoices.create` | ⚠️ | — | ✅ | — | — |
 | `invoices.issue` | ⚠️ | — | ✅ | — | — |
@@ -105,8 +107,8 @@
 | نقش | کد | تعداد مجوز |
 |---|---|---|
 | مدیر | `manager` | 36 |
-| حسابدار | `accountant` | 22 |
-| کارشناس حساب | `account_manager` | 17 |
+| حسابدار | `accountant` | 23 |
+| کارشناس حساب | `account_manager` | 18 |
 | مشاهده‌گر | `viewer` | 5 |
 
 ## مجوزهای بدون نقش
@@ -121,6 +123,8 @@
 این‌ها به هیچ نقشی داده نشده‌اند و دلیل ثبت‌شده‌ای هم ندارند. یا باید به
 نقشی داده شوند یا دلیل ابرمدیر-only بودنشان مستند شود.
 
+- `files.delete`
+- `files.upload`
 - `payroll.approve`
 - `personnel.create`
 - `personnel.delete`

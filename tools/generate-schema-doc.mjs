@@ -22,7 +22,15 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DB = path.join(ROOT, 'database/database.sqlite');
+/*
+ * The database the document describes.
+ *
+ * Defaults to the project's own database/database.sqlite. VIRA_SCHEMA_DB
+ * overrides it so this generator can be pointed at a throwaway database built
+ * from the migrations — the shared file must never be created, altered, or
+ * fingerprinted just to refresh a document.
+ */
+const DB = process.env.VIRA_SCHEMA_DB || path.join(ROOT, 'database/database.sqlite');
 const OUT = path.join(ROOT, 'docs/DATABASE_SCHEMA.md');
 
 /* Group tables by module. Anything unlisted lands in "Other" and is visible as

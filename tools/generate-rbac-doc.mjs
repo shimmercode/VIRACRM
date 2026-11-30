@@ -18,7 +18,10 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DB = path.join(ROOT, 'database/database.sqlite');
+/* VIRA_SCHEMA_DB points this at a throwaway database built from the migrations;
+ * without it, the project's own file is used. The shared database is never
+ * created or written just to refresh a document. */
+const DB = process.env.VIRA_SCHEMA_DB || path.join(ROOT, 'database/database.sqlite');
 const OUT = path.join(ROOT, 'docs/RBAC_PERMISSION_MATRIX.md');
 
 const sql = (q) => execFileSync(
