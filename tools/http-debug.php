@@ -29,6 +29,35 @@ foreach (explode(';', getenv('COOKIE') ?: '') as $pair) {
     }
 }
 
+/*
+ * THE SAME GUARD AS tools/http-render.php, AND FOR THE SAME REASON.
+ *
+ * This script boots the whole application. A plain GET /login writes a session
+ * row, and on a failed login it also writes `audit_logs` — straight into
+ * whatever database Laravel resolves. With no DB_DATABASE in the environment
+ * that is the shared database at database/database.sqlite.
+ *
+ * This was not theoretical: running this script once against the shared
+ * database changed its bytes (a `Symfony` user-agent session row appeared) and
+ * it had to be restored from a snapshot. A debugging tool must never be able
+ * to mutate the reference database by being invoked the obvious way.
+ *
+ * So: the shared database has to be named on purpose, exactly as with
+ * http-render.php. There is no `allow_shared_database` opt-out here because
+ * this is a debugging backdoor, not a renderer that might legitimately need
+ * the shared data; if you really need to debug against it, copy it first and
+ * point DB_DATABASE at the copy.
+ */
+if (! getenv('DB_DATABASE')) {
+    $shared = $root . '/database/database.sqlite';
+
+    fwrite(STDERR, "refusing to boot the app without DB_DATABASE: a request may write\n");
+    fwrite(STDERR, "(sessions, audit_logs) and would do so into the shared database at\n");
+    fwrite(STDERR, "{$shared}. Set DB_DATABASE to an isolated copy — do not debug against\n");
+    fwrite(STDERR, "the reference database.\n");
+    exit(2);
+}
+
 require $root . '/vendor/autoload.php';
 
 // A handler that does nothing but re-throw.

@@ -38,6 +38,9 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Checks, php } from './lib/flow-harness.mjs';
 
+// php-cli.mjs is a Node script; spawn it with the same interpreter running us.
+const NODE = process.execPath;
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SHARED_DB = path.join(ROOT, 'database/database.sqlite');
 const PROBE = path.join(ROOT, 'tools/checks/migration-probe.php');
@@ -234,5 +237,57 @@ check('T-MS-10', !up4.out.includes('MIGRATION FAILED')
 /* ── T-MS-11: the shared database ─────────────────────────────────────── */
 check('T-MS-11', sha(SHARED_DB) === sharedBefore,
   `database/database.sqlite sha256 unchanged: ${sha(SHARED_DB).slice(0, 16)}…`);
+
+/* ── T-MS-12/13: the request renderers refuse the shared database ──────── *
+ *
+ * Both tools boot the whole application, so a single GET /login writes a
+ * session row and a failed login also writes `audit_logs`. Neither may do
+ * that into the reference database merely because someone ran it.
+ *
+ * This is not hypothetical. `tools/http-debug.php` had no guard and running
+ * it once changed database/database.sqlite (a `Symfony` user-agent session
+ * appeared); the file had to be restored from a snapshot. The guard added
+ * here is the fix, and these two checks are what stop it from being removed
+ * again by a future edit that looks harmless.
+ *
+ * The assertions never pass DB_DATABASE, so if a guard is absent the run
+ * itself would be the mutation — which is why the shared-database hash is
+ * re-asserted after them rather than trusted from before.
+ */
+const REQUEST_FILE = path.join(WORK, 'guard-request.json');
+fs.writeFileSync(REQUEST_FILE, JSON.stringify({ method: 'GET', uri: '/login', host: 'localhost:8080' }));
+
+const runRenderer = (script, args = [], extraEnv = {}) => {
+  const env = { ...process.env, ...extraEnv };
+  // The point of the test is that the guard, not the caller, decides.
+  delete env.DB_DATABASE;
+
+  return spawnSync(NODE, [path.join(ROOT, 'docs/tools/php-cli.mjs'), path.join(ROOT, script), ...args], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    env,
+    timeout: 120_000,
+  });
+};
+
+// http-debug.php reads its request from the environment.
+const debugNoDb = runRenderer('tools/http-debug.php', [], { METHOD: 'GET', REQUEST_URI: '/login', HTTP_HOST: 'localhost:8080' });
+check('T-MS-12',
+  debugNoDb.status === 2 && /refusing to boot the app without DB_DATABASE/.test(`${debugNoDb.stderr}${debugNoDb.stdout}`),
+  `tools/http-debug.php refuses to boot without DB_DATABASE (exit ${debugNoDb.status})`);
+
+// http-render.php takes a JSON request file; without one it exits 2 for the
+// WRONG reason (usage), so the file is mandatory for this assertion to mean
+// anything at all.
+const renderNoDb = runRenderer('tools/http-render.php', [REQUEST_FILE]);
+check('T-MS-13',
+  renderNoDb.status === 2
+    && /refusing to render without DB_DATABASE/.test(`${renderNoDb.stderr}${renderNoDb.stdout}`)
+    && !/^usage:/.test(`${renderNoDb.stderr}${renderNoDb.stdout}`.trim()),
+  `tools/http-render.php refuses to render without DB_DATABASE (exit ${renderNoDb.status})`);
+
+// Both refusals happened; prove they really were refusals and not a write.
+check('T-MS-14', sha(SHARED_DB) === sharedBefore,
+  `and the shared database is still byte-identical after both attempts: ${sha(SHARED_DB).slice(0, 16)}…`);
 
 process.exit(c.summary() ? 0 : 1);
