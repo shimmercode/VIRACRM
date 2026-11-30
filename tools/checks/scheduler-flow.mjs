@@ -52,6 +52,44 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const c = new Checks('scheduler');
 const check = (id, ok, detail) => c.check(id, ok, detail);
 
+/*
+ * EVERY PROBE RUNS AGAINST A PRIVATE COPY.
+ *
+ * The first version passed process.env straight through and therefore ran
+ * `vira:generate-work-items` against DB_DATABASE itself — which under the
+ * runner is the shared base database. The command creates work items and
+ * writes audit rows, so the run ended with:
+ *
+ *     ── shared database untouched ──
+ *       BAD audit_logs  e3b0c44298… -> e5db7574f2…
+ *       BAD work_items  eb0fa5bf2d… -> a267c97061…
+ *     isolation  SHARED DATABASE WAS MODIFIED
+ *
+ * The isolation guard was right and this suite was the violator. A regression
+ * suite that mutates the database every other suite measures is worse than no
+ * suite: the next run starts from a different state and the numbers stop being
+ * comparable.
+ *
+ * Each probe now gets its own copy in a throwaway directory, and the copy is
+ * removed afterwards. The base database is read exactly once, to make the copy.
+ */
+const BASE_DB = process.env.VIRA_BASE_DB || process.env.DB_DATABASE;
+const WORK = fs.mkdtempSync(path.join('/tmp', 'vira-sched-'));
+
+if (!BASE_DB || !fs.existsSync(BASE_DB)) {
+  console.error(`no base database at ${BASE_DB || '(unset)'}; set VIRA_BASE_DB.`);
+  process.exit(2);
+}
+
+const PRIVATE_DB = path.join(WORK, 'scheduler.sqlite');
+fs.copyFileSync(BASE_DB, PRIVATE_DB);
+for (const suffix of ['-wal', '-shm']) {
+  if (fs.existsSync(BASE_DB + suffix)) fs.copyFileSync(BASE_DB + suffix, PRIVATE_DB + suffix);
+}
+
+/* The probe environment: anything else the caller had, but pointing at the copy. */
+const PROBE_ENV = { ...process.env, DB_DATABASE: PRIVATE_DB };
+
 /* Each probe is its own PHP process: the generator takes a Cache lock, and a
  * shared process would carry state between assertions. */
 const probe = (body) => {
@@ -85,7 +123,7 @@ ${body}
 
   const run = spawnSync(process.execPath, [
     path.join(ROOT, 'docs/tools/php-cli.mjs'), phpFile,
-  ], { cwd: ROOT, encoding: 'utf8', timeout: 180_000, env: process.env });
+  ], { cwd: ROOT, encoding: 'utf8', timeout: 180_000, env: PROBE_ENV });
 
   let parsed = {};
   try {
@@ -229,5 +267,7 @@ check('T-SCHED-06',
     : `non-SEO project #${noSchedule.project} has ${noSchedule.detail_rows} schedule row(s) `
       + `and gained no obligation (${noSchedule.before} -> ${noSchedule.after}) — the `
       + `generator invents no date where none was given`);
+
+fs.rmSync(WORK, { recursive: true, force: true });
 
 process.exit(c.summary() ? 0 : 1);
