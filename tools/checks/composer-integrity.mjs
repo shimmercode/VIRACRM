@@ -280,7 +280,7 @@ if (composer) {
     // overrides before bootstrap, which is the only point where they take
     // effect, and it refuses to render without one.
     const isoDb = path.join(ROOT, '.arena/composer-integrity/offline.sqlite');
-    if (! fs.existsSync(isoDb)) fs.copyFileSync(path.join(ROOT, 'database/database.sqlite'), isoDb);
+    if (! fs.existsSync(isoDb)) fs.copyFileSync((process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite')), isoDb);
 
     fs.writeFileSync(reqFile, JSON.stringify({
       method: 'GET', uri, host: 'localhost:8080', env: { DB_DATABASE: isoDb },

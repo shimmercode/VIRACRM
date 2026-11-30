@@ -31,7 +31,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Flow, Checks, php, ROOT } from './lib/flow-harness.mjs';
 
-const SHARED_DB = path.join(ROOT, 'database/database.sqlite');
+/* VIRA_BASE_DB is the database the runner actually uses. Hardcoding the
+ * checkout path made this suite depend on a file that need not exist
+ * here, so it either threw ENOENT or silently inspected an empty
+ * database. Same fix as flow-exec.php and the flow harness. */
+const SHARED_DB = process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite');
 const PROBE = path.join(ROOT, 'tools/checks/artisan-probe.php');
 
 const c = new Checks('phase4-integration');

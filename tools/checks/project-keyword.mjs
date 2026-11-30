@@ -39,7 +39,11 @@ import { fileURLToPath } from 'node:url';
 import { Flow, Checks } from './lib/flow-harness.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const SHARED_DB = path.join(ROOT, 'database/database.sqlite');
+/* VIRA_BASE_DB is the database the runner actually uses. Hardcoding the
+ * checkout path made this suite depend on a file that need not exist
+ * here, so it either threw ENOENT or silently inspected an empty
+ * database. Same fix as flow-exec.php and the flow harness. */
+const SHARED_DB = process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite');
 
 const c = new Checks('project-keyword');
 const check = (id, ok, detail) => c.check(id, ok, detail);
@@ -148,9 +152,23 @@ check('T-KW-03', countBefore === 0 && countAfterOne === 1,
  * 99 must not change what the page reports. This is the clause the requirement
  * states outright, and it is the one a manual-count implementation fails.
  */
+/*
+ * UPDATE, not INSERT.
+ *
+ * This line used to insert a row for project 1 unconditionally. The demo fixture
+ * now seeds a real schedule for that project — which is what makes the
+ * reminder generator able to create anything at all — so the insert hit the
+ * UNIQUE(project_id) constraint on seo_project_details and the suite died on a
+ * constraint violation before reaching the assertion it was written for.
+ *
+ * The assertion is about what the PAGE reports when keyword_count is 99, so the
+ * row only has to exist with that value. UPDATE-or-INSERT expresses that and no
+ * longer depends on the fixture leaving a gap.
+ */
 await flow.exec(
   `insert into seo_project_details (project_id, seo_package_id, keyword_count, recurrence,`
-  + ` created_at, updated_at) values (1, 1, 99, 'monthly', datetime('now'), datetime('now'))`,
+  + ` created_at, updated_at) values (1, 1, 99, 'monthly', datetime('now'), datetime('now'))`
+  + ` on conflict(project_id) do update set keyword_count = 99`,
 );
 const countWithTyped99 = await shownCount(1);
 

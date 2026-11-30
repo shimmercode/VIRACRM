@@ -22,7 +22,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DB = path.join(ROOT, 'database/review/crm-review.sqlite');
-const BASELINE = path.join(ROOT, 'database/database.sqlite');
+/* VIRA_BASE_DB is the database the runner actually uses. Hardcoding the
+ * checkout path made this suite depend on a file that need not exist
+ * here, so it either threw ENOENT or silently inspected an empty
+ * database. Same fix as flow-exec.php and the flow harness. */
+const BASELINE = process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite');
 const OUT = path.join(ROOT, 'docs/evidence/review');
 const TABLES = ['users', 'customers', 'contracts', 'projects', 'employees',
   'project_assignments', 'work_items', 'notes'];

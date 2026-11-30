@@ -422,7 +422,7 @@ function run(suite) {
  */
 async function sharedFingerprint() {
   const result = await php('tools/checks/db-fingerprint.php', [
-    path.join(ROOT, 'database/database.sqlite'),
+    (process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite')),
     '--json',
   ]);
 

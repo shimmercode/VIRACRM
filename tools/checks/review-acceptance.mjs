@@ -77,7 +77,11 @@ const exists = (p) => fs.existsSync(p);
 // ── T3  Database isolation ────────────────────────────────────────────────
 {
   const isReviewDb = DB.includes(`${path.sep}review${path.sep}`);
-  const baseline = path.join(ROOT, 'database/database.sqlite');
+  /* VIRA_BASE_DB is the database the runner actually uses. Hardcoding the
+ * checkout path made this suite depend on a file that need not exist
+ * here, so it either threw ENOENT or silently inspected an empty
+ * database. Same fix as flow-exec.php and the flow harness. */
+const baseline = process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite');
   const same = exists(baseline) && exists(DB)
     && fs.statSync(baseline).size === fs.statSync(DB).size
     && fs.readFileSync(baseline).equals(fs.readFileSync(DB));

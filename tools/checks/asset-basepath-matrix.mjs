@@ -49,7 +49,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = path.join(ROOT, 'docs/evidence/review/asset-basepath-matrix.json');
-const BASE_DB = path.join(ROOT, 'database/database.sqlite');
+/* VIRA_BASE_DB is the database the runner actually uses. Hardcoding the
+ * checkout path made this suite depend on a file that need not exist
+ * here, so it either threw ENOENT or silently inspected an empty
+ * database. Same fix as flow-exec.php and the flow harness. */
+const BASE_DB = process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite');
 
 /*
  * Every server this script starts is registered here and stopped in the

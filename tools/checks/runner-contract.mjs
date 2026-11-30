@@ -87,7 +87,11 @@ function runRunner(args, suites) {
  * run-all, which would defeat the point of driving the production path.
  */
 import { existsSync } from 'node:fs';
-const DB = path.join(ROOT, 'database/database.sqlite');
+/* VIRA_BASE_DB is the database the runner actually uses. Hardcoding the
+ * checkout path made this suite depend on a file that need not exist
+ * here, so it either threw ENOENT or silently inspected an empty
+ * database. Same fix as flow-exec.php and the flow harness. */
+const DB = process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite');
 if (!existsSync(DB)) {
   console.log('BLOCKED  T-RUNNER-precondition  database/database.sqlite is absent');
   console.log('');

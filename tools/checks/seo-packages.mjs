@@ -36,7 +36,11 @@ import { fileURLToPath } from 'node:url';
 import { Flow, Checks } from './lib/flow-harness.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const SHARED_DB = path.join(ROOT, 'database/database.sqlite');
+/* VIRA_BASE_DB is the database the runner actually uses. Hardcoding the
+ * checkout path made this suite depend on a file that need not exist
+ * here, so it either threw ENOENT or silently inspected an empty
+ * database. Same fix as flow-exec.php and the flow harness. */
+const SHARED_DB = process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite');
 
 const c = new Checks('seo-packages');
 const check = (id, ok, detail) => c.check(id, ok, detail);

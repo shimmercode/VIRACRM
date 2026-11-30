@@ -28,7 +28,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const c = new Checks('security headers');
 const check = (id, ok, detail) => c.check(id, ok, detail);
 
-const SHARED = path.join(ROOT, 'database/database.sqlite');
+/* VIRA_BASE_DB is the database the runner actually uses. Hardcoding the
+ * checkout path made this suite depend on a file that need not exist
+ * here, so it either threw ENOENT or silently inspected an empty
+ * database. Same fix as flow-exec.php and the flow harness. */
+const SHARED = process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite');
 const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const sharedBefore = sha(SHARED);
 
