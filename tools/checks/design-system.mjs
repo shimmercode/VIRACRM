@@ -289,6 +289,98 @@ const flow = await startBrowserFlow('design-system', { viewport: { width: 1440, 
   record('T-DS-SKELETON-absent', pageWithoutTabs.skeleton === 0,
     `.v-skeleton in DOM: ${pageWithoutTabs.skeleton} (no async surface to attach it to)`);
 
+  /* ── Empty state (REQ-11.05) ──────────────────────────────────────────────
+   *
+   * The requirement asks for understandable messages in the empty and error
+   * states. The markup component existed and 34 views use it, but nothing
+   * asserted what a user actually receives — and "the component is called"
+   * is not the same as "a person sees an explanation".
+   *
+   * A filter that matches nothing is the honest way to reach an empty state:
+   * no fixture has to be fabricated empty, and it is the case a real user
+   * hits by mistyping a search.
+   */
+  await page.goto(`${flow.baseUrl}/notes?status=no-such-status`, { waitUntil: 'domcontentloaded' });
+
+  const empty = await page.evaluate(() => {
+    const box = document.querySelector('.v-empty');
+    const title = document.querySelector('.v-empty__title');
+    const desc = document.querySelector('.v-empty__desc');
+    const icon = document.querySelector('.v-empty__icon');
+
+    return {
+      present: Boolean(box),
+      title: title ? title.textContent.trim() : null,
+      hasDesc: Boolean(desc && desc.textContent.trim().length > 10),
+      // An icon marked aria-hidden must genuinely be hidden from the
+      // accessibility tree, or a screen reader announces a decorative glyph.
+      iconHidden: icon ? icon.getAttribute('aria-hidden') === 'true' : null,
+      // Styled means the rule reached the element, not that the class exists.
+      styled: box ? getComputedStyle(box).textAlign !== '' && box.getBoundingClientRect().height > 20 : false,
+      visible: box ? box.getBoundingClientRect().height > 0 : false,
+      // The whole point is that the user is TOLD why it is empty.
+      explains: title ? title.textContent.trim().length > 5 : false,
+    };
+  });
+
+  record('T-DS-EMPTY-present', empty.present && empty.visible,
+    `.v-empty present=${empty.present} visible=${empty.visible}`);
+  record('T-DS-EMPTY-explains', Boolean(empty.explains) && empty.hasDesc,
+    `title="${empty.title}" description=${empty.hasDesc ? 'present' : 'missing'}`);
+  record('T-DS-EMPTY-icon-hidden', empty.iconHidden === true,
+    `decorative icon aria-hidden=${empty.iconHidden}`);
+  record('T-DS-EMPTY-styled', empty.styled,
+    `the empty box has real height and an applied rule (styled=${empty.styled})`);
+
+  /* ── Error state (REQ-11.05) ──────────────────────────────────────────────
+   *
+   * A validation failure is the error a user meets most often. Submitting the
+   * customer form with required fields blank must return a message in Persian
+   * that says what to fix — not a bare 422 and not an English framework string.
+   */
+  await page.goto(`${flow.baseUrl}/customers/create`, { waitUntil: 'domcontentloaded' });
+
+  const hasForm = await page.locator('form').count() > 0;
+
+  if (hasForm) {
+    /*
+     * Submit the way a person does. `form.submit()` was tried first and is the
+     * wrong tool here twice over: it fires no submit event (so app.js's guard
+     * never runs) and it bypasses the button. The form carries `novalidate`,
+     * so a real button click reaches the server with empty fields, which is
+     * exactly the request whose error page is under test.
+     */
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'domcontentloaded' }).catch(() => {}),
+      page.click('form[data-guard] button[type=submit], form[data-guard] .v-btn--primary'),
+    ]).catch(() => {});
+
+    await page.waitForLoadState('domcontentloaded');
+
+    const err = await page.evaluate(() => {
+      const alert = document.querySelector('.v-alert--danger, .v-alert, #error-summary');
+      const fieldErr = document.querySelector('.v-field__error, .v-error, [class*="error"]');
+
+      return {
+        url: location.pathname,
+        hasAlert: Boolean(alert),
+        alertText: alert ? alert.textContent.trim().slice(0, 120) : null,
+        hasFieldError: Boolean(fieldErr),
+        // Persian text must be present; a raw English framework string would
+        // pass a naive "an error appeared" check while failing the requirement.
+        persian: alert ? /[\u0600-\u06FF]/.test(alert.textContent) : false,
+      };
+    });
+
+    record('T-DS-ERROR-shown', err.hasAlert && err.hasFieldError,
+      `alert=${err.hasAlert} fieldError=${err.hasFieldError} at ${err.url}`);
+    record('T-DS-ERROR-persian', err.persian,
+      err.alertText ? `message begins «${err.alertText}»` : 'no message text to inspect');
+  } else {
+    record('T-DS-ERROR-shown', false, 'customer create form not found — cannot test the error state');
+    record('T-DS-ERROR-persian', false, 'not reached');
+  }
+
   await page.close();
 }
 

@@ -248,6 +248,76 @@ if (composer) {
 
   record('T-CMP-08-resolver-verify', verify.status === 0,
     `resolve-vendor.py --verify exit=${verify.status}: ${verifyOut}`);
+
+  /* ── K9/K10: REQ-01.04 — the app renders with the network taken away ────
+   *
+   * REQ-01.04 says an outage or update of the client's WordPress site must not
+   * disturb the CRM, and that any future link must go through an independent
+   * API. Reading the code and finding no `Http::` call is NOT verification —
+   * that only proves nobody wrote an obvious one, and it is exactly the
+   * distinction the capability report was right to insist on when it left this
+   * requirement NOT_VERIFIED.
+   *
+   * A behavioural proof is available offline: boot the application and have it
+   * serve whole pages with no network namespace at all. If any page loaded a
+   * stylesheet, decoded an image or called an API over the network, it would
+   * have to fail. The request goes through tools/http-render.php inside
+   * `unshare -rn`, so even loopback is absent.
+   *
+   * If `unshare` is unavailable the check says so and fails rather than
+   * silently degrading to a code read — an unserious pass is worse than a
+   * refusal.
+   */
+  const pages = ['/', '/customers', '/contracts', '/projects', '/reports/work-items'];
+  const offlineFailures = [];
+
+  for (const uri of pages) {
+    const reqFile = path.join(ROOT, '.arena/composer-integrity', `req-${uri.replace(/\W+/g, '_')}.json`);
+    fs.mkdirSync(path.dirname(reqFile), { recursive: true });
+
+    // A throwaway database so a page render can never touch the reference file.
+    // DB_DATABASE belongs in the spec's `env` map: http-render.php applies
+    // overrides before bootstrap, which is the only point where they take
+    // effect, and it refuses to render without one.
+    const isoDb = path.join(ROOT, '.arena/composer-integrity/offline.sqlite');
+    if (! fs.existsSync(isoDb)) fs.copyFileSync(path.join(ROOT, 'database/database.sqlite'), isoDb);
+
+    fs.writeFileSync(reqFile, JSON.stringify({
+      method: 'GET', uri, host: 'localhost:8080', env: { DB_DATABASE: isoDb },
+    }));
+
+    const run = spawnSync('unshare', ['-rn', process.execPath, 'docs/tools/php-cli.mjs', 'tools/http-render.php', reqFile], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      timeout: 120_000,
+    });
+
+    const out = `${run.stdout || ''}${run.stderr || ''}`;
+    const status = (out.match(/STATUS (\d+)/) || [])[1];
+
+    if (run.error || !status) {
+      offlineFailures.push(`${uri}: no status under network isolation (${(run.error?.message || out.trim().split('\n')[0] || '?').slice(0, 90)})`);
+    } else if (!['200', '302'].includes(status)) {
+      offlineFailures.push(`${uri}: STATUS ${status} with the network removed`);
+    }
+  }
+
+  record('T-CMP-09-offline-render', offlineFailures.length === 0,
+    offlineFailures.length === 0
+      ? `${pages.length} pages rendered with no network namespace: ${pages.join(', ')}`
+      : `pages failed to render without a network: ${offlineFailures.join(' | ')}`);
+
+  // The absence of an outbound HTTP client is still worth asserting, but as a
+  // supporting observation rather than the proof itself.
+  const httpCalls = spawnSync('grep', ['-rn', '--include=*.php', '-E', 'Http::(get|post|put|delete|withToken)|GuzzleHttp', 'app/'], {
+    cwd: ROOT, encoding: 'utf8',
+  });
+  const offenders = (httpCalls.stdout || '').trim();
+
+  record('T-CMP-10-no-outbound-client', offenders === '',
+    offenders === ''
+      ? 'no Http::*/Guzzle client anywhere in app/ — nothing to call a main site with'
+      : `outbound HTTP client found in app/: ${offenders.split('\n').slice(0, 3).join(' | ')}`);
 }
 
 const passed = results.filter((r) => r.ok).length;
