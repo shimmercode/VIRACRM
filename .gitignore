@@ -23,6 +23,19 @@
 /storage/app/private/*
 !/storage/app/private/.gitkeep
 
+# Python bytecode
+#
+# `.pyc` carries the absolute paths and the interpreter version of whichever
+# machine wrote it, so it differs on every developer's box and every CI run
+# while telling the reader nothing about the source.  Three of them were
+# committed before this rule existed, which is the usual way it happens: the
+# files are invisible in a directory listing and `git add .` takes them.
+#
+# The Python SOURCE under .agents/ is kept — the skill is part of the
+# deliverable.  Only the compiled cache is ignored.
+__pycache__/
+*.py[cod]
+
 # IDE / OS
 .idea/
 .vscode/
