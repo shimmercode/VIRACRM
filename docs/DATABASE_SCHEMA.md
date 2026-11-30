@@ -1262,7 +1262,7 @@ work_items_state_index	CREATE INDEX "work_items_state_index" on "work_items" ("s
 work_items_open_idx	CREATE INDEX "work_items_open_idx" on "work_items" ("done_at", "due_date")
 ```
 ```sql
-work_items_period_idx	CREATE INDEX "work_items_period_idx" on "work_items" ("project_id", "kind", "period")
+work_items_period_idx	CREATE UNIQUE INDEX "work_items_period_idx" on "work_items" ("project_id", "kind", "period")
 ```
 
 ### `notes`
