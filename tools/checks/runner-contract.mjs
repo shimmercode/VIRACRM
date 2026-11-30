@@ -71,6 +71,36 @@ function runRunner(args, suites) {
   return { code: out.status, stdout: out.stdout || '', stderr: out.stderr || '' };
 }
 
+/*
+ * WHY THIS CANNOT RUN WITHOUT A DATABASE
+ * --------------------------------------
+ * Every case below spawns the real `run-all.mjs`, and run-all takes a SHA-256
+ * fingerprint of the shared database before it will start a single suite — an
+ * isolation check, so that a suite which mutates shared state is caught. With
+ * no `database.sqlite`, that fingerprint is unreadable, and run-all throws by
+ * design rather than pretending isolation held.
+ *
+ * The consequence is that the child exits 1 for a reason that has nothing to
+ * do with the exit-code contract under test. Reporting that as a contract
+ * violation would be a false failure: the runner never reached the code path
+ * being examined. There is no way to stub the fingerprint away without editing
+ * run-all, which would defeat the point of driving the production path.
+ */
+import { existsSync } from 'node:fs';
+const DB = path.join(ROOT, 'database/database.sqlite');
+if (!existsSync(DB)) {
+  console.log('BLOCKED  T-RUNNER-precondition  database/database.sqlite is absent');
+  console.log('');
+  console.log('  The exit-code contract cannot be tested by spawning run-all:');
+  console.log('  run-all fingerprints the shared database before starting anything,');
+  console.log('  and without it throws rather than skipping the isolation check.');
+  console.log('  Every case below would report a contract breach that does not exist.');
+  console.log('');
+  console.log('--- summary ---');
+  console.log('0/1 passed, 10 blocked by a missing database');
+  process.exit(2);
+}
+
 // A suite that always passes, and one that always fails. Written to .arena so
 // they never enter the repository.
 const ARENA = path.join(ROOT, '.arena');

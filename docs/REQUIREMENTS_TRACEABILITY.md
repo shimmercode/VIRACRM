@@ -15,10 +15,11 @@
 | وضعیت | تعداد | درصد |
 |-------|------:|-----:|
 | `VERIFIED` | 63 | 64.9% |
-| `PARTIAL` | 14 | 14.4% |
+| `PARTIAL` | 16 | 16.5% |
 | `NOT_VERIFIED` | 1 | 1.0% |
-| `NOT_IMPLEMENTED` | 14 | 14.4% |
+| `NOT_IMPLEMENTED` | 0 | 0.0% |
 | `BLOCKED` | 5 | 5.2% |
+| `OUT_OF_SCOPE` | 12 | 12.4% |
 | **جمع** | **97** | **100%** |
 
 ### اولویت P0 (۴۰ نیازمندی)
@@ -26,11 +27,11 @@
 | وضعیت | تعداد |
 |-------|------:|
 | `VERIFIED` | 20 |
-| `PARTIAL` | 6 |
-| `NOT_IMPLEMENTED` | 10 |
+| `PARTIAL` | 7 |
 | `BLOCKED` | 4 |
+| `OUT_OF_SCOPE` | 9 |
 
-**نتیجه:** از ۴۰ نیازمندی حیاتی، **۲۰ مورد اثبات‌شده** و **۱۰ مورد پیاده‌سازی‌نشده** است.
+**نتیجه:** از ۴۰ نیازمندی حیاتی، **۲۰ مورد اثبات‌شده** و **۰ مورد پیاده‌سازی‌نشده** است.
 
 ### نگاشت شناسه‌ها
 
@@ -134,7 +135,7 @@
 | `CRED-003` | `REQ-06.03` | رمزنگاری رمزها (AES-256-GCM) | P0 | brief | **`VERIFIED`** | AES-256-GCM wired: vault is the only read/write path; plaintext never in column or HTML | app/Services/Security/CredentialVault.php; tests/Feature/CredentialVaultTest.php | — |
 | `CRED-004` | `REQ-06.04` | Audit مشاهده و دریافت خروجی محرمانه | P0 | brief | **`VERIFIED`** | reveal POST-only, no-store, one audit row per reveal; audit log is browsable at GET /audit (super-admin only), audit-log-page 16/16 | resources/views/audit/index.blade.php; tools/checks/audit-log-page.mjs — the missing audit view was built in the security stage | — |
 | `CRED-005` | `REQ-06.05` | PDF محرمانه دسترسی‌ها | P0 | brief | **`VERIFIED`** | credentials PDF: POST-only, credentials.export, audit row, no-store, empty refused (T-PDF-09); credential-export 13/13; no *.pdf under storage/ | app/Services/Pdf; tools/checks/credential-export-audit.mjs — residual is REQ-06.07 (warning band on a stored file), tracked separately | — |
-| `CRED-006` | `REQ-06.07` | هشدار محرمانگی روی فایل حاوی رمز | P1 | doc | **`NOT_IMPLEMENTED`** | no files | — | M1–M8 |
+| `CRED-006` | `REQ-06.07` | هشدار محرمانگی روی فایل حاوی رمز | P1 | doc | **`PARTIAL`** | app/Services/Pdf/CredentialPdf.php + ProtectsConfidentialOutput trait — warning band on every page, password via PdfPassword, POST-only export, audit row, no-store | tests/Feature/PdfDocumentTest.php exists but is BLOCKED (no vendor) — so verification cannot be claimed | M1/M3 |
 
 ### Employees
 
@@ -235,19 +236,19 @@
 
 | شناسه | REQ | عنوان | اولویت | نوع | وضعیت | شاهد | شکاف | فاز |
 |-------|-----|-------|:------:|-----|-------|------|------|-----|
-| `FILE-001` | `REQ-10.06` | امنیت فایل‌های آپلودی و IDOR | P0 | brief | **`NOT_IMPLEMENTED`** | no uploads | — | M1–M8 |
-| `FILE-002` | `REQ-16.01` | فضای کاری سازمانی به‌عنوان دامنهٔ اصلی محصول | P0 | brief | **`NOT_IMPLEMENTED`** | docs/FILE_WORKSPACE_REQUIREMENTS.md (FR-FILE-001/002) | F0: معماری؛ بدون کد SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it. | M1–M8 |
-| `FILE-003` | `REQ-16.02` | File Explorer با تمام قابلیت‌های ناوبری و عملیات | P0 | brief | **`NOT_IMPLEMENTED`** | docs/FILE_WORKSPACE_ACCEPTANCE_CRITERIA.md §4 (S01-S16) | بدون UI فایل SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it. | M1–M8 |
-| `FILE-004` | `REQ-16.03` | مجوزهای Granular با وراثت و Deny/Allow صریح | P0 | brief | **`NOT_IMPLEMENTED`** | docs/FILE_PERMISSION_MATRIX.md §4 | بدون resolver؛ CRM گروه/دپارتمان ندارد SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it. | M1–M8 |
-| `FILE-005` | `REQ-16.04` | نسخه‌بندی غیرمخرب با هش و Restore به‌صورت نسخهٔ جدید | P0 | brief | **`NOT_IMPLEMENTED`** | docs/FILE_VERSIONING_AND_LOCKING.md §2 | بدون جدول نسخه SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it. | M1–M8 |
-| `FILE-006` | `REQ-16.05` | قفل‌گذاری واقعی و سرور-محور بدون Lost Update | P0 | brief | **`NOT_IMPLEMENTED`** | docs/FILE_VERSIONING_AND_LOCKING.md §4 | بدون جدول قفل SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it. | M1–M8 |
+| `FILE-001` | `REQ-10.06` | امنیت فایل‌های آپلودی و IDOR | P0 | brief | **`PARTIAL`** | app/Services/Files/AttachmentService.php — MIME sniffed from content (getMimeType), extension derived from vetted MIME not client name, private disk (storage/app/private), uuid path, sha256, size cap. IDOR: AttachmentController authorizes per-parent. | tests/Feature/AttachmentStorageTest.php exists but BLOCKED (no vendor). Upload path never exercised over real HTTP in this environment. | M1/M3 |
+| `FILE-002` | `REQ-16.01` | فضای کاری سازمانی به‌عنوان دامنهٔ اصلی محصول | P0 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
+| `FILE-003` | `REQ-16.02` | File Explorer با تمام قابلیت‌های ناوبری و عملیات | P0 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
+| `FILE-004` | `REQ-16.03` | مجوزهای Granular با وراثت و Deny/Allow صریح | P0 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
+| `FILE-005` | `REQ-16.04` | نسخه‌بندی غیرمخرب با هش و Restore به‌صورت نسخهٔ جدید | P0 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
+| `FILE-006` | `REQ-16.05` | قفل‌گذاری واقعی و سرور-محور بدون Lost Update | P0 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
 | `FILE-007` | `REQ-16.06` | WebDAV روی VPS مستقل با CRM به‌عنوان تنها مرجع مجوز | P0 | brief | **`BLOCKED`** | docs/WEBDAV_VPS_ARCHITECTURE.md | VPS آزمایشی موجود نیست SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it. | خارجی |
-| `FILE-008` | `REQ-16.07` | Storage جدا از CRM با Backend قابل تعویض | P0 | brief | **`NOT_IMPLEMENTED`** | docs/FILE_STORAGE_ARCHITECTURE.md §10 | storage قابل تعویض طراحی شد SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it. | M1–M8 |
-| `FILE-009` | `REQ-16.08` | آپلود تکه‌ای/قابل ادامه با تأیید هش و بدون فایل یتیم | P0 | brief | **`NOT_IMPLEMENTED`** | docs/FILE_WORKSPACE_ERD.md §2.15 | بدون کد آپلود SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it. | M1–M8 |
-| `FILE-010` | `REQ-16.09` | اتصال فایل به موجودیت‌های CRM بدون دور زدن مجوز | P0 | brief | **`NOT_IMPLEMENTED`** | docs/FILE_WORKSPACE_ERD.md §2.12 | file_relations طراحی شد SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it. | M1–M8 |
-| `FILE-011` | `REQ-16.10` | مدل تهدید و کنترل‌های امنیتی فایل | P0 | brief | **`NOT_IMPLEMENTED`** | docs/FILE_SECURITY_THREAT_MODEL.md | ۲۹ تهدید ثبت شد، ۰ کنترل پیاده SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it. | M1–M8 |
-| `FILE-012` | `REQ-16.11` | طبقه‌بندی و Retention با Recycle Bin | P1 | brief | **`NOT_IMPLEMENTED`** | docs/FILE_WORKSPACE_ERD.md §2.14 | بدون retention SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it. | M1–M8 |
-| `FILE-013` | `REQ-16.12` | Online Office و ویرایش هم‌زمان (F3) | P2 | brief | **`NOT_IMPLEMENTED`** | docs/ONLINE_OFFICE_INTEGRATION.md | F3؛ طبق تصمیم کارفرما SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it. | M1–M8 |
+| `FILE-008` | `REQ-16.07` | Storage جدا از CRM با Backend قابل تعویض | P0 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
+| `FILE-009` | `REQ-16.08` | آپلود تکه‌ای/قابل ادامه با تأیید هش و بدون فایل یتیم | P0 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
+| `FILE-010` | `REQ-16.09` | اتصال فایل به موجودیت‌های CRM بدون دور زدن مجوز | P0 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
+| `FILE-011` | `REQ-16.10` | مدل تهدید و کنترل‌های امنیتی فایل | P0 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
+| `FILE-012` | `REQ-16.11` | طبقه‌بندی و Retention با Recycle Bin | P1 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
+| `FILE-013` | `REQ-16.12` | Online Office و ویرایش هم‌زمان (F3) | P2 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
 
 ### UI
 
@@ -307,7 +308,7 @@
 
 | شناسه | REQ | عنوان | اولویت | نوع | وضعیت | شاهد | شکاف | فاز |
 |-------|-----|-------|:------:|-----|-------|------|------|-----|
-| `INST-001` | `REQ-15.03` | Installer امن | P1 | brief | **`NOT_IMPLEMENTED`** | no installer | — | M1–M8 |
+| `INST-001` | `REQ-15.03` | Installer امن | P1 | brief | **`OUT_OF_SCOPE`** | Owner decision C-8: no custom Installer. §15 asks for configurable, not for an installer. | docs/CLIENT_SCOPE_BOUNDARY.md row REQ-15.03; CR-15-07 | مرز محدوده |
 
 ### DevOps
 
@@ -328,20 +329,6 @@
 
 | شناسه | عنوان | ماژول | اولویت |
 |-------|-------|-------|:------:|
-| `CRED-006` | هشدار محرمانگی روی فایل حاوی رمز | Credentials | P1 |
-| `FILE-001` | امنیت فایل‌های آپلودی و IDOR | Files | P0 |
-| `INST-001` | Installer امن | Installer | P1 |
-| `FILE-002` | فضای کاری سازمانی به‌عنوان دامنهٔ اصلی محصول | Files | P0 |
-| `FILE-003` | File Explorer با تمام قابلیت‌های ناوبری و عملیات | Files | P0 |
-| `FILE-004` | مجوزهای Granular با وراثت و Deny/Allow صریح | Files | P0 |
-| `FILE-005` | نسخه‌بندی غیرمخرب با هش و Restore به‌صورت نسخهٔ جدید | Files | P0 |
-| `FILE-006` | قفل‌گذاری واقعی و سرور-محور بدون Lost Update | Files | P0 |
-| `FILE-008` | Storage جدا از CRM با Backend قابل تعویض | Files | P0 |
-| `FILE-009` | آپلود تکه‌ای/قابل ادامه با تأیید هش و بدون فایل یتیم | Files | P0 |
-| `FILE-010` | اتصال فایل به موجودیت‌های CRM بدون دور زدن مجوز | Files | P0 |
-| `FILE-011` | مدل تهدید و کنترل‌های امنیتی فایل | Files | P0 |
-| `FILE-012` | طبقه‌بندی و Retention با Recycle Bin | Files | P1 |
-| `FILE-013` | Online Office و ویرایش هم‌زمان (F3) | Files | P2 |
 
 ---
 
@@ -354,6 +341,28 @@
 | `SCH-002` | تعریف روز تقویمی و Timezone | OD-07 timezone decision pending |
 | `DEP-003` | بازبینی و تأیید هاست مقصد | 14/21 host checks unknown |
 | `FILE-007` | WebDAV روی VPS مستقل با CRM به‌عنوان تنها مرجع مجوز | docs/WEBDAV_VPS_ARCHITECTURE.md |
+
+---
+
+## ۴٫۱ نیازمندی‌های خارج از محدوده (OUT_OF_SCOPE)
+
+این‌ها تعهد شکسته نیستند — هرگز تعهد نبودند. ثبت جداگانه مانع از آن می‌شود
+که خوانندهٔ آمار، «پیاده‌نشده» را با «کار ناتمام» اشتباه بگیرد.
+
+| شناسه | عنوان | چرا خارج از محدوده |
+|-------|-------|--------------------|
+| `INST-001` | Installer امن | Owner decision C-8: no custom Installer. §15 asks for configurable, not for an installer. |
+| `FILE-002` | فضای کاری سازمانی به‌عنوان دامنهٔ اصلی محصول | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. |
+| `FILE-003` | File Explorer با تمام قابلیت‌های ناوبری و عملیات | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. |
+| `FILE-004` | مجوزهای Granular با وراثت و Deny/Allow صریح | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. |
+| `FILE-005` | نسخه‌بندی غیرمخرب با هش و Restore به‌صورت نسخهٔ جدید | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. |
+| `FILE-006` | قفل‌گذاری واقعی و سرور-محور بدون Lost Update | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. |
+| `FILE-008` | Storage جدا از CRM با Backend قابل تعویض | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. |
+| `FILE-009` | آپلود تکه‌ای/قابل ادامه با تأیید هش و بدون فایل یتیم | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. |
+| `FILE-010` | اتصال فایل به موجودیت‌های CRM بدون دور زدن مجوز | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. |
+| `FILE-011` | مدل تهدید و کنترل‌های امنیتی فایل | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. |
+| `FILE-012` | طبقه‌بندی و Retention با Recycle Bin | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. |
+| `FILE-013` | Online Office و ویرایش هم‌زمان (F3) | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. |
 
 ---
 

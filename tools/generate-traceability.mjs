@@ -132,10 +132,11 @@ const PHASE = {
   PARTIAL: 'M1/M3',
   NOT_IMPLEMENTED: 'M1–M8',
   BLOCKED: 'خارجی',
+  OUT_OF_SCOPE: 'مرز محدوده',
   NOT_VERIFIED: 'M0',
 };
 
-const ORDER = ['VERIFIED', 'PARTIAL', 'NOT_VERIFIED', 'NOT_IMPLEMENTED', 'BLOCKED'];
+const ORDER = ['VERIFIED', 'PARTIAL', 'NOT_VERIFIED', 'NOT_IMPLEMENTED', 'BLOCKED', 'OUT_OF_SCOPE'];
 
 const count = (list) => {
   const c = Object.fromEntries(ORDER.map((k) => [k, 0]));
@@ -237,6 +238,19 @@ w();
 w('| شناسه | عنوان | دلیل انسداد |');
 w('|-------|-------|-------------|');
 for (const r of reqs.filter((r) => M[r.id][0] === 'BLOCKED')) {
+  w(`| \`${alias.get(r.id)}\` | ${r.title} | ${M[r.id][1]} |`);
+}
+w();
+w('---');
+w();
+w('## ۴٫۱ نیازمندی‌های خارج از محدوده (OUT_OF_SCOPE)');
+w();
+w('این‌ها تعهد شکسته نیستند — هرگز تعهد نبودند. ثبت جداگانه مانع از آن می‌شود');
+w('که خوانندهٔ آمار، «پیاده‌نشده» را با «کار ناتمام» اشتباه بگیرد.');
+w();
+w('| شناسه | عنوان | چرا خارج از محدوده |');
+w('|-------|-------|--------------------|');
+for (const r of reqs.filter((r) => M[r.id][0] === 'OUT_OF_SCOPE')) {
   w(`| \`${alias.get(r.id)}\` | ${r.title} | ${M[r.id][1]} |`);
 }
 w();

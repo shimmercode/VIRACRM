@@ -196,12 +196,17 @@ const statusMap = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'tools/traceability-status.json'), 'utf8')
 );
 const ids = Object.keys(statusMap);
-const validStatuses = ['VERIFIED', 'PARTIAL', 'NOT_VERIFIED', 'NOT_IMPLEMENTED', 'BLOCKED'];
+/* OUT_OF_SCOPE was added when the traceability review found twelve REQ-16
+ * records and the Installer (REQ-15.03) recorded as NOT_IMPLEMENTED. They are
+ * not broken commitments — they were never commitments. The vocabulary has to
+ * contain the distinction, otherwise the only way to say "not in scope" is to
+ * say "not done", and the dashboard reads as unfinished work. */
+const validStatuses = ['VERIFIED', 'PARTIAL', 'NOT_VERIFIED', 'NOT_IMPLEMENTED', 'BLOCKED', 'OUT_OF_SCOPE'];
 const badStatus = ids.filter((id) => !validStatuses.includes(statusMap[id][0]));
 
 check('T-DOC-status-vocabulary', badStatus.length === 0,
   badStatus.length === 0
-    ? `${ids.length} requirements use the five permitted statuses`
+    ? `${ids.length} requirements use the permitted statuses`
     : `invalid status on: ${badStatus.join(', ')}`);
 
 check('T-DOC-status-evidence', ids.every((id) => typeof statusMap[id][1] === 'string'
