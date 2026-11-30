@@ -820,3 +820,15 @@
         overflow: visible;
     }
 }
+
+/* ── Application version (REQ-15.04) ─────────────────────────────────────
+   Deliberately quiet: it answers "which build is this?" for an operator on
+   a support call and must not draw the eye away from the page. Muted,
+   centred, and small enough that it reads as metadata rather than content. */
+.v-version {
+    margin: 0;
+    padding: 12px 16px 20px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--vira-text-muted);
+}

@@ -70,6 +70,13 @@
     </div>
 </div>
 
+{{-- REQ-15.04 — the app reports its own version. An operator on a support
+     call needs to know which build they are looking at without shell access,
+     and a version nobody can see is a version nobody keeps current. --}}
+@if (config('app.version'))
+    <p class="v-version" title="نسخهٔ سامانه">ویرا {{ config('app.version') }}</p>
+@endif
+
 <script src="{{ asset('build/js/app.js') }}?v={{ @filemtime(public_path('build/js/app.js')) }}" defer></script>
 @stack('scripts')
 </body>

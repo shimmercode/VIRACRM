@@ -17,6 +17,26 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Application Version  (REQ-15.04 — «شماره نسخه»)
+    |--------------------------------------------------------------------------
+    |
+    | Read from the VERSION file at the repository root, not typed here. A
+    | version constant in two places drifts: the file is the single source and
+    | this reads it. `VIRA_APP_VERSION` can override it for a deployment that
+    | stamps a build number.
+    |
+    | A missing file is not fatal — it yields null rather than crashing a
+    | production request over a release nicety.
+    |
+    */
+    'version' => env('VIRA_APP_VERSION') ?: (
+        is_file(base_path('VERSION'))
+            ? trim((string) file_get_contents(base_path('VERSION')))
+            : null
+    ),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |

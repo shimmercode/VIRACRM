@@ -225,6 +225,11 @@ const SUITES = (() => {
   { id: 'ui-shots', label: 'Layout (11 pages x 7 widths)', kind: 'browser', script: 'tools/checks/ui-shots.mjs', required: true },
   { id: 'table-cards', label: 'Responsive tables (cards on phones)', kind: 'browser', script: 'tools/checks/table-cards.mjs', required: true },
   { id: 'credential-shots', label: 'Credentials render + no secret in DOM', kind: 'browser', script: 'tools/checks/credential-shots.mjs', required: true },
+  // REQ-15.04 «شماره نسخه»: the version exists in the files, which
+  // cutover-runbook checks, and reaches a real screen, which only a browser
+  // can prove. Kept separate from ui-shots because that suite asks about
+  // layout, not about whether a specific string is on the page.
+  { id: 'version-shots', label: 'Application version visible at 6 widths (REQ-15.04)', kind: 'browser', script: 'tools/checks/version-shots.mjs', required: true },
   { id: 'overflow-1024', label: 'No overflow at 768/1024/1440', kind: 'browser', script: 'tools/checks/overflow.mjs', required: true },
     { id: 'design-system', label: 'Design System components', kind: 'browser', script: 'tools/checks/design-system.mjs', required: true },
     { id: 'filter-chips', label: 'Active filter chips', kind: 'browser', script: 'tools/checks/filter-chips.mjs', required: true },
