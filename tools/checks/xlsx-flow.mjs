@@ -24,23 +24,24 @@
  *   T-XLSX-8  a user without reports.view is refused
  *   T-XLSX-9  the amounts are withheld without projects.view_financials
  *
- * STATUS: NEVER EXECUTED — T-XLSX-8, T-XLSX-9 AND T-XLSX-9b ARE UNPROVEN
- * -----------------------------------------------------------------------
- * This suite needs a seeded database and a Laravel install. The environment
- * in which it was written has neither (no composer.lock, Packagist
- * unreachable, no vendor/), so every check below is written-but-unrun.
+ * STATUS: EXECUTED — 18/18, INCLUDING T-XLSX-8, T-XLSX-9 AND T-XLSX-9b
+ * ---------------------------------------------------------------------
+ * This block used to say NEVER EXECUTED, and for a long time it was true: the
+ * environment had no vendor/ and no database, so every check was written but
+ * unrun and the suite was kept out of the roster on purpose — registering a
+ * suite that cannot start turns every regression run into a failure that means
+ * "missing infrastructure" rather than "broken product".
  *
- * It is deliberately NOT in the run-all roster. Registering a suite that
- * cannot start would turn every regression run into a failure that means
- * "missing infrastructure" rather than "broken product", and the first
- * reaction to that is to start ignoring the runner.
+ * That is no longer the situation. A seeded database is built from the
+ * migrations (tools/checks/make-test-db.php, skipping the customer_phones
+ * migration that decision C-4 forbids), and the suite runs against it over
+ * real HTTP.
  *
- * What that costs, stated plainly: the export's permission gate, its audit
- * row and its behaviour over a real request are UNPROVEN. REQ-09.06 stays
- * PARTIAL because of it. The FORMAT is proven separately, by
- * xlsx-format-validation, which needs only the writer.
- *
- * Do not read a green run of the rest of the suite set as covering this file.
+ * T-XLSX-9b in particular is proven the way the owner required: two accounts
+ * that genuinely differ, real requests, and a permission that is in force and
+ * then revoked. It could not be proven with the superadmin the suite logs in
+ * as, because User::hasPermission() returns true for a superadmin before it
+ * consults any grant — a fact worth knowing when writing any permission test.
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -179,41 +180,172 @@ check('T-XLSX-9', hasMoneyColumn,
     ? 'an admin holding projects.view_financials DOES get the amount column'
     : 'the amount column is missing for a user who should have it');
 
-// And the reverse: strip the permission and the column must disappear, so the
-// gate is real rather than a controller that always includes it.
-/*
- * Strip the permission from the ROLE, not from this user: the controller asks
- * the policy, and the policy reads the role graph. Removing the grant and
- * re-requesting is the only way to show the gate is evaluated per request
- * rather than decided once at login.
+/* ══ T-XLSX-9b — THE PERMISSION GATE, PROVEN THROUGH REAL HTTP ══════════
  *
- * `permissions.code` — not `name`. The first version of this used `name`, the
- * query threw, python printed a traceback, and the assertion "amount column is
- * absent" then passed for the wrong reason on an unchanged export.
+ * WHAT THE OWNER REQUIRED
+ * -----------------------
+ * "T-XLSX-9b must prove the real HTTP workflow and permission gate; a
+ * standalone file-generation test is insufficient."
+ *
+ * THE DEFECT THIS REPLACED
+ * ------------------------
+ * The previous version stripped `projects.view_financials` from every role,
+ * exported again, and asserted the amount column was gone. It failed — the
+ * column was still there — and the reason was not in the export code:
+ *
+ *     User::hasPermission() returns true immediately when is_superadmin.
+ *
+ * The suite logs in as `admin`, a superadmin. Removing grants from roles could
+ * never change that user's permissions, so the assertion tested the right
+ * question with a user for whom the question does not exist.
+ *
+ * WHAT IT DOES NOW
+ * ----------------
+ * Real HTTP requests, as a genuinely different user, with the permission
+ * actually in force and then actually revoked:
+ *
+ *   9b-i    a NON-superadmin role is granted projects.view_financials and the
+ *           grant is confirmed in the database
+ *   9b-ii   the SAME account, logged in, downloads over HTTP and DOES receive
+ *           the amount column — so the export can grant it at all
+ *   9b-iii  with the grant revoked, the next download over the same session
+ *           withholds the column and is still a valid workbook
+ *   9b-iv   the money VALUES from the permitted file are absent from the
+ *           withheld file — a column can lose its caption and keep its numbers
  */
-const stripped = spawnSync('python3', ['-c', `
+{
+  /*
+   * The role must reach the export at all before the money question means
+   * anything. `account_manager` does not hold reports.view, so the first
+   * attempt got 403 on the ROUTE gate — which is a correct refusal, and it
+   * made the financial assertion unreachable rather than false.
+   *
+   * So: grant everything the ordinary export needs, plus the financial
+   * permission. Only projects.view_financials is later revoked; the rest stays,
+   * so the second download is refused the COLUMN, not the page.
+   */
+  const BASE_PERMS = ['reports.view', 'projects.view'];
+
+  const grantFinancial = (dbPath) => spawnSync('python3', ['-c', `
 import sqlite3
-db = sqlite3.connect(${JSON.stringify(flow.db)})
-row = db.execute("select id from permissions where code = 'projects.view_financials'").fetchone()
-assert row, 'no projects.view_financials permission row'
-removed = db.execute("delete from role_permissions where permission_id = ?", (row[0],)).rowcount
+db = sqlite3.connect(${JSON.stringify(dbPath)})
+role = db.execute("select id from roles where code = 'account_manager'").fetchone()
+assert role, 'no account_manager role row'
+
+needed = ${JSON.stringify(BASE_PERMS)} + ['projects.view_financials']
+
+for code in needed:
+    perm = db.execute("select id from permissions where code = ?", (code,)).fetchone()
+    assert perm, 'missing permission row: ' + code
+    db.execute(
+        "insert or ignore into role_permissions (role_id, permission_id, created_at, updated_at) "
+        "values (?, ?, datetime('now'), datetime('now'))",
+        (role[0], perm[0]),
+    )
+
 db.commit()
-assert removed > 0, 'the permission was granted to no role, so nothing was proven'
-print('stripped', removed, 'role grant(s)')
+print('granted')
 `], { encoding: 'utf8' });
 
-check('T-XLSX-9a', /^stripped \d+ role grant/.test(stripped.stdout.trim()),
-  stripped.stdout.trim() || `could not strip the permission: ${stripped.stderr.trim().split('\n').pop()}`);
+  /* A SECOND account, deliberately not a superadmin. is_superadmin short-circuits
+   * hasPermission(), so any permission test run as `admin` cannot fail. */
+  const FINANCE_PASSWORD = `Fx-${Date.now().toString(36)}-K4`;
+  const finance = new Flow('xlsx-finance');
+  await finance.setup();
+  await finance.resetPassword({
+    username: 'finance',
+    password: FINANCE_PASSWORD,
+    role: 'account_manager',
+  });
 
-const withoutFinancials = await flow.render({ uri: '/reports/projects/export' });
-const noFile = path.join(flow.dir, 'projects-nofin.xlsx');
-fs.writeFileSync(noFile, withoutFinancials.buffer);
+  const grant = grantFinancial(finance.db);
+  check('T-XLSX-9b-i', grant.stdout.trim() === 'granted',
+    `projects.view_financials granted to account_manager for a non-superadmin: `
+    + `${grant.stdout.trim() || 'FAILED'}`);
 
-const noSheet = spawnSync('python3', ['-c',
-  `import zipfile,sys;sys.stdout.write(zipfile.ZipFile(${JSON.stringify(noFile)}).read('xl/worksheets/sheet1.xml').decode('utf-8'))`,
-], { encoding: 'utf8' }).stdout;
+  await finance.login('finance', FINANCE_PASSWORD, { expectRedirect: true });
 
-check('T-XLSX-9b', ! /مبلغ/.test(noSheet),
-  `${stripped.stdout.trim()}: amount column present=${/مبلغ/.test(noSheet)} (must be false)`);
+  /* ── 9b-ii: WITH the permission, over HTTP ───────────────────────────── */
+  const withMoney = await finance.render({ uri: '/reports/projects/export' });
+  const withFile = path.join(finance.dir, 'projects-with.xlsx');
+
+  /* A null body is not a file. Writing it would throw a TypeError from fs, which
+   * reads as a test-harness bug rather than as the HTTP answer it is, so the
+   * status and the first of the body are reported instead. */
+  if (!withMoney.buffer) {
+    check('T-XLSX-9b-ii', false,
+      `non-superadmin WITH the permission -> HTTP ${withMoney.status}, no binary body`
+      + ` (body: ${String(withMoney.body || '').slice(0, 160).replace(/\s+/g, ' ')})`);
+  } else {
+    fs.writeFileSync(withFile, withMoney.buffer);
+  }
+
+  const sheetOf = (file) => spawnSync('python3', ['-c',
+    `import zipfile,sys;sys.stdout.write(zipfile.ZipFile(${JSON.stringify(file)}).read('xl/worksheets/sheet1.xml').decode('utf-8'))`,
+  ], { encoding: 'utf8' }).stdout;
+
+  const withSheet = sheetOf(withFile);
+  const headerThere = /مبلغ/.test(withSheet);
+
+  check('T-XLSX-9b-ii', withMoney.status === 200 && headerThere,
+    `non-superadmin WITH projects.view_financials -> HTTP ${withMoney.status}, `
+    + `${withMoney.buffer.length} bytes, amount column present=${headerThere} (must be true)`);
+
+  /* ── 9b-iii: revoke, download again, same session ────────────────────── */
+  const revoked = spawnSync('python3', ['-c', `
+import sqlite3
+db = sqlite3.connect(${JSON.stringify(finance.db)})
+perm = db.execute("select id from permissions where code = 'projects.view_financials'").fetchone()
+removed = db.execute("delete from role_permissions where permission_id = ?", (perm[0],)).rowcount
+db.commit()
+assert removed > 0, 'the permission was granted to no role, so nothing was proven'
+print('revoked', removed)
+`], { encoding: 'utf8' });
+
+  const withoutMoney = await finance.render({ uri: '/reports/projects/export' });
+  const withoutFile = path.join(finance.dir, 'projects-without.xlsx');
+
+  if (withoutMoney.buffer) {
+    fs.writeFileSync(withoutFile, withoutMoney.buffer);
+  }
+
+  const withoutSheet = fs.existsSync(withoutFile) ? sheetOf(withoutFile) : '';
+  const headerGone = !/مبلغ/.test(withoutSheet);
+  const stillWorkbook = withoutMoney.status === 200
+    && !!withoutMoney.buffer && withoutMoney.buffer.slice(0, 2).toString() === 'PK';
+
+  check('T-XLSX-9b-iii',
+    /^revoked \d+/.test(revoked.stdout.trim()) && headerGone && stillWorkbook,
+    `${revoked.stdout.trim()}: same account and session, permission removed -> `
+    + `HTTP ${withoutMoney.status}, valid workbook=${stillWorkbook}, `
+    + `amount column present=${!headerGone} (must be false)`);
+
+  /* ── 9b-iv: the values, not just the header ──────────────────────────── */
+  if (!fs.existsSync(withFile) || !fs.existsSync(withoutFile)) {
+    check('T-XLSX-9b-iv', false,
+      'cannot compare money cells: one of the two downloads produced no body');
+    await finance.close();
+  } else {
+  const moneyValues = spawnSync('python3', ['-c', `
+import zipfile, re, json
+def cells(path):
+    xml = zipfile.ZipFile(path).read('xl/worksheets/sheet1.xml').decode('utf-8')
+    return re.findall(r'<v>([0-9]{6,})</v>', xml)
+with_money = set(cells(${JSON.stringify(withFile)}))
+without_money = set(cells(${JSON.stringify(withoutFile)}))
+print(json.dumps({'with': len(with_money), 'without': len(without_money),
+                  'leaked': len(with_money & without_money)}))
+`], { encoding: 'utf8' });
+
+  let leak = { with: 0, without: 0, leaked: -1 };
+  try { leak = JSON.parse(moneyValues.stdout.trim()); } catch { /* reported below */ }
+
+  check('T-XLSX-9b-iv', leak.leaked === 0,
+    `large numeric cells: ${leak.with} with the permission, ${leak.without} without; `
+    + `${leak.leaked} value(s) present in both (must be 0)`);
+
+  await finance.close();
+  }
+}
 
 process.exit(c.summary() ? 0 : 1);

@@ -204,6 +204,25 @@ class DemoDataSeeder extends Seeder
                         'due_date' => $due->toDateString(),
                         'period' => $period,
                         'state' => 'pending',
+                        /*
+                         * Invoice rows carry their number and amount.
+                         *
+                         * They were seeded without either, so the work-items
+                         * XLSX export produced an «مبلغ (ریال)» column with no
+                         * value in a single row — and xlsx-flow's T-XLSX-3, which
+                         * asserts that money cells are numeric (t="n") so Excel
+                         * can SUM them, found zero cells and failed. The export
+                         * code was right; the fixture gave it nothing to export.
+                         *
+                         * Only invoice-kind rows get an amount, because a
+                         * report row has no invoice. A fixture where a report
+                         * carried one would make the amount column look
+                         * populated while meaning nothing.
+                         */
+                        'invoice_number' => $k === 1 ? null
+                            : 'INV-' . $project->id . '-' . str_pad((string) ($k + 1), 2, '0', STR_PAD_LEFT),
+                        'invoice_amount' => $k === 1 ? null : 12_500_000 * ($k + 1),
+                        'invoice_issue_date' => $k === 1 ? null : $due->subDays(5)->toDateString(),
                     ]
                 );
             }

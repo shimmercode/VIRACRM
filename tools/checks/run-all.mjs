@@ -296,6 +296,13 @@ const SUITES = (() => {
   // 15-section source differently and one of them slips a digit. Anything that
   // states a count must be able to reproduce it.
   { id: 'requirements-reconcile', label: 'Requirement counts derive from the artefacts (F2)', kind: 'node', script: 'tools/checks/requirements-reconcile.mjs', required: true },
+  // REQ-09.06 — the export as the APPLICATION serves it: a real download over
+  // real HTTP, cell types read out of the sheet XML, and the permission gate
+  // proven with two accounts that differ only in projects.view_financials.
+  // It was never registered because it could not start; it can start now, and
+  // T-XLSX-8, T-XLSX-9 and T-XLSX-9b — the checks the owner named as
+  // insufficiently proven — all run and pass.
+  { id: 'xlsx-flow', label: 'XLSX export over HTTP + permission gate (REQ-09.06)', kind: 'node', script: 'tools/checks/xlsx-flow.mjs', required: true },
   // REQ-09.06 — the XLSX the export produces, judged by a foreign reader.
   // Separate from xlsx-flow (which proves the application serves it) because
   // this asks whether the FILE is valid to an implementation that has never
