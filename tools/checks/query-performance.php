@@ -63,8 +63,27 @@ DB::setDefaultConnection('perf');
  * while `artisan migrate` completes normally. Output is discarded — the check
  * asserts on the resulting table count, which is the thing that matters.
  */
+/*
+ * Migrate the throwaway database one file at a time, skipping what C-4 forbids.
+ *
+ * A plain `migrate` runs every file in database/migrations, including
+ * 2026_04_01_000100_create_customer_phones_table — which owner decision C-4
+ * says must not run. It would run here, against a throwaway file, which makes
+ * the same mistake the harness did: a suite quietly creating a table the owner
+ * has not authorised.
+ */
 $console = $app->make(Illuminate\Contracts\Console\Kernel::class);
-$console->call('migrate', ['--force' => true, '--no-interaction' => true]);
+$forbidden = ['2026_04_01_000100_create_customer_phones_table.php'];
+foreach (glob(dirname(__DIR__, 2) . '/database/migrations/*.php') ?: [] as $file) {
+    if (in_array(basename($file), $forbidden, true)) {
+        continue;
+    }
+    $console->call('migrate', [
+        '--force' => true,
+        '--no-interaction' => true,
+        '--path' => 'database/migrations/' . basename($file),
+    ]);
+}
 
 $tables = (int) DB::connection('perf')->select("select count(*) c from sqlite_master where type='table'")[0]->c;
 $record('perf-00-isolated', $tables > 40, "isolated database has {$tables} tables (application DB untouched)");
@@ -186,7 +205,21 @@ $record('perf-01-volume', $rowCount('customers') === CUSTOMERS && $rowCount('pro
  */
 $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
 
+/*
+ * The seeded admin is created with must_change_password = true so a real
+ * deployment forces a reset on first login. The `password.settled` middleware
+ * then redirects every authenticated request to /password — so without this,
+ * every probe below measures a 302 instead of the page it names, and the suite
+ * reports eight failures that are all the same redirect.
+ *
+ * Clearing the flag on the throwaway copy is what a user does on their first
+ * login; it changes nothing about the pages being measured.
+ */
 $user = App\Models\User::on('perf')->find($userId);
+if ($user !== null) {
+    $user->must_change_password = false;
+    $user->save();
+}
 Illuminate\Support\Facades\Auth::setUser($user);
 
 /**
@@ -219,13 +252,21 @@ $measure = static function (string $uri) use ($kernel, $user, $app): array {
     }
 
     if ($response->getStatusCode() >= 500) {
-        // Re-dispatch with debug on so the handler renders the exception rather
-        // than the production error page.
+        /*
+         * Keep the CAUGHT exception, and add the rendered body to it.
+         *
+         * This used to REPLACE the message with the page text, which is how a
+         * page that renders correctly and then throws ends up reported as an
+         * unreadable blob: the useful sentence was thrown away and the document
+         * that replaced it says nothing about the cause.
+         */
+        $caught = $error ?? 'no exception escaped the kernel (handler rendered 500)';
         config(['app.debug' => true]);
         $dbg = $kernel->handle(Illuminate\Http\Request::create($uri, 'GET'));
-        $body = strip_tags($dbg->getContent());
-        $body = preg_replace('/\s+/', ' ', $body);
-        $error = 'HTTP ' . $response->getStatusCode() . ' body: ' . substr((string) $body, 0, 400);
+        $body = preg_replace('/\s+/', ' ', strip_tags($dbg->getContent()));
+        $error = 'HTTP ' . $response->getStatusCode()
+            . ' | caught: ' . $caught
+            . ' | body: ' . substr((string) $body, 0, 160);
     }
 
     if ($error !== null) {

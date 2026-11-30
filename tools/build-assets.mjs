@@ -29,6 +29,24 @@ const SRC = path.join(ROOT, 'resources/css');
 const OUT_DIR = path.join(ROOT, 'public/build/css');
 const OUT = path.join(OUT_DIR, 'app.css');
 
+/*
+ * The JavaScript bundle.
+ *
+ * Every layout references public/build/js/app.js, and this script only ever
+ * wrote the stylesheet. So on a deployment that runs the documented build step,
+ * `@filemtime(public_path('build/js/app.js'))` in the layout called filemtime()
+ * on a path that does not exist. Under APP_DEBUG=false PHP logs a warning and
+ * renders the page without its behaviour; under a handler that promotes
+ * warnings — which is how query-performance.php and any strict error handler
+ * run — the same page returns 500.
+ *
+ * Found by running a real request through the real kernel and capturing the
+ * warnings, which is the only way this surfaces: no unit test renders a layout.
+ */
+const JS_SRC = path.join(ROOT, 'resources/js');
+const JS_OUT_DIR = path.join(ROOT, 'public/build/js');
+const JS_FILES = ['bootstrap.js', 'table-cards.js', 'app.js'];
+
 const seen = new Set();
 
 function inline(file, depth = 0) {
@@ -68,6 +86,35 @@ function build() {
 
   const kb = (Buffer.byteLength(css) / 1024).toFixed(1);
   console.log(`built public/build/css/app.css — ${kb} KB in ${Date.now() - started}ms`);
+
+  /* Concatenated in dependency order: bootstrap first, app last. None of them
+   * is an ES module, so concatenation is faithful — the same assumption the
+   * stylesheet build already makes. */
+  fs.mkdirSync(JS_OUT_DIR, { recursive: true });
+  const parts = JS_FILES.map((name) => {
+    const file = path.join(JS_SRC, name);
+    if (!fs.existsSync(file)) {
+      throw new Error(`missing JavaScript source: resources/js/${name}`);
+    }
+    return `/* ── resources/js/${name} ── */\n` + fs.readFileSync(file, 'utf8');
+  });
+
+  const js = parts.join('\n');
+  fs.writeFileSync(path.join(JS_OUT_DIR, 'app.js'), js, 'utf8');
+
+  const jsKb = (Buffer.byteLength(js) / 1024).toFixed(1);
+  console.log(`built public/build/js/app.js — ${jsKb} KB`);
+}
+
+/** The JavaScript bundle as it should be on disk right now. */
+function renderJs() {
+  return JS_FILES.map((name) => {
+    const file = path.join(JS_SRC, name);
+    if (!fs.existsSync(file)) {
+      throw new Error(`missing JavaScript source: resources/js/${name}`);
+    }
+    return `/* ── resources/js/${name} ── */\n` + fs.readFileSync(file, 'utf8');
+  }).join('\n');
 }
 
 if (process.argv.includes('--check')) {
@@ -81,7 +128,18 @@ if (process.argv.includes('--check')) {
     process.exit(1);
   }
 
-  console.log('OK: public/build/css/app.css matches the stylesheet sources');
+  const jsOut = path.join(JS_OUT_DIR, 'app.js');
+  if (!fs.existsSync(jsOut)) {
+    console.log('STALE: public/build/js/app.js does not exist — run node tools/build-assets.mjs');
+    process.exit(1);
+  }
+
+  if (fs.readFileSync(jsOut, 'utf8') !== renderJs()) {
+    console.log('STALE: public/build/js/app.js does not match resources/js — run node tools/build-assets.mjs');
+    process.exit(1);
+  }
+
+  console.log('OK: public/build/css/app.css and public/build/js/app.js match their sources');
   process.exit(0);
 }
 
