@@ -47,6 +47,26 @@ const JS_SRC = path.join(ROOT, 'resources/js');
 const JS_OUT_DIR = path.join(ROOT, 'public/build/js');
 const JS_FILES = ['bootstrap.js', 'table-cards.js', 'app.js'];
 
+/*
+ * Web fonts, copied next to the bundle.
+ *
+ * resources/css/tokens.css declares the Vazirmatn faces as
+ * `url('../fonts/Vazirmatn-Regular.woff2')`. Relative to the BUILT stylesheet
+ * at public/build/css/app.css that resolves to public/build/fonts/ — a
+ * directory this build never created. Every page therefore requested three
+ * font files that returned 404, on every page load, and the interface fell back
+ * to a system face. It looked acceptable in Latin and wrong in Persian, which
+ * is the language the product is actually used in.
+ *
+ * Only a real browser saw it: the CSS is valid, the markup is valid, and the
+ * response is still 200. The console showed three 404s and the audit suite
+ * counted them.
+ */
+const FONT_SRC = path.join(ROOT, 'resources/fonts');
+const FONT_FALLBACK_SRC = path.join(ROOT, 'docs/assets/fonts');
+const FONT_OUT_DIR = path.join(ROOT, 'public/build/fonts');
+const FONT_FILES = ['Vazirmatn-Regular.woff2', 'Vazirmatn-Medium.woff2', 'Vazirmatn-Bold.woff2'];
+
 const seen = new Set();
 
 function inline(file, depth = 0) {
@@ -121,6 +141,25 @@ function build() {
 
   const jsKb = (Buffer.byteLength(js) / 1024).toFixed(1);
   console.log(`built public/build/js/app.js — ${jsKb} KB`);
+
+  /* ── fonts ──────────────────────────────────────────────────────────── */
+  fs.mkdirSync(FONT_OUT_DIR, { recursive: true });
+  let fonts = 0;
+
+  for (const name of FONT_FILES) {
+    const from = fs.existsSync(path.join(FONT_SRC, name))
+      ? path.join(FONT_SRC, name)
+      : path.join(FONT_FALLBACK_SRC, name);
+
+    if (!fs.existsSync(from)) {
+      throw new Error(`missing web font: ${name} (looked in resources/fonts and docs/assets/fonts)`);
+    }
+
+    fs.copyFileSync(from, path.join(FONT_OUT_DIR, name));
+    fonts += 1;
+  }
+
+  console.log(`copied public/build/fonts — ${fonts} files`);
 }
 
 /**
@@ -192,6 +231,16 @@ if (process.argv.includes('--check')) {
   if (!fs.existsSync(jsOut)) {
     console.log('STALE: public/build/js/app.js does not exist — run node tools/build-assets.mjs');
     process.exit(1);
+  }
+
+  /* The stylesheet references these by relative path, so a missing font is a
+   * 404 on every page rather than an obvious layout error. Checked explicitly
+   * so a deploy that ran the CSS build but not the font copy fails here. */
+  for (const name of FONT_FILES) {
+    if (!fs.existsSync(path.join(FONT_OUT_DIR, name))) {
+      console.log(`STALE: public/build/fonts/${name} does not exist — run node tools/build-assets.mjs`);
+      process.exit(1);
+    }
   }
 
   if (fs.readFileSync(jsOut, 'utf8') !== renderJs()) {

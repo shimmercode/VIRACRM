@@ -86,6 +86,23 @@ const prepareReviewAccounts = async ({ db, password }) => {
   process.env.VIRA_REVIEW_DEMO_PASSWORD = password;
 };
 
+/*
+ * The review surface must be MOUNTED for this suite to test anything.
+ *
+ * routes/review.php is registered from bootstrap/app.php only when
+ * config('review.enabled') is true, and config/review.php reads
+ * VIRA_REVIEW_ENABLED. Without it every /review URL is a 404 — and a 404 is not
+ * a 403, so the four authorisation checks reported "expected 403, got 404" and
+ * looked like an access-control bypass. The routes did not exist; nothing was
+ * bypassed.
+ *
+ * A 404 and a 403 mean opposite things: "there is no such page" versus "the
+ * page is there and you may not have it". Asserting 403 against an unmounted
+ * surface proves nothing either way, so the environment is set here, before the
+ * server starts.
+ */
+process.env.VIRA_REVIEW_ENABLED = 'true';
+
 const flow = await startBrowserFlow('review-authz', {
   viewport: { width: 1280, height: 900 },
   prepare: prepareReviewAccounts,
