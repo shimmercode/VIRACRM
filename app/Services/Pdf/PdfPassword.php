@@ -52,6 +52,15 @@ final class PdfPassword
     public const VERSION = 'v1';
 
     /**
+     * Domain separation prefix — docs/PDF_SECURITY_POLICY.md §3.
+     *
+     * Keeps this HMAC from ever colliding with another derivation that happens
+     * to hash a version-prefixed string. It is a constant, not configuration:
+     * changing it changes every password, so it moves only with a version bump.
+     */
+    private const DOMAIN = 'pdf';
+
+    /**
      * The document types whose PDFs are encrypted — docs/PDF_SECURITY_POLICY.md §2.
      *
      * THIS LIST IS THE AUTHORITY. The controller, the route bindings and the
@@ -278,7 +287,27 @@ final class PdfPassword
      */
     private static function derive(string $key, string $docType, int|string $subjectId): string
     {
-        $message = self::VERSION . ':' . $docType . ':' . (string) $subjectId;
+        /*
+         * The domain prefix is part of the derivation, not decoration.
+         *
+         * The policy document specifies
+         *     "pdf:v1:<docType>:<subjectId>"
+         * and this method used to build "v1:..." — the "pdf:" separator was
+         * missing. Without it, the HMAC input is a bare "<version>:<type>:<id>"
+         * that shares a namespace with any other v1 derivation the product
+         * might add later, and a future feature that hashed "v1:contract:42"
+         * for an unrelated purpose would compute the same secret.
+         *
+         * It was caught by reimplementing the documented formula independently
+         * and comparing, which is the only check that notices: every
+         * format-level check passed against the wrong message.
+         *
+         * Nothing persisted is invalidated by this change. Passwords are
+         * derived per export and never stored, and no key rotation has
+         * happened, so there is no issued document whose password depended on
+         * the old message.
+         */
+        $message = self::DOMAIN . ':' . self::VERSION . ':' . $docType . ':' . (string) $subjectId;
 
         $digest = hash_hmac('sha256', $message, $key, true);
 

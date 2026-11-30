@@ -229,6 +229,16 @@ const SUITES = (() => {
   // cutover-runbook checks, and reaches a real screen, which only a browser
   // can prove. Kept separate from ui-shots because that suite asks about
   // layout, not about whether a specific string is on the page.
+  /*
+   * The framework-free core, driven for real.
+   *
+   * Most of the product cannot run here: no vendor/, no seeded database, no
+   * browser. But the money arithmetic, the Jalali conversion, the credential
+   * envelope, the PDF password derivation and the XLSX writer are plain PHP.
+   * They were previously "verified" by reading them, which is not verification.
+   * This suite loads them and calls them.
+   */
+  { id: 'pure-core', label: 'Framework-free domain logic (PHP, real execution)', kind: 'php', script: 'tools/checks/pure-core.php', required: true },
   // The requirement counts, derived rather than quoted. Three numbers have
   // been in circulation (137/136/97) because two documents decompose the same
   // 15-section source differently and one of them slips a digit. Anything that
