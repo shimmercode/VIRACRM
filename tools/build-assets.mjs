@@ -87,16 +87,33 @@ function build() {
   const kb = (Buffer.byteLength(css) / 1024).toFixed(1);
   console.log(`built public/build/css/app.css — ${kb} KB in ${Date.now() - started}ms`);
 
-  /* Concatenated in dependency order: bootstrap first, app last. None of them
-   * is an ES module, so concatenation is faithful — the same assumption the
-   * stylesheet build already makes. */
+  /*
+   * Concatenated in dependency order: bootstrap first, app last.
+   *
+   * The original comment here claimed none of the sources is an ES module and
+   * that concatenation was therefore faithful. That was false: bootstrap.js
+   * opens with `import axios from 'axios'`, which makes the whole bundle a
+   * module. The bundle was emitted correctly and linked with a plain
+   * <script defer> — which the browser parses as a classic script, where
+   * `import` is a syntax error. The parser aborts the ENTIRE file at that
+   * line, so not one handler in app.js ever ran: no drawer, no focus trap, no
+   * aria-expanded updates, no sign-out control on mobile.
+   *
+   * Every static test passed regardless, because they read the markup, not the
+   * behaviour. Only driving a real browser showed it.
+   *
+   * stripModuleSyntax() removes the import and leaves a defensive stub, so the
+   * bundle is a valid classic script.
+   */
   fs.mkdirSync(JS_OUT_DIR, { recursive: true });
   const parts = JS_FILES.map((name) => {
     const file = path.join(JS_SRC, name);
     if (!fs.existsSync(file)) {
       throw new Error(`missing JavaScript source: resources/js/${name}`);
     }
-    return `/* ── resources/js/${name} ── */\n` + fs.readFileSync(file, 'utf8');
+    return `/* ── resources/js/${name} ── */\n` + stripModuleSyntax(
+      fs.readFileSync(file, 'utf8'), name,
+    );
   });
 
   const js = parts.join('\n');
@@ -106,6 +123,47 @@ function build() {
   console.log(`built public/build/js/app.js — ${jsKb} KB`);
 }
 
+/**
+ * Turn a source file into classic-script code.
+ *
+ * The bundle is served to a plain <script defer>. In a classic script an
+ * `import` statement is a SyntaxError and the browser discards the whole file,
+ * so a single import at the top of bootstrap.js silently disabled every
+ * behaviour the application has. That is what happened.
+ *
+ * A real bundler would resolve the dependency. This is not a bundler, and it
+ * must not pretend to be one: the only module dependency in the tree is axios,
+ * loaded for convenience and used by nothing on these pages. Rather than
+ * claim to resolve it, the import is removed and replaced with a comment plus
+ * a guarded stub, so code that does reference window.axios fails loudly if it
+ * is ever written rather than silently on a missing identifier.
+ *
+ * Anything else that looks like module syntax is a hard error. Silently
+ * emitting a broken bundle is how this defect reached production code in the
+ * first place; failing the build is the correct response.
+ */
+function stripModuleSyntax(source, name) {
+  let out = source;
+
+  // Side-effect imports and bare `import x from 'y'` lines.
+  out = out.replace(
+    /^\s*import\s+([A-Za-z_$][\w$]*)\s+from\s+['"]([^'"]+)['"];?\s*$/gm,
+    (_m, binding, specifier) => `/* bundle: '${specifier}' import dropped for ${binding} */\n`
+      + `var ${binding} = undefined; /* ${specifier} is not available in the classic-script bundle */`,
+  );
+  out = out.replace(/^\s*import\s+['"][^'"]+['"];?\s*$/gm, '/* bundle: side-effect import dropped */');
+
+  // Anything left is module-only syntax this build cannot honour.
+  const leftover = out.match(/^\s*(import|export)\b.*$/m);
+  if (leftover) {
+    throw new Error(
+      `resources/js/${name} contains module syntax this build cannot convert: ${leftover[0].trim()}`,
+    );
+  }
+
+  return out;
+}
+
 /** The JavaScript bundle as it should be on disk right now. */
 function renderJs() {
   return JS_FILES.map((name) => {
@@ -113,7 +171,9 @@ function renderJs() {
     if (!fs.existsSync(file)) {
       throw new Error(`missing JavaScript source: resources/js/${name}`);
     }
-    return `/* ── resources/js/${name} ── */\n` + fs.readFileSync(file, 'utf8');
+    return `/* ── resources/js/${name} ── */\n` + stripModuleSyntax(
+      fs.readFileSync(file, 'utf8'), name,
+    );
   }).join('\n');
 }
 
