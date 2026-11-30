@@ -28,6 +28,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 import { Checks } from './lib/flow-harness.mjs';
 
@@ -155,5 +156,117 @@ check('RB-NO-PROD-RESTORE',
   /Never test a restore against the production database/.test(doc),
   'it warns against restoring over production, which is the single most destructive '
   + 'mistake available during a cutover');
+
+/* ── 7. REQ-15.05: the .env rules that keep secrets out of the repo ───── *
+ *
+ * «تمام تنظیمات محیط/دیتابیس/کلیدها از .env؛ .env خارج از وب و Git؛ فایل
+ * نمونه بدون مقدار محرمانه.»
+ *
+ * The first clause is asserted further up (every key the runbook lists is
+ * read by config/ or bootstrap/). These three cover the rest, and they are
+ * the kind of rule a single careless `git add -f` or a pasted key into
+ * .env.example would break silently: nothing in the application would stop
+ * working, and the secret would be in the repository forever.
+ */
+
+const gitignore = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
+const ignoresEnv = gitignore.split('\n').some((line) => {
+  const t = line.trim();
+  return t === '.env' || t === '/.env' || t === '.env*' || t === '/.env*';
+});
+
+check('RB-ENV-IGNORED', ignoresEnv,
+  ignoresEnv
+    ? '.gitignore excludes .env'
+    : '.gitignore does not exclude .env — one `git add .` would commit the secrets');
+
+// Ignored is not the same as untracked: a file can be both ignored and
+// already in the index, and then the ignore rule does nothing.
+const tracked = spawnSync('git', ['ls-files', '--error-unmatch', '.env'], { cwd: ROOT, encoding: 'utf8' });
+const envTracked = tracked.status === 0;
+
+check('RB-ENV-UNTRACKED', !envTracked,
+  envTracked
+    ? '.env is tracked by git — the ignore rule is inert for an already-committed file'
+    : '.env is not tracked by git');
+
+// The example file must carry keys but no usable values.
+const examplePath = path.join(ROOT, '.env.example');
+let exampleIssue = '';
+
+if (! fs.existsSync(examplePath)) {
+  exampleIssue = '.env.example is missing';
+} else {
+  const example = fs.readFileSync(examplePath, 'utf8');
+  const assigns = example.split('\n')
+    .filter((line) => /^[A-Z][A-Z0-9_]*=/.test(line.trim()))
+    .map((line) => line.trim());
+
+  if (assigns.length < 20) {
+    exampleIssue = `.env.example documents only ${assigns.length} keys`;
+  }
+
+  // A value that looks generated rather than placeholder-ish is the failure
+  // this is looking for: a base64/hex blob, or a long random-looking string.
+  const suspicious = assigns.filter((line) => {
+    const value = line.slice(line.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '');
+    if (value === '' || /^\$\{/.test(value)) return false;
+    if (/^(placeholder|change-?me|generate|your-|example|todo)/i.test(value)) return false;
+    if (/^[A-Za-z0-9+/=]{40,}$/.test(value)) return true;
+    if (/^[0-9a-f]{32,}$/i.test(value)) return true;
+    return false;
+  });
+
+  if (suspicious.length) {
+    exampleIssue = `${suspicious.length} key(s) in .env.example look like real secrets: `
+      + suspicious.map((l) => l.split('=')[0]).slice(0, 3).join(', ');
+  }
+}
+
+check('RB-ENV-EXAMPLE-CLEAN', exampleIssue === '',
+  exampleIssue === '' ? '.env.example carries keys with no usable secret values' : exampleIssue);
+
+/* ── 8. REQ-15.04: the application reports a version ──────────────────── *
+ *
+ * «شماره نسخه» was the one clause of REQ-15.04 with nothing behind it: the
+ * CHANGELOG is narrative, migrations are dated, and the upgrade path is
+ * covered by migration-safety, but the application could not say which
+ * build it was. A version nobody can read is a version nobody keeps
+ * current, so this asserts the whole chain rather than the file alone.
+ */
+
+const versionFile = path.join(ROOT, 'VERSION');
+
+check('RB-VERSION-FILE',
+  fs.existsSync(versionFile) && /^\d+\.\d+\.\d+$/.test(fs.readFileSync(versionFile, 'utf8').trim()),
+  fs.existsSync(versionFile)
+    ? `VERSION reads ${fs.readFileSync(versionFile, 'utf8').trim()}`
+    : 'VERSION file is missing (REQ-15.04 شماره نسخه)');
+
+// Config must actually read that file, not redefine it — two constants is how
+// a version drifts from its own release.
+const appConfig = fs.readFileSync(path.join(ROOT, 'config/app.php'), 'utf8');
+
+check('RB-VERSION-FROM-FILE',
+  /base_path\('VERSION'\)/.test(appConfig),
+  /base_path\('VERSION'\)/.test(appConfig)
+    ? "config('app.version') reads the VERSION file at base_path"
+    : "config/app.php does not read VERSION — the number would be a second, drifting copy");
+
+// And it has to reach a human: a value only a developer can read is not a
+// release identifier.
+const layout = fs.readFileSync(path.join(ROOT, 'resources/views/layouts/app.blade.php'), 'utf8');
+
+check('RB-VERSION-VISIBLE',
+  /config\('app\.version'\)/.test(layout) && /v-version/.test(layout),
+  /config\('app\.version'\)/.test(layout)
+    ? 'the layout prints config(\'app.version\') so an operator can see the build'
+    : 'the version never reaches a page, so support cannot identify a build');
+
+// CHANGELOG must exist — REQ-15.04 names it explicitly.
+const changelog = path.join(ROOT, 'docs/CHANGELOG.md');
+
+check('RB-CHANGELOG', fs.existsSync(changelog),
+  fs.existsSync(changelog) ? 'docs/CHANGELOG.md is present' : 'docs/CHANGELOG.md is missing (REQ-15.04)');
 
 process.exit(c.summary() ? 0 : 1);
