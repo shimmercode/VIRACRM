@@ -42,7 +42,15 @@ import { Checks, php } from './lib/flow-harness.mjs';
 const NODE = process.execPath;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const SHARED_DB = path.join(ROOT, 'database/database.sqlite');
+/*
+ * The database whose integrity this suite proves is untouched.
+ *
+ * Normally the project's own database/database.sqlite. VIRA_BASE_DB points it
+ * at a throwaway copy when no project database exists, so the same property —
+ * "nothing in this run changed the file" — can still be proved. The file is
+ * hashed before and after and never written to either way.
+ */
+const SHARED_DB = process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite');
 const PROBE = path.join(ROOT, 'tools/checks/migration-probe.php');
 const WORK = path.join(ROOT, '.arena/migration-safety');
 const DB = path.join(WORK, 'probe.sqlite');
@@ -99,7 +107,24 @@ check('T-MS-01', refusedShared.out.includes('refusing to run a migration against
   + refusedShared.out.trim().split('\n')[0]);
 
 const refusedTraversal = await probe('.arena/../database/database.sqlite', 'migrate');
-const refusedOutside = await probe('../escape.sqlite', 'migrate');
+/*
+ * A traversal that lands OUTSIDE the allowed scratch roots, computed rather
+ * than hardcoded.
+ *
+ * The literal '../escape.sqlite' assumes the repository is not itself inside an
+ * allowed root. In this development environment the checkout lives at
+ * /tmp/vira-dryrun, so one level up is /tmp — which the probe legitimately
+ * allows, and the guard correctly permitted it. The assertion then failed while
+ * the code was right, which is the mirror image of the problem it exists to
+ * catch: a test that reports a defect where there is none.
+ *
+ * Climb until the path is no longer under /tmp, then probe that.
+ */
+let escape = path.join(ROOT, '../escape.sqlite');
+for (let i = 0; i < 6 && escape.startsWith('/tmp/'); i++) {
+  escape = path.join(escape, '..');
+}
+const refusedOutside = await probe(path.relative(process.cwd(), escape), 'migrate');
 check('T-MS-02', refusedTraversal.out.includes('shared database')
   && refusedOutside.out.includes('only .arena/ or /tmp/ paths are allowed'),
   `traversal ".arena/../database/database.sqlite" -> ${refusedTraversal.out.trim().split('\n')[0]}; `

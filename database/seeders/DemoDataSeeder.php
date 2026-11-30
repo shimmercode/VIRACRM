@@ -24,18 +24,31 @@ class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
+        /*
+         * FIXED registration numbers, not random_int().
+         *
+         * These rows used `random_int(100000, 999999)`, so the identity of every
+         * legal customer — and therefore `normalized_national_id` — changed on
+         * every seed. A search suite cannot assert "searching the company ID
+         * finds the customer" against a value that is different each run, and a
+         * demo install could not document its own sample data.
+         *
+         * Demo data is a fixture: it must be identical everywhere. The values
+         * below are obviously synthetic (they are not valid Iranian company
+         * registration numbers) so nobody can mistake them for real clients.
+         */
         $customers = [
-            ['legal', 'شرکت آرمان داده پرداز', 'active', '02188776655', '09121234567', 'arman.example.com', 'تهران'],
-            ['legal', 'گروه صنعتی پارس نوین', 'active', '02166554433', '09127654321', 'parsnovin.example.com', 'اصفهان'],
-            ['legal', 'فروشگاه اینترنتی دیبا', 'prospect', '02144332211', '09351112233', 'diba.example.com', 'تهران'],
-            ['natural', 'سارا محمدی', 'active', null, '09122223344', 'saramd.example.com', 'شیراز'],
-            ['natural', 'رضا کریمی', 'lead', null, '09133334455', 'rezak.example.com', 'مشهد'],
-            ['legal', 'کلینیک تخصصی مهرگان', 'inactive', '02155443322', '09194445566', 'mehregan.example.com', 'کرج'],
+            ['legal', 'شرکت آرمان داده پرداز', 'active', '02188776655', '09121234567', 'arman.example.com', 'تهران', '101010'],
+            ['legal', 'گروه صنعتی پارس نوین', 'active', '02166554433', '09127654321', 'parsnovin.example.com', 'اصفهان', '903809'],
+            ['legal', 'فروشگاه اینترنتی دیبا', 'prospect', '02144332211', '09351112233', 'diba.example.com', 'تهران', '202020'],
+            ['natural', 'سارا محمدی', 'active', null, '09122223344', 'saramd.example.com', 'شیراز', null],
+            ['natural', 'رضا کریمی', 'lead', null, '09133334455', 'rezak.example.com', 'مشهد', null],
+            ['legal', 'کلینیک تخصصی مهرگان', 'inactive', '02155443322', '09194445566', 'mehregan.example.com', 'کرج', '303030'],
         ];
 
         $created = [];
 
-        foreach ($customers as [$type, $name, $status, $phone, $mobile, $domain, $city]) {
+        foreach ($customers as [$type, $name, $status, $phone, $mobile, $domain, $city, $registration]) {
             $attributes = [
                 'type' => $type,
                 'status' => $status,
@@ -48,7 +61,7 @@ class DemoDataSeeder extends Seeder
 
             if ($type === 'legal') {
                 $attributes['company_name'] = $name;
-                $attributes['registration_number'] = (string) random_int(100000, 999999);
+                $attributes['registration_number'] = $registration;
             } else {
                 [$first, $last] = explode(' ', $name);
                 $attributes['first_name'] = $first;

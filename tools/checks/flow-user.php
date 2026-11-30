@@ -52,13 +52,31 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
-// Refuse to run against anything but the flow sandbox, so a mistyped path can
-// never rewrite a real installation's credentials.
+/*
+ * Refuse to run against anything but the flow sandbox, so a mistyped path can
+ * never rewrite a real installation's credentials.
+ *
+ * The sandbox root is VIRA_FLOW_ROOT when set, matching flow-harness.mjs and
+ * browser-flow.mjs, which both honour it. Hardcoding `.arena/flows` here made
+ * the guard reject every flow that had been pointed elsewhere — and since this
+ * script only ever writes to a throwaway copy of the database, the rejection
+ * looked like an authentication failure in all 58 flow suites.
+ *
+ * The project's own database is refused explicitly, whatever the sandbox is,
+ * because that file is the one whose integrity the run must not disturb.
+ */
+$sandboxRoot = getenv('VIRA_FLOW_ROOT') ?: ($root . '/.arena/flows');
 $resolved = realpath($dbPath);
-$sandbox = realpath($root . '/.arena/flows');
+$sandbox = realpath($sandboxRoot);
+$projectDb = realpath($root . '/database/database.sqlite');
+
+if ($projectDb !== false && $resolved !== false && $resolved === $projectDb) {
+    fwrite(STDERR, "refusing to modify the project's own database\n");
+    exit(2);
+}
 
 if ($resolved === false || $sandbox === false || ! str_starts_with($resolved, $sandbox . DIRECTORY_SEPARATOR)) {
-    fwrite(STDERR, "refusing to modify a database outside .arena/flows\n");
+    fwrite(STDERR, "refusing to modify a database outside the flow sandbox ({$sandboxRoot})\n");
     exit(2);
 }
 

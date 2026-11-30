@@ -325,7 +325,6 @@ def build_autoload() -> str:
             file_includes.append(os.path.normpath(os.path.join(pkg_dir, f)))
 
     lines = [
-        "<?php",
         "// VIRA CRM — generated PSR-4 autoloader (development fallback when Composer is unavailable).",
         "// Regenerate with: python3 tools/resolve-vendor.py",
         "spl_autoload_register(function ($class) {",
@@ -406,6 +405,61 @@ def build_autoload() -> str:
         "});",
         "",
     ]
+
+    # The framework reads Composer's ClassLoader in two places:
+    # Application::getNamespace() uses getRegisteredLoaders() to find the
+    # project's PSR-4 prefixes, and the exception renderer uses getClassMap()
+    # to tell vendor frames from application frames. This resolver does not
+    # use Composer, so without that class BOTH throw "Class not found" —
+    # inside the error handler, which turns any exception into an unrelated
+    # fatal and hides the original cause. A minimal stand-in keeps the
+    # framework working and reports what is actually true: one loader, no
+    # class map.
+    lines[0:0] = [
+        "<?php",
+        'namespace Composer\\Autoload {',
+        "    if (! class_exists(ClassLoader::class, false)) {",
+        "        final class ClassLoader",
+        "        {",
+        "            /** @var array<int, self> */",
+        "            private static array $loaders = [];",
+
+        "            public static function getRegisteredLoaders(): array",
+        "            {",
+        "                return self::$loaders;",
+        "            }",
+
+        "            public function getClassMap(): array",
+        "            {",
+        "                return [];",
+        "            }",
+
+        "            public function getPrefixes(): array",
+        "            {",
+        "                return [];",
+        "            }",
+
+        "            public static function register(self $loader): self",
+        "            {",
+        "                self::$loaders[spl_object_id($loader)] = $loader;",
+
+        "                return $loader;",
+        "            }",
+        "        }",
+        "    }",
+        "}",
+        "",
+        'namespace {',
+        "Composer\\Autoload\\ClassLoader::register(new Composer\\Autoload\\ClassLoader());",
+        "",
+        # Everything after this point is global-scope code, and PHP requires
+        # every statement to sit inside a namespace block once any named block
+        # exists. This brace is closed at the end of the file.
+    ]
+    # lines already starts with "<?php", so the list above supplies only
+    # what follows it. No deduplication is needed.
+    # Close the global namespace block opened in the prelude.
+    lines.append("}")
 
     out_path = os.path.join(VENDOR, "autoload.php")
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
