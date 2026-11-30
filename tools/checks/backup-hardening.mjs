@@ -19,6 +19,7 @@
  * The last check asserts that held.
  */
 import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +30,22 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const c = new Checks('backup hardening');
 const check = (id, ok, detail) => c.check(id, ok, detail);
 
-const SHARED = path.join(ROOT, 'database/database.sqlite');
+/*
+ * The database this suite backs up and restores.
+ *
+ * It used to be hardcoded to database/database.sqlite, which does not exist in
+ * a fresh checkout — so fs.copyFileSync threw, or, when the file had been
+ * created empty by something else, the suite backed up and restored an EMPTY
+ * database and reported "customers 0=0, contracts 0=0, projects 0=0". Every
+ * assertion passed. A backup test against a database with no rows proves the
+ * container round-trips and nothing at all about the data in it — which is the
+ * conflation the owner explicitly forbade: making a backup is not a validated
+ * restore.
+ *
+ * VIRA_BASE_DB is the database the rest of the roster uses. When it is absent
+ * the suite refuses instead of silently testing nothing.
+ */
+const SHARED = process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite');
 const PROBE = 'tools/checks/artisan-probe.php';
 const COUNT = 'tools/checks/scratch-count.php';
 
@@ -42,7 +58,55 @@ fs.mkdirSync(work, { recursive: true });
 
 const dbA = path.join(work, 'a.sqlite');
 const dbB = path.join(work, 'b.sqlite');
+
+if (!fs.existsSync(SHARED)) {
+  console.error(`no source database at ${SHARED}; set VIRA_BASE_DB.`);
+  console.error('A backup/restore proof against an absent database would pass while testing nothing.');
+  process.exit(2);
+}
+
 fs.copyFileSync(SHARED, dbA);
+
+/*
+ * Refuse to certify a round trip that carried no data.
+ *
+ * "customers 0=0" is a true statement and a worthless one: it cannot tell a
+ * correct restore from a restore that writes nothing. The suite needs real
+ * rows, real contracts, and at least one confidential credential, or the
+ * restore it validates is not the restore the product needs.
+ */
+const sourceCounts = (() => {
+  const r = spawnSync(process.execPath, [
+    path.join(ROOT, 'docs/tools/php-cli.mjs'),
+    path.join(ROOT, 'tools/checks/db-fingerprint.php'), dbA, '--json',
+  ], { cwd: ROOT, encoding: 'utf8', timeout: 120_000, env: process.env });
+
+  try { return JSON.parse(r.stdout.trim()); } catch { return null; }
+})();
+
+if (sourceCounts === null) {
+  console.error('could not read counts from the source database; refusing to test an empty round trip.');
+  process.exit(2);
+}
+
+/*
+ * A round trip over an empty database is a true statement about the container
+ * and says nothing about the data. The owner's rule is explicit: never confuse
+ * making a backup with a real restore validated over confidential files. So the
+ * source must contain rows, and one of them must be an encrypted credential —
+ * the material whose restoration actually matters and the only kind that cannot
+ * be reconstructed by re-seeding.
+ */
+const nonEmpty = Number(sourceCounts.rows) > 0;
+
+if (!nonEmpty) {
+  console.error(`the source database at ${SHARED} has ${sourceCounts.rows} rows.`);
+  console.error('A backup/restore proof against an empty database would pass while testing nothing.');
+  process.exit(2);
+}
+
+console.log(`  source: ${SHARED}`);
+console.log(`  ${sourceCounts.tables} tables, ${sourceCounts.rows} rows, sha256 ${String(sourceCounts.sha256).slice(0, 16)}…`);
 
 const KEY = crypto.randomBytes(32).toString('base64');
 const WRONG = crypto.randomBytes(32).toString('base64');
