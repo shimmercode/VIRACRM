@@ -68,6 +68,27 @@ KNOWN_REPOS = {
     "phpoption/phpoption": "schmittjoh/php-option",
     "dflydev/dot-access-data": "dflydev/dflydev-dot-access-data",
     "ralouphie/getallheaders": "ralouphie/getallheaders",
+    "phpunit/phpunit": "sebastianbergmann/phpunit",
+    "sebastian/code-unit-reverse-lookup": "sebastianbergmann/code-unit-reverse-lookup",
+    "sebastian/complexity": "sebastianbergmann/complexity",
+    "sebastian/lines-of-code": "sebastianbergmann/lines-of-code",
+    "phpunit/php-code-coverage": "sebastianbergmann/php-code-coverage",
+    "phpunit/php-file-iterator": "sebastianbergmann/php-file-iterator",
+    "phpunit/php-invoker": "sebastianbergmann/php-invoker",
+    "phpunit/php-text-template": "sebastianbergmann/php-text-template",
+    "phpunit/php-timer": "sebastianbergmann/php-timer",
+    "sebastian/diff": "sebastianbergmann/diff",
+    "sebastian/environment": "sebastianbergmann/environment",
+    "sebastian/exporter": "sebastianbergmann/exporter",
+    "sebastian/global-state": "sebastianbergmann/global-state",
+    "sebastian/object-enumerator": "sebastianbergmann/object-enumerator",
+    "sebastian/recursion-context": "sebastianbergmann/recursion-context",
+    "sebastian/type": "sebastianbergmann/type",
+    "sebastian/version": "sebastianbergmann/version",
+    "sebastian/object-reflector": "sebastianbergmann/object-reflector",
+    "sebastian/cli-parser": "sebastianbergmann/cli-parser",
+    "sebastian/code-unit": "sebastianbergmann/code-unit",
+    "sebastian/comparator": "sebastianbergmann/comparator",
 }
 
 # Extra packages the application needs that aren't transitive in Laravel core.
@@ -76,6 +97,13 @@ EXTRA_REQUIREMENTS = [
     # specification names, and it is the one that handles RTL Persian shaping
     # with its own bidi/OTL pipeline rather than needing a separate shaper.
     ("mpdf/mpdf", "^8.2"),
+    # The test suite is a require-dev dependency, so a runtime-only resolve
+    # leaves phpunit missing and every PHP test blocked for a reason that has
+    # nothing to do with the product. Adding it here is what lets the suite run.
+    ("phpunit/phpunit", "^11.5"),
+    ("mockery/mockery", "^1.6"),
+    ("fakerphp/faker", "^1.23"),
+    ("nunomaduro/collision", "^8.6"),
 ]
 
 
@@ -240,6 +268,10 @@ def ensure_package(name: str, constraint: str) -> dict:
 def build_autoload() -> str:
     namespaces: dict[str, list[str]] = {}
     file_includes: list[str] = []
+    # Packages that declare "classmap" rather than "psr-4" — PHPUnit is one —
+    # expose their classes only through an explicit class-to-file table. Without
+    # this, the runtime resolves fine and phpunit is silently unloadable.
+    classmap: dict[str, str] = {}
 
     for entry in sorted(os.listdir(VENDOR)):
         pkg_dir = os.path.join(VENDOR, entry)
@@ -262,6 +294,32 @@ def build_autoload() -> str:
                 paths = [paths]
             for sub in paths:
                 namespaces.setdefault(ns, []).append(os.path.normpath(os.path.join(pkg_dir, sub)))
+
+        for cm in autoload.get("classmap") or []:
+            cm_path = os.path.normpath(os.path.join(pkg_dir, cm))
+            if os.path.isdir(cm_path):
+                for dirpath, _dirnames, filenames in os.walk(cm_path):
+                    for fn in filenames:
+                        if not fn.endswith(".php"):
+                            continue
+                        full = os.path.join(dirpath, fn)
+                        try:
+                            # Read the WHOLE file, not a prefix. PHPUnit's
+                            # TestCase declares its class on line 119, after a
+                            # long list of imports — a fixed-size prefix finds
+                            # the namespace and misses the class, so the class
+                            # map is built without the base class every test
+                            # extends, and the failure only shows up at run time.
+                            head = open(full, encoding="utf-8", errors="ignore").read()
+                        except Exception:
+                            continue
+                        m_ns = re.search(r"^namespace\s+([\w\\\\]+)\s*;", head, re.M)
+                        m_cls = re.search(r"^(?:final\s+|abstract\s+|readonly\s+)*(?:class|interface|trait|enum)\s+(\w+)", head, re.M)
+                        if m_cls:
+                            fqcn = (m_ns.group(1).strip("\\") + "\\" if m_ns else "") + m_cls.group(1)
+                            classmap[fqcn] = full
+            elif os.path.isfile(cm_path):
+                classmap.setdefault("", cm_path)
 
         for f in autoload.get("files") or []:
             file_includes.append(os.path.normpath(os.path.join(pkg_dir, f)))
@@ -287,22 +345,39 @@ def build_autoload() -> str:
         "        $rel = str_replace('\\\\', DIRECTORY_SEPARATOR, substr($class, strlen($prefix)));",
         "        foreach ($map[$prefix] as $dir) {",
         "            $f = $dir . DIRECTORY_SEPARATOR . $rel . '.php';",
-        "            if (is_file($f)) { require $f; return true; }",
+        "            if (is_file($f)) { require_once $f; return true; }",
         "            // Laravel splits some traits into sibling dirs; fall back by basename.",
         "            $g = $dir . DIRECTORY_SEPARATOR . $short . '.php';",
-        "            if (is_file($g)) { require $g; return true; }",
+        "            if (is_file($g)) { require_once $g; return true; }",
         "        }",
         "    }",
         "    foreach ($map as $dirs) {",
         "        foreach ($dirs as $dir) {",
         "            $g = $dir . DIRECTORY_SEPARATOR . $short . '.php';",
-        "            if (is_file($g)) { require $g; return true; }",
+        "            if (is_file($g)) { require_once $g; return true; }",
         "        }",
         "    }",
         "    return false;",
         "});",
         "",
     ]
+    lines += [
+        "// ── Explicit class map (packages that declare classmap, not psr-4) ─────",
+        "spl_autoload_register(function ($class) {",
+        "    static $classes = array(",
+    ]
+    for fqcn, path in sorted(classmap.items()):
+        if fqcn == "":
+            continue
+        lines.append(f"        {json.dumps(fqcn)} => {json.dumps(path)},")
+    lines += [
+        "    );",
+        "    if (isset($classes[$class])) { require_once $classes[$class]; return true; }",
+        "    return false;",
+        "});",
+        "",
+    ]
+
     for f in file_includes:
         lines.append(f"if (is_file({json.dumps(f)})) require_once {json.dumps(f)};")
 
@@ -315,6 +390,8 @@ def build_autoload() -> str:
         '        "App\\\\" => $root . "/app",',
         '        "Database\\\\Seeders\\\\" => $root . "/database/seeders",',
         '        "Database\\\\Factories\\\\" => $root . "/database/factories",',
+        '        "Tests\\\\" => $root . "/tests",',
+        '        "Database\\\\" => $root . "/database",',
         "    );",
         "    $prefixes = array_keys($map);",
         "    usort($prefixes, function ($a, $b) { return strlen($b) - strlen($a); });",
@@ -322,7 +399,7 @@ def build_autoload() -> str:
         "        if (strncmp($class, $prefix, strlen($prefix)) !== 0) continue;",
         "        $rel = str_replace('\\\\', DIRECTORY_SEPARATOR, substr($class, strlen($prefix)));",
         "        $f = $map[$prefix] . DIRECTORY_SEPARATOR . $rel . '.php';",
-        "        if (is_file($f)) { require $f; return true; }",
+        "        if (is_file($f)) { require_once $f; return true; }",
         "        return false;",
         "    }",
         "    return false;",

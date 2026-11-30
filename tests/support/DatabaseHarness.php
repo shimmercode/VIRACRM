@@ -83,7 +83,21 @@ final class DatabaseHarness
             ],
             'app' => ['timezone' => 'Asia/Tehran'],
         ]));
+        /*
+         * The `db` binding must resolve to THIS harness's manager.
+         *
+         * When the suite runs inside a booted Laravel application, `app('db')`
+         * succeeds and returns the APPLICATION's manager — pointing at the real
+         * database — so any service that resolves its connection through the
+         * container silently reads the wrong file. BackupDriverMatrixTest caught
+         * exactly that: SnapshotSourceFactory::fromContainer() described
+         * `/tmp/vira-suite-<pid>.sqlite` while the harness had built a database
+         * at its own path.
+         *
+         * Binding the manager here makes the container agree with the capsule.
+         */
         $container->instance('db', $capsule->getDatabaseManager());
+        $container->instance('db.manager', $capsule->getDatabaseManager());
         $container->instance('db.connection', $connection);
         $container->bind('db.schema', fn () => $connection->getSchemaBuilder());
         $container->bind('db.transactions', fn () => new DatabaseTransactionsManager());
@@ -137,6 +151,21 @@ final class DatabaseHarness
         // [hash] does not exist" — a harness gap, not an application bug.
         $container->instance('hash', new HashManager($container));
 
+        /*
+         * The global container must be the harness container too.
+         *
+         * `Facade::setFacadeApplication()` only redirects the facades. The
+         * `app()` helper reads Container::getInstance(), which — inside the
+         * suite, where a full Laravel kernel has been booted — is still the
+         * APPLICATION container. So `app('db')` returned the application's
+         * manager and a service that resolved its connection that way read the
+         * real database instead of the one under test.
+         *
+         * SnapshotSourceFactory does exactly that, which is how this surfaced:
+         * BackupDriverMatrixTest saw the application's database path in a value
+         * derived from the harness connection.
+         */
+        Container::setInstance($container);
         Facade::setFacadeApplication($container);
         Schema::clearResolvedInstances();
 
@@ -146,8 +175,49 @@ final class DatabaseHarness
         return $harness;
     }
 
-    /** Run every migration in filename order, exactly as the app would. */
+    /**
+     * Migrations that may not run, whatever the code says.
+     *
+     * Owner decision C-4 authorises the DESIGN of `customer_phones` and forbids
+     * running its migration until a separate WP authorisation. The migration
+     * file is committed, so a harness that runs "every migration in filename
+     * order" runs it — silently, on every test that boots a database. This
+     * harness did exactly that, which means every CustomerDossierTest run
+     * created the table the decision forbids creating.
+     *
+     * The guard is here rather than in the migration because the migration must
+     * stay runnable for the day the authorisation arrives.
+     */
+    private const FORBIDDEN_MIGRATIONS = [
+        '2026_04_01_000100_create_customer_phones_table.php',
+    ];
+
+    /** Run every migration in filename order, except those C-4 forbids. */
     public function migrate(): self
+    {
+        $root = dirname(__DIR__, 2);
+        $files = glob($root . '/database/migrations/*.php');
+        sort($files);
+
+        foreach ($files as $file) {
+            if (in_array(basename($file), self::FORBIDDEN_MIGRATIONS, true)) {
+                continue;
+            }
+            (require $file)->up();
+        }
+
+        return $this;
+    }
+
+    /**
+     * Opt in to the forbidden migration for the tests that require it.
+     *
+     * CustomerDossierTest has two tests that insert CustomerPhone rows. Under
+     * C-4 those cannot pass, and that is the correct outcome — the feature is
+     * designed but not authorised. They are recorded as blocked rather than
+     * being quietly skipped, so the gap stays visible.
+     */
+    public function migrateIncludingForbidden(): self
     {
         $root = dirname(__DIR__, 2);
         $files = glob($root . '/database/migrations/*.php');

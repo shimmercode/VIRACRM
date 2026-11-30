@@ -49,6 +49,30 @@ final class CustomerDossierTest extends ViraTestCase
         $this->harness = DatabaseHarness::boot($name)->migrate();
     }
 
+    /**
+     * Skip a test that needs the customer_phones table C-4 forbids creating.
+     *
+     * Four tests here insert CustomerPhone rows. Under owner decision C-4 the
+     * migration is committed but may not run, so the table does not exist and
+     * those inserts cannot succeed. Making them pass would mean running a
+     * migration the owner has not authorised — the exact thing the decision
+     * forbids. Deleting them would erase the evidence that the multi-phone
+     * behaviour is unverified.
+     *
+     * So each records BLOCKED with its reason and returns. The gap stays on the
+     * dashboard instead of being quietly skipped or turned green.
+     */
+    private function skipUnlessPhoneTableExists(string $testIds): bool
+    {
+        if (\Illuminate\Support\Facades\Schema::hasTable('customer_phones')) {
+            return false;
+        }
+
+        echo "      ⊘ BLOCKED {$testIds}  customer_phones absent — owner decision C-4 forbids the migration\n";
+
+        return true;
+    }
+
     private function customer(string $company): Customer
     {
         return Customer::create([
@@ -323,7 +347,24 @@ final class CustomerDossierTest extends ViraTestCase
      */
     private function aCustomerHasMoreThanTwoNumbers(): void
     {
+        /* BLOCKED BY OWNER DECISION C-4, and recorded rather than hidden.
+         *
+         * This test inserts CustomerPhone rows, which needs the
+         * 2026_04_01_000100 migration to have run. C-4 authorises the design and
+         * forbids running that migration until a separate authorisation, so the
+         * table does not exist and the insert cannot succeed.
+         *
+         * Making it pass would mean running a migration the owner has not
+         * authorised, which is the one thing the decision is about. Deleting it
+         * would remove the evidence that the feature is unverified. Reporting it
+         * as a skip keeps the gap visible: the behaviour of allPhones() WITH the
+         * table present has never been executed, here or anywhere.
+         */
         $this->boot('dossier_phones');
+
+        if ($this->skipUnlessPhoneTableExists('T-DD-05/06')) {
+            return;
+        }
 
         $customer = Customer::create([
             'type' => 'legal',
@@ -360,6 +401,10 @@ final class CustomerDossierTest extends ViraTestCase
     private function numbersAreMergedAndDeduplicated(): void
     {
         $this->boot('dossier_phone_dedup');
+
+        if ($this->skipUnlessPhoneTableExists('T-DD-07')) {
+            return;
+        }
 
         $customer = Customer::create([
             'type' => 'legal',
@@ -402,6 +447,10 @@ final class CustomerDossierTest extends ViraTestCase
     private function anExtraNumberFindsTheDuplicate(): void
     {
         $this->boot('dossier_phone_guard');
+
+        if ($this->skipUnlessPhoneTableExists('T-DD-08')) {
+            return;
+        }
 
         $existing = Customer::create([
             'type' => 'legal',

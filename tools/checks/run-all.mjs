@@ -229,6 +229,21 @@ const SUITES = (() => {
   // cutover-runbook checks, and reaches a real screen, which only a browser
   // can prove. Kept separate from ui-shots because that suite asks about
   // layout, not about whether a specific string is on the page.
+  /*
+   * The 43 PHP tests, under a real kernel and a real database.
+   *
+   * These were reported BLOCKED for the whole project on the grounds that
+   * Composer and Packagist are unreachable. They are — but every dependency,
+   * PHPUnit included, resolves from GitHub, and the blocker was two bugs in the
+   * resolver. With those fixed the suite runs, builds its own database from the
+   * migrations, and honours owner decision C-4 by refusing to run the
+   * customer_phones migration.
+   *
+   * One suite per process: tests/run.php exits, and spawning a child PHP from
+   * inside php-wasm hangs because PHP_BINARY there is a shim.
+   */
+  { id: 'php-unit', label: 'PHP tests — Unit (real kernel, real database)', kind: 'php', script: 'tools/checks/php-suite.php', env: { VIRA_SUITE: 'Unit' }, required: true },
+  { id: 'php-feature', label: 'PHP tests — Feature (real kernel, real database)', kind: 'php', script: 'tools/checks/php-suite.php', env: { VIRA_SUITE: 'Feature' }, required: true },
   { id: 'pure-backup', label: 'Backup encryption and retention (PHP, real execution)', kind: 'php', script: 'tools/checks/pure-backup.php', required: true },
   /*
    * The framework-free core, driven for real.
@@ -299,6 +314,9 @@ function run(suite) {
         // that setting. Overridable for a one-off run against another port.
         VIRA_AUTHZ_BASE: process.env.VIRA_AUTHZ_BASE
           || `http://127.0.0.1:${process.env.VIRA_AUTHZ_PORT || 4174}`,
+        /* Per-suite environment, for suites that are one script run several
+         * ways — the PHP runner takes its suite name this way. */
+        ...(suite.env || {}),
       },
     });
 
