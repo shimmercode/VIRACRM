@@ -5,6 +5,10 @@ namespace Database\Seeders;
 use App\Enums\CustomerType;
 use App\Models\Contract;
 use App\Models\Customer;
+use App\Models\Employee;
+use App\Models\PayrollPeriod;
+use App\Models\PayrollRule;
+use App\Models\Payslip;
 use App\Models\Project;
 use App\Models\WorkItem;
 use Carbon\CarbonImmutable;
@@ -103,6 +107,24 @@ class DemoDataSeeder extends Seeder
                 continue;
             }
 
+            /*
+             * A contract that has left draft MUST carry finalized_at.
+             *
+             * These rows were created with status 'active' and finalized_at null,
+             * a state the application itself cannot produce: finalisation is what
+             * stamps the date and freezes the body. ContractPdf::build() refuses
+             * to print an unfinalised contract, so GET /contracts/1/pdf answered
+             * 409 for a contract the seeder called 'active' — the demo data was
+             * internally inconsistent and made a correct refusal look like a bug.
+             *
+             * Active/expired rows are finalised relative to their start date;
+             * the draft is deliberately left unfinalised so the refusal path
+             * still has a real subject.
+             */
+            $finalized = $status === 'draft'
+                ? null
+                : $today->addDays($startOffset)->setTime(10, 30);
+
             Contract::query()->firstOrCreate(
                 ['title' => $title],
                 [
@@ -112,7 +134,9 @@ class DemoDataSeeder extends Seeder
                     'start_date' => $today->addDays($startOffset)->toDateString(),
                     'end_date' => $today->addDays($endOffset)->toDateString(),
                     'status' => $status,
-                    'number' => 'VIRA-D-' . str_pad((string) ($i + 1), 3, '0', STR_PAD_LEFT),
+                    'finalized_at' => $finalized,
+                    'number' => ($status === 'draft' ? 'VIRA-D-' : 'VIRA-')
+                        . str_pad((string) ($i + 1), 3, '0', STR_PAD_LEFT),
                     'description' => 'این قرارداد نمونه برای بررسی رابط کاربری ثبت شده است.',
                 ]
             );
@@ -176,11 +200,86 @@ class DemoDataSeeder extends Seeder
             }
         }
 
+        /*
+         * ── PAYROLL: one employee, one published period, one payslip ──────
+         *
+         * The demo had none of these, so the payslip PDF route had no subject:
+         * pdf-flow reported "no payslip in the fixture — cannot prove the
+         * payslip export" and left the confidential-payslip path unverified.
+         * That is an honest refusal, but it also means the one document type
+         * with the most sensitive content had never been exercised.
+         *
+         * The period is PUBLISHED because an unpublished one cannot legally
+         * produce a payslip — the same rule that made an unfinalised contract
+         * refuse earlier. Seeding a draft period and a payslip inside it would
+         * recreate exactly that inconsistency.
+         */
+        $employee = Employee::query()->firstOrCreate(
+            ['code' => 'DEMO-E-001'],
+            [
+                'first_name' => 'مینا',
+                'last_name' => 'رضایی',
+                'national_id' => '0012345678',
+                'mobile' => '09121110000',
+                'email' => 'mina.rezaei@vira.example',
+                'position' => 'کارشناس سئو',
+                'start_date' => $today->subDays(400)->toDateString(),
+                'status' => 'active',
+            ]
+        );
+
+        $rule = PayrollRule::query()->first();
+        $jalali = \App\Support\JalaliDate::fromCarbon($today->subDays(40));
+
+        $period = PayrollPeriod::query()->firstOrCreate(
+            [
+                'jalali_year' => (string) $jalali->year,
+                'jalali_month' => (string) $jalali->month,
+            ],
+            [
+                'state' => 'published',
+                'payroll_rule_id' => $rule?->id,
+                'published_at' => $today->subDays(5),
+            ]
+        );
+
+        /* The payslip stores computed totals, so the arithmetic is done here the
+         * same way a real computation would: earnings minus deductions equals
+         * net. A row whose totals do not add up would be worse than no row —
+         * the PDF prints them, and an accountant reading it would trust it. */
+        $base = 180_000_000;
+        $bonus = 12_000_000;
+        $overtime = 7_500_000;
+        $advance = 20_000_000;
+        $deductions = 9_300_000;
+        $earnings = $base + $bonus + $overtime;
+        $totalDeductions = $advance + $deductions;
+
+        Payslip::query()->firstOrCreate(
+            ['payroll_period_id' => $period->id, 'employee_id' => $employee->id],
+            [
+                'base_salary' => $base,
+                'worked_days' => 30,
+                'bonus' => $bonus,
+                'overtime' => $overtime,
+                'advance' => $advance,
+                'deductions' => $deductions,
+                'input_notes' => 'دادهٔ نمونه برای بررسی رابط کاربری.',
+                'projects_total' => 0,
+                'total_earnings' => $earnings,
+                'total_deductions' => $totalDeductions,
+                'net_payable' => $earnings - $totalDeductions,
+                'payroll_rule_id' => $rule?->id,
+                'computed_at' => $today->subDays(4)->setTime(9, 15),
+            ]
+        );
+
         $this->command?->info(
             'Demo data: ' . Customer::query()->count() . ' customers, '
             . Contract::query()->count() . ' contracts, '
             . Project::query()->count() . ' projects, '
-            . WorkItem::query()->count() . ' work items.'
+            . WorkItem::query()->count() . ' work items, '
+            . Payslip::query()->count() . ' payslips.'
         );
     }
 }

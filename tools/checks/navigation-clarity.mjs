@@ -54,6 +54,9 @@ let m;
 while ((m = entryRe.exec(source)) !== null) {
   const [, label, icon, route, permission, enabled, tail] = m;
   const noteMatch = tail.match(/'note'\s*=>\s*'([^']*)'/);
+  /* review_only marks an entry whose route exists only while the review surface
+   * is mounted; see the NAV-ROUTES-EXIST block below. */
+  const reviewOnlyMatch = tail.match(/'review_only'\s*=>\s*(true|false)/);
   entries.push({
     label,
     icon,
@@ -61,6 +64,7 @@ while ((m = entryRe.exec(source)) !== null) {
     permission: permission.trim() === 'null' ? null : permission.trim().replace(/^'|'$/g, ''),
     enabled: enabled === 'true',
     note: noteMatch ? noteMatch[1] : null,
+    review_only: reviewOnlyMatch ? reviewOnlyMatch[1] === 'true' : false,
   });
 }
 
@@ -137,7 +141,22 @@ check('NAV-ROUTE-TABLE', byName.size > 50,
 const rendered = [];
 const missing = [];
 
-for (const entry of entries.filter((e) => e.enabled && e.route !== null)) {
+/*
+ * A review-only entry names a route that exists ONLY when the review surface is
+ * mounted (VIRA_REVIEW_ENABLED). config/navigation.php marks it review_only and
+ * Nav.php hides it when review.enabled is false, so a production deploy never
+ * shows a link to a route that is not there.
+ *
+ * This loop used to filter on `enabled` alone and so demanded review.index in a
+ * normal run, failing on a route the application is right not to register. The
+ * assertion now applies the same rule the UI does: a review-only entry is only
+ * required to resolve when the review surface is actually mounted.
+ */
+const reviewEnabled = String(process.env.VIRA_REVIEW_ENABLED ?? '').toLowerCase() === 'true';
+const navEntries = entries.filter((e) => e.enabled && e.route !== null
+  && (!e.review_only || reviewEnabled));
+
+for (const entry of navEntries) {
   const target = byName.get(entry.route);
 
   if (!target) {

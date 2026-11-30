@@ -85,6 +85,30 @@ const NODE = process.execPath;
  * file rather than an env var so a long list does not have to survive shell
  * quoting. In production the variable is unset and the list below is used.
  */
+/*
+ * The environment every in-process PHP suite needs.
+ *
+ * These suites boot Laravel themselves, so they must be told which database to
+ * use. It is deliberately NOT database/database.sqlite: a regression run that
+ * writes to the project's own database cannot be trusted to report what it
+ * measured, and one stray `migrate` against it once ran the customer_phones
+ * migration that decision C-4 forbids.
+ *
+ * APP_KEY must decode to exactly 32 bytes. A base64 string built from a
+ * readable sentence decodes to 30 and Laravel reports it as "Unsupported cipher
+ * or incorrect key length" — which surfaces as a bare 500 only on pages that
+ * start a session, so a suite can look green while every real page is broken.
+ */
+const SUITE_ENV = {
+  APP_ENV: 'testing',
+  APP_NAME: 'VIRA CRM',
+  APP_KEY: 'base64:' + 'A'.repeat(43) + '=',
+  DB_CONNECTION: 'sqlite',
+  DB_DATABASE: process.env.VIRA_BASE_DB || '/tmp/vira-regression.sqlite',
+  VIRA_BASE_DB: process.env.VIRA_BASE_DB || '/tmp/vira-regression.sqlite',
+  VIRA_FLOW_ROOT: process.env.VIRA_FLOW_ROOT || '/tmp/vira-flows',
+};
+
 const SUITES = (() => {
   const override = process.env.VIRA_RUNNER_SUITES_FILE;
 
@@ -95,41 +119,13 @@ const SUITES = (() => {
 
   return [
   { id: 'unit', label: 'Unit + feature tests', kind: 'php', script: 'tests/run.php', required: true },
-  { id: 'views', label: 'Blade compilation', kind: 'php', script: 'tools/checks/views.php', required: true , env: { APP_ENV: 'testing', /*
-         * A valid 32-byte key. The first attempt used a base64 string built from
-         * a readable sentence, which decodes to 30 bytes and makes Laravel throw
-         * "Unsupported cipher or incorrect key length" from the encrypter — an
-         * error that only appears once a page actually uses the session cookie,
-         * so every probe returned 500 with a page that had rendered fine.
-         */
-        APP_KEY: 'base64:' + 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', DB_CONNECTION: 'sqlite', DB_DATABASE: DB_FOR_TESTS, VIRA_BASE_DB: DB_FOR_TESTS, VIRA_FLOW_ROOT: '/tmp/vira-flows' }},
-  { id: 'authorization', label: 'Authorization (PHP)', kind: 'php', script: 'tools/checks/authz.php', required: true , env: { APP_ENV: 'testing', /*
-         * A valid 32-byte key. The first attempt used a base64 string built from
-         * a readable sentence, which decodes to 30 bytes and makes Laravel throw
-         * "Unsupported cipher or incorrect key length" from the encrypter — an
-         * error that only appears once a page actually uses the session cookie,
-         * so every probe returned 500 with a page that had rendered fine.
-         */
-        APP_KEY: 'base64:' + 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', DB_CONNECTION: 'sqlite', DB_DATABASE: DB_FOR_TESTS, VIRA_BASE_DB: DB_FOR_TESTS, VIRA_FLOW_ROOT: '/tmp/vira-flows' }},
-  { id: 'policies', label: 'Record-level policies (PHP)', kind: 'php', script: 'tools/checks/policies.php', required: true , env: { APP_ENV: 'testing', /*
-         * A valid 32-byte key. The first attempt used a base64 string built from
-         * a readable sentence, which decodes to 30 bytes and makes Laravel throw
-         * "Unsupported cipher or incorrect key length" from the encrypter — an
-         * error that only appears once a page actually uses the session cookie,
-         * so every probe returned 500 with a page that had rendered fine.
-         */
-        APP_KEY: 'base64:' + 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', DB_CONNECTION: 'sqlite', DB_DATABASE: DB_FOR_TESTS, VIRA_BASE_DB: DB_FOR_TESTS, VIRA_FLOW_ROOT: '/tmp/vira-flows' }},
+  { id: 'views', label: 'Blade compilation', kind: 'php', script: 'tools/checks/views.php', required: true, env: SUITE_ENV },
+  { id: 'authorization', label: 'Authorization (PHP)', kind: 'php', script: 'tools/checks/authz.php', required: true, env: SUITE_ENV },
+  { id: 'policies', label: 'Record-level policies (PHP)', kind: 'php', script: 'tools/checks/policies.php', required: true, env: SUITE_ENV },
   // REQ-10.03: routes/web.php claims every authenticated route declares the
   // permission it needs. That claim was previously unverified, so this suite
   // exists to make it a control rather than a comment.
-  { id: 'route-permissions', label: 'Route permission audit (PHP)', kind: 'php', script: 'tools/checks/route-permissions.php', required: true , env: { APP_ENV: 'testing', /*
-         * A valid 32-byte key. The first attempt used a base64 string built from
-         * a readable sentence, which decodes to 30 bytes and makes Laravel throw
-         * "Unsupported cipher or incorrect key length" from the encrypter — an
-         * error that only appears once a page actually uses the session cookie,
-         * so every probe returned 500 with a page that had rendered fine.
-         */
-        APP_KEY: 'base64:' + 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', DB_CONNECTION: 'sqlite', DB_DATABASE: DB_FOR_TESTS, VIRA_BASE_DB: DB_FOR_TESTS, VIRA_FLOW_ROOT: '/tmp/vira-flows' }},
+  { id: 'route-permissions', label: 'Route permission audit (PHP)', kind: 'php', script: 'tools/checks/route-permissions.php', required: true, env: SUITE_ENV },
   // EVERY ROUTE, ASKED FOR A RESPONSE. The list comes from the live router, so
   // a route added tomorrow is swept tomorrow. Exists because a missing import
   // in one FormRequest made every customer create return 500 while the suite
@@ -151,14 +147,7 @@ const SUITES = (() => {
   { id: 'composer-integrity', label: 'Composer declared vs installed', kind: 'node', script: 'tools/checks/composer-integrity.mjs', required: true },
   // Query counts and N+1 detection under a realistic data volume. Every other
   // suite asserts on rendered HTML, which cannot see four hundred queries.
-  { id: 'query-performance', label: 'Query count + N+1 (isolated volume DB)', kind: 'php', script: 'tools/checks/query-performance.php', required: true , env: { APP_ENV: 'testing', /*
-         * A valid 32-byte key. The first attempt used a base64 string built from
-         * a readable sentence, which decodes to 30 bytes and makes Laravel throw
-         * "Unsupported cipher or incorrect key length" from the encrypter — an
-         * error that only appears once a page actually uses the session cookie,
-         * so every probe returned 500 with a page that had rendered fine.
-         */
-        APP_KEY: 'base64:' + 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', DB_CONNECTION: 'sqlite', DB_DATABASE: DB_FOR_TESTS, VIRA_BASE_DB: DB_FOR_TESTS, VIRA_FLOW_ROOT: '/tmp/vira-flows' }},
+  { id: 'query-performance', label: 'Query count + N+1 (isolated volume DB)', kind: 'php', script: 'tools/checks/query-performance.php', required: true, env: SUITE_ENV },
   { id: 'docs-integrity', label: 'Docs present + traceability current', kind: 'node', script: 'tools/checks/docs-integrity.mjs', required: true },
   { id: 'flow-login', label: 'Flow: login', kind: 'node', script: 'tools/checks/login-flow.mjs', required: true },
   { id: 'flow-authed', label: 'Flow: authenticated', kind: 'node', script: 'tools/checks/authed-flow.mjs', required: true },

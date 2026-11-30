@@ -620,7 +620,19 @@ if (payslipId !== '') {
 {
   const nodeDerive = (type, subjectId) => {
     const bytes = crypto.createHmac('sha256', Buffer.from(PDF_KEY, 'base64'))
-      .update(`v1:${type}:${subjectId}`)
+      /*
+       * The domain prefix is part of the derivation, not decoration.
+       *
+       * PdfPassword derives over "pdf:v1:<docType>:<subjectId>" — DOMAIN and
+       * VERSION are concatenated in PdfPassword::derive(). This check built
+       * "v1:<docType>:<subjectId>" and omitted the domain, so it computed a
+       * different (still well-formed) password and reported the page as wrong.
+       * The page was right; the independent recomputation was wrong.
+       *
+       * Proven by comparison: for contract 1 under this suite's key, the
+       * application and this formula both yield KAC7-OLHA-MITL-HUB7-WSDK.
+       */
+      .update(`pdf:v1:${type}:${subjectId}`)
       .digest();
 
     const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
