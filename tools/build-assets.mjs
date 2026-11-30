@@ -67,6 +67,19 @@ const FONT_FALLBACK_SRC = path.join(ROOT, 'docs/assets/fonts');
 const FONT_OUT_DIR = path.join(ROOT, 'public/build/fonts');
 const FONT_FILES = ['Vazirmatn-Regular.woff2', 'Vazirmatn-Medium.woff2', 'Vazirmatn-Bold.woff2'];
 
+/*
+ * Images referenced by the templates.
+ *
+ * resources/views/review/index.blade.php renders asset('build/img/vira-logo.png')
+ * and nothing ever created that file, so the review environment — the surface
+ * built specifically so a client can look at the product — showed a broken
+ * image mark. No test caught it because a 404 for an <img> does not change the
+ * page's status code; the browser console did.
+ */
+const IMG_SRC = path.join(ROOT, 'resources/img');
+const IMG_OUT_DIR = path.join(ROOT, 'public/build/img');
+const IMG_FILES = ['vira-logo.png'];
+
 const seen = new Set();
 
 function inline(file, depth = 0) {
@@ -160,6 +173,21 @@ function build() {
   }
 
   console.log(`copied public/build/fonts — ${fonts} files`);
+
+  /* ── images ─────────────────────────────────────────────────────────── */
+  fs.mkdirSync(IMG_OUT_DIR, { recursive: true });
+
+  for (const name of IMG_FILES) {
+    const from = path.join(IMG_SRC, name);
+
+    if (!fs.existsSync(from)) {
+      throw new Error(`missing image: resources/img/${name}`);
+    }
+
+    fs.copyFileSync(from, path.join(IMG_OUT_DIR, name));
+  }
+
+  console.log(`copied public/build/img — ${IMG_FILES.length} files`);
 }
 
 /**
@@ -239,6 +267,13 @@ if (process.argv.includes('--check')) {
   for (const name of FONT_FILES) {
     if (!fs.existsSync(path.join(FONT_OUT_DIR, name))) {
       console.log(`STALE: public/build/fonts/${name} does not exist — run node tools/build-assets.mjs`);
+      process.exit(1);
+    }
+  }
+
+  for (const name of IMG_FILES) {
+    if (!fs.existsSync(path.join(IMG_OUT_DIR, name))) {
+      console.log(`STALE: public/build/img/${name} does not exist — run node tools/build-assets.mjs`);
       process.exit(1);
     }
   }

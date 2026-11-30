@@ -199,7 +199,22 @@ const rel = (p) => path.relative(ROOT, p);
   // Read the production list out of run-all.mjs and confirm no suite has been
   // quietly marked optional.
   const src = fs.readFileSync(path.join(ROOT, 'tools/checks/run-all.mjs'), 'utf8');
-  const entries = src.match(/\{ id: '[^']+',[^}]*\}/g) || [];
+
+  /*
+   * Match a whole entry, not up to the first closing brace.
+   *
+   * The previous pattern was /\{ id: '[^']+',[^}]*\}/, and `[^}]` stops at the
+   * first brace — which for any suite carrying `env: { VIRA_SUITE: 'Unit' }`
+   * is the env object's own closing brace, long before `required: true`. Two
+   * suites (php-unit, php-feature) therefore appeared to omit the flag while
+   * the file plainly sets it on both. The check was wrong, and it was the check
+   * that guards against suites being quietly marked optional — a guard that
+   * cries wolf on correctly-written entries is one somebody eventually deletes.
+   *
+   * Entries are one line each and balanced, so matching to the end of the line
+   * is exact here.
+   */
+  const entries = src.match(/^\s*\{ id: '[^']+'.*$/gm) || [];
   const withoutRequired = entries.filter((e) => !/required: true/.test(e));
 
   record('T-RUNNER-all-required', entries.length >= 18 && withoutRequired.length === 0,

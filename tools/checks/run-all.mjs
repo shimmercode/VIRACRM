@@ -107,6 +107,18 @@ const SUITE_ENV = {
   DB_DATABASE: process.env.VIRA_BASE_DB || '/tmp/vira-regression.sqlite',
   VIRA_BASE_DB: process.env.VIRA_BASE_DB || '/tmp/vira-regression.sqlite',
   VIRA_FLOW_ROOT: process.env.VIRA_FLOW_ROOT || '/tmp/vira-flows',
+  /*
+   * The review surface is part of what is under test.
+   *
+   * routes/review.php is registered from bootstrap/app.php only when
+   * config('review.enabled') is true, and two suites exercise it: accounting-flow
+   * enumerates routes through it, and review-authz asserts that each role is
+   * refused the pages it lacks. Neither can say anything true about a surface
+   * that is not mounted — a 404 and a 403 are opposite verdicts.
+   *
+   * It stays false in production; .env.example ships VIRA_REVIEW_ENABLED=false.
+   */
+  VIRA_REVIEW_ENABLED: process.env.VIRA_REVIEW_ENABLED || 'true',
 };
 
 const SUITES = (() => {

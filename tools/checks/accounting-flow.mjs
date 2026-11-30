@@ -18,7 +18,13 @@
  * ISOLATION: the flow harness copies the seeded database into
  * `.arena/flows/accounting/` and points every request at that copy.
  */
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import { Flow, Checks } from './lib/flow-harness.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 const flow = new Flow('accounting');
 await flow.setup();
@@ -87,12 +93,52 @@ check(
  * cannot be exercised by switching users here without a second authenticated
  * jar — which is what `authz-flow.mjs` exists for. What this check CAN prove
  * honestly is that no accounting route was registered without `permission:`.
+ *
+ * IT USED TO PROVE NOTHING. The check requested /review, asserted 200, and
+ * called that "the route table". It never read the route table. The assertion
+ * passed or failed on whether the review surface was mounted — a completely
+ * unrelated fact, and the one thing that happens to be off in production.
+ *
+ * It now asks the live router, through the same inventory the other suites use,
+ * and fails if any accounting or financial route escapes the permission
+ * middleware.
  */
-const routeList = await flow.render({ uri: '/review' });
+const inventory = spawnSync(process.execPath, [
+  path.join(ROOT, 'docs/tools/php-cli.mjs'),
+  path.join(ROOT, 'tools/checks/route-inventory.php'),
+], { cwd: ROOT, encoding: 'utf8', timeout: 120_000, env: process.env });
+
+const rawInv = String(inventory.stdout || '');
+const invBegin = rawInv.indexOf('VIRA_ROUTES_JSON_BEGIN');
+const invEnd = rawInv.indexOf('VIRA_ROUTES_JSON_END');
+
+let accounting = [];
+let ungated = [];
+let inventoryOk = invBegin !== -1 && invEnd > invBegin;
+
+if (inventoryOk) {
+  const routes = JSON.parse(rawInv.slice(invBegin + 'VIRA_ROUTES_JSON_BEGIN'.length, invEnd).trim());
+
+  /* The financial surfaces this suite is about. Matched on the route's own URI,
+   * so a route renamed under a different controller is still caught. */
+  accounting = routes.filter((r) => /^(invoices|payments|expenses|accounting|payroll|reports\/contracts)/.test(String(r.uri)));
+
+  ungated = accounting.filter((r) => {
+    const mw = (r.middleware || []).map(String);
+    /* A login or health endpoint inside the prefix would be a mistake, not an
+     * exemption, so there is no allow-list here on purpose. */
+    return !mw.some((m) => m.startsWith('permission:'));
+  });
+}
+
 check(
   'T-ACC-06',
-  routeList.status === 200,
-  `admin can reach the review surface used to enumerate routes → ${routeList.status}`,
+  inventoryOk && accounting.length > 0 && ungated.length === 0,
+  inventoryOk
+    ? `${accounting.length} accounting/financial routes read from the live router; `
+      + `${ungated.length} registered without a permission: gate`
+      + (ungated.length ? ` (${ungated.map((r) => r.uri).join(', ')})` : '')
+    : `route inventory did not emit its markers (exit ${inventory.status})`,
 );
 
 /* ── Create an invoice as admin ───────────────────────────────────────── */
