@@ -190,9 +190,9 @@
     "app/Services/Pdf; tests/Feature/PdfDocumentTest.php"
   ],
   "REQ-06.07": [
-    "NOT_IMPLEMENTED",
-    "no files",
-    "—"
+    "PARTIAL",
+    "app/Services/Pdf/CredentialPdf.php + ProtectsConfidentialOutput trait — warning band on every page, password via PdfPassword, POST-only export, audit row, no-store",
+    "tests/Feature/PdfDocumentTest.php exists but is BLOCKED (no vendor) — so verification cannot be claimed"
   ],
   "REQ-07.01": [
     "VERIFIED",
@@ -290,9 +290,9 @@
     "security-headers.mjs 16/16 now asserts the controls over real HTTP: X-Content-Type-Options nosniff, X-Frame-Options DENY, Referrer-Policy same-origin, X-Permitted-Cross-Domain-Policies none, Permissions-Policy with all four device APIs disabled, and a CSP carrying all seven directives including frame-ancestors none and a script-src without unsafe-inline. Session cookie proven HttpOnly, SameSite=lax, Path=/, and Secure when SESSION_SECURE_COOKIE=true. That suite also found and fixed a real bug: SecurityHeaders guarded Cache-Control with `if (! has(...))`, which was always false because Symfony sets a default, so the intended no-store never shipped — pages were no-cache (revalidate) but still storeable. config/session.php now defaults Secure to true when APP_ENV=production and the variable is absent, verified by booting the real config both ways (local => false, production => true). Remaining gap: HTTPS termination itself cannot be exercised in this sandbox, so the transport half of §10-5 stays unproven here; every control that depends on it (TRUSTED_PROXIES, Secure cookie) is implemented and asserted."
   ],
   "REQ-10.06": [
-    "NOT_IMPLEMENTED",
-    "no uploads",
-    "—"
+    "PARTIAL",
+    "app/Services/Files/AttachmentService.php — MIME sniffed from content (getMimeType), extension derived from vetted MIME not client name, private disk (storage/app/private), uuid path, sha256, size cap. IDOR: AttachmentController authorizes per-parent.",
+    "tests/Feature/AttachmentStorageTest.php exists but BLOCKED (no vendor). Upload path never exercised over real HTTP in this environment."
   ],
   "REQ-10.07": [
     "VERIFIED",
@@ -400,9 +400,9 @@
     "app/Services/Backup; tests/Feature/BackupRestoreTest.php — scheduling is NOT REQ-12.07: that requirement is the reminder scheduler (contract §5-2/12) and never concerned backups. The contractual backup clause is §10 line 221 «تهیه نسخه پشتیبان منظم…», tracked as REQ-10.09 and BLOCKED on infrastructure. The earlier attribution here was wrong."
   ],
   "REQ-15.03": [
-    "NOT_IMPLEMENTED",
-    "no installer",
-    "—"
+    "OUT_OF_SCOPE",
+    "Owner decision C-8: no custom Installer. §15 asks for configurable, not for an installer.",
+    "docs/CLIENT_SCOPE_BOUNDARY.md row REQ-15.03; CR-15-07"
   ],
   "REQ-15.04": [
     "PARTIAL",
@@ -420,29 +420,29 @@
     "user manual missing"
   ],
   "REQ-16.01": [
-    "NOT_IMPLEMENTED",
-    "docs/FILE_WORKSPACE_REQUIREMENTS.md (FR-FILE-001/002)",
-    "F0: معماری؛ بدون کد SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it."
+    "OUT_OF_SCOPE",
+    "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+    "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07"
   ],
   "REQ-16.02": [
-    "NOT_IMPLEMENTED",
-    "docs/FILE_WORKSPACE_ACCEPTANCE_CRITERIA.md §4 (S01-S16)",
-    "بدون UI فایل SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it."
+    "OUT_OF_SCOPE",
+    "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+    "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07"
   ],
   "REQ-16.03": [
-    "NOT_IMPLEMENTED",
-    "docs/FILE_PERMISSION_MATRIX.md §4",
-    "بدون resolver؛ CRM گروه/دپارتمان ندارد SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it."
+    "OUT_OF_SCOPE",
+    "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+    "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07"
   ],
   "REQ-16.04": [
-    "NOT_IMPLEMENTED",
-    "docs/FILE_VERSIONING_AND_LOCKING.md §2",
-    "بدون جدول نسخه SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it."
+    "OUT_OF_SCOPE",
+    "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+    "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07"
   ],
   "REQ-16.05": [
-    "NOT_IMPLEMENTED",
-    "docs/FILE_VERSIONING_AND_LOCKING.md §4",
-    "بدون جدول قفل SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it."
+    "OUT_OF_SCOPE",
+    "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+    "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07"
   ],
   "REQ-16.06": [
     "BLOCKED",
@@ -450,34 +450,34 @@
     "VPS آزمایشی موجود نیست SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it."
   ],
   "REQ-16.07": [
-    "NOT_IMPLEMENTED",
-    "docs/FILE_STORAGE_ARCHITECTURE.md §10",
-    "storage قابل تعویض طراحی شد SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it."
+    "OUT_OF_SCOPE",
+    "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+    "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07"
   ],
   "REQ-16.08": [
-    "NOT_IMPLEMENTED",
-    "docs/FILE_WORKSPACE_ERD.md §2.15",
-    "بدون کد آپلود SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it."
+    "OUT_OF_SCOPE",
+    "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+    "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07"
   ],
   "REQ-16.09": [
-    "NOT_IMPLEMENTED",
-    "docs/FILE_WORKSPACE_ERD.md §2.12",
-    "file_relations طراحی شد SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it."
+    "OUT_OF_SCOPE",
+    "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+    "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07"
   ],
   "REQ-16.10": [
-    "NOT_IMPLEMENTED",
-    "docs/FILE_SECURITY_THREAT_MODEL.md",
-    "۲۹ تهدید ثبت شد، ۰ کنترل پیاده SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it."
+    "OUT_OF_SCOPE",
+    "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+    "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07"
   ],
   "REQ-16.11": [
-    "NOT_IMPLEMENTED",
-    "docs/FILE_WORKSPACE_ERD.md §2.14",
-    "بدون retention SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it."
+    "OUT_OF_SCOPE",
+    "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+    "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07"
   ],
   "REQ-16.12": [
-    "NOT_IMPLEMENTED",
-    "docs/ONLINE_OFFICE_INTEGRATION.md",
-    "F3؛ طبق تصمیم کارفرما SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it."
+    "OUT_OF_SCOPE",
+    "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+    "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07"
   ],
   "REQ-10.09": [
     "BLOCKED",

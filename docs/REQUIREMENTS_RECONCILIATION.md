@@ -120,11 +120,38 @@ yaml entries        137  (یکی برای هر ردیف اتمی)
 | وضعیت | تعداد |
 |---|---:|
 | VERIFIED | 63 |
-| PARTIAL | 14 |
+| PARTIAL | 16 |
 | NOT_VERIFIED | 1 |
-| NOT_IMPLEMENTED | 14 |
 | BLOCKED | 5 |
+| OUT_OF_SCOPE | 12 |
+| NOT_IMPLEMENTED | **0** |
 | **جمع** | **97** |
+
+### چرا `NOT_IMPLEMENTED` از ۱۴ به ۰ رسید
+
+بازبینی هر رکورد سه خطای وضعیت را آشکار کرد. **هیچ‌کدام با تغییر یک عدد اصلاح نشد** — هر سه با خواندن کد و ثبت شاهد:
+
+| رکورد | وضعیت قبلی | وضعیت واقعی | شاهد |
+|---|---|---|---|
+| `REQ-06.07` | NOT_IMPLEMENTED | **PARTIAL** | `app/Services/Pdf/CredentialPdf.php` + trait `ProtectsConfidentialOutput` — نوار هشدار روی هر صفحه، رمز از `PdfPassword`، خروجی POST، ثبت audit، `no-store`. تست موجود ولی BLOCKED. |
+| `REQ-10.06` | NOT_IMPLEMENTED | **PARTIAL** | `app/Services/Files/AttachmentService.php` — MIME از محتوا خوانده می‌شود، پسوند از MIME (نه نام کاربر)، دیسک خصوصی، مسیر uuid، sha256، سقف حجم. |
+| `REQ-15.03` | NOT_IMPLEMENTED | **OUT_OF_SCOPE** | تصمیم مالک C-8 — «نصب‌کنندهٔ سفارشی نه». §۱۵ دربارهٔ قابل‌تنظیم بودن است، نه نصب. |
+
+### چرا ۱۱ رکورد REQ-16 به OUT_OF_SCOPE منتقل شدند
+
+`NOT_IMPLEMENTED` یعنی **تعهدی که شکسته شده**. این‌ها هرگز تعهد نبودند: ضمیمهٔ بعدی که در سند ۱۵ بخشی وجود ندارد. ثبت آن‌ها به‌عنوان «پیاده‌نشده» آماری را تحریف می‌کرد که خواننده آن را «کار ناتمام» می‌فهمد. مرز در `CR-15-07` و `docs/CLIENT_SCOPE_BOUNDARY.md` ثبت است.
+
+**تفکیک صادقانه:**
+- ۱۲ `OUT_OF_SCOPE` = ۱ (Installer/C-8) + ۱۱ (ضمیمهٔ REQ-16)
+- ۰ `NOT_IMPLEMENTED` در محدودهٔ سند ۱۵ بخشی
+
+### باقی‌مانده‌های واقعی
+
+| وضعیت | تعداد | معنا |
+|---|---:|---|
+| PARTIAL | ۱۶ | کد هست، تأیید کامل نیست |
+| BLOCKED | ۵ | کد هست، محیط اجازهٔ اجرا نمی‌دهد |
+| NOT_VERIFIED | ۱ | نه تأیید، نه رد |
 
 ## ۸. قواعدی که ابزار نقض آن‌ها را Fail می‌کند
 

@@ -36,7 +36,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const c = new Checks('requirements reconciliation');
 const check = (id, ok, detail) => c.check(id, ok, detail);
 
-const STATUSES = ['VERIFIED', 'PARTIAL', 'NOT_VERIFIED', 'NOT_IMPLEMENTED', 'BLOCKED'];
+const STATUSES = ['VERIFIED', 'PARTIAL', 'NOT_VERIFIED', 'NOT_IMPLEMENTED', 'BLOCKED', 'OUT_OF_SCOPE'];
 
 /* ── Layer A: the atomic matrix ─────────────────────────────────────────── */
 const matrix = read('docs/CLIENT_REQUIREMENTS_MASTER_MATRIX.md');
