@@ -488,6 +488,103 @@ final class SeoWorkItemGenerationTest extends ViraTestCase
         $this->assertSame(1, WorkItem::query()->count());
     }
 
+    // ── A5f: moving the due date moves the REMINDER with it ──────────────
+    //
+    // §5-2 / REQ-12.01–12.02 put the reminder two calendar days before the
+    // recorded due date. Nothing stores a "pending reminder" row: the window
+    // is derived from `due_date` every time it is read (WorkItem::
+    // isInReminderWindow). This test pins that down from the outside — a
+    // manager who corrects the due date must NOT keep being reminded on the
+    // old date, and must NOT be reminded on the new one any earlier than
+    // two days before it.
+    //
+    // A stored-reminder design would fail this: the row written for the old
+    // date would survive the edit.
+
+    public function runA5f_dueDateChangeMovesTheReminderWindow(): void
+    {
+        $this->boot('a5f');
+
+        // The generator's asImmutable() is typed ?string, so hand the model
+        // the stored string form and do day arithmetic on parsed copies.
+        //
+        // Both dates are inside Mehr 1405 on purpose. A change that crosses a
+        // period boundary is NOT a correction: the earlier month is an unpaid
+        // debt that must survive (runA5e). That case creates a second row and
+        // is deliberately out of scope here — this test is only about what
+        // happens to the reminder when the SAME obligation is rescheduled.
+        $oldDue = $this->jdate('1405/09/10');
+        $newDue = $this->jdate('1405/09/25');
+
+        $project = $this->makeProject(['invoice_due_date' => $oldDue]);
+        $gen = new SeoWorkItemGenerator;
+        $gen->syncSchedule($project);
+
+        $this->assertSame(1, WorkItem::query()->count(), 'one obligation to start with');
+
+        $item = WorkItem::query()->firstOrFail();
+
+        // T-0: five days before the OLD due date. Outside a 2-day window,
+        // so the manager sees no reminder for this obligation yet.
+        $this->assertFalse(
+            $item->isInReminderWindow(CarbonImmutable::parse($oldDue)->subDays(5)),
+            'no reminder five days before the old due date',
+        );
+
+        // T-1: two days before the old date — the window opens.
+        $this->assertTrue(
+            $item->isInReminderWindow(CarbonImmutable::parse($oldDue)->subDays(2)),
+            'the reminder window opens two days before the due date',
+        );
+
+        // ── The manager corrects the due date into the NEXT period ──────
+        $project->seoDetails->forceFill(['invoice_due_date' => $newDue])->save();
+        $gen->syncSchedule($project->fresh(['seoDetails']));
+
+        $this->assertSame(1, WorkItem::query()->count(), 'a same-period correction moves, never duplicates');
+
+        $moved = WorkItem::query()->firstOrFail();
+        $this->assertSame($item->id, $moved->id, 'it is the same row — nothing was replaced');
+
+        // The very date that used to be "in window" must now be quiet.
+        $this->assertFalse(
+            $moved->isInReminderWindow(CarbonImmutable::parse($oldDue)->subDays(2)),
+            'after the correction, the old reminder date no longer fires',
+        );
+
+        // And the new date governs: silence well before it, a reminder two
+        // days before it, and an overdue signal after it.
+        $this->assertFalse(
+            $moved->isInReminderWindow(CarbonImmutable::parse($newDue)->subDays(9)),
+            'no reminder nine days before the new due date',
+        );
+
+        $this->assertTrue(
+            $moved->isInReminderWindow(CarbonImmutable::parse($newDue)->subDays(2)),
+            'the reminder follows the item to two days before the NEW date',
+        );
+
+        $this->assertTrue(
+            $moved->isInReminderWindow(CarbonImmutable::parse($newDue)->addDays(3)),
+            'once overdue the item stays visible',
+        );
+
+        // The SQL scope the dashboard/list pages actually use must agree
+        // with the per-model predicate — otherwise the count and the row
+        // disagree and this whole proof would be worth nothing.
+        $this->assertSame(
+            0,
+            WorkItem::query()->inReminderWindow(CarbonImmutable::parse($oldDue)->subDays(2))->count(),
+            'the query scope agrees: nothing is due at the old reminder date',
+        );
+
+        $this->assertSame(
+            1,
+            WorkItem::query()->inReminderWindow(CarbonImmutable::parse($newDue)->subDays(2))->count(),
+            'the query scope agrees: the item is due at the new reminder date',
+        );
+    }
+
     // ── A5e: an unpaid EARLIER period is never sacrificed ────────────────
 
     public function runA5e_unpaidEarlierPeriodIsNotMoved(): void
@@ -530,6 +627,7 @@ final class SeoWorkItemGenerationTest extends ViraTestCase
         $this->runA5c_cancelledItemIsPreserved();
         $this->runA5d_samePeriodMovesDateOnly();
         $this->runA5e_unpaidEarlierPeriodIsNotMoved();
+        $this->runA5f_dueDateChangeMovesTheReminderWindow();
         $this->runB9_nextPeriodIsGeneratedFromCompletion();
         $this->runB7_stoppedProjectIsSkipped();
         $this->runB9b_cancelledDoesNotAdvance();
