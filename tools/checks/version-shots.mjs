@@ -30,10 +30,42 @@ const check = (id, ok, detail) => c.check(id, ok, detail);
 
 const expected = fs.readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim();
 
-fs.rmSync(OUT, { recursive: true, force: true });
-fs.mkdirSync(OUT, { recursive: true });
+/*
+ * Clearing the evidence directory is destructive, and it used to happen before
+ * anything that could fail. If the browser or the seeded database is missing,
+ * the new screenshots are never taken and the old ones are already gone — the
+ * repository loses twelve images and the run reports BLOCKED, so nothing draws
+ * attention to the loss.
+ *
+ * So the old files are moved aside rather than deleted, and only discarded once
+ * a fresh capture has succeeded. A run that cannot start puts everything back.
+ */
+const STASH = OUT + '.previous';
+const hadPrevious = fs.existsSync(OUT);
+if (hadPrevious) {
+  fs.rmSync(STASH, { recursive: true, force: true });
+  fs.renameSync(OUT, STASH);
+}
 
-const flow = await startBrowserFlow('version-shots');
+let flow;
+try {
+  flow = await startBrowserFlow('version-shots');
+} catch (err) {
+  if (hadPrevious) {
+    fs.rmSync(OUT, { recursive: true, force: true });
+    fs.renameSync(STASH, OUT);
+  }
+  console.log(`BLOCKED  T-VER-startup  ${String(err.message).split('\n')[0]}`);
+  console.log('');
+  console.log(`  ${hadPrevious ? 'The previous screenshots were restored unchanged.' : 'There were no previous screenshots to preserve.'}`);
+  console.log('  Nothing was captured, so nothing is claimed.');
+  console.log('');
+  console.log('--- summary ---');
+  console.log('0/1 passed, 1 blocked');
+  process.exit(2);
+}
+
+fs.mkdirSync(OUT, { recursive: true });
 
 try {
   const page = await flow.context.newPage();
