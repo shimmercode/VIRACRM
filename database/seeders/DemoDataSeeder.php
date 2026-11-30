@@ -10,6 +10,7 @@ use App\Models\PayrollPeriod;
 use App\Models\PayrollRule;
 use App\Models\Payslip;
 use App\Models\Project;
+use App\Models\SeoProjectDetail;
 use App\Models\WorkItem;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
@@ -226,6 +227,49 @@ class DemoDataSeeder extends Seeder
                     ]
                 );
             }
+        }
+
+        /*
+         * ── SEO project details: the schedule the reminder generator reads ──
+         *
+         * SeoWorkItemGenerator reads invoice_due_date and report_due_date from
+         * seo_project_details, and creates nothing when a project has no row —
+         * which is correct, because inventing a due date is worse than a gap.
+         *
+         * But the demo seeded no detail rows at all, so `vira:generate-work-items`
+         * reported "0 created, بدون تغییر" for every project, every time. The
+         * command looked broken and was in fact being given nothing to do. A
+         * Scheduler entry that can never produce work is not a tested Scheduler
+         * entry.
+         *
+         * The two SEO projects get a MONTHLY recurrence with a staggered offset,
+         * so the generator has real obligations to create and the work-items
+         * board has something to reconcile.
+         */
+        $seoSpecs = [
+            ['پروژهٔ سئو آرمان داده', 30, 5, 20],
+            ['پروژهٔ سئو سارا محمدی', 10, 8, 24],
+        ];
+
+        foreach ($seoSpecs as $offset => [$projectTitle, $package, $invoiceDay, $reportDay]) {
+            $seoProject = Project::query()->where('title', $projectTitle)->first();
+
+            if ($seoProject === null) {
+                continue;
+            }
+
+            SeoProjectDetail::query()->firstOrCreate(
+                ['project_id' => $seoProject->id],
+                [
+                    'seo_package_id' => null,
+                    'keyword_count' => $package,
+                    'recurrence' => 'monthly',
+                    'reminder_offset_days' => 3,
+                    'website_url' => 'https://' . ($offset === 0 ? 'arman' : 'saramd') . '.example.com',
+                    'invoice_due_date' => $today->addDays($invoiceDay)->toDateString(),
+                    'report_due_date' => $today->addDays($reportDay)->toDateString(),
+                ]
+            );
         }
 
         /*

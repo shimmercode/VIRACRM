@@ -34,7 +34,25 @@ return new class extends Migration
             // the dashboard for every user. Due date alone is not selective
             // enough once there are years of rows, so the pair is indexed.
             $table->index(['done_at', 'due_date'], 'work_items_open_idx');
-            $table->index(['project_id', 'kind', 'period'], 'work_items_period_idx');
+
+            /*
+             * UNIQUE, not a plain index.
+             *
+             * GenerateWorkItems has a docblock stating that "the UNIQUE(project_id,
+             * kind, period) index already makes a duplicate impossible". It did
+             * not exist: this line created an ordinary index, so two generators
+             * racing — a cron tick overlapping a slow run, or a second host during
+             * a migration — could both insert the same obligation. The command
+             * relies on the database for that guarantee and the database was not
+             * providing it.
+             *
+             * The application also relies on it for a second reason: the lock in
+             * GenerateWorkItems is a Cache::lock, so it is only as strong as the
+             * cache driver. With the array driver in testing it does not
+             * coordinate separate processes at all. A constraint is the only
+             * guarantee that holds regardless of the cache backend.
+             */
+            $table->unique(['project_id', 'kind', 'period'], 'work_items_period_idx');
         });
 
         Schema::table('notes', function (Blueprint $table) {
@@ -49,7 +67,7 @@ return new class extends Migration
     {
         Schema::table('work_items', function (Blueprint $table) {
             $table->dropIndex('work_items_open_idx');
-            $table->dropIndex('work_items_period_idx');
+            $table->dropUnique('work_items_period_idx');
         });
 
         Schema::table('notes', function (Blueprint $table) {

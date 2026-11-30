@@ -303,6 +303,12 @@ const SUITES = (() => {
   // T-XLSX-8, T-XLSX-9 and T-XLSX-9b — the checks the owner named as
   // insufficiently proven — all run and pass.
   { id: 'xlsx-flow', label: 'XLSX export over HTTP + permission gate (REQ-09.06)', kind: 'node', script: 'tools/checks/xlsx-flow.mjs', required: true },
+  // REQ-05.17 / REQ-12.05 — the Scheduler's real execution path. Proves the
+  // command CREATES the obligations a schedule implies, that a second run
+  // creates nothing, and that the uniqueness the command's own docblock relies
+  // on is actually enforced by the database. It cannot certify host cron, and
+  // does not claim to: that needs evidence from the host (blocker V-1, PG-3).
+  { id: 'scheduler-flow', label: 'Scheduler execution path + idempotency (REQ-05.17)', kind: 'node', script: 'tools/checks/scheduler-flow.mjs', required: true },
   // REQ-09.06 — the XLSX the export produces, judged by a foreign reader.
   // Separate from xlsx-flow (which proves the application serves it) because
   // this asks whether the FILE is valid to an implementation that has never
