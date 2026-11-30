@@ -313,7 +313,7 @@
 
 | شناسه | REQ | عنوان | اولویت | نوع | وضعیت | شاهد | شکاف | فاز |
 |-------|-----|-------|:------:|-----|-------|------|------|-----|
-| `OPS-001` | `REQ-15.04` | مهاجرت و نسخه‌بندی | P1 | brief | **`PARTIAL`** | 14 migrations, reversible | no versioning policy doc | M1/M3 |
+| `OPS-001` | `REQ-15.04` | مهاجرت و نسخه‌بندی | P1 | brief | **`PARTIAL`** | «مهاجرت و نسخه‌بندی» — the five clauses are: a version number, traceable migrations, upgrading without deleting data, an upgrade test, and a changelog. Four are in place and evidenced. The version is read from VERSION at the repository root and shown in the UI (version-shots, six widths). The 18 migrations carry timestamps and every one has a down(). migration-safety asserts T-MS-01..14, including that a rollback returns the schema it started from. docs/CHANGELOG.md records the work by date and commit range. What is NOT done is an upgrade test against a populated PREVIOUS-version database — the kind that proves a real deployment's data survives. That needs a second schema generation to upgrade from, and this product has only ever had one. The gap is real and is why this stays PARTIAL rather than VERIFIED. | version-shots 10/10 at six widths; migration-safety T-MS-01..T-MS-14; docs/CHANGELOG.md (260 lines, dated with commit ranges); 18 migrations, all reversible | M1/M3 |
 | `OPS-002` | `REQ-15.05` | تنظیمات محیطی (بدون Hardcode) | P2 | brief | **`PARTIAL`** | .env driven | no hardcode audit | M1/M3 |
 
 ### Docs
