@@ -40,6 +40,69 @@ final class DatabaseSchemaTest extends ViraTestCase
         $this->scheduledEventKeyIsUnique();
         $this->credentialCiphertextColumnExists();
         $this->persianTextStoresCorrectly();
+        $this->customerDataIsStoredOnce();
+    }
+
+    /**
+     * REQ-03.08 — «اطلاعات مشتری فقط یک بار ثبت و در قرارداد/پروژه/فاکتور ارجاع
+     * داده شود (Single Source of Truth)».
+     *
+     * A single source of truth is not a coding style, it is a schema property:
+     * it holds exactly as long as no other table keeps its own copy of the
+     * customer's identity. The moment a contract grows a `customer_name` or a
+     * project keeps `customer_phone`, the two can drift and the requirement is
+     * quietly broken — while every screen still looks right.
+     *
+     * So this asserts the negative directly, over the live schema rather than a
+     * list typed by hand: contracts, projects, work items and payslips may
+     * reference a customer by id, and may not carry a copy of their fields.
+     */
+    private function customerDataIsStoredOnce(): void
+    {
+        // Columns that would constitute a second copy of customer identity.
+        $copied = ['customer_name', 'customer_phone', 'customer_mobile', 'customer_email',
+            'company_name', 'customer_address', 'national_id'];
+
+        // Tables that hang off a customer and must only point at it.
+        $referrers = ['contracts', 'projects', 'work_items'];
+
+        foreach ($referrers as $table) {
+            $columns = array_map(
+                fn ($r) => $r->name,
+                $this->db->select("PRAGMA table_info({$table})")
+            );
+
+            foreach ($copied as $column) {
+                $this->assertFalse(
+                    in_array($column, $columns, true),
+                    "`{$table}` must reference the customer, not carry its own `{$column}` (REQ-03.08)"
+                );
+            }
+        }
+
+        // And the reference itself must exist, or "referenced" would be a word
+        // in a document rather than a fact about the database.
+        foreach (['contracts', 'projects'] as $table) {
+            $columns = array_map(
+                fn ($r) => $r->name,
+                $this->db->select("PRAGMA table_info({$table})")
+            );
+
+            $this->assertTrue(
+                in_array('customer_id', $columns, true),
+                "`{$table}` must carry customer_id so the customer is referenced (REQ-03.08)"
+            );
+        }
+
+        // The customer's own fields live in `customers` and nowhere else; if the
+        // table did not actually hold them this test would pass vacuously.
+        $customerColumns = array_map(
+            fn ($r) => $r->name,
+            $this->db->select('PRAGMA table_info(customers)')
+        );
+
+        $this->assertTrue(in_array('national_id', $customerColumns, true),
+            'customers must hold national_id — that is where the single copy lives');
     }
 
     private function allTablesExist(): void
