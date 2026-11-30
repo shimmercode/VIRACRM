@@ -87,7 +87,10 @@ const waitUp = async (port) => {
  * Each scenario gets a fresh server because ASSET_URL is read at boot.
  */
 const startApp = async (name, assetUrl) => {
-  const dir = path.join(ROOT, '.arena/flows', `basepath-${name}`);
+  /* Honour VIRA_FLOW_ROOT, like flow-exec.php and the harness: the sandbox the
+   * guard checks and the directory this suite writes into must be the same one. */
+  const flowRoot = process.env.VIRA_FLOW_ROOT || path.join(ROOT, '.arena/flows');
+  const dir = path.join(flowRoot, `basepath-${name}`);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const db = path.join(dir, 'database.sqlite');

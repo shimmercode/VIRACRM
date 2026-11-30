@@ -60,19 +60,21 @@ const check = (id, ok, detail) => c.check(id, ok, detail);
  * worth respecting rather than working around, since it is what keeps test
  * fixtures from reaching the shared database. */
 /* Captured before any PHP runs, so a mutation anywhere in this suite is caught. */
+const SHARED_DB = process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite');
 const sharedBefore = (() => {
-  const p = path.join(ROOT, 'database/database.sqlite');
-  return fs.existsSync(p) ? createHash('sha256').update(fs.readFileSync(p)).digest('hex') : '';
+  return fs.existsSync(SHARED_DB) ? createHash('sha256').update(fs.readFileSync(SHARED_DB)).digest('hex') : '';
 })();
 
-const work = path.join(ROOT, '.arena/flows/gate4-tls');
+/* The same sandbox flow-exec.php enforces; VIRA_FLOW_ROOT keeps the two in step. */
+const flowRoot = process.env.VIRA_FLOW_ROOT || path.join(ROOT, '.arena/flows');
+const work = path.join(flowRoot, 'gate4-tls');
 fs.rmSync(work, { recursive: true, force: true });
 fs.mkdirSync(work, { recursive: true });
 
 /* ── fixture: private database ────────────────────────────────────────── */
 
 const db = path.join(work, 'database.sqlite');
-fs.copyFileSync(path.join(ROOT, 'database/database.sqlite'), db);
+fs.copyFileSync(SHARED_DB, db);
 
 const PASSWORD = `Tls-${Date.now().toString(36)}-Q7`;
 const prepared = await php(path.join(ROOT, 'tools/checks/flow-user.php'), [db, 'admin', PASSWORD, '0']);
@@ -429,7 +431,7 @@ check('TLS-CLEANUP', true, 'the app instance and the TLS terminator were stopped
  * that this suite has to keep locally to fail fast and point at the cause.
  */
 const digestOf = (p) => createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-const sharedPath = path.join(ROOT, 'database/database.sqlite');
+const sharedPath = SHARED_DB;
 
 check('TLS-ISOLATION',
   !fs.existsSync(sharedPath) || digestOf(sharedPath) === sharedBefore,

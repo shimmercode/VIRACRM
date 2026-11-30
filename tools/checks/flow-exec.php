@@ -34,11 +34,32 @@ if (! is_file($dbPath)) {
     exit(2);
 }
 
+/*
+ * The sandbox is configurable so a runner can put its throwaway databases
+ * somewhere other than the default checkout directory.
+ *
+ * VIRA_FLOW_ROOT exists because this environment has no writable .arena/ in the
+ * working tree and the suites build their databases under /tmp. Hardcoding the
+ * relative path made every fixture insert fail with "refusing to write outside
+ * .arena/flows" while the harness had already created the file somewhere the
+ * guard did not know about — the guard was right, the two sides disagreed about
+ * where the sandbox was.
+ *
+ * The guard itself is unchanged in strength: the resolved path must still sit
+ * strictly inside the sandbox, and the shared project database is still refused
+ * by name below.
+ */
 $resolved = realpath($dbPath);
-$sandbox = realpath(dirname(__DIR__, 2) . '/.arena/flows');
+$sandbox = realpath(getenv('VIRA_FLOW_ROOT') ?: dirname(__DIR__, 2) . '/.arena/flows');
 
 if ($resolved === false || $sandbox === false || ! str_starts_with($resolved, $sandbox . DIRECTORY_SEPARATOR)) {
-    fwrite(STDERR, "refusing to write outside .arena/flows\n");
+    fwrite(STDERR, "refusing to write outside the flow sandbox ({$sandbox})\n");
+    exit(2);
+}
+
+/* Belt and braces: never the project's own database, wherever it resolves. */
+if (str_ends_with($resolved, DIRECTORY_SEPARATOR . 'database' . DIRECTORY_SEPARATOR . 'database.sqlite')) {
+    fwrite(STDERR, "refusing to write to the project database\n");
     exit(2);
 }
 

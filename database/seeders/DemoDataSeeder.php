@@ -169,8 +169,17 @@ class DemoDataSeeder extends Seeder
                 ]
             );
 
-            // One overdue, one due today, one upcoming: all three buckets fill.
-            $offsets = [-6, 0, 9];
+            /*
+             * One overdue, one due today, one upcoming: all three buckets fill.
+             *
+             * The offset also varies per PROJECT. Every project used the same
+             * three dates, so the whole fixture held only three distinct due
+             * dates and six rows collapsed onto two of them. A sort test that
+             * compares the first row ascending against the first row descending
+             * then sees the same id twice and reports sorting as broken — the
+             * report was sorting correctly, there was nothing to order.
+             */
+            $offsets = [-6 + $project->id, 0 + $project->id, 9 + $project->id];
 
             foreach ($offsets as $k => $offset) {
                 $due = $today->addDays($offset);
