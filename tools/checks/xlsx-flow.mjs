@@ -23,6 +23,24 @@
  *   T-XLSX-7  the export is audited
  *   T-XLSX-8  a user without reports.view is refused
  *   T-XLSX-9  the amounts are withheld without projects.view_financials
+ *
+ * STATUS: NEVER EXECUTED — T-XLSX-8, T-XLSX-9 AND T-XLSX-9b ARE UNPROVEN
+ * -----------------------------------------------------------------------
+ * This suite needs a seeded database and a Laravel install. The environment
+ * in which it was written has neither (no composer.lock, Packagist
+ * unreachable, no vendor/), so every check below is written-but-unrun.
+ *
+ * It is deliberately NOT in the run-all roster. Registering a suite that
+ * cannot start would turn every regression run into a failure that means
+ * "missing infrastructure" rather than "broken product", and the first
+ * reaction to that is to start ignoring the runner.
+ *
+ * What that costs, stated plainly: the export's permission gate, its audit
+ * row and its behaviour over a real request are UNPROVEN. REQ-09.06 stays
+ * PARTIAL because of it. The FORMAT is proven separately, by
+ * xlsx-format-validation, which needs only the writer.
+ *
+ * Do not read a green run of the rest of the suite set as covering this file.
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';

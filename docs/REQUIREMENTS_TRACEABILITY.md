@@ -15,9 +15,9 @@
 | وضعیت | تعداد | درصد |
 |-------|------:|-----:|
 | `VERIFIED` | 63 | 64.9% |
-| `PARTIAL` | 13 | 13.4% |
+| `PARTIAL` | 14 | 14.4% |
 | `NOT_VERIFIED` | 1 | 1.0% |
-| `NOT_IMPLEMENTED` | 15 | 15.5% |
+| `NOT_IMPLEMENTED` | 14 | 14.4% |
 | `BLOCKED` | 5 | 5.2% |
 | **جمع** | **97** | **100%** |
 
@@ -191,7 +191,7 @@
 
 | شناسه | REQ | عنوان | اولویت | نوع | وضعیت | شاهد | شکاف | فاز |
 |-------|-----|-------|:------:|-----|-------|------|------|-----|
-| `XLS-001` | `REQ-09.06` | خروجی Excel تکمیلی | P2 | proposed | **`NOT_IMPLEMENTED`** | no Excel export | — | M1–M8 |
+| `XLS-001` | `REQ-09.06` | خروجی Excel تکمیلی | P2 | proposed | **`PARTIAL`** | «خروجی Excel تکمیلی» — the format requirements are met and independently proven; the application path is written but has never executed. DELIVERED: a real XLSX writer (319 lines, no dependency — Packagist is unreachable and there is no composer.lock, so declaring phpspreadsheet would add something nobody can install), a controller exporting work items, contracts and projects with the same queries their screens use, and three routes behind reports.view. Money is written t="n" so SUM works; identifiers are inlineStr with the text format so a leading zero survives; titles are Persian; the sheet is RTL with a frozen header. Audit: every download writes a report.exported row before the bytes leave. PROVEN: xlsx-format-validation, 24 checks, judged by openpyxl — an independent implementation — covering a leading zero across 500 rows, the Z→AA reference transition at 30 columns, XML escaping, an empty report, and the bad-number-to-zero policy; sabotage-tested by writing every cell as text (failed with "'4200000' data_type=s"). NOT PROVEN: T-XLSX-9b, which strips projects.view_financials from the role and re-requests the export to show the amount-column gate is evaluated per request. It needs a seeded database and a Laravel install; neither exists in this environment. It has never passed anywhere, so the permission gate on that path is UNPROVEN and the export has never been fetched over HTTP by a real request. The requirement also asks for «نه جایگزین خروجی‌های الزامی» — satisfied by construction, since no screen was changed or removed. | XlsxWriter.php + ReportExportController.php + 3 routes; xlsx-format-validation 24/24 with openpyxl (sabotage-verified); xlsx-flow.mjs written but never run — T-XLSX-9b UNPROVEN; REQ stays PARTIAL until a seeded environment runs the flow | M1/M3 |
 
 ### Users
 
@@ -329,7 +329,6 @@
 | شناسه | عنوان | ماژول | اولویت |
 |-------|-------|-------|:------:|
 | `CRED-006` | هشدار محرمانگی روی فایل حاوی رمز | Credentials | P1 |
-| `XLS-001` | خروجی Excel تکمیلی | Excel | P2 |
 | `FILE-001` | امنیت فایل‌های آپلودی و IDOR | Files | P0 |
 | `INST-001` | Installer امن | Installer | P1 |
 | `FILE-002` | فضای کاری سازمانی به‌عنوان دامنهٔ اصلی محصول | Files | P0 |
