@@ -200,6 +200,16 @@ final class PayslipPdf
         $isPublished = $payslip->period?->isPublished() ?? false;
         $state = $isPublished ? 'نهایی و منتشرشده' : 'پیش‌نویس — قابل تغییر';
 
+        /*
+         * §15 «قالب‌های PDF» — editable footer copy. The default states the
+         * payroll formula that was applied, and the formula is a client
+         * decision (OD-16), so a cleared field must fall back to the default
+         * rather than leave a unsigned-looking sheet.
+         */
+        $footerText = PdfTemplates::render('payslip', 'footer', [
+            'period_label' => $periodLabel,
+        ]);
+
         return <<<HTML
         <html dir="rtl"><body>
             <div class="doc-head">
@@ -247,10 +257,7 @@ final class PayslipPdf
                 </tr>
             </table>
 
-            <div class="doc-foot">
-                این فیش بر اساس فرمول تأییدشدهٔ «حقوق پایه + پاداش + اضافه‌کاری − مساعده − کسورات»
-                محاسبه شده است. مبالغ به ریال است.
-            </div>
+            <div class="doc-foot">{$e($footerText)}</div>
         </body></html>
         HTML;
     }

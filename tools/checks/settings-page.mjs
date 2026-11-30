@@ -32,7 +32,12 @@
  * count of expiring contracts moves as a result. That is the only check here
  * that proves the setting is wired to anything.
  */
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Flow, Checks } from './lib/flow-harness.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 const flow = new Flow('settings');
 await flow.setup();
@@ -56,6 +61,12 @@ const str = async (sql) => String(await flow.query(sql)).trim();
  * can never be validated. A forged id is what T-SET-09 therefore tests.
  */
 const idOf = async (key) => str(`select id from settings where key = '${key}'`);
+
+/** Every setting key, re-read AFTER any seeding, for a full-form submit. */
+const flowKeys = async () => {
+  const out = await flow.query("select group_concat(key, '|') from settings");
+  return String(out).split('|').filter(Boolean);
+};
 
 /*
  * A real submit posts EVERY rendered field, and every field is `required`, so
@@ -297,4 +308,101 @@ check('T-SET-restore', restored === before, `${KEY} restored to ${restored}`);
  * design, so the fixture cannot and need not be removed here. The shared
  * database is never touched — this flow runs entirely against its own copy.
  */
+/* ══ §15 «قالب‌های PDF» (REQ-15.01) ═══════════════════════════════════════
+ *
+ * The template rows live in `settings` like every other §15 toggle, so the
+ * screen shows them without a bespoke page. What has to be true is that an
+ * administrator can find them, edit them, and that the edit reaches a real
+ * document — saving a row proves nothing on its own.
+ *
+ * These run LAST on purpose: the seeding below adds rows the earlier checks
+ * enumerated, and their "every rendered field is required" payload would not
+ * know about the new template fields.
+ */
+const seedScript = path.join(ROOT, 'tools/checks/seed-pdf-templates.php');
+const spawned = spawnSync(process.execPath, ['docs/tools/php-cli.mjs', seedScript, flow.db], {
+  cwd: ROOT,
+  encoding: 'utf8',
+  env: { ...process.env, DB_DATABASE: flow.db },
+});
+const seedOut = `${spawned.stdout || ''}${spawned.stderr || ''}`;
+
+check('T-SET-PDF-seed', /OK 9 templates/.test(seedOut),
+  `template rows seeded into this flow's database: ${seedOut.trim().split('\n')[0]}`);
+
+const pdfPage = await flow.render({ uri: '/settings' });
+
+check('T-SET-PDF-group', pdfPage.body.includes('قالب‌های PDF'),
+  'the settings screen has a «قالب‌های PDF» section');
+
+const textareas = (pdfPage.body.match(/<textarea[^>]*v-textarea/g) ?? []).length;
+check('T-SET-PDF-fields', textareas === 9, `${textareas} template fields rendered (9 expected)`);
+
+check('T-SET-PDF-tokens',
+  pdfPage.body.includes('{{project_code}}') || pdfPage.body.includes('&#123;&#123;project_code'),
+  'each field documents the placeholders IT accepts, rather than all of them');
+
+// A clearable field must not carry the required asterisk — that would tell the
+// administrator the opposite of the rule.
+const pdfPart = pdfPage.body.slice(pdfPage.body.indexOf('قالب‌های PDF'));
+const textareaAt = pdfPart.indexOf('<textarea');
+const labelOfFirstField = pdfPart.slice(pdfPart.lastIndexOf('v-label', textareaAt), textareaAt);
+
+check('T-SET-PDF-not-required', ! /v-req/.test(labelOfFirstField),
+  /v-req/.test(labelOfFirstField)
+    ? 'a clearable template field carries the required asterisk'
+    : 'template fields are not marked required, matching the nullable rule');
+
+/* ── The edit has to reach the rendered document ──────────────────────── */
+
+const marker = 'پانویس ویرایش‌شده ' + Date.now().toString(36);
+const tfKey = 'pdf.project.footer';
+const tfId = await idOf(tfKey);
+const beforeFooter = await str(`select value from settings where key = '${tfKey}'`);
+
+// The submit posts every field; only the one under test differs.
+const pdfAllValues = async (footerValue) => {
+  const payload = {};
+  for (const key of await flowKeys()) {
+    payload[`values[${await idOf(key)}]`] = key === tfKey
+      ? footerValue
+      : await str(`select value from settings where key = '${key}'`);
+  }
+  return payload;
+};
+
+const pdfEdit = await flow.render({
+  method: 'POST',
+  uri: '/settings',
+  body: form({ _token: tok(pdfPage.body), ...(await pdfAllValues(marker)) }),
+});
+
+check('T-SET-PDF-saved', pdfEdit.status === 302,
+  `POST /settings with a new project footer -> ${pdfEdit.status}`);
+
+check('T-SET-PDF-stored', (await str(`select value from settings where key = '${tfKey}'`)) === marker,
+  'the footer row holds the marker that was submitted');
+
+check('T-SET-PDF-history', (await num(
+  `select count(*) from settings_history where key = '${tfKey}' and new_value = '${marker}'`
+)) >= 1, 'settings_history recorded who changed the template and what it was before');
+
+/* The document itself: the marker must now be printed by the PDF builder. */
+const docRun = spawnSync(process.execPath, [
+  'docs/tools/php-cli.mjs', 'tools/checks/render-project-pdf.php', flow.db,
+], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, DB_DATABASE: flow.db } });
+const docOut = `${docRun.stdout || ''}${docRun.stderr || ''}`;
+
+check('T-SET-PDF-in-document', docOut.includes(marker),
+  docOut.includes(marker)
+    ? 'the configured footer is what the project PDF actually prints'
+    : `the document did not pick the template up: ${docOut.trim().split('\n').slice(-2).join(' / ')}`);
+
+// Leave the flow's database as it was found.
+await flow.render({
+  method: 'POST',
+  uri: '/settings',
+  body: form({ _token: tok(pdfPage.body), ...(await pdfAllValues(beforeFooter)) }),
+});
+
 process.exit(c.summary() ? 0 : 1);

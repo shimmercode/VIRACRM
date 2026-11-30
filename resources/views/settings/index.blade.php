@@ -20,6 +20,7 @@
             'general' => 'عمومی',
             'contracts' => 'قراردادها',
             'reminders' => 'یادآوری‌ها',
+            'pdf' => 'قالب‌های PDF',
         ];
     @endphp
 
@@ -61,7 +62,13 @@
                         <div class="v-field">
                             <label class="v-label" for="setting-{{ $setting->key }}">
                                 {{ $setting->title }}
-                                <span class="v-req" aria-hidden="true">*</span>
+                                {{-- Only a field that genuinely must be filled carries the
+                                     required marker. A `text` template may be cleared on
+                                     purpose (it falls back to the built-in copy), so
+                                     marking it required would contradict the rule. --}}
+                                @if ($setting->type !== 'text')
+                                    <span class="v-req" aria-hidden="true">*</span>
+                                @endif
                             </label>
 
                             @if ($setting->type === 'boolean')
@@ -70,6 +77,35 @@
                                     <option value="1" @selected((string) $val($setting->key, $setting) === '1')>فعال</option>
                                     <option value="0" @selected((string) $val($setting->key, $setting) === '0')>غیرفعال</option>
                                 </select>
+                            @elseif ($setting->type === 'text')
+                                {{-- §15 «قالب‌های PDF»: a document notice is a
+                                     paragraph, not a label. It is also the one
+                                     type that may be cleared on purpose — an
+                                     emptied field falls back to the built-in
+                                     copy, so it is not marked required. --}}
+                                <textarea id="setting-{{ $setting->key }}"
+                                          name="{{ $f }}"
+                                          rows="5"
+                                          class="v-input v-textarea{{ $err($f) }}">{{ $val($setting) }}</textarea>
+                                {{-- The braces are emitted as HTML entities: Blade's
+                                     compiler ends an echo at the first `}}`, even
+                                     inside a string literal, so writing the token
+                                     inline produced "Unclosed '(' does not match
+                                     '}'" and took the whole page down. --}}
+                                @php
+                                    // Only the tokens this document actually
+                                    // substitutes — see PdfTemplates::DOC_TOKENS.
+                                    $docType = \App\Services\Pdf\PdfTemplates::docTypeFromKey($setting->key);
+                                    $tokenHelp = collect($docType ? \App\Services\Pdf\PdfTemplates::tokensFor($docType) : [])
+                                        ->map(fn ($meaning, $token) => '&#123;&#123;' . $token . '&#125;&#125; (' . $meaning . ')')
+                                        ->implode(' — ');
+                                @endphp
+                                @if ($tokenHelp !== '')
+                                    <p class="v-hint">
+                                        در این سند می‌توانید از این نشانه‌ها استفاده کنید:
+                                        {!! $tokenHelp !!}
+                                    </p>
+                                @endif
                             @else
                                 {{-- Numbers are typed left-to-right even in an RTL
                                      form: a Persian-ordered digit string in a

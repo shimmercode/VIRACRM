@@ -174,14 +174,29 @@ final class CredentialPdf
         $titleText = (string) $project->title;
         $codeText = (string) $project->code;
 
+        /*
+         * §15 «قالب‌های PDF» — the notice and footer are administrator-editable
+         * copy, read from settings with the built-in text as the fallback. They
+         * are escaped here like any other interpolated value: a template is
+         * text the administrator writes, not markup the PDF engine should
+         * interpret.
+         */
+        $noticeText = PdfTemplates::render('credential', 'notice', [
+            'project_code' => $codeText,
+            'project_title' => $titleText,
+        ]);
+        $footerText = PdfTemplates::render('credential', 'footer', [
+            'project_code' => $codeText,
+            'project_title' => $titleText,
+        ]);
+
+        $noticeBlock = $noticeText === ''
+            ? ''
+            : '<div class="notice">' . $e($noticeText) . '</div>';
+
         return <<<HTML
         <html dir="rtl"><body>
-            <div class="notice">
-                <strong>محرمانه.</strong>
-                این سند شامل رمزهای عبور دسترسی‌های پروژه است. نگهداری، ارسال یا چاپ آن فقط
-                برای افراد مجاز است. پس از استفاده، نسخهٔ چاپی و فایل را از بین ببرید.
-                هر بار تولید این سند در گزارش فعالیت سامانه ثبت می‌شود.
-            </div>
+            {$noticeBlock}
 
             <div class="doc-head">
                 <h1>دسترسی‌های پروژه — {$e($titleText)}</h1>
@@ -203,10 +218,7 @@ final class CredentialPdf
                 <tbody>{$rows}</tbody>
             </table>
 
-            <div class="doc-foot">
-                ویرا — سند محرمانهٔ دسترسی‌ها. بازتولید یا توزیع این سند بدون مجوز ممنوع است.
-                در صورت مشاهدهٔ افشا، فوراً رمزهای این پروژه را تغییر دهید.
-            </div>
+            <div class="doc-foot">{$e($footerText)}</div>
         </body></html>
         HTML;
     }

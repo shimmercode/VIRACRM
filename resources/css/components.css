@@ -2858,3 +2858,13 @@ a.v-list__main:hover .v-list__title {
     overflow-wrap: anywhere;
     word-break: break-word;
 }
+
+/* ── Bidirectional isolation for LTR runs inside RTL text ────────────────
+   Used for identifiers that must not be reordered by the bidi algorithm:
+   template tokens, project codes, hostnames, e-mail addresses. Without this
+   an RTL paragraph renders `{{generated_at}}` with its braces in the wrong
+   place, which reads as corrupt text rather than a token. */
+.ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+}

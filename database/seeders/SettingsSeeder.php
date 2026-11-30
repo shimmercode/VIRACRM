@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Setting;
+use App\Services\Pdf\PdfTemplates;
 use Illuminate\Database\Seeder;
 
 /**
@@ -32,6 +33,14 @@ class SettingsSeeder extends Seeder
              'group' => 'general', 'title' => 'تقویم نمایشی',
              'description' => 'شمسی یا میلادی؛ ذخیره‌سازی همیشه میلادی است.'],
         ];
+
+        /*
+         * §15 / REQ-15.01 — «قالب‌های PDF». The editable copy on generated
+         * documents is defined once in PdfTemplates and seeded from there, so
+         * the screen, the seeder and the documents cannot describe different
+         * sets of templates.
+         */
+        $settings = array_merge($settings, PdfTemplates::definitions());
 
         foreach ($settings as $setting) {
             // firstOrCreate, not updateOrCreate: an administrator who changed a

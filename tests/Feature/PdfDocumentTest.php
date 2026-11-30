@@ -10,6 +10,7 @@ use App\Models\PayrollItem;
 use App\Models\PayrollPeriod;
 use App\Models\Payslip;
 use App\Models\Project;
+use App\Models\Setting;
 use App\Models\ProjectCredential;
 use App\Models\User;
 use App\Services\Contracts\ContractFinalizer;
@@ -18,6 +19,7 @@ use App\Services\Pdf\ContractPdf;
 use App\Services\Pdf\CredentialPdf;
 use App\Services\Pdf\PayslipPdf;
 use App\Services\Pdf\PdfEngine;
+use App\Services\Pdf\PdfTemplates;
 use App\Services\Pdf\ProjectPdf;
 use App\Services\Security\CredentialVault;
 use App\Services\Security\EnvelopeEncrypter;
@@ -81,11 +83,128 @@ final class PdfDocumentTest extends ViraTestCase
         $this->payslipShowsTheFormulaAndTheSignatureLines();
         $this->persianTextIsRightAlignedNotLeftAligned();
         $this->htmlIsEscapedEverywhere();
+        $this->configuredFooterReachesTheDocument();
+        $this->clearedTemplateFallsBackToTheDefault();
+        $this->templateIsEscapedNotInterpreted();
+    }
+
+    /**
+     * §15 / REQ-15.01 — «قالب‌های PDF».
+     *
+     * The settings screen promises that an administrator can change what a
+     * generated document says. A promise like that fails silently: the field
+     * saves, the screen shows the new value, and the PDF keeps printing the old
+     * text because nobody wired the read. So this asserts the effect, not the
+     * write — change the setting, render the document, find the new text.
+     */
+    private function configuredFooterReachesTheDocument(): void
+    {
+        $marker = 'پانویس آزمون ' . uniqid();
+
+        $this->boot('pdf_tpl_footer');
+        Setting::set(PdfTemplates::key('project', 'footer'), $marker);
+
+        $project = $this->templateProject();
+        $html = (new ProjectPdf($this->engine()))->html($project);
+
+        $this->assertTrue(
+            str_contains($html, $marker),
+            'a configured project footer must appear in the generated document',
+        );
+
+        // And the built-in text must be gone, or the page would print both —
+        // which means the setting was appended rather than replacing.
+        $this->assertFalse(
+            str_contains($html, 'این سند فقط اطلاعات عمومی پروژه را شامل می‌شود.'),
+            'the default footer must be replaced, not appended to',
+        );
+    }
+
+    /**
+     * Clearing the field must restore the built-in copy.
+     *
+     * This is not a nicety. The default credential footer and notice are the
+     * confidentiality warnings; if an emptied field rendered as an empty
+     * string, a confidential sheet would go out with a blank where a warning
+     * belongs — and every other test would still pass.
+     */
+    private function clearedTemplateFallsBackToTheDefault(): void
+    {
+        $this->boot('pdf_tpl_fallback');
+        Setting::set(PdfTemplates::key('project', 'footer'), '   ');
+
+        $default = PdfTemplates::get('project', 'footer');
+        $this->assertTrue($default !== '', 'a blank setting must fall back to the built-in text');
+        $this->assertTrue(
+            str_contains($default, 'اطلاعات عمومی پروژه'),
+            'the fallback is the documented default, not an empty string',
+        );
+
+        // The default must keep the sentence that says the public report omits
+        // credentials. It is a security statement, not decoration: if a
+        // refactor replaces the footer text with something generic, the warning
+        // disappears from every project PDF and nothing else would notice.
+        $this->assertTrue(
+            str_contains($default, 'رمزها'),
+            'the default footer still states that credentials are deliberately excluded',
+        );
+
+        // The confidential notice default is the one that must never vanish.
+        Setting::set(PdfTemplates::key('credential', 'notice'), '');
+        $this->assertTrue(
+            str_contains(PdfTemplates::get('credential', 'notice'), 'محرمانه'),
+            'the confidentiality notice cannot be cleared into nothing',
+        );
+    }
+
+    /**
+     * A template is text the administrator writes, not markup the engine
+     * interprets. Without escaping, a footer containing a tag would render as
+     * markup inside the PDF.
+     */
+    private function templateIsEscapedNotInterpreted(): void
+    {
+        $this->boot('pdf_tpl_escape');
+        Setting::set(PdfTemplates::key('project', 'footer'), '<script>alert(1)</script>');
+
+        $project = $this->templateProject();
+        $html = (new ProjectPdf($this->engine()))->html($project);
+
+        $this->assertFalse(
+            str_contains($html, '<script>alert(1)</script>'),
+            'a template must be escaped, never emitted as raw markup',
+        );
+
+        $this->assertTrue(
+            str_contains($html, '&lt;script&gt;') || str_contains($html, 'alert(1)'),
+            'the characters are still present, escaped',
+        );
     }
 
     private function engine(): PdfEngine
     {
         return new PdfEngine();
+    }
+
+    /**
+     * The smallest project the public document will render.
+     *
+     * Deliberately minimal: these three tests are about template plumbing, and
+     * a fixture that carries credential or payroll data would make a failure
+     * here ambiguous between "the template did not reach the page" and "the
+     * document refused to build".
+     */
+    private function templateProject(): Project
+    {
+        return Project::create([
+            'code' => 'PRJ-TPL',
+            'customer_id' => $this->customer()->id,
+            'type' => 'seo',
+            'title' => 'پروژهٔ قالب',
+            'status' => 'active',
+            'amount' => 10_000_000,
+            'start_date' => '2026-01-01',
+        ]);
     }
 
     /**

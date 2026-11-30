@@ -92,6 +92,18 @@ final class ProjectPdf
          * wrong and it looks translated. */
         $generatedAt = JalaliDate::fromCarbon(\Carbon\CarbonImmutable::now())->formatLongPersian();
 
+        /*
+         * §15 «قالب‌های PDF» — editable footer copy. The DEFAULT text carries a
+         * security statement (this report deliberately excludes credentials),
+         * so an administrator who clears the field gets the default back
+         * rather than a document that silently drops the warning.
+         */
+        $footerText = PdfTemplates::render('project', 'footer', [
+            'project_code' => (string) ($project->code ?? ''),
+            'project_title' => (string) ($project->title ?? ''),
+            'generated_at' => $generatedAt,
+        ]);
+
         $start = $public['start_date']
             ? JalaliDate::fromCarbon($project->start_date)->formatPersian()
             : '—';
@@ -138,12 +150,7 @@ final class ProjectPdf
             <h2>توضیحات</h2>
             {$notesBlock}
 
-            <div class="doc-foot">
-                این سند فقط اطلاعات عمومی پروژه را شامل می‌شود.
-                دسترسی‌های فنی پروژه (نام کاربری، نشانی سامانه‌ها و رمزها) عمداً در این
-                سند نیامده‌اند و تنها با مجوز جداگانه و از مسیر مستقل قابل دریافت‌اند.
-                سند تولیدشده در {$generatedAt} — ویرا.
-            </div>
+            <div class="doc-foot">{$e($footerText)}</div>
         </body></html>
         HTML;
     }

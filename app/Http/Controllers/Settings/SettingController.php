@@ -148,6 +148,15 @@ class SettingController extends Controller
         return match ($type) {
             'integer' => ['required', 'integer', 'min:0', 'max:3650'],
             'boolean' => ['required', Rule::in(['0', '1', 'true', 'false'])],
+            /*
+             * §15 «قالب‌های PDF» — a document footer is a sentence or two, not a
+             * label. 190 characters (the default below) is right for a setting
+             * rendered in a table cell, and too short for the confidentiality
+             * notice it has to hold. The PDF templates are stored as NULLABLE
+             * text so an emptied field falls back to the built-in default
+             * rather than rendering a blank warning on a confidential sheet.
+             */
+            'text' => ['nullable', 'string', 'max:1000'],
             // A setting is a label or a threshold, not a document. Capping it
             // keeps a pasted paragraph out of a field rendered in a table cell.
             default => ['required', 'string', 'max:190'],
