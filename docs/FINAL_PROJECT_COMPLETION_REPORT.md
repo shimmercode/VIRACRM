@@ -1,7 +1,7 @@
 # گزارش نهایی تکمیل پروژه — VIRA CRM
 
 **تاریخ:** ۲۰۲۶-۱۱-۳۰ · **شاخه:** `arena/3b43de84-viracrm` · **پایه:** `309eabf`
-**HEAD:** `9eac81b` · اجرای تأیید نهایی در همین HEAD
+**HEAD:** `dfeb07e` · اجرای تأیید نهایی در `9eac81b`
 
 ---
 
@@ -241,7 +241,7 @@ runner پیش و پس از هر سوئیت اثر انگشت دیتابیس پا
 
 ```
 ── shared database untouched ──
-  ok  58 tables · every row identical · digest 67a2d80472ff5d9b…
+  ok  58 tables · every row identical · digest fac7ed7513e9360f…
 ```
 
 هیچ سوئیتی دیتابیس مشترک را تغییر نداد — و این برای اولین بار درست بود. دو
