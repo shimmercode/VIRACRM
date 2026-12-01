@@ -23,13 +23,70 @@ if ($argc < 3) {
 $dbPath = $argv[1];
 $artisan = array_slice($argv, 2);
 
-$real = realpath($dbPath);
 $root = dirname(__DIR__, 2);
 $shared = $root . '/database/database.sqlite';
 
-// Hard refusal rather than a warning: this harness exists so a schema change can
-// be exercised without risking the one database the product develops against.
-if ($real !== false && ($real === $shared || realpath($shared) === $real)) {
+/*
+ * Resolve the path LEXICALLY, before touching the filesystem.
+ *
+ * This guard used to be built on realpath(). realpath() returns false for a path
+ * that does not exist — and `database/database.sqlite` does not exist in this
+ * checkout, by policy. So the guard read:
+ *
+ *     if ($real !== false && (...)) { refuse; }
+ *
+ * and with $real === false it never refused anything. Pointed at the shared
+ * database it ran `migrate` instead, created the file, and printed
+ * "Preparing database." The suite then failed T-MS-01 — intermittently, because
+ * on the run before, the file had briefly existed and the guard had worked.
+ *
+ * A guard whose correctness depends on the absence of the thing it protects is
+ * not a guard. Collapsing the path textually means the check holds whether or
+ * not the file is there, which is the only way it can be relied on.
+ */
+function canonical_path(string $path): string
+{
+    if (! str_starts_with($path, '/')) {
+        $path = getcwd() . '/' . $path;
+    }
+
+    $out = [];
+
+    foreach (explode('/', $path) as $segment) {
+        if ($segment === '' || $segment === '.') {
+            continue;
+        }
+
+        if ($segment === '..') {
+            // Never climb above the filesystem root.
+            array_pop($out);
+
+            continue;
+        }
+
+        $out[] = $segment;
+    }
+
+    return '/' . implode('/', $out);
+}
+
+$target = canonical_path($dbPath);
+$protected = canonical_path($shared);
+
+// Also compare by device+inode when both files happen to exist: a hard link or
+// a bind mount reaches the same bytes under a different name, and lexical
+// comparison alone cannot see that.
+$sameFile = false;
+
+if (file_exists($target) && file_exists($protected)) {
+    $a = @stat($target);
+    $b = @stat($protected);
+
+    $sameFile = $a !== false && $b !== false
+        && $a['dev'] === $b['dev'] && $a['ino'] === $b['ino'];
+}
+
+if ($target === $protected || $sameFile) {
     fwrite(STDERR, "refusing to run a migration against the shared database\n");
     exit(3);
 }
