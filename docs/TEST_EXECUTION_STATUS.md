@@ -1,130 +1,133 @@
 # وضعیت اجرای آزمون — VIRA CRM
 
-**این سند از یک اجرای واقعی تولید شده است، نه از حافظه.**
-هر عددی که اینجا آمده در لاگ همان اجرا قابل بازبینی است.
+**این سند از فایل JSON همان اجرا تولید شده است، نه از حافظه.**
+دستور تولید: `node tools/checks/run-all.mjs --json /tmp/r89.json`
 
 | | |
 |---|---|
 | تاریخ اجرا | ۲۰۲۶-۱۱-۳۰ |
-| HEAD هنگام اجرا | `712b41e` |
-| HEAD این سند | `525f3e6` |
+| HEAD | `9eac81b` |
 | سوئیت‌ها | **۸۷ اجرا · ۸۷ سبز · ۰ ناموفق · ۰ ردشده** |
 | Assertions | **۲۱۴۵ اجرا · ۲۱۴۵ سبز · ۰ ناموفق** |
-| جداسازی دیتابیس | **سالم** — «۵۸ جدول · هر ردیف یکسان · digest `67a2d80472ff5d9b…`» |
+| زمان کل | **۷۹ دقیقه** |
+| جداسازی دیتابیس | **سالم** — «۵۸ جدول · هر ردیف یکسان · digest `fac7ed7513e9360f…`» |
 | خروجی | `REGRESSION SUITE PASSED` / `exit 0` |
 
-این اجرا **پس از** آخرین ویرایش کد انجام شد و در طول آن هیچ فایلی تغییر نکرد.
-اجراهای پیشین که همراه با ویرایش بودند کنار گذاشته شدند، چون نتیجه‌شان
-قابل اعتماد نبود — از جمله اجرایی که خودِ من با ویرایش یک سوئیت در حین
-اجرا خراب کردم و به‌درستی کنار گذاشته شد.
+این اجرا پس از آخرین ویرایش کد انجام شد و در طول آن هیچ فایلی تغییر نکرد.
+شاخص جداسازی پیش و پس از **هر** سوئیت گرفته شد و در همهٔ ۸۷ مورد یکسان بود.
 
 ---
 
-## جدول کامل 87 سوئیت
+## جدول کامل ۸۷ سوئیت
 
-هر ردیف، خروجی همان اجرایی است که در بالا خلاصه شد. ستون زمان از خودِ
-لاگ خوانده شده است.
+هر ردیف از رکورد همان سوئیت در فایل JSON خوانده شده است.
 
 | # | سوئیت | نتیجه | زمان |
 |---:|---|---|---:|
-| 1 | `unit` | **24/24** | 59.6s |
-| 2 | `views` | **123/123** | 3.3s |
-| 3 | `authorization` | **OK** | 2.1s |
-| 4 | `policies` | **14/14** | 3.1s |
-| 5 | `route-permissions` | **4/4** | 1.6s |
-| 6 | `cutover-runbook` | **18/18** | 0.1s |
-| 7 | `composer-lock` | **OK** | 0.0s |
-| 8 | `tls-proxy` | **11/11** | 14.4s |
-| 9 | `navigation-clarity` | **11/11** | 51.7s |
-| 10 | `route-smoke` | **8/8** | 365.2s |
-| 11 | `composer-integrity` | **11/11** | 9.2s |
-| 12 | `query-performance` | **19/19** | 3.9s |
-| 13 | `docs-integrity` | **53/53** | 120.5s |
-| 14 | `flow-login` | **8/8** | 19.5s |
-| 15 | `flow-authed` | **20/20** | 43.2s |
-| 16 | `flow-authz` | **11/11** | 26.1s |
-| 17 | `flow-crud` | **18/18** | 47.8s |
-| 18 | `customer-create` | **8/8** | 29.1s |
-| 19 | `expert-workload` | **14/14** | 41.4s |
-| 20 | `project-assignment` | **15/15** | 78.7s |
-| 21 | `contract-report` | **14/14** | 62.2s |
-| 22 | `project-keyword` | **15/15** | 110.3s |
-| 23 | `seo-packages` | **14/14** | 87.0s |
-| 24 | `seo-website` | **14/14** | 74.3s |
-| 25 | `migration-safety` | **14/14** | 22.3s |
-| 26 | `admin-config` | **24/24** | 197.1s |
-| 27 | `work-item-report` | **13/13** | 82.5s |
-| 28 | `phase4-integration` | **26/26** | 171.7s |
-| 29 | `ui-modules` | **83/83** | 195.8s |
-| 30 | `security-headers` | **16/16** | 22.6s |
-| 31 | `ui-shots-auth` | **3/3** | 50.8s |
-| 32 | `security-deployment` | **16/16** | 77.3s |
-| 33 | `backup-driver-matrix` | **23/23** | 25.5s |
-| 34 | `backup-hardening` | **16/16** | 31.7s |
-| 35 | `flow-projects` | **33/33** | 84.8s |
-| 36 | `flow-credentials` | **21/21** | 51.9s |
-| 37 | `credential-export` | **13/13** | 65.2s |
-| 38 | `audit-log-page` | **16/16** | 100.4s |
-| 39 | `settings-page` | **24/24** | 143.5s |
-| 40 | `global-search` | **9/9** | 30.9s |
-| 41 | `contracts-flow` | **25/25** | 66.4s |
-| 42 | `attachments-flow` | **14/14** | 48.6s |
-| 43 | `reminder-window` | **13/13** | 28.8s |
-| 44 | `customer-dossier` | **15/15** | 54.4s |
-| 45 | `template-to-pdf` | **12/12** | 55.4s |
-| 46 | `pdf-flow` | **44/44** | 87.9s |
-| 47 | `payroll-flow` | **27/27** | 74.4s |
-| 48 | `accounting-flow` | **19/19** | 42.3s |
-| 49 | `organization-flow` | **15/15** | 65.6s |
-| 50 | `work-item-flow` | **16/16** | 58.5s |
-| 51 | `review-seed-check` | **OK** | 9.6s |
-| 52 | `e2e-workflows` | **32/32** | 151.4s |
-| 53 | `css-audit` | **42/42** | 0.1s |
-| 54 | `css-built` | **OK** | 0.0s |
-| 55 | `contrast` | **OK** | 0.0s |
-| 56 | `unstyled` | **OK** | 0.1s |
-| 57 | `tokens` | **OK** | 0.0s |
-| 58 | `calendar` | **OK** | 27.5s |
-| 59 | `a11y` | **11/11** | 66.9s |
-| 60 | `login-shots` | **24/24** | 12.6s |
-| 61 | `ui-shots` | **330/330** | 238.9s |
-| 62 | `table-cards` | **21/21** | 41.3s |
-| 63 | `credential-shots` | **OK** | 37.7s |
-| 64 | `php-unit` | **5/5** | 2.9s |
-| 65 | `php-feature` | **19/19** | 58.6s |
-| 66 | `pure-backup` | **26/26** | 0.6s |
-| 67 | `pure-core` | **42/42** | 0.8s |
-| 68 | `requirements-reconcile` | **13/13** | 0.0s |
-| 69 | `xlsx-flow` | **16/16** | 34.5s |
-| 70 | `scheduler-flow` | **6/6** | 9.9s |
-| 71 | `xlsx-format` | **OK** | 0.6s |
-| 72 | `version-shots` | **10/10** | 29.8s |
-| 73 | `overflow-1024` | **48/48** | 95.1s |
-| 74 | `design-system` | **28/28** | 38.5s |
-| 75 | `filter-chips` | **22/22** | 76.7s |
-| 76 | `regression-matrix` | **249/249** | 261.7s |
-| 77 | `console-perf` | **103/103** | 47.5s |
-| 78 | `runner-contract` | **11/11** | 7.8s |
-| 79 | `lock-concurrency` | **15/15** | 3.8s |
-| 80 | `review-integrity` | **9/9** | 0.1s |
-| 81 | `review-authz` | **9/9** | 78.3s |
-| 82 | `review-embed` | **9/9** | 14.5s |
-| 83 | `asset-origin` | **7/7** | 19.0s |
-| 84 | `asset-basepath` | **3/3** | 15.1s |
-| 85 | `decision-audit` | **19/19** | 0.0s |
-| 86 | `decision-pack` | **2/2** | 0.1s |
-| 87 | `review-report` | **17/17** | 0.0s |
+| ۱ | `unit` | **۲۴/۲۴** | ۵۹.۹s |
+| ۲ | `views` | **۱۲۳/۱۲۳** | ۳.۳s |
+| ۳ | `authorization` | **OK** | ۲.۰s |
+| ۴ | `policies` | **۱۴/۱۴** | ۲.۹s |
+| ۵ | `route-permissions` | **۴/۴** | ۱.۵s |
+| ۶ | `cutover-runbook` | **۱۸/۱۸** | ۰.۰s |
+| ۷ | `composer-lock` | **OK** | ۰.۰s |
+| ۸ | `tls-proxy` | **۱۱/۱۱** | ۱۲.۹s |
+| ۹ | `navigation-clarity` | **۱۱/۱۱** | ۵۶.۳s |
+| ۱۰ | `route-smoke` | **۸/۸** | ۳۹۰.۶s |
+| ۱۱ | `composer-integrity` | **۱۱/۱۱** | ۱۰.۲s |
+| ۱۲ | `query-performance` | **۱۹/۱۹** | ۴.۱s |
+| ۱۳ | `docs-integrity` | **۵۳/۵۳** | ۱۲۷.۸s |
+| ۱۴ | `flow-login` | **۸/۸** | ۲۰.۴s |
+| ۱۵ | `flow-authed` | **۲۰/۲۰** | ۴۳.۰s |
+| ۱۶ | `flow-authz` | **۱۱/۱۱** | ۲۹.۸s |
+| ۱۷ | `flow-crud` | **۱۸/۱۸** | ۵۰.۰s |
+| ۱۸ | `customer-create` | **۸/۸** | ۳۱.۰s |
+| ۱۹ | `expert-workload` | **۱۴/۱۴** | ۴۴.۸s |
+| ۲۰ | `project-assignment` | **۱۵/۱۵** | ۸۴.۶s |
+| ۲۱ | `contract-report` | **۱۴/۱۴** | ۶۴.۶s |
+| ۲۲ | `project-keyword` | **۱۵/۱۵** | ۱۱۶.۵s |
+| ۲۳ | `seo-packages` | **۱۴/۱۴** | ۹۴.۵s |
+| ۲۴ | `seo-website` | **۱۴/۱۴** | ۷۴.۲s |
+| ۲۵ | `migration-safety` | **۱۴/۱۴** | ۲۳.۴s |
+| ۲۶ | `admin-config` | **۲۴/۲۴** | ۲۱۶.۴s |
+| ۲۷ | `work-item-report` | **۱۳/۱۳** | ۹۴.۷s |
+| ۲۸ | `phase4-integration` | **۲۶/۲۶** | ۱۹۶.۶s |
+| ۲۹ | `ui-modules` | **۸۳/۸۳** | ۲۱۴.۵s |
+| ۳۰ | `security-headers` | **۱۶/۱۶** | ۲۲.۹s |
+| ۳۱ | `ui-shots-auth` | **۳/۳** | ۵۳.۰s |
+| ۳۲ | `security-deployment` | **۱۶/۱۶** | ۸۲.۷s |
+| ۳۳ | `backup-driver-matrix` | **۲۳/۲۳** | ۲۷.۴s |
+| ۳۴ | `backup-hardening` | **۱۶/۱۶** | ۳۳.۰s |
+| ۳۵ | `flow-projects` | **۳۳/۳۳** | ۹۱.۶s |
+| ۳۶ | `flow-credentials` | **۲۱/۲۱** | ۵۶.۷s |
+| ۳۷ | `credential-export` | **۱۳/۱۳** | ۷۰.۴s |
+| ۳۸ | `audit-log-page` | **۱۶/۱۶** | ۹۹.۹s |
+| ۳۹ | `settings-page` | **۲۴/۲۴** | ۱۴۲.۰s |
+| ۴۰ | `global-search` | **۹/۹** | ۲۹.۳s |
+| ۴۱ | `contracts-flow` | **۲۵/۲۵** | ۶۶.۰s |
+| ۴۲ | `attachments-flow` | **۱۴/۱۴** | ۴۹.۱s |
+| ۴۳ | `reminder-window` | **۱۳/۱۳** | ۲۷.۷s |
+| ۴۴ | `customer-dossier` | **۱۵/۱۵** | ۵۳.۷s |
+| ۴۵ | `template-to-pdf` | **۱۲/۱۲** | ۵۶.۳s |
+| ۴۶ | `pdf-flow` | **۴۴/۴۴** | ۸۹.۹s |
+| ۴۷ | `payroll-flow` | **۲۷/۲۷** | ۷۴.۶s |
+| ۴۸ | `accounting-flow` | **۱۹/۱۹** | ۴۰.۹s |
+| ۴۹ | `organization-flow` | **۱۵/۱۵** | ۶۲.۹s |
+| ۵۰ | `work-item-flow` | **۱۶/۱۶** | ۵۷.۰s |
+| ۵۱ | `review-seed-check` | **OK** | ۹.۳s |
+| ۵۲ | `e2e-workflows` | **۳۲/۳۲** | ۱۵۶.۳s |
+| ۵۳ | `css-audit` | **۴۲/۴۲** | ۰.۱s |
+| ۵۴ | `css-built` | **OK** | ۰.۰s |
+| ۵۵ | `contrast` | **OK** | ۰.۰s |
+| ۵۶ | `unstyled` | **OK** | ۰.۱s |
+| ۵۷ | `tokens` | **OK** | ۰.۰s |
+| ۵۸ | `calendar` | **OK** | ۲۶.۷s |
+| ۵۹ | `a11y` | **۱۱/۱۱** | ۷۰.۸s |
+| ۶۰ | `login-shots` | **۲۴/۲۴** | ۱۲.۱s |
+| ۶۱ | `ui-shots` | **۳۳۰/۳۳۰** | ۲۴۵.۱s |
+| ۶۲ | `table-cards` | **۲۱/۲۱** | ۴۳.۷s |
+| ۶۳ | `credential-shots` | **OK** | ۴۰.۹s |
+| ۶۴ | `php-unit` | **۵/۵** | ۳.۳s |
+| ۶۵ | `php-feature` | **۱۹/۱۹** | ۶۱.۰s |
+| ۶۶ | `pure-backup` | **۲۶/۲۶** | ۰.۶s |
+| ۶۷ | `pure-core` | **۴۲/۴۲** | ۰.۷s |
+| ۶۸ | `requirements-reconcile` | **۱۳/۱۳** | ۰.۰s |
+| ۶۹ | `xlsx-flow` | **۱۶/۱۶** | ۳۴.۳s |
+| ۷۰ | `scheduler-flow` | **۶/۶** | ۱۰.۱s |
+| ۷۱ | `xlsx-format` | **OK** | ۰.۶s |
+| ۷۲ | `version-shots` | **۱۰/۱۰** | ۳۱.۸s |
+| ۷۳ | `overflow-1024` | **۴۸/۴۸** | ۹۵.۸s |
+| ۷۴ | `design-system` | **۲۸/۲۸** | ۴۳.۱s |
+| ۷۵ | `filter-chips` | **۲۲/۲۲** | ۷۶.۶s |
+| ۷۶ | `regression-matrix` | **۲۴۹/۲۴۹** | ۲۴۶.۷s |
+| ۷۷ | `console-perf` | **۱۰۳/۱۰۳** | ۴۹.۳s |
+| ۷۸ | `runner-contract` | **۱۱/۱۱** | ۸.۰s |
+| ۷۹ | `lock-concurrency` | **۱۵/۱۵** | ۳.۷s |
+| ۸۰ | `review-integrity` | **۹/۹** | ۰.۱s |
+| ۸۱ | `review-authz` | **۹/۹** | ۷۸.۳s |
+| ۸۲ | `review-embed` | **۹/۹** | ۱۵.۸s |
+| ۸۳ | `asset-origin` | **۷/۷** | ۲۰.۵s |
+| ۸۴ | `asset-basepath` | **۳/۳** | ۱۴.۱s |
+| ۸۵ | `decision-audit` | **۱۹/۱۹** | ۰.۰s |
+| ۸۶ | `decision-pack` | **۲/۲** | ۰.۱s |
+| ۸۷ | `review-report` | **۱۷/۱۷** | ۰.۰s |
 
 ---
 
 ## آنچه این اجرا اثبات می‌کند و آنچه نمی‌کند
 
 **اثبات می‌کند:** ۸۷ سوئیت روی یک دیتابیس تازه‌ساخته‌شده، پشت سر هم، بدون
-تغییر دیتابیس پایه، همگی سبزند — و این عدد از لاگ استخراج شده است، نه
-دستی نوشته شده.
+تغییر دیتابیس پایه، همگی سبزند. این عدد از فایل JSON استخراج شده است.
 
-**اثبات نمی‌کند:** هیچ‌کدام از پنج گیت تولید. `PG-1` (نصب بازتولیدپذیر)
-بدون Composer بسته نمی‌شود؛ `PG-2` (موتور دوم) بدون MySQL؛ `PG-3` (cron
-میزبان) بدون cron؛ `PG-4` (TLS واقعی) بدون گواهی دامنه؛ `PG-5` (Acrobat)
-بدون خوانندهٔ دسکتاپ. این پنج در `docs/FINAL_PROJECT_COMPLETION_REPORT.md`
-جداگانه داوری شده‌اند و هیچ‌کدام به‌خاطر سبز بودن بقیه سبز نشده است.
+**اثبات نمی‌کند:** هیچ‌کدام از پنج گیت تولید.
+
+| گیت | وضعیت |
+|---|---|
+| PG-1 نصب بازتولیدپذیر | **BLOCKED** — بدون Composer و بدون دسترسی به Packagist |
+| PG-2 موتور دیتابیس دوم | **BLOCKED** — بدون `mysqld`/`docker`؛ `cdn.mysql.com` مسدود |
+| PG-3 cron میزبان | **BLOCKED** — بدون `crontab`؛ فقط مسیر اجرای Scheduler اثبات شد |
+| PG-4 TLS روی دامنهٔ واقعی | **BLOCKED** — گواهی باید از میزبان بیاید |
+| PG-5 Acrobat دسکتاپ | **BLOCKED** — خوانندهٔ دسکتاپ در دسترس نیست |
+
+این پنج در `docs/FINAL_PROJECT_COMPLETION_REPORT.md` جداگانه داوری شده‌اند و
+هیچ‌کدام به‌خاطر سبز بودن بقیه سبز نشده است.

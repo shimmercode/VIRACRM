@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:12:20.930Z",
+  "generatedAt": "2026-12-01T10:56:52.400Z",
   "baseline": {
     "users": 1,
     "customers": 6,
@@ -51,8 +51,8 @@
   },
   "noTaggedLeft": true,
   "baselineUntouched": true,
-  "baselineHashBefore": "0fdae3f8e9c551a231b743d6429e91c82806bb11a6345dccac5db37c32e854d5",
-  "baselineHashAfter": "0fdae3f8e9c551a231b743d6429e91c82806bb11a6345dccac5db37c32e854d5",
+  "baselineHashBefore": "323178362f5124cb4e1da6236150f38afa6dadc715ebdd1a47a228ed90303699",
+  "baselineHashAfter": "323178362f5124cb4e1da6236150f38afa6dadc715ebdd1a47a228ed90303699",
   "finalCounts": {
     "users": 0,
     "customers": 0,
