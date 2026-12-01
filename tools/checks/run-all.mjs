@@ -43,7 +43,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 
 import { ROOT, php } from './lib/flow-harness.mjs';
 import { acquireRunLock, EXIT_LOCKED } from './lib/run-lock.mjs';
@@ -66,6 +66,23 @@ Exit codes: 0 passed, 1 failed, 2 incomplete (a required suite did not run),
 }
 
 const fast = argv.includes('--fast');
+
+/*
+ * --only <id[,id]> runs a named subset.
+ *
+ * The full roster takes about ninety minutes, which is too long to reach for
+ * while changing one suite or one piece of the runner itself. Without a subset
+ * flag the alternatives are to wait, or to run the suite's script by hand — and
+ * running by hand is exactly what hid three environment bugs reported in c4fc300:
+ * each of those suites passed by hand and failed under the runner.
+ *
+ * A subset run is NEVER authoritative. It is forced INCOMPLETE, because a
+ * required suite that was not executed is a suite this run proves nothing about
+ * — the same rule --fast already follows.
+ */
+const onlyIndex = argv.indexOf('--only');
+const onlyIds = onlyIndex === -1 ? null : String(argv[onlyIndex + 1] || '').split(',').map((s) => s.trim()).filter(Boolean);
+
 const repeatIndex = argv.indexOf('--repeat');
 const repeats = repeatIndex === -1 ? 1 : Math.max(1, Number(argv[repeatIndex + 1] || 2));
 
@@ -355,6 +372,21 @@ const SUITES = (() => {
   ];
 })();
 
+// Validated here, after SUITES exists: a mistyped --only id must fail loudly
+// rather than silently run nothing and report a clean exit.
+if (onlyIds) {
+  const known = new Set(SUITES.map((s) => s.id));
+  const unknown = onlyIds.filter((id) => !known.has(id));
+
+  if (unknown.length) {
+    console.error(`unknown suite id(s): ${unknown.join(', ')}`);
+    console.error(`known ids: ${[...known].join(', ')}`);
+    process.exit(EXIT.INCOMPLETE);
+  }
+
+  console.log(`only       running ${onlyIds.length} of ${SUITES.length} suites — this run is NOT authoritative`);
+}
+
 /** Run a script and capture its output plus a parsed "passed/total". */
 function run(suite) {
   return new Promise((resolve) => {
@@ -488,6 +520,15 @@ for (let pass = 1; pass <= repeats; pass++) {
       continue;
     }
 
+    // --only: everything outside the subset is skipped and reported as such, so
+    // the verdict becomes INCOMPLETE rather than PASSED. A subset proves things
+    // about its members and nothing about the rest.
+    if (onlyIds && !onlyIds.includes(suite.id)) {
+      passResults.push({ ...suite, skipped: true, ok: null, passed: null, total: null });
+
+      continue;
+    }
+
     process.stdout.write(`RUN   ${suite.id.padEnd(15)} ${suite.label} … `);
     const started = Date.now();
     const result = await run(suite);
@@ -507,7 +548,9 @@ for (let pass = 1; pass <= repeats; pass++) {
       }
     }
 
-    passResults.push({ ...suite, ...result, skipped: false });
+    // `seconds` is local to this loop; carry it onto the result so --json and
+    // --repeat both see how long a suite took rather than null.
+    passResults.push({ ...suite, ...result, seconds, skipped: false });
   }
 
   if (repeats > 1) {
@@ -660,6 +703,75 @@ if (!complete) {
 
 console.log(`\n${verdict}`);
 console.log(`exit ${exitCode}`);
+
+/*
+ * ── --json <path>: the same verdict, in a form another program can read ──
+ *
+ * The status report, the release manifest and the traceability checks all cite
+ * numbers from this run. Transcribing them by hand out of a 90-minute log is
+ * how a report ends up disagreeing with the run it claims to describe — which
+ * already happened once here, in a document that said 85 suites when the roster
+ * held 87.
+ *
+ * --json was passed to this script for weeks and silently ignored, because
+ * nothing looked for it. It is honoured now, and written before the process
+ * exits so a non-zero verdict still leaves its evidence behind.
+ *
+ * The file is written even on failure: a run that fails is the run whose exact
+ * numbers most need to be kept.
+ */
+const jsonIndex = argv.indexOf('--json');
+
+if (jsonIndex !== -1 && argv[jsonIndex + 1]) {
+  const outPath = path.resolve(argv[jsonIndex + 1]);
+
+  const payload = {
+    generatedAt: new Date().toISOString(),
+    head: (() => {
+      try {
+        return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+      } catch {
+        return null;
+      }
+    })(),
+    roster: SUITES.length,
+    verdict,
+    exitCode,
+    totals: {
+      suitesExecuted: executedSuites.length,
+      suitesPassed: passedSuites.length,
+      suitesFailed: failedSuites.length,
+      suitesSkipped: skippedSuites.length,
+      assertionsExecuted: totalAssertions,
+      assertionsPassed: passedAssertions,
+      assertionsFailed: failedAssertions,
+    },
+    failed: failedSuites.map((r) => r.id),
+    skipped: skippedSuites.map((r) => ({ id: r.id, required: !!r.required })),
+    isolation: isolationVerdict,
+    repeatable: repeats > 1 ? repeatOk : null,
+    suites: firstPass.map((r) => ({
+      id: r.id,
+      label: r.label,
+      required: !!r.required,
+      skipped: !!r.skipped,
+      ok: !!r.ok,
+      passed: r.passed || 0,
+      total: r.total || 0,
+      seconds: r.seconds === undefined ? null : Number(r.seconds),
+    })),
+  };
+
+  try {
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, JSON.stringify(payload, null, 2), 'utf8');
+    console.log(`json       ${outPath}`);
+  } catch (error) {
+    // Not fatal: the verdict already printed, and a missing side file must not
+    // turn a passing run into a failing one.
+    console.log(`json       could not write ${outPath}: ${error.message}`);
+  }
+}
 
 // Release before exiting so the next run is never blocked by a normal finish.
 lock.release();
