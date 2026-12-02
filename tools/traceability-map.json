@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T22:22:04.057Z",
+  "generatedAt": "2026-12-02T11:03:22.418Z",
   "sources": {
     "catalogue": "docs/requirements/requirements.catalog.yaml",
     "status": "tools/traceability-status.json",
@@ -15,8 +15,8 @@
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
     },
-    "withAtLeastOneTestId": 55,
-    "withoutAnyTestId": 42
+    "withAtLeastOneTestId": 56,
+    "withoutAnyTestId": 41
   },
   "assertionKinds": {
     "static": "reads source, config or routes — proves existence, not behaviour",
@@ -2359,11 +2359,22 @@
       "evidenceSuites": [
         {
           "suite": "design-system",
-          "kind": "browser",
-          "testIds": []
+          "kind": "static",
+          "testIds": [
+            "T-DS-01",
+            "T-DS-02",
+            "T-DS-03",
+            "T-DS-04",
+            "T-DS-05",
+            "T-DS-06",
+            "T-DS-07",
+            "T-DS-08",
+            "T-DS-09",
+            "T-DS-10"
+          ]
         }
       ],
-      "coveredByTest": false
+      "coveredByTest": true
     },
     {
       "requirementId": "REQ-11.03",

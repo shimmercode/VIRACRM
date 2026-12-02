@@ -40,4 +40,22 @@ RUN   backup-hardening Backup encryption at rest, key gates, document-root refus
 RUN   flow-projects   Flow: projects … ✓ 33/33  (82.5s)
 RUN   flow-credentials Flow: credentials (§6) … ✓ 21/21  (64.0s)
 RUN   credential-export Security: credential export (§6) … ✓ 13/13  (103.8s)
-RUN   audit-log-page  Security: audit log page (§10) … 
+RUN   audit-log-page  Security: audit log page (§10) … ✓ 16/16  (137.9s)
+RUN   settings-page   Settings screen persists and drives behaviour (§15) … ✓ 24/24  (139.7s)
+RUN   global-search   Global customer search (§9 REQ-09.01) … ✓ 9/9  (28.7s)
+RUN   contracts-flow  Contracts + template bank + finalisation (REQ-04) … ✓ 25/25  (65.6s)
+RUN   attachments-flow File flows: signed contract, employee contract, invoice scan (§15) … ✓ 14/14  (50.9s)
+RUN   reminder-window Reminder window + amount on the notification (§5-2) … ✓ 13/13  (29.6s)
+RUN   reminder-e2e    Reminder end to end: schedule → generator → inbox (§5-2) … ✓ 13/13  (31.1s)
+RUN   reschedule      Rescheduling: a moved due date follows the obligation … ✓ 10/10  (52.0s)
+RUN   app-env-immutability §5.2 — a request cannot downgrade APP_ENV … ✓ 4/4  (17.2s)
+RUN   evidence-protection §5.3 — a browser suite cannot delete committed evidence … ✓ 5/5  (4.5s)
+RUN   non-superadmin-permissions §5.4 — every restricted role refused what it must not see … ✓ 9/9  (44.2s)
+RUN   security-throttle-idor Login throttle + cross-record refusal as a restricted user … ✓ 12/12  (56.9s)
+RUN   traceability-map Requirement → test → evidence map is current and honest (F-07) … ✗ 9/10  (0.1s)
+        FAIL  T-TM-01        the map is stale: STALE: tools/traceability-map.json does not match the sources.
+RUN   backup-private-files PG-5: private files + database backup and restore, SHA-256 verified … ✓ 16/16  (15.5s)
+RUN   gates           Five production gates: definitions, evidence and blockers (§12) … ✓ 10/10  (0.1s)
+RUN   requirements-counts The three requirement sources, counted and never summed (§2) … ✓ 10/10  (0.1s)
+RUN   key-management  Key separation, absence and rotation status (§8) … ✓ 11/11  (1.7s)
+RUN   rtl-static      RTL, Persian font and labels measured without a browser (§11) … 
