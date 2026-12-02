@@ -5,4 +5,7 @@ RUN   policies        Record-level policies (PHP) … ✓ 14/14  (2.9s)
 RUN   route-permissions Route permission audit (PHP) … ✓ 4/4  (1.5s)
 RUN   cutover-runbook Cutover runbook: commands, env keys and headers match the app … ✓ 18/18  (0.0s)
 RUN   composer-lock   composer.lock presence and provenance (BLOCKED: no registry) … ✓ OK  (0.0s)
-RUN   tls-proxy       TLS terminator + proxy behaviour, security headers over TLS … 
+RUN   tls-proxy       TLS terminator + proxy behaviour, security headers over TLS … ✗ 11/12  (23.4s)
+        FAIL  TLS-ISOLATION  database/database.sqlite is byte-identical before and after (42d9450be95e4ab8…) — this suite drives the renderer directly, so it must forward DB_DATABASE explicitly or it writes sessions into the shared database
+RUN   navigation-clarity Every enabled sidebar entry reaches a real page; no false coming-soon … ✓ 11/11  (53.3s)
+RUN   route-smoke     Every GET and POST route responds without a fatal … 

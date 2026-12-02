@@ -95,6 +95,21 @@ function main() {
         process.exit(2);
     }
 
+    /*
+     * The built assets are gitignored. On a fresh checkout or after an
+     * environment reset they do not exist, and every page then throws on
+     * filemtime() and renders 500 — which reads as a broken application rather
+     * than a missing build step. One cost me an afternoon of false performance
+     * failures. Say it plainly instead.
+     */
+    for (const asset of ['public/build/css/app.css', 'public/build/js/app.js']) {
+        if (!fs.existsSync(path.join(ROOT, asset))) {
+            console.error(`missing built asset: ${asset}`);
+            console.error('run `node tools/build-assets.mjs` first — the bundle is not committed.');
+            process.exit(2);
+        }
+    }
+
     const env = {
         DB_DATABASE: db,
         APP_KEY: 'base64:' + 'A'.repeat(43) + '=',
