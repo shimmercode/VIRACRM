@@ -8,4 +8,14 @@ RUN   composer-lock   composer.lock presence and provenance (BLOCKED: no registr
 RUN   tls-proxy       TLS terminator + proxy behaviour, security headers over TLS … ✗ 11/12  (23.4s)
         FAIL  TLS-ISOLATION  database/database.sqlite is byte-identical before and after (42d9450be95e4ab8…) — this suite drives the renderer directly, so it must forward DB_DATABASE explicitly or it writes sessions into the shared database
 RUN   navigation-clarity Every enabled sidebar entry reaches a real page; no false coming-soon … ✓ 11/11  (53.3s)
-RUN   route-smoke     Every GET and POST route responds without a fatal … 
+RUN   route-smoke     Every GET and POST route responds without a fatal … ✓ 8/8  (377.2s)
+RUN   composer-integrity Composer declared vs installed … ✓ 11/11  (9.6s)
+RUN   query-performance Query count + N+1 (isolated volume DB) … ✓ 19/19  (4.2s)
+RUN   source-extraction Every requirement cites real text in the 15-section source (§2) … ✓ 4/4  (0.0s)
+RUN   ui-evidence     UI evidence structure + no fabricated review claims (§6) … ✓ 4/4  (0.0s)
+RUN   acceptance-consistency Acceptance document numbers match the data (§17) … ✓ 5/5  (0.4s)
+RUN   docs-integrity  Docs present + traceability current … ✓ 53/53  (126.7s)
+RUN   flow-login      Flow: login … ✓ 8/8  (20.6s)
+RUN   flow-authed     Flow: authenticated … ✓ 20/20  (41.6s)
+RUN   flow-authz      Flow: authorization … ✓ 11/11  (28.2s)
+RUN   flow-crud       Flow: CRUD … 

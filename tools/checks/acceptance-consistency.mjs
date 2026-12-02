@@ -15,6 +15,7 @@
  *   T-ACC-03  the suite count matches the number of unique roster ids
  *   T-ACC-04  the two verdicts are present and are from the allowed vocabularies
  *   T-ACC-05  the document does not claim a page is ACCEPTED while UI is unreviewed
+ *   T-ACC-06  the stated browser-suite count matches the roster
  *
  *   node tools/checks/acceptance-consistency.mjs
  */
@@ -132,6 +133,35 @@ check('T-ACC-05', 'no page is claimed ACCEPTED while UI evidence is unreviewed',
     }
 
     return `${acceptedInEvidence} review-approved page(s) recorded in evidence`;
+});
+
+check('T-ACC-06', 'the stated browser-suite count matches the roster', () => {
+    /*
+     * The document said 18 browser suites. The roster has 17. It also said 102
+     * suites when there were 101. Both numbers were typed rather than counted,
+     * and a client reading "18 suites blocked" has no way to know one of them
+     * does not exist.
+     */
+    const roster = fs.readFileSync(path.join(ROOT, 'tools/checks/run-all.mjs'), 'utf8');
+    const browser = [...roster.matchAll(/\{ id: '[a-z0-9-]+', label: '[^']*', kind: 'browser'/g)];
+
+    // Every browser suite must actually contain browser code.
+    const fake = [];
+    for (const m of roster.matchAll(/\{ id: '([a-z0-9-]+)', label: '[^']*', kind: 'browser', script: '([^']+)'/g)) {
+        const file = path.join(ROOT, m[2]);
+        if (!fs.existsSync(file)) { fake.push(`${m[1]} (missing file)`); continue; }
+        const body = fs.readFileSync(file, 'utf8');
+        if (!/playwright|chromium|launchBrowser|browser-flow|puppeteer/i.test(body)) {
+            fake.push(`${m[1]} (${m[2]} has no browser code)`);
+        }
+    }
+    assert(fake.length === 0, `suite(s) labelled browser without browser code: ${fake.join(', ')}`);
+
+    const stated = doc.match(/\|\s*\*{0,2}([۰-۹]+)\*{0,2}\s*سوئیت مرورگری\s*\|/);
+    assert(stated, 'document does not state a browser-suite count');
+    const n = Number(num(stated[1]));
+    assert(n === browser.length, `document says ${n} browser suites, roster has ${browser.length}`);
+    return `${browser.length} browser suites, all real, stated correctly`;
 });
 
 /* ── report ─────────────────────────────────────────────────────────────── */
