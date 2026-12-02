@@ -42,8 +42,9 @@
  * differ.
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { spawn, execFileSync } from 'node:child_process';
+import { spawn, spawnSync, execFileSync } from 'node:child_process';
 
 import { ROOT, php } from './lib/flow-harness.mjs';
 import { acquireRunLock, EXIT_LOCKED } from './lib/run-lock.mjs';
@@ -456,6 +457,48 @@ const SUITES = (() => {
     for (const [id, n] of dupes) console.error(`duplicate suite id: ${id} appears ${n} times in the roster`);
     console.error('A suite id must identify exactly one suite. Remove the stale entry.');
     process.exit(EXIT.INCOMPLETE);
+  }
+}
+
+/*
+ * A BASELINE MUST NOT CARRY SESSIONS.
+ *
+ * security-deployment asserts that logging out leaves zero authenticated session
+ * rows, which is the right assertion: it is how you prove a captured cookie
+ * cannot be replayed. But it counts every row with a user_id, so a baseline that
+ * already contained two authenticated sessions from an earlier manual render
+ * fails it - and the failure reads as a session-invalidation vulnerability in
+ * the product.
+ *
+ * That happened. The honest fix is not to weaken the assertion, it is to refuse
+ * to start with a contaminated baseline and say why.
+ */
+{
+  const base = process.env.VIRA_BASE_DB;
+  if (base && fs.existsSync(base)) {
+    // docs/tools/php-cli.mjs takes a script path, not -r, so the probe is a
+    // temporary file rather than an inline expression.
+    const probeFile = path.join(os.tmpdir(), `vira-baseline-probe-${process.pid}.php`);
+    fs.writeFileSync(probeFile, `<?php
+$d = new PDO('sqlite:' . $argv[1]);
+echo (int) $d->query('select count(*) from sessions')->fetchColumn();
+`);
+    const probe = spawnSync(process.execPath, [
+      path.join(ROOT, 'docs/tools/php-cli.mjs'), probeFile, base,
+    ], {
+      encoding: 'utf8', env: process.env, timeout: 60_000,
+      cwd: ROOT,
+    });
+
+    const count = Number((probe.stdout ?? '').trim().match(/(\d+)\s*$/)?.[1] ?? NaN);
+
+    if (Number.isFinite(count) && count > 0) {
+      console.error(`\n⛔ BASELINE IS CONTAMINATED — ${base} holds ${count} session row(s).`);
+      console.error('   security-deployment asserts that logout leaves zero authenticated rows,');
+      console.error('   and leftover rows make that assert fail as if the product leaked sessions.');
+      console.error('   Clean it first: DELETE FROM sessions, on a copy of database/database.sqlite.');
+      process.exit(EXIT.INCOMPLETE);
+    }
   }
 }
 
