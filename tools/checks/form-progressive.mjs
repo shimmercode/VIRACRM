@@ -170,6 +170,21 @@ const outDir = path.join(ROOT, '.arena');
 fs.mkdirSync(outDir, { recursive: true });
 const out = path.join(outDir, 'form-progressive.html');
 
+/*
+ * DELETE THE PREVIOUS ARTEFACT BEFORE RENDERING.
+ *
+ * This suite failed twice under the full run while passing 4/4 in isolation, and
+ * both times the file left on disk afterwards was correct. The renderer prints
+ * its status line before it writes --out, so a fast render can hand this process
+ * a 200 while the file still holds the previous run's page. Reading that file
+ * and asserting on it reports a missing form control - a lie about the product.
+ *
+ * Removing the target first removes the possibility: if the render did not
+ * produce this run's page, the file is absent and the failure is reported as an
+ * unusable render rather than as a markup defect.
+ */
+fs.rmSync(out, { force: true });
+
 const run = spawnSync(
     process.execPath,
     [path.join(ROOT, 'tools/render-page.mjs'), '/customers/create', '--db', db, '--out', out],
@@ -198,23 +213,31 @@ if (status === 0) {
 }
 
 /*
- * Read the artefact the renderer just produced, and say so loudly if it is not
- * a usable page.
+ * Read the artefact this run produced.
  *
- * Under the full regression run this suite once failed 2/4 while passing 4/4 in
- * isolation, and the file left on disk afterwards was perfectly correct. The
- * page being read was not the page being written - most likely the renderer's
- * --out landing after the read, or a leftover file from a previous run being
- * read instead. Either way, an assertion that silently evaluates an empty string
- * reports a missing form control rather than a missing file.
+ * The target was deleted before the render, so "absent" now means the render
+ * genuinely failed to write - not that a stale file was read. That distinction
+ * matters: the two assertions below are about markup, and reporting a missing
+ * form control when the file is simply missing sends the reader looking for a
+ * Blade bug that does not exist. A render that produced no page is a suite
+ * failure, and it says so in those words.
  */
 const html = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
 const bytes = Buffer.byteLength(html);
 
 if (status !== 200 || bytes < 5000) {
     console.error(`[form-progressive] unusable render: status ${status}, ${bytes} bytes, db ${db}`);
+    console.error(`  artefact expected at ${out}`);
     console.error((report || '(no renderer output)').slice(0, 1200));
 }
+
+check('T-PE-RENDER', 'the create page rendered and its markup was captured', () => {
+    assert(status === 200, `customer create page returned ${status}`);
+    assert(fs.existsSync(out), `the renderer wrote no artefact to ${out}`);
+    assert(bytes >= 5000, `the artefact is only ${bytes} bytes — not a rendered page`);
+
+    return `status ${status}, ${bytes} bytes from ${path.basename(db)}`;
+});
 
 check('T-PE-03', 'the customer form exposes a real, named website input', () => {
     assert(status === 200, `customer create page returned ${status}`);

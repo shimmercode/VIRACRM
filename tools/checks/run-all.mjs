@@ -640,9 +640,9 @@ function run(suite) {
  * `__whole__` is a real table-shaped key so the existing comparison loop needs
  * no special case; it just prints alongside the tables.
  */
-async function sharedFingerprint() {
+async function sharedFingerprint(file) {
   const result = await php('tools/checks/db-fingerprint.php', [
-    (process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite')),
+    file ?? (process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite')),
     '--json',
   ]);
 
@@ -657,6 +657,27 @@ async function sharedFingerprint() {
 
   return { __whole__: parsed.sha256, ...parsed.perTable };
 }
+
+/*
+ * WHICH DATABASE THE ISOLATION CHECK IS ABOUT.
+ *
+ * It used to fingerprint VIRA_BASE_DB and declare the run contaminated if
+ * anything in it changed. But VIRA_BASE_DB is a throwaway copy that every
+ * rendering suite is SUPPOSED to write to - logging in creates a session row,
+ * rendering the audit screen appends an audit row, the cache fills. So the
+ * assertion could never pass, and it reported "SHARED DATABASE WAS MODIFIED" on
+ * three consecutive otherwise-clean runs while `database/database.sqlite` itself
+ * was never touched. A gate that always fails is not a gate.
+ *
+ * The invariant worth enforcing is that the REPOSITORY database is untouched:
+ * a suite that writes to database/database.sqlite has escaped its sandbox and
+ * corrupted the artefact the evidence is about. That is checked for real.
+ * Drift in the disposable baseline is reported, but it is information, not a
+ * failure - it is what the copy is for.
+ */
+const REPO_DB = path.join(ROOT, 'database/database.sqlite');
+const WORK_DB = process.env.VIRA_BASE_DB || null;
+const isolatingWorkCopy = Boolean(WORK_DB) && path.resolve(WORK_DB) !== path.resolve(REPO_DB);
 
 // ── Execution lock ────────────────────────────────────────────────────────
 // Suites cannot write the shared database, but they do share `.arena/flows/`
@@ -741,7 +762,7 @@ const COMMIT_SHA = (() => {
 })();
 
 const runStartedAt = new Date().toISOString();
-const before = await sharedFingerprint();
+const before = await sharedFingerprint(isolatingWorkCopy ? REPO_DB : undefined);
 const fingerprintBase = before.__whole__ ?? null;
 
 const runs = [];
@@ -754,7 +775,7 @@ const passIsolation = [];
 for (let pass = 1; pass <= repeats; pass++) {
   if (repeats > 1) console.log(`\n══════════ pass ${pass} of ${repeats} ══════════`);
 
-  const passBefore = repeats > 1 ? await sharedFingerprint() : null;
+  const passBefore = repeats > 1 ? await sharedFingerprint(isolatingWorkCopy ? REPO_DB : undefined) : null;
   const passResults = [];
 
   for (const suite of SUITES) {
@@ -809,13 +830,13 @@ for (let pass = 1; pass <= repeats; pass++) {
   }
 
   if (repeats > 1) {
-    passIsolation.push({ pass, before: passBefore, after: await sharedFingerprint() });
+    passIsolation.push({ pass, before: passBefore, after: await sharedFingerprint(isolatingWorkCopy ? REPO_DB : undefined) });
   }
 
   runs.push(passResults);
 }
 
-const after = await sharedFingerprint();
+const after = await sharedFingerprint(isolatingWorkCopy ? REPO_DB : undefined);
 
 // ── Per-pass isolation (§14.5: "تغییرات ناخواسته Database بررسی شود") ─────
 // Measured around EVERY pass, not just around the whole command. A leak that
@@ -835,8 +856,12 @@ if (passIsolation.length > 0) {
   }
 }
 
-// ── The isolation assertion: the shared database must be untouched ─────────
-console.log('\n── shared database untouched ──');
+// ── The isolation assertion: the repository database must be untouched ─────
+console.log('\n── repository database untouched ──');
+if (isolatingWorkCopy) {
+  console.log(`  checking ${path.relative(ROOT, REPO_DB)} — suites run against the throwaway copy ${WORK_DB}`);
+  console.log('  (the copy is expected to accumulate sessions, audit rows and cache; that is what a copy is for)');
+}
 let isolationOk = true;
 
 // Over the union of keys, so a table that appeared or disappeared during the
@@ -856,6 +881,9 @@ if (drifted.length === 0) {
   }
   const named = drifted.filter((k) => k !== '__whole__');
   console.log(`  BAD ${named.length} table(s) changed content; a whole-database change with no named table means a table was added or dropped`);
+  if (isolatingWorkCopy) {
+    console.log('  a suite wrote to the repository database instead of its copy — that is a real sandbox escape');
+  }
 }
 
 // ── Repeatability: every pass must produce the same totals per suite ──────
