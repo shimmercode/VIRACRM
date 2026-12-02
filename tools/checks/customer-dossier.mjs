@@ -296,13 +296,26 @@ check(
   );
 
   /* The guard, not the migration. If someone runs migrate without the owner's
-   * authorization, this is the check that should have made them stop. */
+   * authorization, this is the check that should have made them stop.
+   *
+   * WHY --db= IS PASSED AND DB_DATABASE IS NOT ENOUGH. tools/migrate.php takes
+   * its target from `--db=<path>`; it reads no environment variable at all. The
+   * first version of this check passed DB_DATABASE=flow.db and nothing else, so
+   * migrate.php ignored it, fell back to its hardcoded default and REBUILT
+   * database/database.sqlite - the repository database - on every run of the
+   * full suite. That is the sandbox escape the isolation check reported as
+   * "2 table(s) changed content: migrations, domain_constraint_note".
+   *
+   * A test for the guard must point the guard at the data it is allowed to
+   * touch. This one now targets the flow's own throwaway copy, and the isolation
+   * check proves the repository database is never the target again.
+   */
   const guard = spawnSync(process.execPath, [
     path.join(ROOT, 'docs/tools/php-cli.mjs'),
     path.join(ROOT, 'tools/migrate.php'),
+    `--db=${flow.db}`,
   ], {
     encoding: 'utf8',
-    env: { ...process.env, DB_DATABASE: flow.db ?? process.env.DB_DATABASE },
     timeout: 180_000,
   });
 
