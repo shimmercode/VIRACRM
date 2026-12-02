@@ -259,8 +259,22 @@ function main() {
         console.log(`── ${uri}  →  ${page.status}  (${page.body.length} bytes)`);
 
         if (outFile && paths.length === 1) {
-            fs.writeFileSync(outFile, page.body);
-            console.log(`   written to ${outFile}`);
+            /*
+             * The directory is created instead of assumed. When --out pointed at
+             * a scratch directory that did not exist, this write threw ENOENT
+             * after the status line had already been printed, so a caller
+             * parsing stdout saw a clean 200 for a page that was never saved.
+             * Failing to deliver the artefact is a failure of this tool, not a
+             * detail, and it must not be silent.
+             */
+            try {
+                fs.mkdirSync(path.dirname(outFile), { recursive: true });
+                fs.writeFileSync(outFile, page.body);
+                console.log(`   written to ${outFile}`);
+            } catch (e) {
+                console.error(`could not write ${outFile}: ${e.message}`);
+                process.exit(1);
+            }
         }
 
         if (!ok) {

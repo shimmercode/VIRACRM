@@ -159,7 +159,16 @@ if (prep.status !== 0) {
     process.exit(1);
 }
 
-const out = path.join(ROOT, '.arena/form-progressive.html');
+/*
+ * The output directory is created here rather than assumed. `.arena` is a
+ * scratch directory and is not always present - after an environment reset the
+ * renderer reached writeFileSync, threw ENOENT, and still printed its 200 line,
+ * so the status parsed cleanly while the HTML was never written and two
+ * assertions failed on an empty file.
+ */
+const outDir = path.join(ROOT, '.arena');
+fs.mkdirSync(outDir, { recursive: true });
+const out = path.join(outDir, 'form-progressive.html');
 
 const run = spawnSync(
     process.execPath,
@@ -175,6 +184,18 @@ const run = spawnSync(
 
 const report = `${run.stdout ?? ''}${run.stderr ?? ''}`;
 const status = Number((report.match(/→\s+(\d+)/) ?? [])[1] ?? 0);
+
+/*
+ * A status of 0 means the renderer never produced a page at all - it is not the
+ * application refusing, it is the bridge failing. Printing the renderer's own
+ * output here is the difference between "returned 0" and an actionable message.
+ */
+if (status === 0) {
+    console.error('renderer produced no status. exit=' + run.status + ' signal=' + (run.signal ?? '-'));
+    console.error('--- renderer output ---');
+    console.error((report || '(empty)').slice(0, 2000));
+    console.error('-----------------------');
+}
 const html = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
 
 check('T-PE-03', 'the customer form exposes a real, named website input', () => {
