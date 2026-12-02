@@ -155,8 +155,39 @@ if ($ledger === []) {
     $conn->statement('CREATE TABLE migrations (id integer primary key autoincrement, migration varchar not null, batch integer not null)');
 }
 
+/*
+ * CONSULT THE LEDGER BEFORE RUNNING A FILE.
+ *
+ * The loop below used to call up() on every migration file every time, and insert
+ * a ledger row for each one that returned without throwing. Most migrations are
+ * written defensively (create-if-not-exists, add-column-if-missing) so they
+ * "succeeded" against an already-built schema and appended a duplicate row.
+ *
+ * The damage was invisible for a long time because duplicates are harmless in
+ * themselves - until database/database.sqlite carried 41 ledger rows for 17
+ * migrations, and schema-dump, the docs and the acceptance report all disagreed
+ * about how many migrations the product has. Nine copies of three rows.
+ *
+ * Laravel's own migrator checks the `migrations` table first; this tool now does
+ * the same. A file that is already recorded is skipped rather than re-run.
+ */
+$alreadyApplied = [];
+
+if ($ledger !== []) {
+    foreach ($conn->select('SELECT migration FROM migrations') as $row) {
+        $alreadyApplied[$row->migration] = true;
+    }
+}
+
+$skippedApplied = 0;
+
 foreach ($files as $file) {
     $name = basename($file, '.php');
+
+    if (isset($alreadyApplied[$name])) {
+        $skippedApplied++;
+        continue;
+    }
 
     try {
         $migration = require $file;
@@ -180,7 +211,7 @@ $tables = array_map(
 $indexes = $conn->select("SELECT name FROM sqlite_master WHERE type='index' AND name NOT LIKE 'sqlite_%'");
 
 echo "\n" . str_repeat('─', 64) . "\n";
-echo 'migrations: ' . count($files) . " ({$applied} ok, {$failed} failed)\n";
+echo 'migrations: ' . count($files) . " ({$applied} ok, {$failed} failed, {$skippedApplied} already applied)\n";
 
 if ($skipped !== []) {
     echo 'SKIPPED by owner decision (' . count($skipped) . "):\n";
