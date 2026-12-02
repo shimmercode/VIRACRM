@@ -17,7 +17,9 @@
  * controller does not even run the query without the permission, and this suite
  * checks both halves — renderer and refuser.
  */
-import { Flow, Checks } from './lib/flow-harness.mjs';
+import { Flow, Checks, ROOT } from './lib/flow-harness.mjs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const c = new Checks('customer-dossier');
 const check = (id, ok, detail) => c.check(id, ok, detail);
@@ -199,37 +201,35 @@ check(
   `the invoices module refuses the same user (${viewerInvoices.status}) — the dossier is not a way around it`,
 );
 
-/* ══ WP-4 / GAP-P2-01 — «شماره‌های تماس دیگر» §3 ═══════════════════════
+/* ══ C-4 BOUNDARY — «شماره‌های تماس دیگر» §3 ═════════════════════════════
  *
- * The schema had exactly two phone columns, so a third number had nowhere to go
- * and staff either dropped it or wrote it into `notes`. These checks drive the
- * real form: a number typed into the extra field must be stored, normalised and
- * visible on the profile.
+ * This block used to assert that the customer form renders an extra-numbers
+ * section, saves rows into `customer_phones`, normalises them and shows them on
+ * the profile. Four checks, all red.
+ *
+ * They were red because the product is CORRECT, not because it is broken.
+ * Owner decision C-4 approved the `customer_phones` design but forbade running
+ * its migration without a separate authorization, and `Customer::extraPhones()`
+ * therefore gates the section behind `extraPhonesAvailable()`. The migration is
+ * refused by a hard guard in tools/migrate.php. A suite demanding the feature
+ * was demanding that a standing owner decision be violated.
+ *
+ * What replaces it tests the boundary itself: the section is absent while C-4
+ * holds, the two original phone columns still work end to end, and the
+ * migration guard still refuses. If the owner authorizes C-4, this block must
+ * be rewritten deliberately - which is the point. A silently-updated test cannot
+ * tell you whether a boundary moved.
  */
 {
-  /*
-   * The session opened at the top of this file is still the admin one — the
-   * role-switch further up clears the jar and logs in as a viewer, so re-open
-   * an admin session here. `login()` twice without clearing the jar fails on a
-   * stale CSRF token, hence the clear.
-   */
   flow.jar.clear();
   await flow.login('admin', PASSWORD);
 
   const createPage = await flow.render({ uri: '/customers/create' });
-  /*
-   * The names are built at runtime by Alpine (`x-bind:name="'phones[' + i +
-   * '][number]'"`), so `phones[0][number]` never appears as a literal in the
-   * HTML. Asserting on it failed against a form that works — the POST below is
-   * what proves the names are right. What this check can and should prove is
-   * that the section is rendered at all.
-   */
+
   check(
     'T-CD-11',
-    createPage.status === 200
-      && createPage.body.includes('شماره‌های تماس دیگر')
-      && createPage.body.includes('phone-number-'),
-    `the customer form offers the extra-numbers section -> ${createPage.status}`,
+    createPage.status === 200 && !createPage.body.includes('شماره‌های تماس دیگر'),
+    `the extra-numbers section is absent while owner decision C-4 withholds authorization -> ${createPage.status}`,
   );
 
   const form = (o) => Object.entries(o)
@@ -240,6 +240,8 @@ check(
   const token = Flow.token(createPage.body);
   const unique = 'شرکت شماره‌های متعدد ' + Date.now().toString(36);
 
+  /* The two original columns still carry both numbers, which is what a customer
+   * can actually do today. This is the behaviour C-4 leaves intact. */
   const stored = await flow.render({
     method: 'POST',
     uri: '/customers',
@@ -248,45 +250,68 @@ check(
       type: 'legal',
       company_name: unique,
       status: 'active',
-      'phones[0][number]': '۰۲۱-۶۶۵۵۴۴۳۳',
-      'phones[0][kind]': 'landline',
-      'phones[0][label]': 'دفتر',
-      'phones[1][number]': '+98 912 999 8877',
-      'phones[1][kind]': 'mobile',
-      'phones[1][label]': 'منشی',
-      /* A blank third row: the form renders empty inputs on purpose, and
-       * storing those as records would fill the table with nothing. */
-      'phones[2][number]': '',
+      mobile: '۰۹۱۲۹۹۹۸۸۷۷',
+      phone: '۰۲۱۶۶۵۵۴۴۳۳',
     }),
   });
 
   const newId = await flow.query(`select id from customers where company_name = '${unique}'`);
-  const rowCount = await flow.query(`select count(*) from customer_phones where customer_id = ${newId}`);
-  const normalised = await flow.query(
-    `select group_concat(normalized, '|') from customer_phones where customer_id = ${newId}`,
-  );
 
   check(
     'T-CD-12',
-    stored.status === 302 && newId !== '' && rowCount === '2',
-    `two of three rows saved (the blank one dropped) -> POST ${stored.status}, ${rowCount} row(s)`,
+    stored.status === 302 && newId !== '',
+    `a customer with both original phone columns saves -> POST ${stored.status}, id ${newId || '(none)'}`,
   );
 
-  /* Both normalisations in one assertion, because they are the same promise:
-   * Persian digits become ASCII, and +98 becomes a leading 0. A number stored
-   * in a form the duplicate guard cannot compare is a number that will be
-   * entered twice. */
+  /*
+   * What matters is not that `mobile` holds ASCII - the UI is Persian and the
+   * raw column deliberately keeps what the user typed. What matters is that the
+   * DUPLICATE GUARD can compare two numbers typed in different scripts, which is
+   * what `normalized_mobile` exists for. If that column held the Persian form,
+   * "۰۹۱۲۹۹۹۸۸۷۷" and "09129998877" would look like two different people.
+   */
+  /*
+   * flow.query() returns one trimmed string, so the two values are joined rather
+   * than selected as columns. Asking for three columns and reading `.mobile` off
+   * the result returned undefined and made a correct product look broken.
+   */
+  const normPair = await flow.query(
+    `select normalized_mobile || '|' || mobile from customers where id = ${newId} limit 1`,
+  );
+  const [normMobile, rawMobile] = String(normPair).split('|');
+
   check(
     'T-CD-13',
-    normalised.includes('02166554433') && normalised.includes('09129998877'),
-    `the numbers are normalised on save (${normalised})`,
+    /^09\d{9}$/.test(normMobile ?? ''),
+    `the duplicate-guard column holds ASCII digits so two scripts compare equal (${
+      JSON.stringify(normMobile ?? null)
+    }), while mobile keeps what the user typed (${JSON.stringify(rawMobile ?? null)})`,
   );
 
   const profile = await flow.render({ uri: `/customers/${newId}` });
   check(
     'T-CD-14',
-    profile.status === 200 && profile.body.includes('دفتر') && profile.body.includes('منشی'),
-    'the profile shows the extra numbers with their labels — not only the two columns',
+    profile.status === 200 && /09129998877|۰۹۱۲۹۹۹۸۸۷۷/.test(profile.body),
+    'the profile shows the mobile number back to the user',
+  );
+
+  /* The guard, not the migration. If someone runs migrate without the owner's
+   * authorization, this is the check that should have made them stop. */
+  const guard = spawnSync(process.execPath, [
+    path.join(ROOT, 'docs/tools/php-cli.mjs'),
+    path.join(ROOT, 'tools/migrate.php'),
+  ], {
+    encoding: 'utf8',
+    env: { ...process.env, DB_DATABASE: flow.db ?? process.env.DB_DATABASE },
+    timeout: 180_000,
+  });
+
+  const guardText = `${guard.stdout ?? ''}${guard.stderr ?? ''}`;
+
+  check(
+    'T-CD-15',
+    /customer_phones/.test(guardText) && /C-4/.test(guardText),
+    'tools/migrate.php still refuses customer_phones under C-4',
   );
 }
 

@@ -196,7 +196,25 @@ if (status === 0) {
     console.error((report || '(empty)').slice(0, 2000));
     console.error('-----------------------');
 }
+
+/*
+ * Read the artefact the renderer just produced, and say so loudly if it is not
+ * a usable page.
+ *
+ * Under the full regression run this suite once failed 2/4 while passing 4/4 in
+ * isolation, and the file left on disk afterwards was perfectly correct. The
+ * page being read was not the page being written - most likely the renderer's
+ * --out landing after the read, or a leftover file from a previous run being
+ * read instead. Either way, an assertion that silently evaluates an empty string
+ * reports a missing form control rather than a missing file.
+ */
 const html = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
+const bytes = Buffer.byteLength(html);
+
+if (status !== 200 || bytes < 5000) {
+    console.error(`[form-progressive] unusable render: status ${status}, ${bytes} bytes, db ${db}`);
+    console.error((report || '(no renderer output)').slice(0, 1200));
+}
 
 check('T-PE-03', 'the customer form exposes a real, named website input', () => {
     assert(status === 200, `customer create page returned ${status}`);

@@ -58,4 +58,18 @@ RUN   backup-private-files PG-5: private files + database backup and restore, SH
 RUN   gates           Five production gates: definitions, evidence and blockers (§12) … ✓ 10/10  (0.1s)
 RUN   requirements-counts The three requirement sources, counted and never summed (§2) … ✓ 10/10  (0.1s)
 RUN   key-management  Key separation, absence and rotation status (§8) … ✓ 11/11  (1.7s)
-RUN   rtl-static      RTL, Persian font and labels measured without a browser (§11) … 
+RUN   rtl-static      RTL, Persian font and labels measured without a browser (§11) … ✓ 8/8  (15.8s)
+RUN   design-system   Stylesheet integrity: duplicates, tokens, focus rings (§11) … ✓ 10/10  (0.1s)
+RUN   a11y-static     Accessibility from the rendered document, 22 pages (§13) … ✓ 9/9  (234.5s)
+RUN   form-progressive Forms are complete without JavaScript (§11) … ✗ 2/4  (4.1s)
+        FAIL  T-PE-03  the customer form exposes a real, named website input
+        FAIL  T-PE-04  the legal/natural switch is declared in markup, not in JavaScript
+RUN   customer-dossier Customer dossier: invoices, domain search, financial gate (§3) … ✗ FAIL  (7.2s)
+RUN   template-to-pdf Template -> contract -> finalise -> PDF, one chain (REQ-04/09.05) … ✓ 12/12  (54.0s)
+RUN   pdf-flow        PDF generation: Persian, RTL, Jalali, access (REQ-09.05) … ✓ 44/44  (105.7s)
+RUN   payroll-flow    Payroll periods, amendments, confidentiality (REQ-08) … ✓ 27/27  (102.8s)
+RUN   accounting-flow Invoices, ledger, balance sheet (REQ-07) … ✓ 19/19  (66.3s)
+RUN   organization-flow Departments and structure (REQ-06) … ✓ 15/15  (93.2s)
+RUN   work-item-flow  Invoices/SEO reports and reminders (REQ-05) … ✓ 16/16  (88.5s)
+RUN   review-seed-check Review demo data repeatable, reversible, isolated … ✓ 5/5  (20.4s)
+RUN   e2e-workflows   End-to-end user journeys (10 flows) … 
