@@ -12,11 +12,11 @@
 
 | مورد | تعداد |
 |---|---:|
-| فایل‌های انتشار (tracked + غیر‌ignore) | **1337** |
+| فایل‌های انتشار (tracked + غیر‌ignore) | **1338** |
 | فایل PHP | 414 |
 | قالب Blade | 123 |
 | مهاجرت پایگاه داده | 18 |
-| سند Markdown زیر `docs/` | 205 |
+| سند Markdown زیر `docs/` | 206 |
 | بررسی در `tools/checks/` | 155 |
 | فایل آزمون | 28 |
 
@@ -26,7 +26,7 @@
 |---|---:|
 | `.php` | 414 |
 | `.png` | 378 |
-| `.md` | 224 |
+| `.md` | 225 |
 | `.mjs` | 131 |
 | `.json` | 44 |
 | `.csv` | 38 |
@@ -76,8 +76,8 @@ gate را الکی قرمز می‌کند. آنچه طرح و دادهٔ نمو�
 
 | فایل | اندازه | SHA-256 (۱۶ رقم) |
 |---|---:|---|
-| `public/build/css/app.css` | 0 B | `MISSING` |
-| `public/build/js/app.js` | 0 B | `MISSING` |
+| `public/build/css/app.css` | 170.1 KB | `e3956732b02f068f` |
+| `public/build/js/app.js` | 35.5 KB | `0cdecdbf047b973b` |
 
 ## وابستگی‌ها
 

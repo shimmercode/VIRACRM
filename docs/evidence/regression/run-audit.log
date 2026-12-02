@@ -1,3 +1,8 @@
 RUN   unit            Unit + feature tests … ✓ 24/24  (55.0s)
-RUN   views           Blade compilation … ✓ 123/123  (3.4s)
-RUN   authorization   Authorization (PHP) … 
+RUN   views           Blade compilation … ✓ 123/123  (3.2s)
+RUN   authorization   Authorization (PHP) … ✓ OK  (1.9s)
+RUN   policies        Record-level policies (PHP) … ✓ 14/14  (2.9s)
+RUN   route-permissions Route permission audit (PHP) … ✓ 4/4  (1.5s)
+RUN   cutover-runbook Cutover runbook: commands, env keys and headers match the app … ✓ 18/18  (0.0s)
+RUN   composer-lock   composer.lock presence and provenance (BLOCKED: no registry) … ✓ OK  (0.0s)
+RUN   tls-proxy       TLS terminator + proxy behaviour, security headers over TLS … 
