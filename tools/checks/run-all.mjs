@@ -677,7 +677,7 @@ if (!lock.acquired) {
 }
 
 /*
- * A BASELINE MUST NOT CARRY SESSIONS.
+ * A BASELINE MUST NOT CARRY SESSIONS — but only the ones it had at START.
  *
  * security-deployment asserts that logging out leaves zero authenticated session
  * rows, which is the right assertion: it is how you prove a captured cookie
@@ -688,8 +688,19 @@ if (!lock.acquired) {
  *
  * That happened. The honest fix is not to weaken the assertion, it is to refuse
  * to start with a contaminated baseline and say why.
+ *
+ * THE FIRST VERSION OF THIS GUARD WAS ITSELF A BUG. It ran on every child
+ * runner, and runner-contract spawns run-all with stub suites to test exit
+ * codes. By the second spawn the OUTER run had legitimately written sessions,
+ * so the child refused to start with exit 2 - which broke eleven
+ * runner-contract assertions and produced exactly the class of false failure
+ * this guard exists to prevent.
+ *
+ * So it now runs only at the top of the outermost run.
+ * VIRA_RUNNER_SUITES_FILE marks a runner-contract child, and a child never
+ * needs the check: it never runs a real suite.
  */
-{
+if (!process.env.VIRA_RUNNER_SUITES_FILE) {
   const base = process.env.VIRA_BASE_DB;
   if (base && fs.existsSync(base)) {
     // docs/tools/php-cli.mjs takes a script path, not -r, so the probe is a
