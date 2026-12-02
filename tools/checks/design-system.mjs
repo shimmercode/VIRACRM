@@ -45,6 +45,7 @@
  *   T-DS-07  every @media block is well formed and balanced braces are maintained
  *   T-DS-08  motion tokens exist and are zeroed under prefers-reduced-motion
  *   T-DS-09  design-system/vira-crm/tokens.css matches the shipped tokens exactly
+ *   T-DS-10  no design document names a framework the product does not ship
  *
  * T-DS-09 is here because the design-system copy had drifted 21 tokens behind
  * the product: it was missing the entire motion scale, so anyone building from
@@ -546,6 +547,143 @@ check('T-DS-09', 'design-system token copy matches the shipped stylesheet', () =
     assert(drift.length === 0, `${drift.length} token(s) disagree: ${drift.slice(0, 6).map((k) => `${k} (shipped ${shipped[k]} / doc ${doc[k]})`).join('; ')}`);
 
     return `${Object.keys(shipped).length} tokens identical in both files`;
+});
+
+/**
+ * Does the product actually load this framework?
+ *
+ * Three things would prove it: a <script> tag in any layout or view, an import
+ * or require in the JS sources, or a dependency in package.json. A mention in a
+ * comment proves nothing - that is precisely how "Alpine is vendored" survived
+ * in app.js while no Alpine existed.
+ */
+function shipsFramework(name) {
+    const lower = name.toLowerCase();
+    const pkgPath = path.join(ROOT, 'package.json');
+    const pkg = fs.existsSync(pkgPath) ? fs.readFileSync(pkgPath, 'utf8').toLowerCase() : '';
+    const pkgDeps = fs.existsSync(pkgPath) ? JSON.parse(fs.readFileSync(pkgPath, 'utf8')) : {};
+    const deps = { ...(pkgDeps.dependencies ?? {}), ...(pkgDeps.devDependencies ?? {}) };
+    if (Object.keys(deps).some((d) => d.toLowerCase().includes(lower))) return true;
+
+    const views = [];
+    const walkViews = (dir) => {
+        if (!fs.existsSync(dir)) return;
+        for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+            const p = path.join(dir, e.name);
+            if (e.isDirectory()) walkViews(p);
+            else if (/\.(blade\.php|php|html)$/.test(e.name)) views.push(p);
+        }
+    };
+    walkViews(path.join(ROOT, 'resources/views'));
+    for (const v of views) {
+        const t = fs.readFileSync(v, 'utf8');
+        const tag = new RegExp(`<script[^>]+src=["'][^"']*(?:${lower})[^"']*["']`, 'i');
+        if (tag.test(t)) return true;
+    }
+
+    const jsFiles = [];
+    const walkJs = (dir) => {
+        if (!fs.existsSync(dir)) return;
+        for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+            const p = path.join(dir, e.name);
+            if (e.isDirectory()) walkJs(p);
+            else if (e.name.endsWith('.js')) jsFiles.push(p);
+        }
+    };
+    walkJs(path.join(ROOT, 'resources/js'));
+    for (const f of jsFiles) {
+        const t = fs.readFileSync(f, 'utf8');
+        const imp = new RegExp(`(?:^|\\n)\\s*(?:import|require|const|let|var)[^;\\n]*['"\`][^'"\`]*${lower}[^'"\`]*['"\`]`, 'i');
+        if (imp.test(t)) return true;
+    }
+
+    return false;
+}
+
+check('T-DS-10', 'no design document names a framework the product does not ship', () => {
+    /*
+     * customers.md described the form as 'client-side (Alpine)'. Alpine is not in
+     * any layout and not in the bundle, so the description was of an application
+     * that does not exist - and it was believed, which is how a form with zero
+     * website inputs shipped with 22 green suites.
+     *
+     * A design document that promises behaviour nobody implements is worse than
+     * silent, because it transfers confidence. This asserts that every framework
+     * named in the design system is actually present in the built bundle.
+     */
+    const docDir = path.join(ROOT, 'design-system/vira-crm');
+    const docs = [];
+    const collect = (dir) => {
+        for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+            const p = path.join(dir, e.name);
+            if (e.isDirectory()) collect(p);
+            else if (e.name.endsWith('.md')) docs.push(p);
+        }
+    };
+    collect(docDir);
+
+    const bundle = ['resources/js/app.js', 'public/build/js/app.js']
+        .filter((p) => fs.existsSync(path.join(ROOT, p)))
+        .map((p) => fs.readFileSync(path.join(ROOT, p), 'utf8'))
+        .join('\n');
+
+    const frameworks = ['Alpine', 'React', 'Vue', 'jQuery', 'Stimulus', 'htmx'];
+    const offenders = [];
+
+    for (const doc of docs) {
+        const text = fs.readFileSync(doc, 'utf8');
+        for (const fw of frameworks) {
+            // Only a claim that the PRODUCT uses it counts. A sentence explaining
+            // that it is absent is the opposite of a violation.
+            // Match the claim in either word order: "is client-side (Alpine)"
+            // and "is (Alpine) client-side" both assert the same thing.
+            const re = new RegExp(
+                '(?:is|are)\\s+(?:client-side\\s+)?\\(?' + fw + '\\)?' +
+                '|(?:is|are)\\s+\\(' + fw + '\\)\\s+client-side' +
+                '|uses?\\s+' + fw + '|via\\s+' + fw + '|with\\s+' + fw,
+                'i'
+            );
+            const m = text.match(re);
+            if (!m) continue;
+
+            /*
+             * The negation window is the SENTENCE the claim sits in, not a
+             * character radius. A 200-character window swept up the correction
+             * paragraph that follows the claim, so restoring the original wrong
+             * sentence still passed - the check was reading its own fix as
+             * evidence of innocence.
+             */
+            const before = text.slice(0, m.index);
+            const sentenceStart = Math.max(
+                before.lastIndexOf('. '), before.lastIndexOf('\n'), before.lastIndexOf('> ')
+            ) + 1;
+            const after = text.slice(m.index);
+            const endMarks = [after.indexOf('. '), after.indexOf('\n')].filter((i) => i >= 0);
+            const sentenceEnd = m.index + (endMarks.length ? Math.min(...endMarks) : after.length);
+            const context = text.slice(sentenceStart, sentenceEnd);
+            const negated = /never|not\s+loaded|absent|no\s+layout|does not ship|not\s+in\s+the\s+bundle|inert|does not exist/i.test(context);
+            if (negated) continue;
+
+            /*
+             * A substring search is not evidence that a framework ships. The
+             * bundle's own header comment said "Alpine.js is vendored alongside
+             * and used", so `includes('alpine')` returned true for a runtime that
+             * was never loaded - the check passed on the very sentence that
+             * documented the bug.
+             *
+             * What actually constitutes shipping is one of: a script tag in a
+             * layout, an import in the source, or a package.json dependency.
+             */
+            if (!shipsFramework(fw)) {
+                offenders.push(`${path.relative(ROOT, doc)} claims ${fw}, which is not loaded anywhere`);
+            }
+        }
+    }
+
+    assert(offenders.length === 0,
+        `design documentation promises a runtime that is not shipped: ${offenders.join('; ')}`);
+
+    return `${docs.length} design documents; no framework is named that is not loaded or imported somewhere`;
 });
 
 /* ── report ──────────────────────────────────────────────────────────────── */

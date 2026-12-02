@@ -70,8 +70,20 @@ Footer     ── [ذخیره] [انصراف]
 
 **Rules**
 
-1. **Type switching is client-side** (Alpine) and shows/hides field groups; the server
-   still validates by type, so a tampered DOM cannot save an invalid record.
+1. **Type switching is server-rendered first, enhanced second.** Both the legal and
+   natural field groups are in the initial HTML and the form submits correctly with
+   JavaScript disabled; `initCustomerTypeSwitch()` only hides the group that does not
+   apply and disables its inputs so they cannot validate. The server still validates by
+   type, so a tampered DOM cannot save an invalid record.
+
+   > **This rule used to say "type switching is client-side (Alpine)".** Alpine was never
+   > loaded — no layout included it and the bundle never imported it — so every `x-show`
+   > and `x-for` in this form was inert markup. The website-row template sat inside a
+   > `<template>`, which does not render, so the page had **zero** `websites[N][url]`
+   > inputs and a submission with no websites silently validated as complete. It survived
+   > 22 green suites because none of them looked at the rendered DOM. `T-PE-01..04` in
+   > `tools/checks/form-progressive.mjs` now fail on any `<template>` holding a control,
+   > any `x-*` directive, or a missing website input.
 2. **Required fields** are marked and enforced on both sides.
 3. **Duplicate detection** warns when company name / national ID / mobile match an
    existing customer, and shows the existing record. It warns rather than blocks —

@@ -6,9 +6,18 @@
  * written as a small, explicit function bound with addEventListener — no inline
  * onclick, no string-to-function evaluation, no templating in markup.
  *
- * Alpine.js is vendored alongside and used for stateful components (menus,
- * dropdowns). Alpine's CSP build is the one shipped, so `x-data` objects must be
- * plain data, never expression strings evaluated from markup.
+ * THERE IS NO ALPINE, REACT, VUE OR jQuery. This file is the whole client
+ * runtime. It used to say "Alpine.js is vendored alongside and used for stateful
+ * components", which was false: no layout included Alpine, nothing imported it,
+ * and every `x-data` / `x-show` / `x-for` directive in the product was inert
+ * markup. A customer form built on those directives rendered ZERO website
+ * inputs and still submitted "successfully", and 22 green suites did not notice
+ * because none of them read the rendered DOM.
+ *
+ * The comment is corrected here rather than deleted, because a stale comment that
+ * describes a framework is how the framework gets assumed. Anything stateful is
+ * a function below, bound with addEventListener, degrading to a working
+ * server-rendered form when this file does not load.
  *
  * Everything degrades: if this file fails to load, the pages still render and
  * every form still submits. The only losses are the password reveal toggle,
