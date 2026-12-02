@@ -65,3 +65,12 @@ Thumbs.db
 # PDF render scratch space (PdfEngine creates and removes it per call; a crashed
 # render can leave one behind).
 /storage/app/pdf-tmp/
+
+# Generated regression output. The log and JSON are written WHILE a run executes,
+# so tracking them made docs/RELEASE_MANIFEST.md permanently stale during every
+# run - docs-integrity reported T-DOC-release-manifest-current as a failure that
+# could never be fixed, because the act of running the suite changed the file the
+# manifest hashes. The evidence is reproducible from the command, not carried in
+# the tree.
+docs/evidence/regression/run-audit.log
+docs/evidence/regression/run-audit.json
