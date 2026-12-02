@@ -72,4 +72,75 @@ RUN   accounting-flow Invoices, ledger, balance sheet (REQ-07) … ✓ 19/19  (6
 RUN   organization-flow Departments and structure (REQ-06) … ✓ 15/15  (93.2s)
 RUN   work-item-flow  Invoices/SEO reports and reminders (REQ-05) … ✓ 16/16  (88.5s)
 RUN   review-seed-check Review demo data repeatable, reversible, isolated … ✓ 5/5  (20.4s)
-RUN   e2e-workflows   End-to-end user journeys (10 flows) … 
+RUN   e2e-workflows   End-to-end user journeys (10 flows) … ✓ 32/32  (194.1s)
+RUN   css-audit       Token discipline … ✓ 42/42  (0.1s)
+RUN   css-built       CSS bundle matches the stylesheet sources … ✓ 6/6  (0.0s)
+RUN   contrast        Contrast … ✓ 8/8  (0.0s)
+RUN   unstyled        Unstyled classes … ✗ FAIL  (0.1s)
+RUN   tokens          Undefined tokens … ✓ 89/89  (0.0s)
+RUN   calendar        Jalali calendar … ✗ FAIL  (4.1s)
+RUN   a11y            Accessibility … ✗ FAIL  (4.1s)
+RUN   login-shots     Login page … ✗ FAIL  (4.2s)
+RUN   ui-shots        Layout (11 pages x 7 widths) … ✗ FAIL  (4.1s)
+RUN   table-cards     Responsive tables (cards on phones) … ✗ FAIL  (4.2s)
+RUN   credential-shots Credentials render + no secret in DOM … ✗ FAIL  (4.2s)
+RUN   php-unit        PHP tests — Unit (real kernel, real database) … ✓ 5/5  (3.1s)
+RUN   php-feature     PHP tests — Feature (real kernel, real database) … ✓ 19/19  (57.6s)
+RUN   pure-backup     Backup encryption and retention (PHP, real execution) … ✓ 26/26  (0.9s)
+RUN   pure-core       Framework-free domain logic (PHP, real execution) … ✓ 42/42  (0.9s)
+RUN   requirements-reconcile Requirement counts derive from the artefacts (F2) … ✓ 13/13  (0.1s)
+RUN   xlsx-flow       XLSX export over HTTP + permission gate (REQ-09.06) … ✓ 16/16  (35.1s)
+RUN   scheduler-flow  Scheduler execution path + idempotency (REQ-05.17) … ✓ 6/6  (10.2s)
+RUN   xlsx-format     XLSX is valid to an independent reader (REQ-09.06) … ✓ OK  (0.6s)
+RUN   version-shots   Application version visible at 6 widths (REQ-15.04) … ✗ 0/1  (4.3s)
+        UNAVAILABLE — a precondition is missing (not a pass, not a skip)
+RUN   overflow-1024   No overflow at 768/1024/1440 … ✗ FAIL  (4.2s)
+RUN   filter-chips    Active filter chips … ✗ FAIL  (4.3s)
+RUN   regression-matrix 7 widths x 4 pages … ✗ FAIL  (4.3s)
+RUN   console-perf    Console errors + page timing (17 pages) … ✗ FAIL  (4.3s)
+RUN   runner-contract Runner exit codes 0/1/2 … ✗ 3/11  (3.9s)
+        FAIL  T-RUNNER-exit0                     exit=2 (expected 0 = PASSED)
+        FAIL  T-RUNNER-exit0-word                verdict text says PASSED (informational only)
+        FAIL  T-RUNNER-exit1                     exit=2 (expected 1 = FAILED)
+        FAIL  T-RUNNER-exit1-word                verdict text says FAILED (informational only)
+        FAIL  T-RUNNER-exit1-names               failing suite is named in the output
+        FAIL  T-RUNNER-exit2-word                verdict text says INCOMPLETE (informational only)
+        FAIL  T-RUNNER-exit2-names               skipped required suite is named
+        FAIL  T-RUNNER-distinct                  exit codes distinguish outcomes without reading text (2 vs 2)
+        FAILED T-RUNNER-exit0: exit=2 (expected 0 = PASSED)
+        FAILED T-RUNNER-exit0-word: verdict text says PASSED (informational only)
+        FAILED T-RUNNER-exit1: exit=2 (expected 1 = FAILED)
+        FAILED T-RUNNER-exit1-word: verdict text says FAILED (informational only)
+        FAILED T-RUNNER-exit1-names: failing suite is named in the output
+        FAILED T-RUNNER-exit2-word: verdict text says INCOMPLETE (informational only)
+        FAILED T-RUNNER-exit2-names: skipped required suite is named
+        FAILED T-RUNNER-distinct: exit codes distinguish outcomes without reading text (2 vs 2)
+RUN   lock-concurrency Regression lock + concurrency … ✗ 13/15  (3.7s)
+        FAIL  T-LOCK-runner-exit3        run-all under a held lock exited 2
+        FAIL  T-LOCK-runner-explains     refusal message explains why
+RUN   review-integrity Review catalogue integrity … ✓ 9/9  (0.1s)
+RUN   review-authz    Review page authorization (9 tests) … ✗ FAIL  (6.2s)
+RUN   review-embed    Review environment is viewable (iframe + CSS) … ✗ FAIL  (4.5s)
+RUN   asset-origin    Assets load from the page origin … ✗ FAIL  (4.4s)
+RUN   asset-basepath  Asset base path matrix (root/prefix) … ✗ FAIL  (0.1s)
+RUN   decision-audit  36 decisions reconciled … ✓ 19/19  (0.0s)
+RUN   decision-pack   Client pack 9 x 11 fields is current … ✓ 2/2  (0.1s)
+RUN   review-report   Final report matches evidence … ✓ 17/17  (0.0s)
+
+── shared database untouched ──
+  BAD WHOLE DATABASE         4c5495969defc299… -> 15c9d07655e2d2fd…
+  BAD audit_logs             e3b0c44298fc1c14… -> e43288f625a97bce…
+  BAD cache                  e3b0c44298fc1c14… -> adcb004a65fc293a…
+  BAD sessions               e3b0c44298fc1c14… -> f9e1544e89589502…
+  BAD users                  4d99f52567f7c28d… -> 6f00121182ffd7ca…
+  BAD 4 table(s) changed content; a whole-database change with no named table means a table was added or dropped
+
+══════════════════════════════════════════
+suites     104 total · 104 executed · 79 passed · 25 failed · 0 skipped
+assertions 1434 reported by 83 suites · 1418 passed · 16 failed · 21 suites reported NO COUNT (authorization, composer-lock, ui-modules, ui-shots-auth, customer-dossier, unstyled, calendar, a11y, login-shots, ui-shots, table-cards, credential-shots, xlsx-format, overflow-1024, filter-chips, regression-matrix, console-perf, review-authz, review-embed, asset-origin, asset-basepath)
+failed     tls-proxy, ui-modules, ui-shots-auth, security-deployment, traceability-map, form-progressive, customer-dossier, unstyled, calendar, a11y, login-shots, ui-shots, table-cards, credential-shots, version-shots, overflow-1024, filter-chips, regression-matrix, console-perf, runner-contract, lock-concurrency, review-authz, review-embed, asset-origin, asset-basepath
+isolation  SHARED DATABASE WAS MODIFIED
+
+REGRESSION SUITE FAILED
+exit 1
+json       /home/user/VIRACRM/docs/evidence/regression/run-audit.json
