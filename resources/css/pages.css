@@ -304,6 +304,52 @@
     gap: var(--vira-space-2);
 }
 
+/* ── The three classes the dashboard actually renders ──────────────────────
+   `unstyled` reported exactly three classes used in dashboard.blade.php and
+   defined nowhere: __dot, __date and __meta--money. All three were real
+   omissions, and all three are visible:
+
+     __dot        a 7px status dot that, unstyled, rendered as an empty inline
+                  span — the card showed no urgency marker at all.
+     __date       the Jalali due date, which inherited body size and wrapped to
+                  its own line instead of sitting at the row's edge.
+     __meta--money  the amount required by §5-2 on the notification itself. It
+                  was inheriting muted grey, so the one number a manager scans
+                  for looked like a caption.
+
+   `__dot` carries the urgency variants that `__marker` already had, because the
+   dashboard emits a dot rather than a marker and the two must not disagree.
+   ────────────────────────────────────────────────────────────────────────── */
+.v-task__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--vira-radius-full);
+    background: var(--vira-border-strong);
+    flex: 0 0 auto;
+    margin-top: 6px;
+}
+.v-task--overdue .v-task__dot {
+    background: var(--vira-danger);
+}
+.v-task--today .v-task__dot {
+    background: var(--vira-warning);
+}
+.v-task--future .v-task__dot {
+    background: var(--vira-info);
+}
+.v-task__date {
+    flex: 0 0 auto;
+    font-size: var(--vira-text-xs);
+    color: var(--vira-text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.v-task__meta--money {
+    color: var(--vira-text-secondary);
+    font-weight: var(--vira-weight-medium);
+    font-variant-numeric: tabular-nums;
+}
+
 /* ── 403 / 404 ───────────────────────────────────────────────────────────── */
 
 /* ── Error pages ─────────────────────────────────────────────────────────
