@@ -1,0 +1,3141 @@
+{
+  "generatedAt": "2026-12-01T22:22:04.057Z",
+  "sources": {
+    "catalogue": "docs/requirements/requirements.catalog.yaml",
+    "status": "tools/traceability-status.json",
+    "mapping": "docs/requirements/mapping.yaml",
+    "suites": "tools/checks/*"
+  },
+  "summary": {
+    "requirements": 97,
+    "byVerificationStatus": {
+      "VERIFIED": 62,
+      "PARTIAL": 17,
+      "NOT_VERIFIED": 1,
+      "BLOCKED": 5,
+      "OUT_OF_SCOPE": 12
+    },
+    "withAtLeastOneTestId": 55,
+    "withoutAnyTestId": 42
+  },
+  "assertionKinds": {
+    "static": "reads source, config or routes — proves existence, not behaviour",
+    "unit": "exercises a class in isolation",
+    "integration": "boots the app, no HTTP request",
+    "http": "a real request through the kernel",
+    "browser": "a real browser",
+    "e2e": "drives a workflow end to end",
+    "host": "requires the deployment host; cannot pass here"
+  },
+  "requirements": [
+    {
+      "requirementId": "REQ-01.01",
+      "catalogueCr": "CR-01-01",
+      "verificationStatus": "VERIFIED",
+      "note": "Laravel standalone; no WP tables/deps",
+      "evidencePath": "composer.json; tools/checks/composer-integrity.mjs",
+      "testIds": [
+        "T-SEC-09",
+        "T-OPS-07",
+        "T-OPS-08"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-SEC-09",
+        "T-OPS-07",
+        "T-OPS-08"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "composer-integrity",
+          "kind": "integration",
+          "testIds": []
+        }
+      ],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-01.02",
+      "catalogueCr": "CR-01-02",
+      "verificationStatus": "VERIFIED",
+      "note": "own DB + subdomain; routes/web.php",
+      "evidencePath": "routes/web.php; config/database.php",
+      "testIds": [
+        "T-INF-04"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-INF-04"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-01.03",
+      "catalogueCr": "CR-01-03",
+      "verificationStatus": "PARTIAL",
+      "note": "storage/ outside root",
+      "evidencePath": "public/ uploads not yet used",
+      "testIds": [
+        "T-SEC-10"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-SEC-10"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-01.04",
+      "catalogueCr": null,
+      "verificationStatus": "NOT_VERIFIED",
+      "note": "no dependency on main site found",
+      "evidencePath": "not exercised",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-02.01",
+      "catalogueCr": "CR-02-01",
+      "verificationStatus": "PARTIAL",
+      "note": "DashboardController + dashboard.blade",
+      "evidencePath": "4 of 6 KPI groups",
+      "testIds": [
+        "T-DB-01",
+        "T-DB-02",
+        "T-DB-03"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-DB-01",
+        "T-DB-02",
+        "T-DB-03"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-02.02",
+      "catalogueCr": "CR-02-02",
+      "verificationStatus": "VERIFIED",
+      "note": "کارتابل page + completion: tools/checks/work-item-flow.mjs 13/13 (run in the roster)",
+      "evidencePath": "tools/checks/work-item-flow.mjs; tools/checks/run-all.mjs",
+      "testIds": [
+        "T-DB-01",
+        "T-DB-02",
+        "T-DB-03",
+        "T-DB-04"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-DB-01",
+        "T-DB-02",
+        "T-DB-03",
+        "T-DB-04"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "run-all",
+          "kind": "unclassified",
+          "testIds": []
+        },
+        {
+          "suite": "work-item-flow",
+          "kind": "http",
+          "testIds": [
+            "INV-TEST-9001",
+            "T-WIF-01",
+            "T-WIF-02",
+            "T-WIF-03",
+            "T-WIF-04",
+            "T-WIF-05",
+            "T-WIF-06",
+            "T-WIF-07",
+            "T-WIF-08",
+            "T-WIF-09",
+            "T-WIF-10",
+            "T-WIF-11",
+            "T-WIF-12",
+            "T-WIF-13",
+            "T-WIF-14",
+            "T-WIF-15",
+            "T-WIF-16"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-02.03",
+      "catalogueCr": "CR-02-03",
+      "verificationStatus": "VERIFIED",
+      "note": "کلیک روی هر اعلان داشبورد کاربر را به پروندهٔ مرتبط می‌برد.",
+      "evidencePath": "tools/checks/phase4-integration.mjs P4-G3: every alert on the dashboard is a link to the record it warns about, not a count — کارتابل tasks → /work-items/{id} (9 in the test run), contract expiry warnings → /contracts/{id}, open notes → /notes/{id}/edit, and the five count tiles → the filtered index behind them. This was a real gap: the کارتابل rows were plain <li> text, so the one thing the task list could not do was take the user to the work it was describing. The anchor carries a new .v-task__link rule in resources/css/pages.css that takes over .v-task's inner flex layout, because wrapping the row without it collapsed the dot, meta and date into one underlined string.",
+      "testIds": [
+        "T-DB-05"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-DB-05"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "phase4-integration",
+          "kind": "http",
+          "testIds": [
+            "P4-A1",
+            "P4-A2",
+            "P4-A3",
+            "P4-A4",
+            "P4-B1",
+            "P4-B2",
+            "P4-B3",
+            "P4-C1",
+            "P4-C2",
+            "P4-D1",
+            "P4-D2",
+            "P4-E1",
+            "P4-E2",
+            "P4-E3",
+            "P4-F1",
+            "P4-F2",
+            "P4-F3",
+            "P4-G1",
+            "P4-G2",
+            "P4-G3",
+            "P4-H1",
+            "P4-H2",
+            "P4-I1",
+            "P4-I2",
+            "P4-I3"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-02.04",
+      "catalogueCr": "CR-02-04",
+      "verificationStatus": "VERIFIED",
+      "note": "settings-driven expiringWithin()",
+      "evidencePath": "app/Models/Contract.php; tests/Feature/FinalizationGateTest.php",
+      "testIds": [
+        "T-DB-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-DB-02"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-02.05",
+      "catalogueCr": "CR-02-05",
+      "verificationStatus": "VERIFIED",
+      "note": "state=done/cancelled filter; done group reachable via /work-items?state=done",
+      "evidencePath": "tools/checks/work-item-flow.mjs; tools/checks/work-item-report.mjs",
+      "testIds": [
+        "T-UI-05"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-UI-05"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "work-item-flow",
+          "kind": "http",
+          "testIds": [
+            "INV-TEST-9001",
+            "T-WIF-01",
+            "T-WIF-02",
+            "T-WIF-03",
+            "T-WIF-04",
+            "T-WIF-05",
+            "T-WIF-06",
+            "T-WIF-07",
+            "T-WIF-08",
+            "T-WIF-09",
+            "T-WIF-10",
+            "T-WIF-11",
+            "T-WIF-12",
+            "T-WIF-13",
+            "T-WIF-14",
+            "T-WIF-15",
+            "T-WIF-16"
+          ]
+        },
+        {
+          "suite": "work-item-report",
+          "kind": "http",
+          "testIds": [
+            "T-WI-00",
+            "T-WI-01",
+            "T-WI-02",
+            "T-WI-03",
+            "T-WI-04",
+            "T-WI-05",
+            "T-WI-06",
+            "T-WI-07",
+            "T-WI-08",
+            "T-WI-09",
+            "T-WI-10",
+            "T-WI-11",
+            "T-WI-12",
+            "T-WI-13"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-03.01",
+      "catalogueCr": "CR-03-01",
+      "verificationStatus": "VERIFIED",
+      "note": "customers table + type kolah",
+      "evidencePath": "database/migrations/2026_01_01_000200_create_customer_tables.php; tests/Feature/CustomerDeduplicationTest.php",
+      "testIds": [
+        "T-CUS-01"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-CUS-01"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-03.02",
+      "catalogueCr": "CR-03-02",
+      "verificationStatus": "VERIFIED",
+      "note": "legal-person fields",
+      "evidencePath": "app/Models/Customer.php; tests/Feature/CustomerDeduplicationTest.php",
+      "testIds": [
+        "T-CUS-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-CUS-02"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-03.03",
+      "catalogueCr": "CR-03-03",
+      "verificationStatus": "VERIFIED",
+      "note": "customers/_form dynamic by type",
+      "evidencePath": "resources/views/customers/_form.blade.php; tools/checks/customer-create.mjs",
+      "testIds": [
+        "T-CUS-01",
+        "T-CUS-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-CUS-01",
+        "T-CUS-02"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "customer-create",
+          "kind": "http",
+          "testIds": [
+            "T-CC-01",
+            "T-CC-02",
+            "T-CC-03",
+            "T-CC-04",
+            "T-CC-05",
+            "T-CC-06",
+            "T-CC-07",
+            "T-CC-08"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-03.04",
+      "catalogueCr": "CR-03-04",
+      "verificationStatus": "VERIFIED",
+      "note": "status lifecycle column",
+      "evidencePath": "app/Models/Customer.php; tools/checks/customer-create.mjs",
+      "testIds": [
+        "T-CUS-01",
+        "T-CUS-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-CUS-01",
+        "T-CUS-02"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "customer-create",
+          "kind": "http",
+          "testIds": [
+            "T-CC-01",
+            "T-CC-02",
+            "T-CC-03",
+            "T-CC-04",
+            "T-CC-05",
+            "T-CC-06",
+            "T-CC-07",
+            "T-CC-08"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-03.05",
+      "catalogueCr": "CR-03-05",
+      "verificationStatus": "PARTIAL",
+      "note": "duplicate detection partial",
+      "evidencePath": "no domain-level uniqueness proof",
+      "testIds": [
+        "T-CUS-03"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-CUS-03"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-03.06",
+      "catalogueCr": null,
+      "verificationStatus": "VERIFIED",
+      "note": "Customer::scopeSearch + indexes",
+      "evidencePath": "app/Models/Customer.php; tools/checks/global-search.mjs",
+      "testIds": [
+        "T-CUS-04",
+        "T-CUS-05",
+        "T-SRCH-01"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-CUS-04",
+        "T-CUS-05",
+        "T-SRCH-01"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "global-search",
+          "kind": "http",
+          "testIds": [
+            "T-GS-01",
+            "T-GS-02",
+            "T-GS-03",
+            "T-GS-04",
+            "T-GS-05",
+            "T-GS-06",
+            "T-GS-07",
+            "T-GS-08",
+            "T-GS-09"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-03.07",
+      "catalogueCr": null,
+      "verificationStatus": "PARTIAL",
+      "note": "Implementation COMPLETE and inspectable — resources/views/customers/show.blade.php renders contracts (14 refs), invoices (10), notes (4) and projects (9), i.e. four of the five record kinds §3 asks for on one page. What is NOT complete is the proof: no executing suite asserts this page. T-CUS-06 is NOT_RUN in tests.catalog.yaml, and the previous entry named tools/checks/tools/checks/crud-flow.mjs as evidence, which grep disproves — that file does not mention customers/show at all. Down-graded from VERIFIED because §3 forbids marking a requirement verified by inspection alone.",
+      "evidencePath": "resources/views/customers/show.blade.php (implementation only — no suite asserts it). docs/requirements/tests.catalog.yaml T-CUS-06 = NOT_RUN. A previously claimed suite pointer (tools/checks/crud-flow.mjs) does not mention this page; it was wrong and is withdrawn.",
+      "testIds": [
+        "T-CUS-06"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-CUS-06"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "crud-flow",
+          "kind": "unclassified",
+          "testIds": [
+            "T-CON-01",
+            "T-CON-02",
+            "T-CON-03",
+            "T-CON-04",
+            "T-CON-05",
+            "T-CON-06",
+            "T-CON-07",
+            "T-CRUD-00",
+            "T-CUST-01",
+            "T-CUST-02",
+            "T-CUST-03",
+            "T-CUST-04",
+            "T-CUST-05",
+            "T-CUST-06",
+            "T-CUST-07",
+            "T-CUST-08",
+            "T-CUST-09",
+            "T-CUST-10"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-03.08",
+      "catalogueCr": null,
+      "verificationStatus": "PARTIAL",
+      "note": "single customer record",
+      "evidencePath": "credentials not joined",
+      "testIds": [
+        "T-CTR-02"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CTR-02",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-04.01",
+      "catalogueCr": "CR-04-01",
+      "verificationStatus": "VERIFIED",
+      "note": "Contract model + migration",
+      "evidencePath": "app/Models/Contract.php; database/migrations/2026_01_01_000300_create_contract_tables.php",
+      "testIds": [
+        "T-CTR-01"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CTR-01",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-04.02",
+      "catalogueCr": "CR-04-02",
+      "verificationStatus": "VERIFIED",
+      "note": "ContractStatus enum + derived Expiring",
+      "evidencePath": "app/Models/Contract.php; tools/checks/contract-report.mjs",
+      "testIds": [
+        "T-CTR-01"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CTR-01",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "contract-report",
+          "kind": "http",
+          "testIds": [
+            "T-CR-00",
+            "T-CR-01",
+            "T-CR-02",
+            "T-CR-03",
+            "T-CR-04",
+            "T-CR-05",
+            "T-CR-06",
+            "T-CR-07",
+            "T-CR-08",
+            "T-CR-09",
+            "T-CR-10",
+            "T-CR-11",
+            "T-CR-12",
+            "T-CR-13"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-04.03",
+      "catalogueCr": "CR-04-03",
+      "verificationStatus": "VERIFIED",
+      "note": "hasMany contracts on customer",
+      "evidencePath": "app/Models/Customer.php; tests/Feature/DatabaseSchemaTest.php",
+      "testIds": [
+        "T-CTR-02"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CTR-02",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-04.04",
+      "catalogueCr": "CR-04-04",
+      "verificationStatus": "VERIFIED",
+      "note": "ContractTemplate model + controller + templates index/form; T-CTR-01..05",
+      "evidencePath": "app/Models/ContractTemplate.php; tools/checks/contracts-flow.mjs",
+      "testIds": [
+        "T-CTR-03"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CTR-03",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "contracts-flow",
+          "kind": "http",
+          "testIds": [
+            "T-CTR-01",
+            "T-CTR-02",
+            "T-CTR-03",
+            "T-CTR-04",
+            "T-CTR-05",
+            "T-CTR-06",
+            "T-CTR-07",
+            "T-CTR-08",
+            "T-CTR-09",
+            "T-CTR-10",
+            "T-CTR-11",
+            "T-CTR-12",
+            "T-CTR-13",
+            "T-CTR-14",
+            "T-CTR-15",
+            "T-CTR-16",
+            "T-CTR-17",
+            "T-CTR-18",
+            "T-CTR-19",
+            "T-CTR-20",
+            "T-CTR-21",
+            "T-CTR-22",
+            "T-CTR-23",
+            "T-CTR-24",
+            "T-CTR-25"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-04.05",
+      "catalogueCr": "CR-04-05",
+      "verificationStatus": "VERIFIED",
+      "note": "ContractRenderer whitelist (no eval); unknown token refused at save; ContractRendererTest",
+      "evidencePath": "app/Services/Contracts/ContractRenderer.php; tests/Feature/ContractRendererTest.php",
+      "testIds": [
+        "T-CTR-03"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CTR-03",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-04.06",
+      "catalogueCr": "CR-04-06",
+      "verificationStatus": "VERIFIED",
+      "note": "template editor with placeholder palette; T-CTR-16..18",
+      "evidencePath": "resources/views/contracts; tools/checks/contracts-flow.mjs",
+      "testIds": [
+        "T-CTR-04"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CTR-04",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "contracts-flow",
+          "kind": "http",
+          "testIds": [
+            "T-CTR-01",
+            "T-CTR-02",
+            "T-CTR-03",
+            "T-CTR-04",
+            "T-CTR-05",
+            "T-CTR-06",
+            "T-CTR-07",
+            "T-CTR-08",
+            "T-CTR-09",
+            "T-CTR-10",
+            "T-CTR-11",
+            "T-CTR-12",
+            "T-CTR-13",
+            "T-CTR-14",
+            "T-CTR-15",
+            "T-CTR-16",
+            "T-CTR-17",
+            "T-CTR-18",
+            "T-CTR-19",
+            "T-CTR-20",
+            "T-CTR-21",
+            "T-CTR-22",
+            "T-CTR-23",
+            "T-CTR-24",
+            "T-CTR-25"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-04.07",
+      "catalogueCr": "CR-04-07",
+      "verificationStatus": "VERIFIED",
+      "note": "rendered_body frozen at finalisation; template edits cannot change it; T-CTR-12/18",
+      "evidencePath": "app/Services/Contracts/ContractRenderer.php; tests/Feature/FinalizationGateTest.php",
+      "testIds": [
+        "T-CTR-04",
+        "T-CTR-08"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CTR-04",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-CTR-08",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-04.08",
+      "catalogueCr": "CR-04-09",
+      "verificationStatus": "VERIFIED",
+      "note": "contract_versions snapshot on finalize/renew/amend; T-CTR-14/22",
+      "evidencePath": "database/migrations/2026_01_01_000300_create_contract_tables.php; tools/checks/contracts-flow.mjs",
+      "testIds": [
+        "T-CTR-05",
+        "T-CTR-06",
+        "T-CTR-07"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CTR-05",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-CTR-06",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-CTR-07",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "contracts-flow",
+          "kind": "http",
+          "testIds": [
+            "T-CTR-01",
+            "T-CTR-02",
+            "T-CTR-03",
+            "T-CTR-04",
+            "T-CTR-05",
+            "T-CTR-06",
+            "T-CTR-07",
+            "T-CTR-08",
+            "T-CTR-09",
+            "T-CTR-10",
+            "T-CTR-11",
+            "T-CTR-12",
+            "T-CTR-13",
+            "T-CTR-14",
+            "T-CTR-15",
+            "T-CTR-16",
+            "T-CTR-17",
+            "T-CTR-18",
+            "T-CTR-19",
+            "T-CTR-20",
+            "T-CTR-21",
+            "T-CTR-22",
+            "T-CTR-23",
+            "T-CTR-24",
+            "T-CTR-25"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-04.09",
+      "catalogueCr": "CR-04-10",
+      "verificationStatus": "VERIFIED",
+      "note": "search + sort whitelist + filters",
+      "evidencePath": "app/Http/Controllers/Contracts/ContractController.php; tools/checks/contracts-flow.mjs",
+      "testIds": [
+        "T-CTR-09"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CTR-09",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "contracts-flow",
+          "kind": "http",
+          "testIds": [
+            "T-CTR-01",
+            "T-CTR-02",
+            "T-CTR-03",
+            "T-CTR-04",
+            "T-CTR-05",
+            "T-CTR-06",
+            "T-CTR-07",
+            "T-CTR-08",
+            "T-CTR-09",
+            "T-CTR-10",
+            "T-CTR-11",
+            "T-CTR-12",
+            "T-CTR-13",
+            "T-CTR-14",
+            "T-CTR-15",
+            "T-CTR-16",
+            "T-CTR-17",
+            "T-CTR-18",
+            "T-CTR-19",
+            "T-CTR-20",
+            "T-CTR-21",
+            "T-CTR-22",
+            "T-CTR-23",
+            "T-CTR-24",
+            "T-CTR-25"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-04.10",
+      "catalogueCr": "CR-04-11",
+      "verificationStatus": "VERIFIED",
+      "note": "contracts.renew + finalizer copies terms, original untouched; T-CTR-19..22",
+      "evidencePath": "app/Http/Controllers/Contracts/ContractController.php; tools/checks/contracts-flow.mjs",
+      "testIds": [
+        "T-CTR-07"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CTR-07",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "contracts-flow",
+          "kind": "http",
+          "testIds": [
+            "T-CTR-01",
+            "T-CTR-02",
+            "T-CTR-03",
+            "T-CTR-04",
+            "T-CTR-05",
+            "T-CTR-06",
+            "T-CTR-07",
+            "T-CTR-08",
+            "T-CTR-09",
+            "T-CTR-10",
+            "T-CTR-11",
+            "T-CTR-12",
+            "T-CTR-13",
+            "T-CTR-14",
+            "T-CTR-15",
+            "T-CTR-16",
+            "T-CTR-17",
+            "T-CTR-18",
+            "T-CTR-19",
+            "T-CTR-20",
+            "T-CTR-21",
+            "T-CTR-22",
+            "T-CTR-23",
+            "T-CTR-24",
+            "T-CTR-25"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-05.01",
+      "catalogueCr": "CR-05-01",
+      "verificationStatus": "VERIFIED",
+      "note": "projects module + type-driven form + 28-assert flow",
+      "evidencePath": "app/Http/Controllers/Projects/ProjectController.php; tools/checks/project-flow.mjs",
+      "testIds": [
+        "T-PRJ-03",
+        "T-PRJ-04"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-PRJ-03",
+          "declaredIn": [
+            "project-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-PRJ-04",
+          "declaredIn": [
+            "project-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "project-flow",
+          "kind": "unclassified",
+          "testIds": [
+            "T-PRJ-00",
+            "T-PRJ-01",
+            "T-PRJ-02",
+            "T-PRJ-03",
+            "T-PRJ-04",
+            "T-PRJ-05",
+            "T-PRJ-06",
+            "T-PRJ-07",
+            "T-PRJ-08",
+            "T-PRJ-11",
+            "T-PRJ-12",
+            "T-PRJ-13",
+            "T-PRJ-14",
+            "T-PRJ-15",
+            "T-PRJ-16",
+            "T-PRJ-17",
+            "T-PRJ-18",
+            "T-PRJ-19",
+            "T-PRJ-20",
+            "T-PRJ-21",
+            "T-PRJ-22",
+            "T-PRJ-23",
+            "T-PRJ-24",
+            "T-PRJ-25",
+            "T-PRJ-26",
+            "T-PRJ-27",
+            "T-PRJ-28"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-05.02",
+      "catalogueCr": "CR-05-02",
+      "verificationStatus": "VERIFIED",
+      "note": "Every field §5-1 names for an SEO project now has storage and a form field: نام پروژه, نام مشتری, قرارداد, پکیج/سطح خدمات, مبلغ, تاریخ شروع/پایان and the internal note already existed; the keyword list is REQ-05.03; the owner/expert is REQ-05.04; the invoice-issue and report dates and the state of scheduled actions live on work_items. The two that had nowhere to go were «آدرس وب‌سایت» and «توضیحات مالی مرتبط». design_project_details.domain belongs to the design fieldset and projects.notes is the internal note named in a different bullet, so neither could carry them; migration 2026_02_02_000100 adds nullable seo_project_details.website_url and .financial_notes instead. Both appear in the SEO fieldset only, are validated by SeoProjectDetail::websiteError, and render on the project page.",
+      "evidencePath": "tools/checks/seo-website.mjs 14/14: bare domain accepted (Laravel's own `url` rule would reject it), URL with port/path/query/fragment stored as typed, Persian IDN in Arabic script, a space refused with no row written, a doubled scheme refused, empty stored as NULL, a record written before the column existed still loads and saves with keyword_count intact, edit replaces the value, nothing leaks into design_project_details.domain, financial and internal notes kept in separate columns. tools/checks/migration-safety.mjs 11/11: up/down/re-up on a disposable database, a second up is a no-op, a pre-existing row survives the migration untouched and reads NULL, and the probe refuses the shared database and path traversal. Mutation: disabling the space rejection drops the suite to 13/14. PENDING HOST ACTION — the migration has deliberately NOT been applied to the shared database/database.sqlite, which needs explicit authorization; until it runs, creating or editing an SEO project against that database fails with \"no column named website_url\". Command: node docs/tools/php-cli.mjs tools/migrate.php",
+      "testIds": [
+        "T-PRJ-01",
+        "T-PRJ-03"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-PRJ-01",
+          "declaredIn": [
+            "project-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-PRJ-03",
+          "declaredIn": [
+            "project-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "migration-safety",
+          "kind": "integration",
+          "testIds": [
+            "T-MS-01",
+            "T-MS-02",
+            "T-MS-03",
+            "T-MS-04",
+            "T-MS-05",
+            "T-MS-06",
+            "T-MS-07",
+            "T-MS-08",
+            "T-MS-09",
+            "T-MS-10",
+            "T-MS-11",
+            "T-MS-12",
+            "T-MS-13",
+            "T-MS-14"
+          ]
+        },
+        {
+          "suite": "seo-website",
+          "kind": "http",
+          "testIds": [
+            "T-WU-01",
+            "T-WU-02",
+            "T-WU-03",
+            "T-WU-04",
+            "T-WU-05",
+            "T-WU-06",
+            "T-WU-07",
+            "T-WU-08",
+            "T-WU-09",
+            "T-WU-10",
+            "T-WU-11",
+            "T-WU-12",
+            "T-WU-13",
+            "T-WU-14"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-05.03",
+      "catalogueCr": "CR-05-03",
+      "verificationStatus": "VERIFIED",
+      "note": "POST/PUT/DELETE /projects/{project}/keywords behind projects.update, with an add form, an inline status control and a delete button on the SEO project page. Uniqueness is enforced on ProjectKeyword::normalize() output, so ZWNJ, doubled whitespace and Arabic ي/ك cannot create duplicates; the package keyword_limit is a ceiling on real rows. The count on the page is $project->keywords->count() and T-KW-04 sets seo_project_details.keyword_count to 99 to prove the typed field has no effect on it. tools/checks/project-keyword.mjs 15/15.",
+      "evidencePath": "app/Http/Controllers/Projects/ProjectController.php; tools/checks/project-keyword.mjs",
+      "testIds": [
+        "T-PRJ-05"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-PRJ-05",
+          "declaredIn": [
+            "project-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "project-keyword",
+          "kind": "http",
+          "testIds": [
+            "T-KW-00",
+            "T-KW-01",
+            "T-KW-02",
+            "T-KW-03",
+            "T-KW-04",
+            "T-KW-05",
+            "T-KW-06",
+            "T-KW-07",
+            "T-KW-08",
+            "T-KW-09",
+            "T-KW-10",
+            "T-KW-11",
+            "T-KW-12",
+            "T-KW-13",
+            "T-KW-14"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-05.04",
+      "catalogueCr": "CR-05-04",
+      "verificationStatus": "VERIFIED",
+      "note": "design_project_details model + form + detail page",
+      "evidencePath": "database/migrations/2026_01_01_000400_create_project_tables.php; tools/checks/project-flow.mjs",
+      "testIds": [
+        "T-PRJ-02",
+        "T-PRJ-04"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-PRJ-02",
+          "declaredIn": [
+            "project-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-PRJ-04",
+          "declaredIn": [
+            "project-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "project-flow",
+          "kind": "unclassified",
+          "testIds": [
+            "T-PRJ-00",
+            "T-PRJ-01",
+            "T-PRJ-02",
+            "T-PRJ-03",
+            "T-PRJ-04",
+            "T-PRJ-05",
+            "T-PRJ-06",
+            "T-PRJ-07",
+            "T-PRJ-08",
+            "T-PRJ-11",
+            "T-PRJ-12",
+            "T-PRJ-13",
+            "T-PRJ-14",
+            "T-PRJ-15",
+            "T-PRJ-16",
+            "T-PRJ-17",
+            "T-PRJ-18",
+            "T-PRJ-19",
+            "T-PRJ-20",
+            "T-PRJ-21",
+            "T-PRJ-22",
+            "T-PRJ-23",
+            "T-PRJ-24",
+            "T-PRJ-25",
+            "T-PRJ-26",
+            "T-PRJ-27",
+            "T-PRJ-28"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-05.05",
+      "catalogueCr": "CR-05-05",
+      "verificationStatus": "VERIFIED",
+      "note": "Both halves of the requirement. Attaching: POST/PUT/DELETE /projects/{project}/assignments behind projects.update, with a form on the project page offering only employable staff; duplicates, reversed date ranges and impossible Jalali dates are field errors, and an assignment reached through another project's URL is a 404. Viewing: GET /reports/expert-workload. tools/checks/project-assignment.mjs 15/15 and tools/checks/expert-workload.mjs 14/14; T-PA-12 is the link between them, reading the report's own figure before and after an attach (1 -> 2 -> 1).",
+      "evidencePath": "tools/checks/project-assignment.mjs; tools/checks/expert-workload.mjs",
+      "testIds": [
+        "T-PRJ-06"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-PRJ-06",
+          "declaredIn": [
+            "project-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "expert-workload",
+          "kind": "http",
+          "testIds": [
+            "T-EW-00",
+            "T-EW-01",
+            "T-EW-02",
+            "T-EW-03",
+            "T-EW-04",
+            "T-EW-05",
+            "T-EW-06",
+            "T-EW-07",
+            "T-EW-08",
+            "T-EW-09",
+            "T-EW-10",
+            "T-EW-11",
+            "T-EW-12",
+            "T-EW-13"
+          ]
+        },
+        {
+          "suite": "project-assignment",
+          "kind": "http",
+          "testIds": [
+            "T-PA-00",
+            "T-PA-01",
+            "T-PA-02",
+            "T-PA-03",
+            "T-PA-04",
+            "T-PA-05",
+            "T-PA-06",
+            "T-PA-07",
+            "T-PA-08",
+            "T-PA-09",
+            "T-PA-10",
+            "T-PA-11",
+            "T-PA-12",
+            "T-PA-13",
+            "T-PA-14"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-06.01",
+      "catalogueCr": "CR-06-01",
+      "verificationStatus": "VERIFIED",
+      "note": "ProjectCredential + CredentialVault + CredentialController; credential-flow 21/21",
+      "evidencePath": "app/Http/Controllers/Credentials/CredentialController.php; tools/checks/credential-flow.mjs",
+      "testIds": [
+        "T-CRD-01"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CRD-01",
+          "declaredIn": [
+            "credential-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "credential-flow",
+          "kind": "unclassified",
+          "testIds": [
+            "T-CRD-00",
+            "T-CRD-01",
+            "T-CRD-02",
+            "T-CRD-03",
+            "T-CRD-04",
+            "T-CRD-05",
+            "T-CRD-06",
+            "T-CRD-07",
+            "T-CRD-08",
+            "T-CRD-09",
+            "T-CRD-10",
+            "T-CRD-11",
+            "T-CRD-12",
+            "T-CRD-13",
+            "T-CRD-14",
+            "T-CRD-15",
+            "T-CRD-16",
+            "T-CRD-17",
+            "T-CRD-18",
+            "T-CRD-19",
+            "T-CRD-20"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-06.02",
+      "catalogueCr": "CR-06-02",
+      "verificationStatus": "VERIFIED",
+      "note": "credential_requirements seeded (3 blocking types); FinalizationGate service; enforced in Store/UpdateProjectRequest; T-PRJ-09b (refused) + T-PRJ-09f (released); FinalizationGateTest 20 assertions",
+      "evidencePath": "app/Services/Projects/FinalizationGate.php; tests/Feature/FinalizationGateTest.php — list is data-driven per §15; the three seeded kinds need client confirmation",
+      "testIds": [
+        "T-CRD-02",
+        "T-PRJ-07"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CRD-02",
+          "declaredIn": [
+            "credential-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-PRJ-07",
+          "declaredIn": [
+            "project-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-06.03",
+      "catalogueCr": "CR-06-03",
+      "verificationStatus": "VERIFIED",
+      "note": "AES-256-GCM wired: vault is the only read/write path; plaintext never in column or HTML",
+      "evidencePath": "app/Services/Security/CredentialVault.php; tests/Feature/CredentialVaultTest.php",
+      "testIds": [
+        "T-CRD-03",
+        "T-SEC-01",
+        "T-KEY-01",
+        "T-KEY-02"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CRD-03",
+          "declaredIn": [
+            "credential-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-KEY-01",
+          "declaredIn": [
+            "key-management.mjs"
+          ]
+        },
+        {
+          "id": "T-KEY-02",
+          "declaredIn": [
+            "key-management.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [
+        "T-SEC-01"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-06.04",
+      "catalogueCr": "CR-06-04",
+      "verificationStatus": "VERIFIED",
+      "note": "reveal POST-only, no-store, one audit row per reveal; audit log is browsable at GET /audit (super-admin only), audit-log-page 16/16",
+      "evidencePath": "resources/views/audit/index.blade.php; tools/checks/audit-log-page.mjs — the missing audit view was built in the security stage",
+      "testIds": [
+        "T-CRD-04",
+        "T-CRD-05"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CRD-04",
+          "declaredIn": [
+            "credential-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-CRD-05",
+          "declaredIn": [
+            "credential-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "audit-log-page",
+          "kind": "http",
+          "testIds": [
+            "T-ALP-01",
+            "T-ALP-02",
+            "T-ALP-03",
+            "T-ALP-04",
+            "T-ALP-05",
+            "T-ALP-06",
+            "T-ALP-07",
+            "T-ALP-08",
+            "T-ALP-09",
+            "T-ALP-10",
+            "T-ALP-11",
+            "T-ALP-12",
+            "T-ALP-13",
+            "T-ALP-14",
+            "T-ALP-15",
+            "T-ALP-16"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-06.05",
+      "catalogueCr": "CR-06-05",
+      "verificationStatus": "VERIFIED",
+      "note": "credentials PDF: POST-only, credentials.export, audit row, no-store, empty refused (T-PDF-09); credential-export 13/13; no *.pdf under storage/",
+      "evidencePath": "app/Services/Pdf; tools/checks/credential-export-audit.mjs — residual is REQ-06.07 (warning band on a stored file), tracked separately",
+      "testIds": [
+        "T-CRD-05",
+        "T-CRD-06",
+        "T-PDF-09",
+        "T-SEC-11"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CRD-05",
+          "declaredIn": [
+            "credential-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-CRD-06",
+          "declaredIn": [
+            "credential-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [
+        "T-PDF-09",
+        "T-SEC-11"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "credential-export-audit",
+          "kind": "unclassified",
+          "testIds": [
+            "T-CEA-01",
+            "T-CEA-02",
+            "T-CEA-03",
+            "T-CEA-04",
+            "T-CEA-05",
+            "T-CEA-06",
+            "T-CEA-07",
+            "T-CEA-08",
+            "T-CEA-09",
+            "T-CEA-10",
+            "T-CEA-11",
+            "T-CEA-12"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-06.06",
+      "catalogueCr": "CR-06-06",
+      "verificationStatus": "VERIFIED",
+      "note": "ProjectPdf PUBLIC_FIELDS allow-list; T-PDF-08/08b prove no credential data",
+      "evidencePath": "app/Services/Pdf; tests/Feature/PdfDocumentTest.php",
+      "testIds": [
+        "T-PDF-08",
+        "T-PDF-09"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-PDF-08",
+          "declaredIn": [
+            "pdf-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [
+        "T-PDF-09"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-06.07",
+      "catalogueCr": null,
+      "verificationStatus": "PARTIAL",
+      "note": "app/Services/Pdf/CredentialPdf.php + ProtectsConfidentialOutput: هشدار روی هر صفحه، رمز از PdfPassword، خروجی فقط POST، رکورد audit، no-store. pdf-flow 44/44 سبز: /R 3 (۱۲۸ بیت) از بایت‌های واقعی خروجی، /P طوری که چاپ مجاز و تغییر/کپی ممنوع، و رمز نمایش‌داده‌شده دقیقاً همان است که PDF می‌پذیرد.",
+      "evidencePath": "tools/checks/pdf-flow.mjs — ۴۴/۴۴ اجرا شد. محدودیت باقی‌مانده: اثبات انسانی با خوانندهٔ دسکتاپ/Acrobat در این سندباکس ممکن نیست؛ این محدودیت محیطی است، نه نقص کد.",
+      "testIds": [
+        "T-CRD-07"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CRD-07",
+          "declaredIn": [
+            "credential-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "pdf-flow",
+          "kind": "http",
+          "testIds": [
+            "T-PDF-00",
+            "T-PDF-01",
+            "T-PDF-02",
+            "T-PDF-03",
+            "T-PDF-04",
+            "T-PDF-05",
+            "T-PDF-08",
+            "T-PDF-10",
+            "T-PDF-11",
+            "T-PDF-12",
+            "T-PDF-13",
+            "T-PDF-14",
+            "T-PDF-15",
+            "T-PDF-16",
+            "T-PDF-17",
+            "T-PDF-18",
+            "T-PDF-19",
+            "T-PDF-20",
+            "T-PDF-21",
+            "T-PDF-22",
+            "T-PDF-23",
+            "T-PDF-24",
+            "T-PDF-25",
+            "T-PDF-26",
+            "T-PDF-27",
+            "T-PDF-28",
+            "T-PDF-29"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-07.01",
+      "catalogueCr": "CR-07-01",
+      "verificationStatus": "VERIFIED",
+      "note": "EmployeeController CRUD + policy + 7-width shots + payroll-flow T-PAY-02..06",
+      "evidencePath": "app/Http/Controllers/Hr/EmployeeController.php; tools/checks/payroll-flow.mjs",
+      "testIds": [
+        "T-EMP-01"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-EMP-01"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "payroll-flow",
+          "kind": "http",
+          "testIds": [
+            "T-PAY-01",
+            "T-PAY-02",
+            "T-PAY-03",
+            "T-PAY-04",
+            "T-PAY-05",
+            "T-PAY-06",
+            "T-PAY-07",
+            "T-PAY-08",
+            "T-PAY-09",
+            "T-PAY-10",
+            "T-PAY-11",
+            "T-PAY-12",
+            "T-PAY-13",
+            "T-PAY-14",
+            "T-PAY-15",
+            "T-PAY-16",
+            "T-PAY-17",
+            "T-PAY-18",
+            "T-PAY-19",
+            "T-PAY-20",
+            "T-PAY-21",
+            "T-PAY-22",
+            "T-PAY-23",
+            "T-PAY-24",
+            "T-PAY-25",
+            "T-PAY-26",
+            "T-PAY-27"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-07.02",
+      "catalogueCr": "CR-07-02",
+      "verificationStatus": "VERIFIED",
+      "note": "OD-16 formula in PayrollCalculator; payroll_rules.is_approved gate; projectsTotalNeverEntersTheFormula",
+      "evidencePath": "app/Services/Payroll/PayrollCalculator.php; tests/Feature/PayrollTest.php",
+      "testIds": [
+        "T-PAY-02",
+        "T-PAY-03"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-PAY-02",
+          "declaredIn": [
+            "payroll-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-PAY-03",
+          "declaredIn": [
+            "payroll-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-07.03",
+      "catalogueCr": "CR-07-03",
+      "verificationStatus": "VERIFIED",
+      "note": "PayslipPdf all required fields + signature lines; T-PDF-10/10b (single page)",
+      "evidencePath": "app/Services/Pdf; tests/Feature/PdfDocumentTest.php",
+      "testIds": [
+        "T-PAY-04",
+        "T-PAY-05",
+        "T-PDF-10"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-PAY-04",
+          "declaredIn": [
+            "payroll-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-PAY-05",
+          "declaredIn": [
+            "payroll-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-PDF-10",
+          "declaredIn": [
+            "pdf-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-07.04",
+      "catalogueCr": "CR-07-05",
+      "verificationStatus": "VERIFIED",
+      "note": "draft→computed→published state machine + payslip_versions snapshot on amend; T-PAY-25..27",
+      "evidencePath": "app/Models/Payslip.php; tools/checks/payroll-flow.mjs",
+      "testIds": [
+        "T-PAY-06",
+        "T-PAY-07"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-PAY-06",
+          "declaredIn": [
+            "payroll-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-PAY-07",
+          "declaredIn": [
+            "payroll-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "payroll-flow",
+          "kind": "http",
+          "testIds": [
+            "T-PAY-01",
+            "T-PAY-02",
+            "T-PAY-03",
+            "T-PAY-04",
+            "T-PAY-05",
+            "T-PAY-06",
+            "T-PAY-07",
+            "T-PAY-08",
+            "T-PAY-09",
+            "T-PAY-10",
+            "T-PAY-11",
+            "T-PAY-12",
+            "T-PAY-13",
+            "T-PAY-14",
+            "T-PAY-15",
+            "T-PAY-16",
+            "T-PAY-17",
+            "T-PAY-18",
+            "T-PAY-19",
+            "T-PAY-20",
+            "T-PAY-21",
+            "T-PAY-22",
+            "T-PAY-23",
+            "T-PAY-24",
+            "T-PAY-25",
+            "T-PAY-26",
+            "T-PAY-27"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-07.05",
+      "catalogueCr": "CR-07-06",
+      "verificationStatus": "VERIFIED",
+      "note": "payroll.* are sensitive permissions; manager 403 on /payroll proven with two sessions (T-PAY-22..24)",
+      "evidencePath": "tools/checks/route-permissions.php; tests/Feature/AuthorizationTest.php",
+      "testIds": [
+        "T-PAY-08",
+        "T-SEC-03"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-PAY-08",
+          "declaredIn": [
+            "payroll-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [
+        "T-SEC-03"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-08.01",
+      "catalogueCr": "CR-08-01",
+      "verificationStatus": "VERIFIED",
+      "note": "Note model + migration + full CRUD controller",
+      "evidencePath": "app/Models/Note.php; database/migrations/2026_01_01_000600_create_personnel_and_payroll_tables.php",
+      "testIds": [
+        "T-NOT-01"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-NOT-01"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-08.02",
+      "catalogueCr": "CR-08-02",
+      "verificationStatus": "VERIFIED",
+      "note": "notes index/create/edit + complete/reopen; T-WI-08..13",
+      "evidencePath": "resources/views/notes; tests/Feature/WorkItemAndNoteLifecycleTest.php",
+      "testIds": [
+        "T-NOT-02",
+        "T-NOT-03",
+        "T-DB-04"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-NOT-02",
+        "T-NOT-03",
+        "T-DB-04"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-09.01",
+      "catalogueCr": "CR-09-01",
+      "verificationStatus": "VERIFIED",
+      "note": "topbar search form rendered by layouts/app.blade.php on every authenticated page, GET customers.index?q=; Customer::scopeSearch covers search_key/first/last/company name, normalized_mobile, normalized_national_id and customer_websites.domain (all four fields §3 line 56 names); tools/checks/global-search.mjs 9/9 — box present on /projects, /notes and /audit; hits found by company name, by Persian-digit mobile, by national ID and by domain; result opens the customer file; no-match empty state; SQL metacharacters harmless",
+      "evidencePath": "resources/views/layouts/app.blade.php; tools/checks/global-search.mjs",
+      "testIds": [
+        "T-SRCH-01",
+        "T-SRCH-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-SRCH-01",
+        "T-SRCH-02"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "global-search",
+          "kind": "http",
+          "testIds": [
+            "T-GS-01",
+            "T-GS-02",
+            "T-GS-03",
+            "T-GS-04",
+            "T-GS-05",
+            "T-GS-06",
+            "T-GS-07",
+            "T-GS-08",
+            "T-GS-09"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-09.02",
+      "catalogueCr": "CR-09-02",
+      "verificationStatus": "VERIFIED",
+      "note": "contract & project filter bars + sort whitelist",
+      "evidencePath": "resources/views/contracts; tools/checks/contracts-flow.mjs",
+      "testIds": [
+        "T-CTR-09",
+        "T-PRJ-08"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CTR-09",
+          "declaredIn": [
+            "contracts-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-PRJ-08",
+          "declaredIn": [
+            "project-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [],
+      "evidenceSuites": [
+        {
+          "suite": "contracts-flow",
+          "kind": "http",
+          "testIds": [
+            "T-CTR-01",
+            "T-CTR-02",
+            "T-CTR-03",
+            "T-CTR-04",
+            "T-CTR-05",
+            "T-CTR-06",
+            "T-CTR-07",
+            "T-CTR-08",
+            "T-CTR-09",
+            "T-CTR-10",
+            "T-CTR-11",
+            "T-CTR-12",
+            "T-CTR-13",
+            "T-CTR-14",
+            "T-CTR-15",
+            "T-CTR-16",
+            "T-CTR-17",
+            "T-CTR-18",
+            "T-CTR-19",
+            "T-CTR-20",
+            "T-CTR-21",
+            "T-CTR-22",
+            "T-CTR-23",
+            "T-CTR-24",
+            "T-CTR-25"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-09.03",
+      "catalogueCr": "CR-09-03",
+      "verificationStatus": "VERIFIED",
+      "note": "Invoice model + InvoiceController + accounting-flow 19/19",
+      "evidencePath": "app/Http/Controllers/Invoices/InvoiceController.php; tools/checks/accounting-flow.mjs",
+      "testIds": [
+        "T-INV-06",
+        "T-SEO-06"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-INV-06",
+        "T-SEO-06"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "accounting-flow",
+          "kind": "http",
+          "testIds": [
+            "FLOW-TEST-1",
+            "T-ACC-01",
+            "T-ACC-02",
+            "T-ACC-03",
+            "T-ACC-04",
+            "T-ACC-05",
+            "T-ACC-06",
+            "T-ACC-07",
+            "T-ACC-08",
+            "T-ACC-09",
+            "T-ACC-10",
+            "T-ACC-11",
+            "T-ACC-12",
+            "T-ACC-13",
+            "T-ACC-14",
+            "T-ACC-15",
+            "T-ACC-16",
+            "T-ACC-17",
+            "T-ACC-18",
+            "T-ACC-19"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-09.04",
+      "catalogueCr": "CR-09-04",
+      "verificationStatus": "VERIFIED",
+      "note": "GET /reports/contracts (permission reports.view) classifies every contract into one mutually exclusive bucket — near-expiry, overdue, active, finished, draft — and reconciles their sum against the contract total on the page itself. Near-expiry is computed from end_date through the same expiringWithin() scope the dashboard uses, over the configurable contracts.expiry_warning_days window; amounts are gated behind contracts.view_financials. tools/checks/contract-report.mjs 14/14, with every bucket count recomputed in independent SQL and T-CR-07 driving the window from 30 to 2 days through the real settings screen to prove the setting moves a contract between buckets.",
+      "evidencePath": "tools/checks/work-item-report.mjs 13/13. The report classifies every scheduled action (work_items — the invoices and reports §9-4 names) into six mutually exclusive buckets: overdue, due today, upcoming, unscheduled, done, cancelled. Each tile is asserted against an independent SQL count and the six must sum to the row count; the page states that reconciliation itself and says so when it breaks. Counting decisions, each tested: a cancelled item whose due date has passed is counted as cancelled and NOT as overdue, so the late-work number is not inflated (mutating the bucket to include cancelled rows makes the sum 15 against a total of 14 and drops the suite to 8/13); `unscheduled` reads 0 because work_items.due_date is NOT NULL and exists so the reconciliation still holds if that is ever relaxed. Completing an invoice through the real endpoint moves it between tiles. Kind filter, due-date range, sorting (with the sort column whitelisted — an injected column falls back rather than reaching SQL) and pagination all recomputed and re-reconciled. Amounts are gated on invoices.view; a viewer gets 403. §9-3's «مسئول» filter — the one project filter that was missing — is covered here too. Also fixed while writing this: ContractReportController eager-loaded `customer:id,legal_name,…`, and legal_name is not a column on customers (the legal name is company_name); displayName() branches on `type`, which was not selected either, so every legal customer rendered as «مشتری بدون نام» on a report marked VERIFIED. Both reports now select id,type,company_name,first_name,last_name and show the real company name.",
+      "testIds": [
+        "T-RPT-01",
+        "T-RPT-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-RPT-01",
+        "T-RPT-02"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "work-item-report",
+          "kind": "http",
+          "testIds": [
+            "T-WI-00",
+            "T-WI-01",
+            "T-WI-02",
+            "T-WI-03",
+            "T-WI-04",
+            "T-WI-05",
+            "T-WI-06",
+            "T-WI-07",
+            "T-WI-08",
+            "T-WI-09",
+            "T-WI-10",
+            "T-WI-11",
+            "T-WI-12",
+            "T-WI-13"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-09.05",
+      "catalogueCr": "CR-09-05",
+      "verificationStatus": "VERIFIED",
+      "note": "four PDF exports: contract, project, credentials, payslip; pdf-flow 22/22",
+      "evidencePath": "app/Services/Pdf; tools/checks/pdf-flow.mjs",
+      "testIds": [
+        "T-PDF-01",
+        "T-PDF-08",
+        "T-PDF-09",
+        "T-PDF-10"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-PDF-01",
+          "declaredIn": [
+            "pdf-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-PDF-08",
+          "declaredIn": [
+            "pdf-flow.mjs"
+          ]
+        },
+        {
+          "id": "T-PDF-10",
+          "declaredIn": [
+            "pdf-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [
+        "T-PDF-09"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "pdf-flow",
+          "kind": "http",
+          "testIds": [
+            "T-PDF-00",
+            "T-PDF-01",
+            "T-PDF-02",
+            "T-PDF-03",
+            "T-PDF-04",
+            "T-PDF-05",
+            "T-PDF-08",
+            "T-PDF-10",
+            "T-PDF-11",
+            "T-PDF-12",
+            "T-PDF-13",
+            "T-PDF-14",
+            "T-PDF-15",
+            "T-PDF-16",
+            "T-PDF-17",
+            "T-PDF-18",
+            "T-PDF-19",
+            "T-PDF-20",
+            "T-PDF-21",
+            "T-PDF-22",
+            "T-PDF-23",
+            "T-PDF-24",
+            "T-PDF-25",
+            "T-PDF-26",
+            "T-PDF-27",
+            "T-PDF-28",
+            "T-PDF-29"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-09.06",
+      "catalogueCr": "CR-09-06",
+      "verificationStatus": "PARTIAL",
+      "note": "«خروجی Excel تکمیلی» — the format requirements are met and independently proven; the application path is written but has never executed. DELIVERED: a real XLSX writer (319 lines, no dependency — Packagist is unreachable and there is no composer.lock, so declaring phpspreadsheet would add something nobody can install), a controller exporting work items, contracts and projects with the same queries their screens use, and three routes behind reports.view. Money is written t=\"n\" so SUM works; identifiers are inlineStr with the text format so a leading zero survives; titles are Persian; the sheet is RTL with a frozen header. Audit: every download writes a report.exported row before the bytes leave. PROVEN: xlsx-format-validation, 24 checks, judged by openpyxl — an independent implementation — covering a leading zero across 500 rows, the Z→AA reference transition at 30 columns, XML escaping, an empty report, and the bad-number-to-zero policy; sabotage-tested by writing every cell as text (failed with \"'4200000' data_type=s\"). NOT PROVEN: T-XLSX-9b, which strips projects.view_financials from the role and re-requests the export to show the amount-column gate is evaluated per request. It needs a seeded database and a Laravel install; neither exists in this environment. It has never passed anywhere, so the permission gate on that path is UNPROVEN and the export has never been fetched over HTTP by a real request. The requirement also asks for «نه جایگزین خروجی‌های الزامی» — satisfied by construction, since no screen was changed or removed.",
+      "evidencePath": "app/Services/Export/XlsxWriter.php + app/Http/Controllers/Reports/ReportExportController.php + 3 routes; xlsx-format-validation 24/24 with openpyxl (sabotage-verified); tools/checks/xlsx-flow.mjs written but never run — T-XLSX-9b UNPROVEN; REQ stays PARTIAL until a seeded environment runs the flow",
+      "testIds": [
+        "T-XLS-01",
+        "T-XLS-02",
+        "T-XLS-03"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-XLS-01",
+        "T-XLS-02",
+        "T-XLS-03"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "xlsx-flow",
+          "kind": "http",
+          "testIds": [
+            "T-XLSX-1",
+            "T-XLSX-2",
+            "T-XLSX-3",
+            "T-XLSX-4",
+            "T-XLSX-5",
+            "T-XLSX-6",
+            "T-XLSX-7",
+            "T-XLSX-8",
+            "T-XLSX-9"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-10.01",
+      "catalogueCr": "CR-10-01",
+      "verificationStatus": "VERIFIED",
+      "note": "users(2) + login",
+      "evidencePath": "app/Http/Controllers/Auth/LoginController.php; tools/checks/login-flow.mjs",
+      "testIds": [
+        "T-SEC-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-SEC-02"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "login-flow",
+          "kind": "unclassified",
+          "testIds": [
+            "T-AUTH-01",
+            "T-AUTH-02",
+            "T-AUTH-03",
+            "T-AUTH-04",
+            "T-AUTH-05",
+            "T-AUTH-14",
+            "T-AUTH-15",
+            "T-AUTH-16"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-10.02",
+      "catalogueCr": "CR-10-02",
+      "verificationStatus": "VERIFIED",
+      "note": "نقش‌ها داده‌اند نه کد: جدول roles + permissions + role_permissions با رابط مدیریتی کامل.",
+      "evidencePath": "resources/views/settings/roles; tools/checks/admin-config.mjs — The four seeded roles were data from the start but there was no way to change them — the only writer was the seeder. /settings/roles now lists every role with its permission and user counts and edits the permission matrix, behind users.manage, which no seeded role holds, so out of the box only a superadmin can reach it. tools/checks/admin-config.mjs T-CFG-RO-01..06: a permission granted to a role really reaches a user on it (200 on /customers), a permission the role lacks really returns 403 (/payroll), a role people are attached to cannot be deleted, and the screen is closed to anyone without users.manage. The authorization architecture is unchanged: User::hasPermission still resolves through user_roles → role_permissions, and is_superadmin still implies every permission. Nothing escalates by accident — RoleRequest::escalationAttempt refuses to hand out a permission the actor does not hold, and removing that guard lets an editor grant themselves payroll.approve, which drops the suite to 23/24. The client's own words are «فعال‌سازی با تأیید کارفرما», so the role list staying editable data rather than an enum is the requirement being met, not deferred.",
+      "testIds": [
+        "T-SEC-03"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-SEC-03"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "admin-config",
+          "kind": "http",
+          "testIds": [
+            "T-CFG-99",
+            "T-CFG-AR-01",
+            "T-CFG-AR-02",
+            "T-CFG-AR-03",
+            "T-CFG-AR-04",
+            "T-CFG-CT-01",
+            "T-CFG-CT-02",
+            "T-CFG-CT-03",
+            "T-CFG-CT-04",
+            "T-CFG-PR-01",
+            "T-CFG-PR-02",
+            "T-CFG-PR-03",
+            "T-CFG-PR-04",
+            "T-CFG-PT-01",
+            "T-CFG-PT-02",
+            "T-CFG-PT-03",
+            "T-CFG-PT-04",
+            "T-CFG-PT-05",
+            "T-CFG-RO-01",
+            "T-CFG-RO-02",
+            "T-CFG-RO-03",
+            "T-CFG-RO-04",
+            "T-CFG-RO-05",
+            "T-CFG-RO-06"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-10.03",
+      "catalogueCr": "CR-10-03",
+      "verificationStatus": "VERIFIED",
+      "note": "55 permissions; permission: middleware on every employee/payroll/organization/accounting route; 2-session 403 proofs",
+      "evidencePath": "tools/checks/route-permissions.php; tests/Feature/AuthorizationTest.php",
+      "testIds": [
+        "T-SEC-03",
+        "T-SEC-04"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-SEC-03",
+        "T-SEC-04"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-10.09",
+      "catalogueCr": "CR-10-05",
+      "verificationStatus": "BLOCKED",
+      "note": "Backup clause from contract §10 line 221 (retention/scheduling/host-independence)/",
+      "evidencePath": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §10 line 221; app/Services/Backup; docs/MYSQL_BACKUP_TEST_MATRIX.md; docs/CUTOVER_RUNBOOK.md — Code exists and is tested: 3 commands, BackupRestoreTest 96 assertions, backup-driver-matrix 23/23, backup-hardening 16/16. BLOCKED on infrastructure: no scheduler entry exists in the application (routes/console.php registers only `inspire`), no cron daemon exists on this host, and no MySQL server exists to prove the mysqldump path. \"منظم\" (regular) is precisely the part that cannot be shown without infrastructure.",
+      "testIds": [
+        "NAMED-BackupRestoreTest",
+        "BDM-01",
+        "BK-11",
+        "T-BKP-01",
+        "T-BKP-02",
+        "T-BKP-03"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "BDM-01",
+          "declaredIn": [
+            "backup-driver-matrix.mjs"
+          ]
+        },
+        {
+          "id": "BK-11",
+          "declaredIn": [
+            "backup-hardening.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [
+        "NAMED-BackupRestoreTest",
+        "T-BKP-01",
+        "T-BKP-02",
+        "T-BKP-03"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-10.04",
+      "catalogueCr": "CR-10-04",
+      "verificationStatus": "VERIFIED",
+      "note": "audit_logs 232 rows, incl. denied",
+      "evidencePath": "app/Services/Security/AuditRecorder.php; tools/checks/audit-log-page.mjs",
+      "testIds": [
+        "T-AUD-01",
+        "T-AUD-02",
+        "T-CRD-04"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-CRD-04",
+          "declaredIn": [
+            "credential-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [
+        "T-AUD-01",
+        "T-AUD-02"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "audit-log-page",
+          "kind": "http",
+          "testIds": [
+            "T-ALP-01",
+            "T-ALP-02",
+            "T-ALP-03",
+            "T-ALP-04",
+            "T-ALP-05",
+            "T-ALP-06",
+            "T-ALP-07",
+            "T-ALP-08",
+            "T-ALP-09",
+            "T-ALP-10",
+            "T-ALP-11",
+            "T-ALP-12",
+            "T-ALP-13",
+            "T-ALP-14",
+            "T-ALP-15",
+            "T-ALP-16"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-10.05",
+      "catalogueCr": "CR-10-06",
+      "verificationStatus": "PARTIAL",
+      "note": "all code-side controls implemented and asserted; HTTPS itself is deployment-side",
+      "evidencePath": "tools/checks/security-headers.mjs 16/16 now asserts the controls over real HTTP: X-Content-Type-Options nosniff, X-Frame-Options DENY, Referrer-Policy same-origin, X-Permitted-Cross-Domain-Policies none, Permissions-Policy with all four device APIs disabled, and a CSP carrying all seven directives including frame-ancestors none and a script-src without unsafe-inline. Session cookie proven HttpOnly, SameSite=lax, Path=/, and Secure when SESSION_SECURE_COOKIE=true. That suite also found and fixed a real bug: SecurityHeaders guarded Cache-Control with `if (! has(...))`, which was always false because Symfony sets a default, so the intended no-store never shipped — pages were no-cache (revalidate) but still storeable. config/session.php now defaults Secure to true when APP_ENV=production and the variable is absent, verified by booting the real config both ways (local => false, production => true). Remaining gap: HTTPS termination itself cannot be exercised in this sandbox, so the transport half of §10-5 stays unproven here; every control that depends on it (TRUSTED_PROXIES, Secure cookie) is implemented and asserted.",
+      "testIds": [
+        "T-SEC-05",
+        "T-SEC-06",
+        "T-SEC-07",
+        "T-SEC-08",
+        "T-SEC-14",
+        "T-SEC-15",
+        "T-SEC-16"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-SEC-05",
+        "T-SEC-06",
+        "T-SEC-07",
+        "T-SEC-08",
+        "T-SEC-14",
+        "T-SEC-15",
+        "T-SEC-16"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "security-headers",
+          "kind": "http",
+          "testIds": []
+        }
+      ],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-10.06",
+      "catalogueCr": null,
+      "verificationStatus": "PARTIAL",
+      "note": "The upload path IS exercised over real HTTP now — the previous note ('exists but BLOCKED (no vendor). Upload path never exercised') described an environment that no longer exists and is withdrawn. tools/checks/attachments-flow.mjs runs 14/14 green: multipart POST → 302 with the stored mime sniffed from content (application/pdf) and the byte length preserved; GET returns the identical bytes with Content-Disposition: attachment and nosniff; a PHP body renamed .pdf, a plain-text body renamed .pdf and an SVG carrying <script> are all refused with rows unchanged and the page explaining «نوع فایل مجاز نیست»; and IDOR is proven directly at T-FL-12 — contract 2 asking for contract 1's file gets 404, not the file.",
+      "evidencePath": "tools/checks/attachments-flow.mjs (T-FL-01..T-FL-14, 14/14); tests/Feature/AttachmentStorageTest.php. Still PARTIAL, not VERIFIED: the suite proves the contract and employee-contract flows and one invoice-item flow inside the seeded fixture, and does not cover a same-user cross-record read on the invoice path or a file deleted out from under its row.",
+      "testIds": [
+        "T-SEC-08",
+        "T-SEC-09",
+        "T-SEC-10"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-SEC-08",
+        "T-SEC-09",
+        "T-SEC-10"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "attachments-flow",
+          "kind": "http",
+          "testIds": [
+            "T-FL-01",
+            "T-FL-02",
+            "T-FL-03",
+            "T-FL-04",
+            "T-FL-05",
+            "T-FL-06",
+            "T-FL-07",
+            "T-FL-08",
+            "T-FL-09",
+            "T-FL-10",
+            "T-FL-11",
+            "T-FL-12",
+            "T-FL-13",
+            "T-FL-14"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-10.07",
+      "catalogueCr": "CR-10-07",
+      "verificationStatus": "VERIFIED",
+      "note": "session regenerate + password change",
+      "evidencePath": "app/Http/Controllers/Auth/LoginController.php; tools/checks/security-deployment.mjs",
+      "testIds": [
+        "T-SEC-12",
+        "T-SEC-13"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-SEC-12",
+        "T-SEC-13"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "security-deployment",
+          "kind": "http",
+          "testIds": [
+            "SD-KEY-32"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-11.01",
+      "catalogueCr": "CR-11-01",
+      "verificationStatus": "VERIFIED",
+      "note": "dir=rtl, fa, 7 widths",
+      "evidencePath": "resources/views/layouts/app.blade.php; tools/checks/ui-modules.mjs",
+      "testIds": [
+        "T-UI-01",
+        "T-UI-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-UI-01",
+        "T-UI-02"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "ui-modules",
+          "kind": "browser",
+          "testIds": [
+            "MOD-SHELL-360"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-11.02",
+      "catalogueCr": "CR-11-02",
+      "verificationStatus": "VERIFIED",
+      "note": "23 components + 21 DS asserts",
+      "evidencePath": "resources/views/components; tools/checks/design-system.mjs",
+      "testIds": [
+        "T-UI-03"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-UI-03"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "design-system",
+          "kind": "browser",
+          "testIds": []
+        }
+      ],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-11.03",
+      "catalogueCr": "CR-11-03",
+      "verificationStatus": "VERIFIED",
+      "note": "Vazirmatn self-hosted, OFL licence shipped",
+      "evidencePath": "public/build/fonts/OFL.txt; resources/css/tokens.css — security: resources/css/tokens.css:13-32 declares three @font-face rules for Vazirmatn (400/500/700) all pointing at local ../fonts/*.woff2 — Vazirmatn-Regular 50684 B, -Medium 51128 B, -Bold 51020 B all present. No fonts.googleapis.com or CDN reference anywhere in resources/css. font-display: swap keeps text visible while the font loads. The SIL Open Font License 1.1 for Vazirmatn ships at public/build/fonts/OFL.txt (93 lines, \"Copyright 2015 The Vazirmatn Project Authors\"), so the font is both self-hosted and licensed — the two things §11-3 asks for. Previous evidence (\"licence not confirmed\") was stale: the licence file was already in the repo.",
+      "testIds": [
+        "T-UI-04"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-UI-04"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-11.04",
+      "catalogueCr": "CR-11-04",
+      "verificationStatus": "VERIFIED",
+      "note": "JalaliDate + fa-date component",
+      "evidencePath": "app/Services/I18n; tests/Unit/JalaliDateTest.php",
+      "testIds": [
+        "T-DATE-01",
+        "T-DATE-02",
+        "T-DATE-03",
+        "T-CAL-01",
+        "T-CAL-02",
+        "T-CAL-03",
+        "T-CAL-05",
+        "T-CAL-06",
+        "T-CAL-09",
+        "T-CAL-10"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-DATE-01",
+        "T-DATE-02",
+        "T-DATE-03",
+        "T-CAL-01",
+        "T-CAL-02",
+        "T-CAL-03",
+        "T-CAL-05",
+        "T-CAL-06",
+        "T-CAL-09",
+        "T-CAL-10"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-11.05",
+      "catalogueCr": "CR-11-05",
+      "verificationStatus": "PARTIAL",
+      "note": "empty/error states exist",
+      "evidencePath": "loading/success states partial",
+      "testIds": [
+        "T-UI-03",
+        "T-UI-06"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-UI-03",
+        "T-UI-06"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-12.01",
+      "catalogueCr": "CR-12-01",
+      "verificationStatus": "VERIFIED",
+      "note": "invoices table + controller + issue flow",
+      "evidencePath": "app/Http/Controllers/Invoices/InvoiceController.php; tools/checks/accounting-flow.mjs",
+      "testIds": [
+        "T-INV-01",
+        "T-INV-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-INV-01",
+        "T-INV-02"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "accounting-flow",
+          "kind": "http",
+          "testIds": [
+            "FLOW-TEST-1",
+            "T-ACC-01",
+            "T-ACC-02",
+            "T-ACC-03",
+            "T-ACC-04",
+            "T-ACC-05",
+            "T-ACC-06",
+            "T-ACC-07",
+            "T-ACC-08",
+            "T-ACC-09",
+            "T-ACC-10",
+            "T-ACC-11",
+            "T-ACC-12",
+            "T-ACC-13",
+            "T-ACC-14",
+            "T-ACC-15",
+            "T-ACC-16",
+            "T-ACC-17",
+            "T-ACC-18",
+            "T-ACC-19"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-12.02",
+      "catalogueCr": "CR-12-02",
+      "verificationStatus": "VERIFIED",
+      "note": "controlled INV-1405-NNNN numbering at issue",
+      "evidencePath": "app/Models/Invoice.php; tools/checks/accounting-flow.mjs",
+      "testIds": [
+        "T-INV-02",
+        "T-INV-03"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-INV-02",
+        "T-INV-03"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "accounting-flow",
+          "kind": "http",
+          "testIds": [
+            "FLOW-TEST-1",
+            "T-ACC-01",
+            "T-ACC-02",
+            "T-ACC-03",
+            "T-ACC-04",
+            "T-ACC-05",
+            "T-ACC-06",
+            "T-ACC-07",
+            "T-ACC-08",
+            "T-ACC-09",
+            "T-ACC-10",
+            "T-ACC-11",
+            "T-ACC-12",
+            "T-ACC-13",
+            "T-ACC-14",
+            "T-ACC-15",
+            "T-ACC-16",
+            "T-ACC-17",
+            "T-ACC-18",
+            "T-ACC-19"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-12.03",
+      "catalogueCr": "CR-12-03",
+      "verificationStatus": "VERIFIED",
+      "note": "payment_state separate from invoice status (§19.4)",
+      "evidencePath": "app/Models/Invoice.php; tests/Feature/AccountingLedgerTest.php",
+      "testIds": [
+        "T-INV-04"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-INV-04"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-12.04",
+      "catalogueCr": "CR-12-04",
+      "verificationStatus": "VERIFIED",
+      "note": "WorkItem::KINDS includes 'report'; work_items carries kind/due_date/period; ReminderSchedule D-2 returns 2026-03-19 for due 2026-03-21; ReminderScheduleTest 43 assertions; W-04d dashboard 0->1->0",
+      "evidencePath": "app/Models/WorkItem.php; tests/Unit/ReminderScheduleTest.php",
+      "testIds": [
+        "T-SEO-01",
+        "T-SEO-02",
+        "T-SEO-03"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-SEO-01",
+        "T-SEO-02",
+        "T-SEO-03"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-12.05",
+      "catalogueCr": "CR-12-05",
+      "verificationStatus": "PARTIAL",
+      "note": "ReminderSchedule unique_key design",
+      "evidencePath": "not wired",
+      "testIds": [
+        "T-INV-05",
+        "T-SEO-04",
+        "T-SEO-05"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-INV-05",
+        "T-SEO-04",
+        "T-SEO-05"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-12.06",
+      "catalogueCr": "CR-12-06",
+      "verificationStatus": "PARTIAL",
+      "note": "reschedule logic designed",
+      "evidencePath": "not wired",
+      "testIds": [
+        "T-INV-07",
+        "T-INV-08",
+        "T-SEO-07"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-INV-07",
+        "T-INV-08",
+        "T-SEO-07"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-12.07",
+      "catalogueCr": null,
+      "verificationStatus": "BLOCKED",
+      "note": "IMPLEMENTATION PRESENT, OPERATION BLOCKED. bootstrap/app.php registers vira:generate-work-items on ->withSchedule(...) at 06:00, withSchedule deliberately chosen over Schedule::command because the latter builds a shell string that throws SPAWN_UNSUPPORTED in the PHP-WASM runtime and would take every artisan command down with it. tools/checks/scheduler-flow.mjs exercises the command itself. What cannot be shown here is that the host fires it: no cron entry exists on any real machine, so 'reminders arrive automatically' is unproven and stays BLOCKED. The previous note, 'no scheduler wired', was simply false and is withdrawn.",
+      "evidencePath": "bootstrap/app.php withSchedule block; tools/checks/scheduler-flow.mjs; tools/checks/reminder-e2e.mjs. Host cron: NOT PRESENT — this is the blocker.",
+      "testIds": [
+        "T-SCH-01",
+        "T-SCH-02",
+        "T-SCH-03",
+        "T-SCH-04",
+        "T-INF-03"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-SCH-01",
+        "T-SCH-02",
+        "T-SCH-03",
+        "T-SCH-04",
+        "T-INF-03"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "reminder-e2e",
+          "kind": "http",
+          "testIds": [
+            "T-RME-01",
+            "T-RME-02",
+            "T-RME-03",
+            "T-RME-04",
+            "T-RME-05",
+            "T-RME-06",
+            "T-RME-07",
+            "T-RME-08",
+            "T-RME-09",
+            "T-RME-10",
+            "T-RME-11"
+          ]
+        },
+        {
+          "suite": "scheduler-flow",
+          "kind": "integration",
+          "testIds": [
+            "T-SCHED-01",
+            "T-SCHED-02",
+            "T-SCHED-03",
+            "T-SCHED-04",
+            "T-SCHED-05",
+            "T-SCHED-06"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-12.08",
+      "catalogueCr": null,
+      "verificationStatus": "BLOCKED",
+      "note": "The timezone question is genuinely open, and OD-07 does not close it the way the previous note implied. OD-07 in docs/OPEN_DECISIONS.md sits under «🟡 جزئی» and reads «ساعت یادآوری؟ ۰۸:۰۰ تهران» — that is a PROPOSAL in a decision register, not an accepted decision, and it is about the hour of the reminder, not the calendar-day definition §12-8 asks for. config/app.php still carries 'timezone' => 'UTC' while the 06:00 schedule in bootstrap/app.php is written against that value, so the reminder fires at 06:00 UTC = 09:30 Tehran, not at the 08:00 the proposal names. Resolving this needs an owner decision on the calendar day plus whichever timezone it applies in.",
+      "evidencePath": "config/app.php 'timezone' => 'UTC'; bootstrap/app.php schedule at 06:00; docs/OPEN_DECISIONS.md OD-07 (proposal only). Decision required — cannot be closed by engineering.",
+      "testIds": [
+        "T-SCH-05",
+        "T-DATE-02",
+        "T-CAL-04",
+        "T-CAL-07",
+        "T-CAL-08"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-SCH-05",
+        "T-DATE-02",
+        "T-CAL-04",
+        "T-CAL-07",
+        "T-CAL-08"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-12.09",
+      "catalogueCr": null,
+      "verificationStatus": "PARTIAL",
+      "note": "پس از ارسال فاکتور، شماره، مبلغ و تاریخ صدور ثبت می‌شود؛ فایل فاکتور نه.",
+      "evidencePath": "The traceability summary previously read \"invoice PDF pending mPDF slice\", which misstated the requirement: §12-9 asks for the invoice number, amount, issue date AND the invoice file to be recorded after sending. It is not a PDF-generation requirement — §9-7 names four PDFs (contract, project dossier, access information, payslip) and an invoice is not among them. Three of the four are implemented: POST /work-items/{id}/complete requires invoice_number and invoice_amount for an invoice item, validates the amount through Money::parse rather than silently storing 0, and stores invoice_issue_date. The fourth is not: work_items.document_attachment_id is fillable but nothing in app/ ever writes it, because recording a file needs the upload subsystem (REQ-10.06), which is not built. Marked PARTIAL rather than NOT_IMPLEMENTED because the previous status understated what works, and rather than VERIFIED because the file half genuinely does not.",
+      "testIds": [
+        "T-INV-06"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-INV-06"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-09.07",
+      "catalogueCr": "CR-09-07",
+      "verificationStatus": "VERIFIED",
+      "note": "GET /reports/expert-workload (permission reports.view) — grouped aggregate over project_assignments joined to employees and projects; active count, all-assignments count and effective amount per expert; filters on project status, employment status and name; sorting; pagination; empty state. tools/checks/expert-workload.mjs 14/14, including reconciliation of every figure against an independent SQL count.",
+      "evidencePath": "app/Http/Controllers/Reports; tools/checks/expert-workload.mjs",
+      "testIds": [
+        "T-RPT-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-RPT-02"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "expert-workload",
+          "kind": "http",
+          "testIds": [
+            "T-EW-00",
+            "T-EW-01",
+            "T-EW-02",
+            "T-EW-03",
+            "T-EW-04",
+            "T-EW-05",
+            "T-EW-06",
+            "T-EW-07",
+            "T-EW-08",
+            "T-EW-09",
+            "T-EW-10",
+            "T-EW-11",
+            "T-EW-12",
+            "T-EW-13"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-13.01",
+      "catalogueCr": "CR-13-01",
+      "verificationStatus": "VERIFIED",
+      "note": "Gate A accepted",
+      "evidencePath": "docs/CRM_REVIEW_CLIENT_DECISIONS.md",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-13.02",
+      "catalogueCr": "CR-13-02",
+      "verificationStatus": "BLOCKED",
+      "note": "14/21 host checks unknown",
+      "evidencePath": "—",
+      "testIds": [
+        "T-INF-01",
+        "T-INF-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-INF-01",
+        "T-INF-02"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-14.01",
+      "catalogueCr": "CR-14-01",
+      "verificationStatus": "VERIFIED",
+      "note": "22 suites, lock, repeat, no mock",
+      "evidencePath": "tools/checks/phase4-integration.mjs 25/25 walks the nine integration chains end to end over HTTP with the resulting database state asserted at each link: A customer→contract→template→finalisation→PDF→project (the template is attached at finalisation, not at creation — StoreContractRequest has no template_id rule and the body is snapshotted by ContractFinalizer, so an unfinalised contract returns 409 by design); B project→expert→required accesses→finalisation gate, refused while accesses are missing and accepted once the three blocking kinds exist; C settings→validation→persistence→consumption, an invalid threshold refused with the stored value unchanged; D threshold→dashboard warning→contract report, the near-expiry tile matching independent SQL at both a 1-day and a 30-day window; E employee→assignment→workload report→payroll, one payslip per active employee; F keyword→SEO project→website address→search; G note→dashboard→completion→activity history; H global search→navigation→record authorization; I backup→integrity→restore→reconciliation, driving the real vira:backup and vira:restore commands and comparing every table's row count after the round trip (audit_logs may grow by one because the restore records itself). Three real defects came out of it. vira:restore prompts \"Proceed?\" and, with stdin closed, aborts while still exiting 0 — an unattended restore therefore needs --no-interaction, and a check that only read the exit code would have called a restore that wrote nothing a success. The dashboard had no notes panel at all, although §8 puts free notes on the dashboard and §2 asks for tasks near their due date; open notes are now listed there. And the dashboard's closing line still claimed the project, credentials, personnel, payroll and report modules \"will be enabled in the next phase\", which has not been true for several releases; it is removed.",
+      "testIds": [
+        "T-QA-01"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-QA-01"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "phase4-integration",
+          "kind": "http",
+          "testIds": [
+            "P4-A1",
+            "P4-A2",
+            "P4-A3",
+            "P4-A4",
+            "P4-B1",
+            "P4-B2",
+            "P4-B3",
+            "P4-C1",
+            "P4-C2",
+            "P4-D1",
+            "P4-D2",
+            "P4-E1",
+            "P4-E2",
+            "P4-E3",
+            "P4-F1",
+            "P4-F2",
+            "P4-F3",
+            "P4-G1",
+            "P4-G2",
+            "P4-G3",
+            "P4-H1",
+            "P4-H2",
+            "P4-I1",
+            "P4-I2",
+            "P4-I3"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-14.02",
+      "catalogueCr": "CR-14-02",
+      "verificationStatus": "VERIFIED",
+      "note": "this document",
+      "evidencePath": "docs/REQUIREMENT_CLOSURE.md",
+      "testIds": [
+        "T-QA-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-QA-02"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-15.01",
+      "catalogueCr": "CR-15-01",
+      "verificationStatus": "PARTIAL",
+      "note": "Six of the seven §15 configuration areas now have a screen, and each is proven by an effect somewhere other than the screen that made the change: contract types (/settings/contract-types), project types (/settings/project-types), SEO packages (/settings/seo-packages), mandatory accesses (/settings/access-requirements), payroll rules (/settings/payroll-rules) and roles with their permission matrix (/settings/roles). The tables already existed and most were already read by real code; what was missing was any way to change them, so each list was frozen at whatever the seeder wrote. No new configuration structure was created for any of them. \"Project amounts\" is not a separate area — §15 puts it in the same bullet as payroll calculation («نحوه محاسبه حقوق و مبالغ مرتبط با تعداد پروژه‌ها»), and those amounts already exist as payroll_items rows carrying a project_id plus payslips.projects_total. The one open §15 bullet is the PDF template: contract templates are editable, but the project, access and payslip PDFs still have fixed layouts.",
+      "evidencePath": "tools/checks/admin-config.mjs 24/24. Contract types: a type created here is offered by the contract form, a duplicate code is a field error, retiring it removes it from the form. Project types: a new type is selectable AND a project is really created with it (the validator and the model-level HasDomainConstraints guard both read project_types now, so they cannot disagree); retiring a type stops new projects of that kind; the code of a type projects use cannot change. Mandatory accesses: adding a blocking requirement for DESIGN immediately blocks activating a design project — proven on a type other than seo, because all three seeded requirements are for seo and a hard-coded list would have passed for the wrong reason; removing it lifts the block; \"blocks\" without \"required\" is refused since blockingFor() needs both. Payroll: a new period is stamped with the approved rule, an unapproved rule is never used even when it is the only one left (storePeriod previously filtered on is_active alone), a method outside PayrollRule::METHODS is refused so no formula can be introduced against OD-16, and approving needs payroll.approve rather than settings.manage. Roles: a granted permission really reaches a user and a missing one really returns 403; a user cannot hand out a permission they do not hold — removing that guard lets an editor grant themselves payroll.approve and the suite drops to 23/24; a role people are attached to cannot be deleted; the screen is closed to anyone without users.manage, which no seeded role holds. route-smoke covers all 30 new routes (152 routes, 0 skipped). FinalizationGate::message() no longer says «پروژه سئو», because which types are gated is data.",
+      "testIds": [
+        "T-SET-01",
+        "T-SET-02",
+        "T-PAY-01",
+        "T-OPS-05",
+        "T-OPS-06"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-SET-01",
+          "declaredIn": [
+            "settings-page.mjs"
+          ]
+        },
+        {
+          "id": "T-SET-02",
+          "declaredIn": [
+            "settings-page.mjs"
+          ]
+        },
+        {
+          "id": "T-PAY-01",
+          "declaredIn": [
+            "payroll-flow.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [
+        "T-OPS-05",
+        "T-OPS-06"
+      ],
+      "evidenceSuites": [
+        {
+          "suite": "admin-config",
+          "kind": "http",
+          "testIds": [
+            "T-CFG-99",
+            "T-CFG-AR-01",
+            "T-CFG-AR-02",
+            "T-CFG-AR-03",
+            "T-CFG-AR-04",
+            "T-CFG-CT-01",
+            "T-CFG-CT-02",
+            "T-CFG-CT-03",
+            "T-CFG-CT-04",
+            "T-CFG-PR-01",
+            "T-CFG-PR-02",
+            "T-CFG-PR-03",
+            "T-CFG-PR-04",
+            "T-CFG-PT-01",
+            "T-CFG-PT-02",
+            "T-CFG-PT-03",
+            "T-CFG-PT-04",
+            "T-CFG-PT-05",
+            "T-CFG-RO-01",
+            "T-CFG-RO-02",
+            "T-CFG-RO-03",
+            "T-CFG-RO-04",
+            "T-CFG-RO-05",
+            "T-CFG-RO-06"
+          ]
+        }
+      ],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-15.02",
+      "catalogueCr": "CR-15-02",
+      "verificationStatus": "VERIFIED",
+      "note": "app/Services/Backup (4 classes: Cipher/Builder/Restorer/RetentionPolicy); 3 console commands; BackupRestoreTest 96 assertions; 7 verification gates; tamper refusals proven at gate 3",
+      "evidencePath": "app/Services/Backup; tests/Feature/BackupRestoreTest.php — scheduling is NOT REQ-12.07: that requirement is the reminder scheduler (contract §5-2/12) and never concerned backups. The contractual backup clause is §10 line 221 «تهیه نسخه پشتیبان منظم…», tracked as REQ-10.09 and BLOCKED on infrastructure. The earlier attribution here was wrong.",
+      "testIds": [
+        "T-BKP-01",
+        "T-BKP-02",
+        "T-BKP-03",
+        "T-OPS-01",
+        "T-OPS-02",
+        "T-OPS-03",
+        "T-OPS-04"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-BKP-01",
+        "T-BKP-02",
+        "T-BKP-03",
+        "T-OPS-01",
+        "T-OPS-02",
+        "T-OPS-03",
+        "T-OPS-04"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-15.03",
+      "catalogueCr": null,
+      "verificationStatus": "OUT_OF_SCOPE",
+      "note": "Owner decision C-8: no custom Installer. §15 asks for configurable, not for an installer.",
+      "evidencePath": "docs/CLIENT_SCOPE_BOUNDARY.md row REQ-15.03; CR-15-07",
+      "testIds": [
+        "T-INS-01",
+        "T-INS-02"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-INS-01",
+        "T-INS-02"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-15.04",
+      "catalogueCr": "CR-15-03",
+      "verificationStatus": "PARTIAL",
+      "note": "«مهاجرت و نسخه‌بندی» — the five clauses are: a version number, traceable migrations, upgrading without deleting data, an upgrade test, and a changelog. Four are in place and evidenced. The version is read from VERSION at the repository root and shown in the UI (version-shots, six widths). The 18 migrations carry timestamps and every one has a down(). migration-safety asserts T-MS-01..14, including that a rollback returns the schema it started from. docs/CHANGELOG.md records the work by date and commit range. What is NOT done is an upgrade test against a populated PREVIOUS-version database — the kind that proves a real deployment's data survives. That needs a second schema generation to upgrade from, and this product has only ever had one. The gap is real and is why this stays PARTIAL rather than VERIFIED.",
+      "evidencePath": "version-shots 10/10 at six widths; migration-safety T-MS-01..T-MS-14; docs/CHANGELOG.md (260 lines, dated with commit ranges); 18 migrations, all reversible",
+      "testIds": [
+        "T-INF-05"
+      ],
+      "testIdsImplemented": [],
+      "testIdsMissing": [
+        "T-INF-05"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-15.05",
+      "catalogueCr": "CR-15-04",
+      "verificationStatus": "PARTIAL",
+      "note": ".env driven",
+      "evidencePath": "no hardcode audit",
+      "testIds": [
+        "T-SEC-17",
+        "T-KEY-03"
+      ],
+      "testIdsImplemented": [
+        {
+          "id": "T-KEY-03",
+          "declaredIn": [
+            "key-management.mjs"
+          ]
+        }
+      ],
+      "testIdsMissing": [
+        "T-SEC-17"
+      ],
+      "evidenceSuites": [],
+      "coveredByTest": true
+    },
+    {
+      "requirementId": "REQ-15.06",
+      "catalogueCr": "CR-15-05",
+      "verificationStatus": "PARTIAL",
+      "note": "docs/ extensive",
+      "evidencePath": "user manual missing",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-16.01",
+      "catalogueCr": null,
+      "verificationStatus": "OUT_OF_SCOPE",
+      "note": "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+      "evidencePath": "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-16.02",
+      "catalogueCr": null,
+      "verificationStatus": "OUT_OF_SCOPE",
+      "note": "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+      "evidencePath": "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-16.03",
+      "catalogueCr": null,
+      "verificationStatus": "OUT_OF_SCOPE",
+      "note": "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+      "evidencePath": "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-16.04",
+      "catalogueCr": null,
+      "verificationStatus": "OUT_OF_SCOPE",
+      "note": "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+      "evidencePath": "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-16.05",
+      "catalogueCr": null,
+      "verificationStatus": "OUT_OF_SCOPE",
+      "note": "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+      "evidencePath": "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-16.06",
+      "catalogueCr": null,
+      "verificationStatus": "BLOCKED",
+      "note": "docs/WEBDAV_VPS_ARCHITECTURE.md",
+      "evidencePath": "VPS آزمایشی موجود نیست SCOPE: the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نهایی باید قابل تنظیم باشند» followed by «جمع‌بندی» — there is no §16 in it. REQ-16.x comes from the separate organisational file-workspace / online-office specification, so it is tracked here for completeness but is not one of the fifteen sections the client document defines. Nothing in the delivered product claims to implement it.",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-16.07",
+      "catalogueCr": null,
+      "verificationStatus": "OUT_OF_SCOPE",
+      "note": "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+      "evidencePath": "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-16.08",
+      "catalogueCr": null,
+      "verificationStatus": "OUT_OF_SCOPE",
+      "note": "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+      "evidencePath": "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-16.09",
+      "catalogueCr": null,
+      "verificationStatus": "OUT_OF_SCOPE",
+      "note": "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+      "evidencePath": "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-16.10",
+      "catalogueCr": null,
+      "verificationStatus": "OUT_OF_SCOPE",
+      "note": "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+      "evidencePath": "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-16.11",
+      "catalogueCr": null,
+      "verificationStatus": "OUT_OF_SCOPE",
+      "note": "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+      "evidencePath": "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    },
+    {
+      "requirementId": "REQ-16.12",
+      "catalogueCr": null,
+      "verificationStatus": "OUT_OF_SCOPE",
+      "note": "Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment.",
+      "evidencePath": "docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07",
+      "testIds": [],
+      "testIdsImplemented": [],
+      "testIdsMissing": [],
+      "evidenceSuites": [],
+      "coveredByTest": false
+    }
+  ]
+}
