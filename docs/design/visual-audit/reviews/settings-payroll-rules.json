@@ -1,0 +1,9 @@
+{
+ "route": "/settings/payroll-rules",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "One rule row: title, method, period count, an «فعال» badge and per-row edit. A sentence under the heading explains that the rule was decided once and is not editable per period — the kind of copy that stops someone looking for a toggle that does not exist.",
+ "defects": []
+}

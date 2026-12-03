@@ -1,0 +1,9 @@
+{
+ "route": "/settings/access-requirements/create",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Project type and access label, with an explanation of what a blocking requirement means for finalisation. Two fields, clearly explained.",
+ "defects": []
+}

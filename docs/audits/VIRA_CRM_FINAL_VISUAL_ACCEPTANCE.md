@@ -25,9 +25,9 @@
 | Pages with zero horizontal overflow in every width | 63 |
 | Pages with a contrast violation | 0 |
 | Pages `ACCEPTED` | 0 |
-| Pages `REVIEWED` | 25 |
-| Pages `NEEDS_FIX` | 10 |
-| Pages `NOT_REVIEWED` | 28 |
+| Pages `REVIEWED` | 48 |
+| Pages `NEEDS_FIX` | 12 |
+| Pages `NOT_REVIEWED` | 3 |
 
 ## Per-page status
 
@@ -37,63 +37,63 @@
 | `/accounting/balance-sheet` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/accounting/chart` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/accounting/journal` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
-| `/accounting/payments` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/accounting/payments` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/accounting/periods` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/accounting/profit-loss` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/accounting/trial-balance` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/audit` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 1 |
 | `/contracts` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/contracts/1` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
-| `/contracts/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/contracts/1/edit` | REVIEWED | 768 | 8 | 0 | 0 | 0 |
 | `/contracts/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
-| `/contracts/templates` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/contracts/templates` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/contracts/templates/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/contracts/templates/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/contracts/templates/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/customers` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/customers/1` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
-| `/customers/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/customers/1/edit` | REVIEWED | 768 | 8 | 0 | 0 | 0 |
 | `/customers/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/employees` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/employees/1` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
-| `/employees/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/employees/1/edit` | REVIEWED | 768 | 8 | 0 | 0 | 0 |
 | `/employees/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/invoices` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
 | `/invoices/create` | NEEDS_FIX | 360, 390, 1440 | 8 | 0 | 0 | 1 |
 | `/notes` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
 | `/notes/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/notes/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/notes/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/organization` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/payroll` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/payroll/payslips/1` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/payroll/periods/1` | NEEDS_FIX | 360, 390, 430, 576, 768, 1024, 1280, 1440 | 8 | 0 | 0 | 1 |
 | `/projects` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/projects/1` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
-| `/projects/1/credentials` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/projects/1/credentials/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/projects/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/projects/1/credentials` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/projects/1/credentials/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/projects/1/edit` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/projects/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/reports/contracts` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/reports/expert-workload` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/reports/work-items` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/settings` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 1 |
-| `/settings/access-requirements` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/settings/access-requirements` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/settings/access-requirements/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings/access-requirements/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings/contract-types` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings/contract-types/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings/contract-types/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings/payroll-rules` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings/payroll-rules/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings/payroll-rules/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings/project-types` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings/project-types/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings/project-types/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/settings/access-requirements/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/settings/contract-types` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 3 |
+| `/settings/contract-types/1/edit` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/settings/contract-types/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/settings/payroll-rules` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/settings/payroll-rules/1/edit` | REVIEWED | 768 | 8 | 0 | 0 | 0 |
+| `/settings/payroll-rules/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/settings/project-types` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/settings/project-types/1/edit` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/settings/project-types/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/settings/roles` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
-| `/settings/roles/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/settings/roles/1/edit` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 1 |
 | `/settings/roles/create` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
-| `/settings/seo-packages` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings/seo-packages/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings/seo-packages/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/settings/seo-packages` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/settings/seo-packages/1/edit` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/settings/seo-packages/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/work-items` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/work-items/1` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 1 |
 
@@ -110,6 +110,10 @@
 | V-08 | `/invoices/create` | The three line-item inputs had no accessible name. Column headers are <th>, which an input inside a <td> does not inherit, so a screen reader announced all three as “edit text”. | Fixed in 6a9c60f: aria-label on description, quantity and unit price. Verified on the initial row and on a row cloned by app.js, which inherits the attribute. | a11y suite T-ACCESS-NAME now reports all visible controls named |
 | V-07 | `/payroll/periods/1` | 17px of document-level horizontal overflow at 768px. Below the 1023px shell breakpoint .v-content stopped being the scroll container and the breakpoint set overflow:visible on both axes, so a table that genuinely needs 784px leaked its width to the document. | Fixed in dd1756d: only the block axis is relaxed at that breakpoint. Document overflow is now 0 at all eight widths; the table still scrolls horizontally where it should and still becomes cards at 390. | before: captures/payroll-periods-1__768.png · after: /tmp/v7/payroll-periods-1__768.png |
 | V-11 | `/projects` | Same reversed date range as the contracts list: dir="ltr" around the whole start/end pair. | Fixed in dc4e145 with the same reasoning. | /tmp/date-ab.png |
+| V-14 | `/settings/contract-types` | The delete button rendered as a solid saturated red block. `.v-btn--danger` comes after `.v-btn--ghost` in the stylesheet, so the `ghost danger` pair lost the ghost treatment and every row ended in the loudest possible element for the least reversible action. | Fixed in 81f3986: `.v-btn--ghost.v-btn--danger` restores the transparent background and soft hover, so the two modifiers stay composable. Contrast measured: 6.21:1 on the soft danger tint, 7.14:1 on white. | /tmp/ct-card.png |
+| V-15 | `/settings/contract-types` | The action cell carried class `v-table__num` — the number cell's class, which right-aligns and applies tabular figures. Same in all six settings tables. | Fixed in 81f3986: all six corrected to `v-table__actions`. | grep -rn 'v-table__actions' resources/views/settings/*/index.blade.php |
+| V-16 | `/settings/contract-types` | After the first two fixes, «ویرایش» and «حذف» still stacked onto two lines because a <form> is a block box. The first attempt at this — making the td a flex container — collapsed the two controls on top of each other, because a td with width:1% stops being a table-cell and 1% then resolves against the wrong basis. | Fixed in 81f3986 by flattening only the form to display:inline, keeping the cell a table-cell. Verified by computed style (tdDisplay=table-cell) and by looking at the 2x crop. | /tmp/ct-card.png |
+| V-04 | `/settings/roles/1/edit` | See /settings/roles/create. | Open — Phase 6 information architecture. | captures/settings-roles-1-edit__1440.png |
 | V-04 | `/settings/roles/create` | A permission matrix is presented as a form field grid: 8 separate sections each with a 2-column list, leaving large horizontal gaps at 1440 and a very tall page overall. | Open — Phase 6 will restructure this as a matrix with area rows and permission columns, or a dense grouped list with select-all per area. Not changed in Phase 5 because the fix is information architecture, not styling. | captures/settings-roles-create__1440.png |
 | V-09 | `/settings` | See settings. | Fixed in 2a3c09f, 8e1f6f5. | captures/settings__1440.png |
 | V-03 | `/work-items/1` | See work-items-1. | Fixed in 006bdd2. | captures/work-items-1__1440.png |

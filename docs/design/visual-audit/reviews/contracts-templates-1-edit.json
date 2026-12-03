@@ -1,0 +1,7 @@
+{
+ "route": "/contracts/templates/1/edit",
+ "status": "NOT_REVIEWED",
+ "viewed": [],
+ "notes": "HTTP 404 in the review database: no row with this ID exists (notes, contract templates and access requirements are all empty). The route and the view are implemented; what is missing is data. Not marked reviewed, because a 404 page is not the page.",
+ "defects": []
+}

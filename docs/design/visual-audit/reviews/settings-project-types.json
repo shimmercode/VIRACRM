@@ -1,0 +1,9 @@
+{
+ "route": "/settings/project-types",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Two types with code, per-type project counts and SEO-page counts. Counts carry an em dash where zero, which is consistent with the rest of the product.",
+ "defects": []
+}

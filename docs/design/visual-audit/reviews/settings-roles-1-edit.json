@@ -1,0 +1,16 @@
+{
+ "route": "/settings/roles/1/edit",
+ "status": "NEEDS_FIX",
+ "viewed": [
+  1440
+ ],
+ "notes": "Edit form for a system role. The permission matrix shows the same layout problem as the create form: 8 areas, 57 permissions, two columns per area, and roughly 500px of unused horizontal space inside the card at 1440. Recorded once as V-04 rather than twice.",
+ "defects": [
+  {
+   "id": "V-04",
+   "problem": "See /settings/roles/create.",
+   "fix": "Open — Phase 6 information architecture.",
+   "evidence": "captures/settings-roles-1-edit__1440.png"
+  }
+ ]
+}

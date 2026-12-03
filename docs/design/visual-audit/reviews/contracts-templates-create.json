@@ -1,0 +1,9 @@
+{
+ "route": "/contracts/templates/create",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Title, type and a monospace body textarea, with the placeholder reference repeated below the form so it is visible while editing rather than only on the list page.",
+ "defects": []
+}

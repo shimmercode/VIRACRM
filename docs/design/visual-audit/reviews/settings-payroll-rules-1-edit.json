@@ -1,0 +1,9 @@
+{
+ "route": "/settings/payroll-rules/1/edit",
+ "status": "REVIEWED",
+ "viewed": [
+  768
+ ],
+ "notes": "One rule, its code and method, and the note that the method is a decision recorded once. The «تأییدشده» checkbox is checked and its consequence is spelled out below it.",
+ "defects": []
+}

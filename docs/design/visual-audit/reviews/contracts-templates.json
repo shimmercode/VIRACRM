@@ -1,0 +1,9 @@
+{
+ "route": "/contracts/templates",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Empty state with an illustration, a sentence explaining what a template is for, a «قالب جدید» button, and a side card listing the available placeholders with their meaning. The placeholder card is the right idea — it answers the question the empty page raises.",
+ "defects": []
+}

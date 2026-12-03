@@ -142,6 +142,20 @@ check('T-DOC-page-inventory-browser-current', pageInventory.status === 0,
     : (pageInventory.stderr || pageInventory.stdout || '').trim().split('\n')[0]);
 
 /*
+ * The visual acceptance document is generated from measurements plus the
+ * per-page review files, and it must not drift from them: an acceptance report
+ * that disagrees with its own evidence is worse than no report, because it is
+ * read as proof.
+ */
+const visualAcceptance = spawnSync(process.execPath, ['tools/checks/visual-audit-render.mjs', '--check'], {
+  cwd: ROOT, encoding: 'utf8', timeout: 120_000,
+});
+check('T-DOC-visual-acceptance-current', visualAcceptance.status === 0,
+  visualAcceptance.status === 0
+    ? 'VIRA_CRM_FINAL_VISUAL_ACCEPTANCE.md matches its measurements and reviews'
+    : (visualAcceptance.stderr || visualAcceptance.stdout || '').trim().split('\n')[0]);
+
+/*
  * The schema and RBAC documents are generated from the live database, for the
  * same reason as the page inventory: a hand-maintained access-control matrix is
  * wrong the first time someone adds a permission, and it still looks
