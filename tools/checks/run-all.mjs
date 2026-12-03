@@ -561,6 +561,29 @@ function run(suite) {
         // that setting. Overridable for a one-off run against another port.
         VIRA_AUTHZ_BASE: process.env.VIRA_AUTHZ_BASE
           || `http://127.0.0.1:${process.env.VIRA_AUTHZ_PORT || 4174}`,
+        /*
+         * A CACHE PREFIX PER SUITE, SO THE LOGIN THROTTLE IS PER SUITE.
+         *
+         * LoginController allows MAX_ATTEMPTS = 5 sign-ins per throttle key in a
+         * 5-minute window, keyed on `login:<username>|<ip>`. That is correct for
+         * a real deployment and it stays exactly as it is.
+         *
+         * But the rate limiter counts in the cache, and every suite in the run
+         * shares one cache. Many suites sign in as `admin`, all from 127.0.0.1,
+         * so a full run exceeds five sign-ins within five minutes and the
+         * remaining suites are refused with 429 - which is the throttle working,
+         * not a bug in it. customer-dossier failed exactly this way ("login
+         * returned 429, expected 302"), and form-progressive could not render at
+         * all because its sign-in was refused too ("customer create page
+         * returned 0"). Both passed in isolation and both looked like product
+         * defects in the report.
+         *
+         * Giving each suite its own cache prefix gives each its own counter. The
+         * throttle is still exercised for real - a suite that mistypes a password
+         * five times still gets throttled - it simply stops one suite from
+         * spending another suite's budget.
+         */
+        CACHE_PREFIX: `vira_suite_${suite.id}_`,
         /* Per-suite environment, for suites that are one script run several
          * ways — the PHP runner takes its suite name this way. */
         ...(suite.env || {}),
