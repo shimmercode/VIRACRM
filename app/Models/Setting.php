@@ -35,6 +35,19 @@ class Setting extends Model
      */
     public const LOCKED = [
         'reminders.invoice_offset_days',
+
+        /*
+         * The display calendar is Jalali and only Jalali. resources/views/
+         * components/fa-date.blade.php states the rule and the reason: every
+         * date the interface shows goes through it, and a Gregorian date in a
+         * Persian screen «reads as a typo rather than as the wrong calendar».
+         * The setting offered a choice between «شمسی یا میلادی» that no code
+         * implemented — the same shape of lie as the reminder offset. There is
+         * no Gregorian rendering path to switch to, so the choice is withdrawn
+         * rather than built; building one would contradict the component that
+         * every screen already trusts.
+         */
+        'calendar.display',
     ];
 
     public static function isLocked(string $key): bool

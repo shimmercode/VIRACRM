@@ -22,7 +22,11 @@
             مدیریت مشتریان، قراردادها و پروژه‌ها<br>در یک فضای کاری یکپارچه.
         </p>
         <div class="v-auth__rule"></div>
-        <p class="v-auth__foot">ویرا آژانس · پنل داخلی</p>
+        {{-- The company name is a setting, not a literal. It existed as a
+             setting already and was read by nothing, while this page and the
+             copyright line below spelled the name out by hand: changing the
+             setting on /settings changed nothing anywhere. --}}
+        <p class="v-auth__foot">{{ \App\Models\Setting::get('general.company_name', 'ویرا آژانس') }} · پنل داخلی</p>
     </section>
 
     <section class="v-auth__panel">
@@ -107,7 +111,7 @@
             </p>
         </div>
 
-        <p class="v-auth__copyright">© ویرا آژانس — همهٔ حقوق محفوظ است.</p>
+        <p class="v-auth__copyright">© {{ \App\Models\Setting::get('general.company_name', 'ویرا آژانس') }} — همهٔ حقوق محفوظ است.</p>
     </section>
 </main>
 

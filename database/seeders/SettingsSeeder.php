@@ -49,9 +49,13 @@ class SettingsSeeder extends Seeder
              'group' => 'reminders', 'title' => 'یادآوری پیش از موعد صورت‌حساب (روز)',
              'description' => 'طبق سند نیازمندی‌ها ثابت است و از این صفحه تغییر نمی‌کند؛ دو روز تقویمی پیش از سررسید، کارتابل و داشبورد مدیر مورد را نشان می‌دهند.'],
 
+            /* Fixed for the same reason as the reminder offset: the interface
+               renders Jalali through components/fa-date.blade.php and has no
+               Gregorian path at all. The old help text promised a choice
+               («شمسی یا میلادی») that no code implemented. */
             ['key' => 'calendar.display', 'value' => 'jalali', 'type' => 'string',
              'group' => 'general', 'title' => 'تقویم نمایشی',
-             'description' => 'شمسی یا میلادی؛ ذخیره‌سازی همیشه میلادی است.'],
+             'description' => 'همیشه شمسی. همهٔ تاریخ‌های رابط کاربری از یک مسیر شمسی نمایش داده می‌شوند و مسیر میلادی وجود ندارد.'],
         ];
 
         /*
