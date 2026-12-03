@@ -23,26 +23,37 @@
                    placeholder="نام کارشناس یا کد پرسنلی…" aria-label="جست‌وجوی کارشناس">
         </div>
 
-        <label class="v-filterbar__label" for="f-status">وضعیت پروژه</label>
-        <select id="f-status" name="status" class="v-select v-select--sm">
-            @foreach ($statusOptions as $option)
-                <option value="{{ $option }}" @selected($filters['status'] === $option)>{{ $option }}</option>
-            @endforeach
-        </select>
+        {{-- Each control is wrapped in a group. As bare children of the flex
+             bar, a label and its select each claimed a full row: the select
+             measured 1087px inside a 1121px bar and the filter area became
+             nine stacked rows instead of one line. Every other list page
+             already used .v-filterbar__group; this one did not. --}}
+        <div class="v-filterbar__group">
+            <label class="v-filterbar__label" for="f-status">وضعیت پروژه</label>
+            <select id="f-status" name="status" class="v-select v-select--sm">
+                @foreach ($statusOptions as $option)
+                    <option value="{{ $option }}" @selected($filters['status'] === $option)>{{ $option }}</option>
+                @endforeach
+            </select>
+        </div>
 
-        <label class="v-filterbar__label" for="f-estatus">وضعیت همکاری</label>
-        <select id="f-estatus" name="employee_status" class="v-select v-select--sm">
-            @foreach ($employeeStatuses as $option)
-                <option value="{{ $option }}" @selected($filters['employee_status'] === $option)>{{ $option }}</option>
-            @endforeach
-        </select>
+        <div class="v-filterbar__group">
+            <label class="v-filterbar__label" for="f-estatus">وضعیت همکاری</label>
+            <select id="f-estatus" name="employee_status" class="v-select v-select--sm">
+                @foreach ($employeeStatuses as $option)
+                    <option value="{{ $option }}" @selected($filters['employee_status'] === $option)>{{ $option }}</option>
+                @endforeach
+            </select>
+        </div>
 
-        <label class="v-filterbar__label" for="f-sort">مرتب‌سازی</label>
-        <select id="f-sort" name="sort" class="v-select v-select--sm">
-            <option value="projects" @selected($filters['sort'] === 'projects')>بیشترین پروژه</option>
-            <option value="name" @selected($filters['sort'] === 'name')>نام کارشناس</option>
-            <option value="all" @selected($filters['sort'] === 'all')>همهٔ انتساب‌ها</option>
-        </select>
+        <div class="v-filterbar__group">
+            <label class="v-filterbar__label" for="f-sort">مرتب‌سازی</label>
+            <select id="f-sort" name="sort" class="v-select v-select--sm">
+                <option value="projects" @selected($filters['sort'] === 'projects')>بیشترین پروژه</option>
+                <option value="name" @selected($filters['sort'] === 'name')>نام کارشناس</option>
+                <option value="all" @selected($filters['sort'] === 'all')>همهٔ انتساب‌ها</option>
+            </select>
+        </div>
 
         <input type="hidden" name="dir" value="{{ $filters['dir'] }}">
 
