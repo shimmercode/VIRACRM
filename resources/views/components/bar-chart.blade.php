@@ -23,7 +23,7 @@
         that cannot see length.
       - No dependency to audit, upgrade or fail to load.
 
-    `--vira-bar-pct` is set per row from PHP, so there is no client-side layout
+    `--bar-fill` is set per row from PHP, so there is no client-side layout
     pass and nothing shifts after paint.
 --}}
 
@@ -49,14 +49,14 @@
                     $secondVal = $secondaryKey ? $val($row, $secondaryKey) : null;
                     $secondPct = $secondaryKey ? max(1.5, $secondVal / $peak * 100) : null;
                 @endphp
-                <li class="v-barchart__row" style="--vira-bar-delay: {{ $i * 45 }}ms">
+                <li class="v-barchart__row" style="--bar-delay: {{ $i * 45 }}ms">
                     <span class="v-barchart__name">{{ $label }}</span>
 
                     <span class="v-barchart__track" aria-hidden="true">
-                        <span class="v-barchart__fill" style="--vira-bar-pct: {{ round($pct, 2) }}%"></span>
+                        <span class="v-barchart__fill" style="--bar-fill: {{ round($pct, 2) }}%"></span>
                         @if ($secondPct !== null)
                             <span class="v-barchart__fill v-barchart__fill--secondary"
-                                  style="--vira-bar-pct: {{ round($secondPct, 2) }}%"></span>
+                                  style="--bar-fill: {{ round($secondPct, 2) }}%"></span>
                         @endif
                     </span>
 

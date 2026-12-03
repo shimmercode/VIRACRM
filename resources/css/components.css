@@ -3224,19 +3224,19 @@ a.v-list__main:hover .v-list__title {
     inset-inline-start: 0;
     top: 0;
     bottom: 0;
-    width: var(--vira-bar-pct, 0%);
+    width: var(--bar-fill, 0%);
     border-radius: var(--vira-radius-full);
     background: var(--vira-primary);
     transform-origin: right center;
     animation: vira-bar-grow 420ms var(--vira-ease) backwards;
-    animation-delay: var(--vira-bar-delay, 0ms);
+    animation-delay: var(--bar-delay, 0ms);
 }
 
 .v-barchart__fill--secondary {
     top: auto;
     height: 3px;
     background: var(--vira-gold);
-    animation-delay: calc(var(--vira-bar-delay, 0ms) + 90ms);
+    animation-delay: calc(var(--bar-delay, 0ms) + 90ms);
 }
 
 @keyframes vira-bar-grow {
