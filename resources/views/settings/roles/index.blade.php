@@ -42,7 +42,14 @@
                             @foreach ($roles as $role)
                                 <tr>
                                     <td class="v-table__primary">
-                                        {{ $role->title }}
+                                        <span class="v-table__title">{{ $role->title }}</span>
+                                        @if ($role->is_system)
+                                            {{-- Says plainly why the row has no delete button,
+                                                 instead of leaving an administrator to wonder.
+                                                 Sits beside the name on the title line, not
+                                                 inline with the description below it. --}}
+                                            <x-badge tone="muted">سیستمی</x-badge>
+                                        @endif
                                         @if ($role->description)
                                             <span class="v-table__sub">{{ $role->description }}</span>
                                         @endif
@@ -54,7 +61,7 @@
                                         <td class="v-table__num">
                                             <a href="{{ route('settings.roles.edit', $role) }}"
                                                class="v-btn v-btn--ghost v-btn--sm">ویرایش</a>
-                                            @if ($role->users_count === 0)
+                                            @if ($role->users_count === 0 && ! $role->is_system)
                                                 <form method="POST" action="{{ route('settings.roles.destroy', $role) }}" class="v-inlineform">
                                                     @csrf
                                                     @method('DELETE')

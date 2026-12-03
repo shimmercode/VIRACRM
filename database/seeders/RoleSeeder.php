@@ -115,7 +115,18 @@ class RoleSeeder extends Seeder
         foreach (self::ROLES as $code => $definition) {
             $role = Role::updateOrCreate(
                 ['code' => $code],
-                ['title' => $definition['title'], 'description' => $definition['description']]
+                [
+                    'title' => $definition['title'],
+                    'description' => $definition['description'],
+                    // The migration declares this column "cannot be deleted by
+                    // UI" and then nothing ever set it, so the UI had no way to
+                    // tell a seeded role from one an administrator invented.
+                    // Every role this seeder ships is part of the access model
+                    // the product is documented against, so all of them are
+                    // system roles. An administrator-created role keeps the
+                    // default of false and stays deletable.
+                    'is_system' => true,
+                ]
             );
 
             // sync() rather than attach(): re-running must not duplicate rows,

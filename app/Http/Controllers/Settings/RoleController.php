@@ -146,6 +146,26 @@ final class RoleController extends Controller
 
     public function destroy(Role $role): RedirectResponse
     {
+        /*
+         * A system role is part of the access model the product ships and is
+         * documented against: every permission check in the application names
+         * one of these codes. Deleting it does not remove a convenience role,
+         * it removes the meaning of the checks that reference it. The column
+         * existed since the first migration with the comment "cannot be
+         * deleted by UI" but was never populated and never read, so the guard
+         * was documented and absent at the same time.
+         */
+        if ($role->is_system) {
+            AuditRecorder::denied('users.manage', $role);
+
+            return redirect()
+                ->route('settings.roles.index')
+                ->with('error', sprintf(
+                    '«%s» یک نقش سیستمی است و حذف نمی‌شود؛ می‌توانید مجوزهایش را ویرایش کنید.',
+                    $role->title,
+                ));
+        }
+
         $users = $role->users()->count();
 
         if ($users > 0) {

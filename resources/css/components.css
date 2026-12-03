@@ -601,6 +601,12 @@ a.v-stat:focus-visible {
     color: var(--vira-primary);
     text-decoration: none;
 }
+/* The title line of a two-line cell. A badge placed after it must not wrap
+   onto its own line when the name is short, but must not inherit the
+   block-level display the sub-line now has. */
+.v-table__title {
+    display: inline;
+}
 .v-table__meta {
     font-size: var(--vira-text-xs);
     color: var(--vira-text-muted);
@@ -1757,8 +1763,15 @@ a.v-stat:focus-visible {
 }
 
 .v-table__sub {
+    /* The secondary line of a table cell belongs under the primary line, always.
+       It was used as <div> in 20 places and <span> in 12, and a span simply
+       flowed on after the title - "مدیر" and its description ran together as
+       one sentence, and adding a system badge pushed the text further along the
+       line. Display is set here so both spellings behave identically. */
+    display: block;
     margin-top: 2px;
     font-size: var(--vira-text-xs);
+    font-weight: var(--vira-weight-regular);
     color: var(--vira-text-muted);
 }
 
