@@ -1,9 +1,18 @@
 {
   "route": "/customers",
   "status": "REVIEWED",
-  "viewed": [390, 768, 1440],
-  "notes": "Mobile is a card reflow with text-labelled actions, not a squeezed table. Header, filters and pagination all survive at 390.",
+  "viewed": [
+    390,
+    768,
+    1440
+  ],
+  "notes": "Mobile is a card reflow with text-labelled actions, not a squeezed table. Header, filters and pagination all survive at 390. One defect was recorded against this page and has been refuted by measurement — see V-01.",
   "defects": [
-    { "id": "V-01", "problem": "The عملیات column is cramped: two icon buttons sit flush against the table edge at 768 and 1024.", "fix": "Open — column width budget revisited in Phase 7 with the rest of the table density work.", "evidence": "captures/customers__768.png, customers__1024.png" }
+    {
+      "id": "V-01",
+      "problem": "REFUTED BY MEASUREMENT. The record claimed the عملیات column sat cramped with two icon buttons flush against the table edge at 768 and 1024. Measured at all three widths: the action cell occupies x 32–126 with the two 30×30 buttons at x 78–110 and 55–78, and the table's right edge is at 751 — the cell is 625px from that edge, and the buttons have roughly 46px of clearance from the cell's own border. Nothing is flush. The impression came from the column being last, which in a right-to-left table is the leftmost, and being narrow (94px) beside wide text columns.",
+      "fix": "No fix needed. Recorded as refuted so the Phase 7 table-density work does not start from a false premise.",
+      "evidence": "measured at 768/1024/1440: cellW 94px, buttons 30×30 at x 78–110 and 55–78, tableRight 751, gapToTableEdge 609–1025px"
+    }
   ]
 }

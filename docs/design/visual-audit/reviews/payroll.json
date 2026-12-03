@@ -1,9 +1,16 @@
 {
- "route": "/payroll",
- "status": "REVIEWED",
- "viewed": [
-  1440
- ],
- "notes": "Period creation form (year prefilled 1405, month select with 12 options defaulting to آذر), the submitted-periods table, and the rules card. Verified by reading the form's DOM: both fields carry labels and values; the month select is populated, not empty as it appeared in a thumbnail. The duplicated rule wording was fixed in d990ac0.",
- "defects": []
+  "route": "/payroll",
+  "status": "REVIEWED",
+  "viewed": [
+    1440
+  ],
+  "notes": "Period creation form (year prefilled 1405, month select with 12 options defaulting to آذر), the submitted-periods table, and the rules card. Verified by reading the form's DOM: both fields carry labels and values; the month select is populated, not empty as it appeared in a thumbnail. The duplicated rule wording was fixed in d990ac0. NOTE ON THE RECORD: this page's V-06 defect was deleted from the review file by a later regeneration, which left a gap in the V-numbering (V-05 then V-07) and made a fixed defect look like it had never been found. The record is restored here and the fix re-verified on the running page.",
+  "defects": [
+    {
+      "id": "V-06",
+      "problem": "The payroll rule row printed its title and then its method label, and for the only shipped method those are the same sentence with a different parenthetical — «حقوق ثابت + اقلام دستی (تصمیم OD-16)» above «مصوب OD-16». The second line repeated the first instead of saying anything the reader did not already have.",
+      "fix": "Fixed in d990ac0: the second line now states whether the rule is active and what that means on this screen — «فعال — حقوق ماهانه از فیش‌های همین قاعده ساخته می‌شود».",
+      "evidence": "measured on /payroll: rule lines are «قواعد حقوق», «حقوق ثابت + اقلام دستی (تصمیم OD-16)», «فعال — حقوق ماهانه از فیش‌های همین قاعده ساخته می‌شود», «مصوب»; the old تصمیم OD-16 / مصوب OD-16 pair no longer appears (duplicatePair false)"
+    }
+  ]
 }

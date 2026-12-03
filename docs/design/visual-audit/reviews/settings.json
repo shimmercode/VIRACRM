@@ -4,13 +4,13 @@
   "viewed": [
     1440
   ],
-  "notes": "Four setting groups. Two rows are now stated facts with a «ثابت» badge instead of editable inputs. Re-verified by measurement after the fix: Zero .v-badge--muted elements on the page; the two out-of-scope badges now use .v-badge--neutral (measured).",
+  "notes": "Re-reviewed after the settings fixes. The record previously said only \"See settings\" for its own defect, which recorded nothing; the problem and fix are now written out. Every key in the settings table was audited against its readers, not only the one named in the directive: contracts.expiry_warning_days had 5 reads and worked, the other three had none.",
   "defects": [
     {
       "id": "V-09",
-      "problem": "See settings.",
-      "fix": "Fixed in 2a3c09f, 8e1f6f5.",
-      "evidence": "captures/settings__1440.png"
+      "problem": "Two settings rows were editable and changed nothing. «فاصلهٔ یادآوری فاکتور» was a number field whose help text and the page introduction both said it controlled when reminders are sent, but nothing in the application read the key — WorkItem::REMINDER_DAYS was the real rule. «general.company_name» had the same shape: editable, saved, read by nothing. An administrator could change either value, see no effect, and have no way to find out why.",
+      "fix": "Fixed in 2a3c09f and 8e1f6f5. The reminder key is no longer presented as editable: the row states the value the system actually uses, so the number on screen is the number in force. general.company_name now has a reader — it drives the brand string on the login page instead of that string being spelled out by hand in two places.",
+      "evidence": "measured: zero .v-badge--muted elements remain and both out-of-scope badges use .v-badge--neutral; the settings screen renders 2 neutral badges and no dead editable field"
     }
   ]
 }
