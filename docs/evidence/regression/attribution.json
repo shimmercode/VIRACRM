@@ -1,7 +1,7 @@
 {
-  "run_id": "run-6a9c60f-20261203T123245",
-  "commit_sha": "6a9c60f6a2071ae201c5fb0d9b6793478ad79a75",
-  "generated_at": "2026-12-03T12:32:45.516Z",
+  "run_id": "run-8e1f6f5-20261203T160356",
+  "commit_sha": "8e1f6f5992f518c679d2d675f06d98a213a9f6dd",
+  "generated_at": "2026-12-03T16:03:56.322Z",
   "browser": "Chromium 158.0.8127.0",
   "playwright": "1.65.2",
   "viewport_policy": "each suite declares its own; conformance suites sweep their configured widths",
@@ -13,14 +13,80 @@
     "note": "Private dev server per suite on an ephemeral port, private database copy per suite. No shared database is touched."
   },
   "totals": {
-    "suites": 21,
-    "pass": 20,
+    "suites": 22,
+    "pass": 21,
     "fail": 0,
     "blocked": 1,
-    "assertions_passed": 1208,
-    "assertions_total": 1208
+    "assertions_passed": 1219,
+    "assertions_total": 1219
   },
   "suites": [
+    {
+      "suite_id": "a11y",
+      "result": "PASS",
+      "assertions_passed": 11,
+      "assertions_total": 11,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "T-LOGOUT-phone-390",
+          "result": "PASS",
+          "detail": "sign-out reachable"
+        },
+        {
+          "test_id": "T-LOGOUT-tablet-768",
+          "result": "PASS",
+          "detail": "sign-out reachable"
+        },
+        {
+          "test_id": "T-MENU-desktop-1440",
+          "result": "PASS",
+          "detail": "profile menu announces its state: aria-expanded false -> true"
+        },
+        {
+          "test_id": "T-LOGOUT-desktop-1440",
+          "result": "PASS",
+          "detail": "sign-out reachable"
+        },
+        {
+          "test_id": "T-DRAWER-FOCUS",
+          "result": "PASS",
+          "detail": "focus inside panel=true, on scrim=false"
+        },
+        {
+          "test_id": "T-DRAWER-TRAP",
+          "result": "PASS",
+          "detail": "0 of 24 Tab presses escaped the dialog"
+        },
+        {
+          "test_id": "T-DRAWER-ESCAPE",
+          "result": "PASS",
+          "detail": "closed=true, focus restored to trigger=true"
+        },
+        {
+          "test_id": "T-ALERT-LIVE",
+          "result": "PASS",
+          "detail": "1 live region(s); roles: alert"
+        },
+        {
+          "test_id": "T-ERROR-SUMMARY",
+          "result": "PASS",
+          "detail": "summary present, tabindex=-1, focused=true"
+        },
+        {
+          "test_id": "T-FIELD-INVALID",
+          "result": "PASS",
+          "detail": "1 field(s) aria-invalid, all referencing their error text=true"
+        },
+        {
+          "test_id": "T-ACCESS-NAME",
+          "result": "PASS",
+          "detail": "all visible controls have accessible names"
+        }
+      ],
+      "checks_recorded": 11,
+      "fatal": null
+    },
     {
       "suite_id": "asset-basepath",
       "result": "PASS",
@@ -87,7 +153,7 @@
         {
           "test_id": "T-PG-dashboard-status",
           "result": "PASS",
-          "detail": "GET / -> 200 in 2337ms"
+          "detail": "GET / -> 200 in 2486ms"
         },
         {
           "test_id": "T-PG-dashboard-pageerror",
@@ -112,12 +178,12 @@
         {
           "test_id": "T-PG-dashboard-budget",
           "result": "PASS",
-          "detail": "load 2337ms (budget 15000ms)"
+          "detail": "load 2486ms (budget 15000ms)"
         },
         {
           "test_id": "T-PG-customers-status",
           "result": "PASS",
-          "detail": "GET /customers -> 200 in 1879ms"
+          "detail": "GET /customers -> 200 in 2003ms"
         },
         {
           "test_id": "T-PG-customers-pageerror",
@@ -142,12 +208,12 @@
         {
           "test_id": "T-PG-customers-budget",
           "result": "PASS",
-          "detail": "load 1879ms (budget 15000ms)"
+          "detail": "load 2003ms (budget 15000ms)"
         },
         {
           "test_id": "T-PG-customers-create-status",
           "result": "PASS",
-          "detail": "GET /customers/create -> 200 in 1834ms"
+          "detail": "GET /customers/create -> 200 in 2064ms"
         },
         {
           "test_id": "T-PG-customers-create-pageerror",
@@ -172,12 +238,12 @@
         {
           "test_id": "T-PG-customers-create-budget",
           "result": "PASS",
-          "detail": "load 1834ms (budget 15000ms)"
+          "detail": "load 2064ms (budget 15000ms)"
         },
         {
           "test_id": "T-PG-customer-detail-status",
           "result": "PASS",
-          "detail": "GET /customers/1 -> 200 in 2281ms"
+          "detail": "GET /customers/1 -> 200 in 2710ms"
         },
         {
           "test_id": "T-PG-customer-detail-pageerror",
@@ -202,12 +268,12 @@
         {
           "test_id": "T-PG-customer-detail-budget",
           "result": "PASS",
-          "detail": "load 2281ms (budget 15000ms)"
+          "detail": "load 2710ms (budget 15000ms)"
         },
         {
           "test_id": "T-PG-contracts-status",
           "result": "PASS",
-          "detail": "GET /contracts -> 200 in 2200ms"
+          "detail": "GET /contracts -> 200 in 2881ms"
         },
         {
           "test_id": "T-PG-contracts-pageerror",
@@ -232,12 +298,12 @@
         {
           "test_id": "T-PG-contracts-budget",
           "result": "PASS",
-          "detail": "load 2200ms (budget 15000ms)"
+          "detail": "load 2881ms (budget 15000ms)"
         },
         {
           "test_id": "T-PG-contracts-create-status",
           "result": "PASS",
-          "detail": "GET /contracts/create -> 200 in 1929ms"
+          "detail": "GET /contracts/create -> 200 in 2296ms"
         },
         {
           "test_id": "T-PG-contracts-create-pageerror",
@@ -262,12 +328,12 @@
         {
           "test_id": "T-PG-contracts-create-budget",
           "result": "PASS",
-          "detail": "load 1929ms (budget 15000ms)"
+          "detail": "load 2296ms (budget 15000ms)"
         },
         {
           "test_id": "T-PG-projects-status",
           "result": "PASS",
-          "detail": "GET /projects -> 200 in 1908ms"
+          "detail": "GET /projects -> 200 in 2569ms"
         },
         {
           "test_id": "T-PG-projects-pageerror",
@@ -292,12 +358,12 @@
         {
           "test_id": "T-PG-projects-budget",
           "result": "PASS",
-          "detail": "load 1908ms (budget 15000ms)"
+          "detail": "load 2569ms (budget 15000ms)"
         },
         {
           "test_id": "T-PG-projects-create-status",
           "result": "PASS",
-          "detail": "GET /projects/create -> 200 in 1908ms"
+          "detail": "GET /projects/create -> 200 in 2220ms"
         },
         {
           "test_id": "T-PG-projects-create-pageerror",
@@ -322,12 +388,12 @@
         {
           "test_id": "T-PG-projects-create-budget",
           "result": "PASS",
-          "detail": "load 1908ms (budget 15000ms)"
+          "detail": "load 2220ms (budget 15000ms)"
         },
         {
           "test_id": "T-PG-project-detail-status",
           "result": "PASS",
-          "detail": "GET /projects/1 -> 200 in 2290ms"
+          "detail": "GET /projects/1 -> 200 in 2523ms"
         },
         {
           "test_id": "T-PG-project-detail-pageerror",
@@ -352,12 +418,12 @@
         {
           "test_id": "T-PG-project-detail-budget",
           "result": "PASS",
-          "detail": "load 2290ms (budget 15000ms)"
+          "detail": "load 2523ms (budget 15000ms)"
         },
         {
           "test_id": "T-PG-work-items-status",
           "result": "PASS",
-          "detail": "GET /work-items -> 200 in 2338ms"
+          "detail": "GET /work-items -> 200 in 2650ms"
         },
         {
           "test_id": "T-PG-work-items-pageerror",
@@ -382,7 +448,7 @@
         {
           "test_id": "T-PG-work-items-budget",
           "result": "PASS",
-          "detail": "load 2338ms (budget 15000ms)"
+          "detail": "load 2650ms (budget 15000ms)"
         }
       ],
       "checks_recorded": 103,
@@ -2390,7 +2456,7 @@
         {
           "test_id": "MOD-LABEL-settings-index",
           "result": "PASS",
-          "detail": "all 14 form fields on /settings have a reachable label"
+          "detail": "all 12 form fields on /settings have a reachable label"
         },
         {
           "test_id": "MOD-STATUS-settings-roles",
