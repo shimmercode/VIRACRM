@@ -32,7 +32,14 @@
             <label class="v-filterbar__label" for="f-status">وضعیت پروژه</label>
             <select id="f-status" name="status" class="v-select v-select--sm">
                 @foreach ($statusOptions as $option)
-                    <option value="{{ $option }}" @selected($filters['status'] === $option)>{{ $option }}</option>
+                    {{-- The value stays the stored English token; only the label is
+                         Persian. These rendered raw — «active», «draft», «completed» —
+                         in a Persian filter bar, which is the same defect as the file
+                         picker speaking English. Project::STATUSES already holds the
+                         translations; the controller was passing keys only. --}}
+                    <option value="{{ $option }}" @selected($filters['status'] === $option)>
+                        {{ \App\Models\Project::STATUSES[$option] ?? $option }}
+                    </option>
                 @endforeach
             </select>
         </div>
@@ -80,13 +87,35 @@
             title="انتسابی با این فیلترها یافت نشد"
             description="هیچ کارشناسی با وضعیت همکاری انتخاب‌شده روی پروژه‌ای با این وضعیت کار نمی‌کند. برای دیدن سوابق، وضعیت همکاری یا وضعیت پروژه را تغییر دهید." />
     @else
+        {{--
+            The chart comes first and the table stays.
+
+            Workload comparison is a shape question — "who is carrying the most?"
+            — and that reading is a glance in a chart and a scan in a table. The
+            table is not redundant: it carries the exact figures, the position
+            and the money column, and it is the accessible representation, since
+            a bar made of CSS has no text of its own beyond the value beside it.
+
+            Only the project count is charted, not the money. Two bars of
+            different units in one chart would be a scale that means nothing.
+        --}}
+        <x-bar-chart
+            :rows="$rows->map(fn ($r) => [
+                'label' => $r->employee_name,
+                'value' => (int) $r->active_projects,
+                'total' => (int) $r->total_assignments,
+            ])"
+            label-key="label"
+            value-key="value"
+            :title="'پروژه‌های ' . (\App\Models\Project::STATUSES[$filters['status']] ?? $filters['status']) . ' به تفکیک کارشناس'" />
+
         <div class="v-tablewrap">
             <table class="v-table">
                 <thead>
                     <tr>
                         <th>کارشناس</th>
                         <th>سمت</th>
-                        <th class="v-table__num">پروژه‌های {{ $filters['status'] }}</th>
+                        <th class="v-table__num">پروژه‌های {{ \App\Models\Project::STATUSES[$filters['status']] ?? $filters['status'] }}</th>
                         <th class="v-table__num">همهٔ انتساب‌ها</th>
                         @if ($canSeeAmounts)
                             <th class="v-table__num">مبلغ مؤثر (ریال)</th>

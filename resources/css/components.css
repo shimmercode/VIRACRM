@@ -3168,3 +3168,123 @@ a.v-list__main:hover .v-list__title {
         animation: none;
     }
 }
+
+/* ── Bar chart ─────────────────────────────────────────────────────────────
+   See components/bar-chart.blade.php for why this is CSS and not SVG. The
+   only rule that matters visually is that the fill grows from the inline
+   start, which in this document is the right-hand edge.
+   ──────────────────────────────────────────────────────────────────────── */
+
+.v-barchart {
+    padding: var(--vira-space-4);
+}
+
+.v-barchart__title {
+    margin: 0 0 var(--vira-space-4);
+    font-size: var(--vira-text-sm);
+    font-weight: var(--vira-weight-medium);
+    color: var(--vira-text-secondary);
+}
+
+.v-barchart__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vira-space-3);
+}
+
+.v-barchart__row {
+    display: grid;
+    grid-template-columns: minmax(90px, 11rem) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--vira-space-3);
+}
+
+.v-barchart__name {
+    font-size: var(--vira-text-sm);
+    color: var(--vira-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.v-barchart__track {
+    position: relative;
+    display: block;
+    height: 10px;
+    border-radius: var(--vira-radius-full);
+    background: var(--vira-surface-sunken);
+    overflow: hidden;
+}
+
+.v-barchart__fill {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--vira-bar-pct, 0%);
+    border-radius: var(--vira-radius-full);
+    background: var(--vira-primary);
+    transform-origin: right center;
+    animation: vira-bar-grow 420ms var(--vira-ease) backwards;
+    animation-delay: var(--vira-bar-delay, 0ms);
+}
+
+.v-barchart__fill--secondary {
+    top: auto;
+    height: 3px;
+    background: var(--vira-gold);
+    animation-delay: calc(var(--vira-bar-delay, 0ms) + 90ms);
+}
+
+@keyframes vira-bar-grow {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+.v-barchart__value {
+    font-size: var(--vira-text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--vira-text);
+    text-align: end;
+    min-width: 3.5em;
+}
+
+.v-barchart__legend {
+    display: flex;
+    align-items: center;
+    gap: var(--vira-space-2);
+    margin: var(--vira-space-4) 0 0;
+    font-size: var(--vira-text-xs);
+    color: var(--vira-text-muted);
+}
+
+.v-barchart__swatch {
+    width: 14px;
+    height: 3px;
+    border-radius: var(--vira-radius-full);
+    background: var(--vira-gold);
+}
+
+@media (max-width: 575px) {
+    .v-barchart__row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            'name value'
+            'track track';
+        row-gap: var(--vira-space-2);
+    }
+    .v-barchart__name  { grid-area: name; }
+    .v-barchart__value { grid-area: value; }
+    .v-barchart__track { grid-area: track; }
+}
+
+/* Motion is feedback, never decoration; with a reduced-motion preference the
+   bars are simply there. */
+@media (prefers-reduced-motion: reduce) {
+    .v-barchart__fill {
+        animation: none;
+    }
+}
