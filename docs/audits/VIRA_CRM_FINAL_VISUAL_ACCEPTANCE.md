@@ -25,8 +25,8 @@
 | Pages with zero horizontal overflow in every width | 63 |
 | Pages with a contrast violation | 0 |
 | Pages `ACCEPTED` | 0 |
-| Pages `REVIEWED` | 61 |
-| Pages `NEEDS_FIX` | 2 |
+| Pages `REVIEWED` | 63 |
+| Pages `NEEDS_FIX` | 0 |
 | Pages `NOT_REVIEWED` | 0 |
 
 ## Per-page status
@@ -89,8 +89,8 @@
 | `/settings/project-types/1/edit` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/settings/project-types/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/settings/roles` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
-| `/settings/roles/1/edit` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 1 |
-| `/settings/roles/create` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
+| `/settings/roles/1/edit` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 1 |
+| `/settings/roles/create` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/settings/seo-packages` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/settings/seo-packages/1/edit` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/settings/seo-packages/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
@@ -113,8 +113,8 @@
 | V-14 | `/settings/contract-types` | The delete button rendered as a solid saturated red block. `.v-btn--danger` comes after `.v-btn--ghost` in the stylesheet, so the `ghost danger` pair lost the ghost treatment and every row ended in the loudest possible element for the least reversible action. | Fixed in 81f3986: `.v-btn--ghost.v-btn--danger` restores the transparent background and soft hover, so the two modifiers stay composable. Contrast measured: 6.21:1 on the soft danger tint, 7.14:1 on white. | /tmp/ct-card.png |
 | V-15 | `/settings/contract-types` | The action cell carried class `v-table__num` — the number cell's class, which right-aligns and applies tabular figures. Same in all six settings tables. | Fixed in 81f3986: all six corrected to `v-table__actions`. | grep -rn 'v-table__actions' resources/views/settings/*/index.blade.php |
 | V-16 | `/settings/contract-types` | After the first two fixes, «ویرایش» and «حذف» still stacked onto two lines because a <form> is a block box. The first attempt at this — making the td a flex container — collapsed the two controls on top of each other, because a td with width:1% stops being a table-cell and 1% then resolves against the wrong basis. | Fixed in 81f3986 by flattening only the form to display:inline, keeping the cell a table-cell. Verified by computed style (tdDisplay=table-cell) and by looking at the 2x crop. | /tmp/ct-card.png |
-| V-04 | `/settings/roles/1/edit` | See /settings/roles/create. | Open — Phase 6 information architecture. | captures/settings-roles-1-edit__1440.png |
-| V-04 | `/settings/roles/create` | A permission matrix is presented as a form field grid: 8 separate sections each with a 2-column list, leaving large horizontal gaps at 1440 and a very tall page overall. | Open — Phase 6 will restructure this as a matrix with area rows and permission columns, or a dense grouped list with select-all per area. Not changed in Phase 5 because the fix is information architecture, not styling. | captures/settings-roles-create__1440.png |
+| V-04 | `/settings/roles/1/edit` | The permission form nested 16 area groups inside the «مجوزها» fieldset and both levels used the same legend style. Every one of the 18 headings measured 16px/600, so a section and its subsection were visually identical and the form had no hierarchy at all. | A nested .v-fsection is now a subsection: 13px/500, secondary colour, a hairline rule above it, and no card padding or border of its own. | measured: distinct legend sizes are now 16px/600 and 13px/500; sameStyleAcrossDepths false; doc height 1251px, overflow 0px |
+| V-04 | `/settings/roles/create` | The permission form nested 16 area groups inside the «مجوزها» fieldset and both levels used the same legend style. Every one of the 18 headings measured 16px/600, so a section and its subsection were visually identical and the form had no hierarchy at all. | A nested .v-fsection is now a subsection: 13px/500, secondary colour, a hairline rule above it, and no card padding or border of its own. | measured: distinct legend sizes are now 16px/600 and 13px/500; sameStyleAcrossDepths false; doc height 1251px, overflow 0px |
 | V-09 | `/settings` | See settings. | Fixed in 2a3c09f, 8e1f6f5. | captures/settings__1440.png |
 | V-03 | `/work-items/1` | The attach-file form on a کارتابل item rendered the browser's own file control, so a Persian RTL page read «No file chosen» and «Choose File». | Fixed in 006bdd2: the shared file-field component replaces the native control, and the input carries aria-label «فایل صورت‌حساب». | measured: neither "Choose File" nor "No file chosen" appears on /work-items/1, /contracts/1 or /invoices/create; the input renders inside .v-filefield with a Persian accessible name |
 

@@ -1503,6 +1503,35 @@ a.v-stat:focus-visible {
     color: var(--vira-ink);
 }
 
+/*
+ * A section nested inside another section is a SUBSECTION and must look like one.
+ *
+ * The permission form on /settings/roles/create nests 16 area groups inside the
+ * «مجوزها» fieldset. Both levels used .v-fsection__legend unchanged, so every one
+ * of the 18 headings measured exactly 16px/600 — «مجوزها» and «حسابداری» carried
+ * identical weight, and the reader had no way to see which was the parent. The
+ * page read as a flat list of 18 topics rather than one section with areas.
+ *
+ * The subsection drops a step in size and weight, loses the ink colour, and takes
+ * a hairline rule above it so the groups are visibly separate. The step is
+ * smaller rather than the parent being larger because the parent's size is the
+ * form's existing heading level and other screens depend on it.
+ */
+.v-fsection .v-fsection {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.v-fsection .v-fsection > .v-fsection__legend {
+    margin-bottom: var(--vira-space-2);
+    padding-bottom: var(--vira-space-1);
+    border-bottom: 1px solid var(--vira-border);
+    font-size: var(--vira-text-sm);
+    font-weight: 500;
+    color: var(--vira-text-secondary);
+}
+
 .v-fsection__hint {
     margin: 0 0 var(--vira-space-4);
     font-size: var(--vira-text-sm);
