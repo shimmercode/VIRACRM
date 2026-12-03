@@ -171,12 +171,11 @@
                             </div>
 
                             <div class="v-field">
-                                <label class="v-label" for="ec_file">
+                                <span class="v-label" id="ec_file-label">
                                     فایل قرارداد <span class="v-req" aria-hidden="true">*</span>
-                                </label>
-                                <input id="ec_file" name="file" type="file"
-                                       class="v-input" required
-                                       accept="application/pdf,image/jpeg,image/png,image/webp">
+                                </span>
+                                <x-file-field id="ec_file" name="file" required button-label="فایل قرارداد"
+                                              accept="application/pdf,image/jpeg,image/png,image/webp" />
                                 <p class="v-hint">
                                     PDF یا تصویر (JPG، PNG، WebP)، حداکثر ۱۰ مگابایت.
                                     نوع فایل از محتوای آن بررسی می‌شود، نه از پسوند نام.

@@ -206,6 +206,33 @@
         window.addEventListener('resize', sync, { passive: true });
     }
 
+    // ── File field ────────────────────────────────────────────────────────
+    // The native file control draws its own label in the browser's language,
+    // and Chromium does not support a pseudo-element on ::file-selector-button,
+    // so the control is hidden behind a styled <label> and the chosen filename
+    // is echoed here. Without this the button opens the picker and the reader
+    // gets no confirmation that anything was selected.
+    function initFileFields() {
+        document.querySelectorAll('.v-filefield input[type="file"]').forEach(function (input) {
+            var out = input.parentElement.querySelector('[data-file-name]');
+            if (!out) return;
+
+            function show() {
+                var files = input.files;
+                if (!files || !files.length) {
+                    out.textContent = '';
+                    return;
+                }
+                out.textContent = files.length === 1
+                    ? files[0].name
+                    : files.length + ' فایل انتخاب شد';
+            }
+
+            input.addEventListener('change', show);
+            show();
+        });
+    }
+
     // ── Dismissible alerts ────────────────────────────────────────────────
     function initAlerts() {
         document.querySelectorAll('[data-alert]').forEach(function (alert) {
@@ -627,6 +654,7 @@
         initMenus();
         initShellCollapse();
         initSidebarScrollCue();
+        initFileFields();
         initAlerts();
         initConfirm();
         initSubmitGuard();

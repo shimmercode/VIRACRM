@@ -51,7 +51,20 @@
             @endif
 
             @if ($canDelete)
+                {{--
+                    Destructive actions are separated from the working cluster.
+
+                    In RTL the last element in this row renders furthest left —
+                    which is where the eye lands looking for the primary action.
+                    With edit, create and delete adjacent, a click aimed at "new
+                    contract" that lands one control too far reached an
+                    irreversible delete, guarded only by a confirm dialog. The
+                    separator and the extra gap cost nothing and remove the
+                    adjacency.
+                --}}
+                <span class="v-pagehead__divider" aria-hidden="true"></span>
                 <form method="POST" action="{{ route('customers.destroy', $customer) }}"
+                      class="v-pagehead__danger"
                       data-confirm="این مشتری و ارتباط‌های آن حذف می‌شود. مطمئن هستید؟">
                     @csrf
                     @method('DELETE')

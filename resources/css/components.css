@@ -2073,6 +2073,129 @@ body.is-locked {
     flex: 0 0 auto;
 }
 
+/*
+ * A destructive control must not sit at the end of the working cluster.
+ *
+ * In RTL the last child of this row is the leftmost control, which is where the
+ * eye lands when reaching for the primary action. On the customer detail page
+ * the order was edit, create, delete - so one mis-aimed click next to "new
+ * contract" opened a delete confirmation. A rule separates the two groups and
+ * adds the gap that a border alone does not give.
+ */
+.v-pagehead__divider {
+    width: 1px;
+    align-self: stretch;
+    margin-inline: var(--vira-space-1);
+    background: var(--vira-border);
+}
+
+.v-pagehead__danger {
+    margin-inline-start: var(--vira-space-1);
+}
+
+/*
+ * Native file inputs, made to speak Persian.
+ *
+ * Three screens attach a document (contract, employee contract, invoice). Each
+ * rendered the browser's own control, which draws its label in the browser's
+ * language: "No file chosen" and "Choose File" in the middle of an otherwise
+ * Persian, right-to-left page.
+ *
+ * The obvious fix does not work, and that is worth recording because it looks
+ * like it should. `::file-selector-button` can be styled, but Chromium does not
+ * support a pseudo-element ON it — computedStyle(input, '::file-selector-button',
+ * '::after').content returns "normal", so there is no way to replace the label
+ * text from CSS alone. Setting font-size: 0 hid the label and left an empty box.
+ *
+ * So the native control is visually hidden while remaining focusable and
+ * operable, and a styled label stands in for it. The label is a <label for> bound
+ * to the input, so clicking the visible control opens the picker natively, the
+ * input keeps its accessible name from the same label, and keyboard focus
+ * still lands on the real input. The chosen filename is echoed by app.js into
+ * [data-file-name]; without JavaScript the input still works, it just reverts to
+ * the browser's own rendering, which is the correct fallback.
+ */
+.v-filefield {
+    display: flex;
+    align-items: center;
+    gap: var(--vira-space-3);
+    flex-wrap: wrap;
+}
+
+/* Visually hidden but fully operable, so the real control owns focus and the
+   native picker. Not display:none and not visibility:hidden - either would
+   remove it from the tab order. */
+.v-filefield input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.v-filefield__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vira-space-2);
+    min-height: 38px;
+    padding: 0 var(--vira-space-4);
+    border: 1px solid var(--vira-border-strong);
+    border-radius: var(--vira-radius-sm);
+    background: var(--vira-surface);
+    color: var(--vira-text);
+    font-size: var(--vira-text-sm);
+    font-weight: var(--vira-weight-medium);
+    cursor: pointer;
+    transition: background var(--vira-duration-fast) var(--vira-ease),
+                border-color var(--vira-duration-fast) var(--vira-ease);
+}
+
+.v-filefield__button:hover {
+    background: var(--vira-surface-hover);
+    border-color: var(--vira-text-muted);
+}
+
+/* Focus is on the hidden input, so the visible button has to show it. */
+.v-filefield input[type="file"]:focus-visible + .v-filefield__button {
+    outline: 2px solid var(--vira-border-focus);
+    outline-offset: 2px;
+}
+
+.v-filefield__name {
+    font-size: var(--vira-text-sm);
+    color: var(--vira-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 22ch;
+    white-space: nowrap;
+}
+
+.v-filefield__name:empty {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .v-filefield__button {
+        transition: none;
+    }
+}}
+
+@media (max-width: 575px) {
+    /* On a phone the row wraps; a vertical rule in a wrapped row reads as a
+       stray tick, so the gap alone carries the separation. */
+    .v-pagehead__divider {
+        display: none;
+    }
+
+    .v-pagehead__danger {
+        margin-inline-start: 0;
+    }
+}
+
 /* Detail variant: avatar or document glyph beside the title. */
 .v-pagehead--detail .v-pagehead__id {
     display: flex;

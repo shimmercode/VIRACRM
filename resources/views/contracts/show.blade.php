@@ -378,9 +378,9 @@
                               enctype="multipart/form-data" class="v-form">
                             @csrf
                             <div class="v-field">
-                                <label class="v-label" for="file">فایل قرارداد امضاشده</label>
-                                <input id="file" name="file" type="file" class="v-input"
-                                       accept="application/pdf,image/jpeg,image/png,image/webp">
+                                <span class="v-label" id="file-label">فایل قرارداد امضاشده</span>
+                                <x-file-field id="file" name="file" button-label="فایل قرارداد امضاشده"
+                                              accept="application/pdf,image/jpeg,image/png,image/webp" />
                                 <p class="v-hint">
                                     PDF، JPEG، PNG یا WebP — حداکثر ۱۰ مگابایت.
                                     نوع فایل از محتوای آن تشخیص داده می‌شود، نه از پسوند نام.

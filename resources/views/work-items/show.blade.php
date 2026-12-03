@@ -148,8 +148,9 @@
                                 <label class="v-label" for="invoice_file">
                                     {{ $item->document_attachment_id === null ? 'بارگذاری فایل' : 'جایگزینی فایل' }}
                                 </label>
-                                <input id="invoice_file" name="file" type="file" class="v-input" required
-                                       accept="application/pdf,image/jpeg,image/png,image/webp">
+                                <x-file-field id="invoice_file" name="file" required
+                                              button-label="{{ $item->document_attachment_id === null ? 'فایل صورت‌حساب' : 'فایل جانشین صورت‌حساب' }}"
+                                              accept="application/pdf,image/jpeg,image/png,image/webp" />
                                 <p class="v-hint">
                                     PDF یا تصویر (JPG، PNG، WebP)، حداکثر ۱۰ مگابایت.
                                     @if ($item->document_attachment_id !== null)
