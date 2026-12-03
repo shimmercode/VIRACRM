@@ -2182,7 +2182,7 @@ body.is-locked {
     .v-filefield__button {
         transition: none;
     }
-}}
+}
 
 @media (max-width: 575px) {
     /* On a phone the row wraps; a vertical rule in a wrapped row reads as a
