@@ -4,7 +4,7 @@
 > which `tools/checks/page-inventory-scan.mjs` produced by driving every route in a real browser.
 > Do not edit by hand. `--check` fails when this file and the scan disagree.
 
-- Scan time: `2026-12-03T12:43:07.837Z`
+- Scan time: `2026-12-03T15:42:57.836Z`
 - Base URL: `http://127.0.0.1:4173`
 - Viewport measured: 1440×900, Persian RTL locale
 - Route source: `/tmp/routes.txt` (framework route table, not the review catalogue)

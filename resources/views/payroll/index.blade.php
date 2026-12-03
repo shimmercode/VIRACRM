@@ -134,10 +134,22 @@
             <div class="v-card__body">
                 <ul class="v-list">
                     @foreach ($rules as $rule)
+                        {{-- The row used to print the title and then the method label
+                             under it, and for the only method the product ships those two
+                             strings say the same thing: "حقوق ثابت + اقلام دستی (تصمیم
+                             OD-16)" above "حقوق ثابت + اقلام دستی (مصوب OD-16)". The reader
+                             got one fact twice and had to spot the difference between
+                             «تصمیم» and «مصوب» to find it. The second line now carries what
+                             the title cannot: whether the rule is active, and the method's
+                             plain description without the decision code. --}}
                         <li class="v-list__item">
                             <span class="v-list__title">{{ $rule->title }}</span>
                             <span class="v-list__meta">
-                                {{ \App\Models\PayrollRule::METHODS[$rule->method] ?? $rule->method }}
+                                @if ($rule->is_active)
+                                    فعال — حقوق ماهانه از فیش‌های همین قاعده ساخته می‌شود
+                                @else
+                                    غیرفعال — در محاسبهٔ حقوق به کار نمی‌رود
+                                @endif
                             </span>
                             @if ($rule->is_approved)
                                 <x-badge tone="success" :dot="true">مصوب</x-badge>

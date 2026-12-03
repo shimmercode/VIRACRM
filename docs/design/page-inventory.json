@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T12:43:07.837Z",
+  "generated_at": "2026-12-03T15:42:57.836Z",
   "base": "http://127.0.0.1:4173",
   "viewport": {
     "width": 1440,
@@ -2861,30 +2861,6 @@
             "in_header": true,
             "fields": 1,
             "submit": null
-          },
-          {
-            "method": "post",
-            "action": "http://127.0.0.1:4173/settings/roles/2",
-            "role": null,
-            "in_header": false,
-            "fields": 0,
-            "submit": "حذف"
-          },
-          {
-            "method": "post",
-            "action": "http://127.0.0.1:4173/settings/roles/3",
-            "role": null,
-            "in_header": false,
-            "fields": 0,
-            "submit": "حذف"
-          },
-          {
-            "method": "post",
-            "action": "http://127.0.0.1:4173/settings/roles/4",
-            "role": null,
-            "in_header": false,
-            "fields": 0,
-            "submit": "حذف"
           }
         ],
         "tables": [
@@ -2913,7 +2889,7 @@
         "primary_actions": [
           "نقش جدید"
         ],
-        "badges": 0,
+        "badges": 8,
         "cards": 1,
         "kpis": 0,
         "charts": 0,
@@ -2924,7 +2900,7 @@
         "dir": "rtl",
         "lang": "fa",
         "page_forms": [],
-        "shell_forms": 5
+        "shell_forms": 2
       },
       "screenshot": "/tmp/inventory-shots/settings-roles.png"
     },
