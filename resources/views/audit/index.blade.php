@@ -29,6 +29,18 @@
             'restore' => 'بازیابی',
             'restore_failed' => 'بازیابی ناموفق',
             'audit.viewed' => 'بازبینی گزارش',
+            // Events recorded with a dotted, module-prefixed name. These were
+            // falling through to the raw identifier in the dropdown and in the
+            // table, so an auditor read "report.exported" and "payroll.published".
+            // Found by listing every event string the code actually writes and
+            // comparing it with this map, not by spotting one in a screenshot.
+            'report.exported' => 'خروجی گزارش',
+            'payroll.computed' => 'محاسبهٔ حقوق',
+            'payroll.period_created' => 'ایجاد دورهٔ حقوق',
+            'payroll.published' => 'انتشار فیش حقوقی',
+            'payroll.item_added' => 'افزودن قلم حقوق',
+            'payroll.item_removed' => 'حذف قلم حقوق',
+            'file_deleted' => 'حذف فایل',
         ];
 
         /*

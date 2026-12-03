@@ -127,6 +127,33 @@ final class AuditLogController extends Controller
     }
 
     /**
+     * Persian labels for the audited models.
+     *
+     * Only models that actually appear in the log need an entry; anything
+     * unlisted falls back to its short class name rather than disappearing,
+     * because an audit filter must never silently hide a row.
+     */
+    private const SUBJECT_LABELS = [
+        'Customer' => 'مشتری',
+        'Contract' => 'قرارداد',
+        'ContractTemplate' => 'قالب قرارداد',
+        'Project' => 'پروژه',
+        'ProjectAssignment' => 'انتساب پروژه',
+        'ProjectKeyword' => 'کلمهٔ کلیدی',
+        'Employee' => 'پرسنل',
+        'Invoice' => 'فاکتور',
+        'Note' => 'یادداشت',
+        'WorkItem' => 'کار کارتابل',
+        'CredentialValue' => 'رمز دسترسی',
+        'PayrollPeriod' => 'دورهٔ حقوق',
+        'Payslip' => 'فیش حقوقی',
+        'User' => 'کاربر',
+        'Role' => 'نقش',
+        'Setting' => 'تنظیم',
+        'JournalEntry' => 'سند حسابداری',
+    ];
+
+    /**
      * Short label => model class, for the entity filter.
      *
      * Derived from the table rather than hardcoded: a filter list that drifts
@@ -140,7 +167,11 @@ final class AuditLogController extends Controller
 
         foreach (AuditLog::query()->whereNotNull('subject_type')->distinct()->pluck('subject_type') as $class) {
             $short = self::shortName((string) $class);
-            $out[$short] = (string) $class;
+            // Persian label as the option text, short class name as the value, so
+            // the filter keeps working. Before this the dropdown offered
+            // "ProjectAssignment" and "Customer" — internal model names shown to a
+            // Persian-speaking manager, the same defect as the English file picker.
+            $out[self::SUBJECT_LABELS[$short] ?? $short] = $short;
         }
 
         ksort($out);
