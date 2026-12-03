@@ -185,6 +185,27 @@
         });
     }
 
+    // ── Sidebar scroll affordance ─────────────────────────────────────────
+    // The nav is taller than a laptop viewport; CSS fades the bottom edge so
+    // the hidden destinations are discoverable. Once the user reaches the end
+    // there is nothing more to hint at, so the fade is removed.
+    function initSidebarScrollCue() {
+        var nav = document.querySelector('.v-sidebar__nav');
+        if (!nav) return;
+
+        function sync() {
+            var atEnd = nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 4;
+            nav.classList.toggle('is-scrolled-end', atEnd);
+        }
+
+        // Only worth doing when the list actually overflows.
+        if (nav.scrollHeight > nav.clientHeight + 4) {
+            sync();
+            nav.addEventListener('scroll', sync, { passive: true });
+        }
+        window.addEventListener('resize', sync, { passive: true });
+    }
+
     // ── Dismissible alerts ────────────────────────────────────────────────
     function initAlerts() {
         document.querySelectorAll('[data-alert]').forEach(function (alert) {
@@ -605,6 +626,7 @@
         initDrawer();
         initMenus();
         initShellCollapse();
+        initSidebarScrollCue();
         initAlerts();
         initConfirm();
         initSubmitGuard();

@@ -127,9 +127,15 @@
                         {{-- One starting row. Rows are cloned by app.js; the template
                              lives here so there is exactly one definition of a row. --}}
                         <tr class="item-row">
-                            <td><input type="text" name="items[0][description]" class="v-input" required maxlength="500" value="{{ old('items.0.description') }}"></td>
-                            <td><input type="text" name="items[0][quantity]" class="v-input" inputmode="decimal" value="{{ old('items.0.quantity', '1') }}" required></td>
-                            <td><input type="text" name="items[0][unit_price]" class="v-input" inputmode="numeric" value="{{ old('items.0.unit_price') }}" required placeholder="۰"></td>
+                            {{-- aria-label, not a visible <label>: the column header is the
+                                 label visually, but a screen reader walking the form does not
+                                 inherit <th> text onto an input inside <td>. Without these
+                                 the three controls announced as "edit text" and the user had
+                                 no way to tell description from quantity from unit price —
+                                 WCAG 1.3.1 and 4.1.2. Found by the browser a11y audit. --}}
+                            <td><input type="text" name="items[0][description]" class="v-input" aria-label="شرح ردیف" required maxlength="500" value="{{ old('items.0.description') }}"></td>
+                            <td><input type="text" name="items[0][quantity]" class="v-input" aria-label="تعداد" inputmode="decimal" value="{{ old('items.0.quantity', '1') }}" required></td>
+                            <td><input type="text" name="items[0][unit_price]" class="v-input" aria-label="مبلغ واحد (ریال)" inputmode="numeric" value="{{ old('items.0.unit_price') }}" required placeholder="۰"></td>
                             <td class="v-table__num"><span class="v-money line-total">—</span></td>
                             <td class="v-table__actions">
                                 <button type="button" class="v-btn v-btn--ghost v-btn--sm" data-remove-row aria-label="حذف ردیف">

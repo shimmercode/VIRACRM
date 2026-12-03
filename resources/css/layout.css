@@ -77,10 +77,46 @@
 .v-sidebar__nav {
     flex: 1 1 auto;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--vira-space-3);
     display: flex;
     flex-direction: column;
     gap: var(--vira-space-1);
+    /* The navigation is taller than a 900px-tall laptop viewport: measured 1098px
+       of content in a 774px window, with 8 destinations ("گزارش اقدامات",
+       پکیج‌های سئو, انواع قرارداد, انواع پروژه, دسترسی‌های الزامی,
+       روش محاسبهٔ حقوق …) cut off mid-word and no cue that the list continued.
+       A visible scrollbar plus a bottom fade makes the rest of the list
+       discoverable without spending vertical space on a "more" affordance. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--vira-border-strong) transparent;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent 100%);
+}
+
+/* Reading to the very end should not leave the last item faded out, so the
+   mask is dropped once there is nothing left to scroll to. */
+.v-sidebar__nav.is-scrolled-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.v-sidebar__nav::-webkit-scrollbar {
+    width: 8px;
+}
+
+.v-sidebar__nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.v-sidebar__nav::-webkit-scrollbar-thumb {
+    background: var(--vira-border-strong);
+    border-radius: var(--vira-radius-pill, 999px);
+    border: 2px solid var(--vira-surface);
+}
+
+.v-sidebar__nav::-webkit-scrollbar-thumb:hover {
+    background: var(--vira-text-muted);
 }
 
 .v-nav-group__label {
