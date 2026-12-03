@@ -1,16 +1,16 @@
 {
- "route": "/settings",
- "status": "NEEDS_FIX",
- "viewed": [
-  1440
- ],
- "notes": "Four setting groups. Two rows are now stated facts with a «ثابت» badge instead of editable inputs.",
- "defects": [
-  {
-   "id": "V-09",
-   "problem": "See settings.",
-   "fix": "Fixed in 2a3c09f, 8e1f6f5.",
-   "evidence": "captures/settings__1440.png"
-  }
- ]
+  "route": "/settings",
+  "status": "REVIEWED",
+  "viewed": [
+    1440
+  ],
+  "notes": "Four setting groups. Two rows are now stated facts with a «ثابت» badge instead of editable inputs. Re-verified by measurement after the fix: Zero .v-badge--muted elements on the page; the two out-of-scope badges now use .v-badge--neutral (measured).",
+  "defects": [
+    {
+      "id": "V-09",
+      "problem": "See settings.",
+      "fix": "Fixed in 2a3c09f, 8e1f6f5.",
+      "evidence": "captures/settings__1440.png"
+    }
+  ]
 }

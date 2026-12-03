@@ -1,9 +1,18 @@
 {
   "route": "/contracts",
-  "status": "NEEDS_FIX",
-  "viewed": [390, 768, 1440],
-  "notes": "Six rows, sortable headers, status badges, per-row actions. Empty-state copy present for the zero-row case.",
+  "status": "REVIEWED",
+  "viewed": [
+    390,
+    768,
+    1440
+  ],
+  "notes": "Six rows, sortable headers, status badges, per-row actions. Empty-state copy present for the zero-row case. Re-verified by measurement after the fix: Each dir=\"ltr\" is now a single isolated date, not a range — 10 isolated spans, none matching a start/end pattern (measured). Reading order of the pair stays in the page direction.",
   "defects": [
-    { "id": "V-10", "problem": "The date-range cell wrapped the whole range in dir=\"ltr\", so in a right-to-left page the start date landed on the LEFT and the reader met the expiry date first. Measured on contract 3 (start 2026-10-03, end 2027-05-11): visual order was the end date at x=614 then the start date at x=549.", "fix": "Fixed in dc4e145: each date is isolated, the range stays in the reading direction. Proven with an A/B rendered inside the live page at 3x — before: end|start, after: start|—|end, both read from the DOM, not from a screenshot.", "evidence": "/tmp/date-ab.png" }
+    {
+      "id": "V-10",
+      "problem": "The date-range cell wrapped the whole range in dir=\"ltr\", so in a right-to-left page the start date landed on the LEFT and the reader met the expiry date first. Measured on contract 3 (start 2026-10-03, end 2027-05-11): visual order was the end date at x=614 then the start date at x=549.",
+      "fix": "Fixed in dc4e145: each date is isolated, the range stays in the reading direction. Proven with an A/B rendered inside the live page at 3x — before: end|start, after: start|—|end, both read from the DOM, not from a screenshot.",
+      "evidence": "/tmp/date-ab.png"
+    }
   ]
 }

@@ -25,9 +25,9 @@
 | Pages with zero horizontal overflow in every width | 63 |
 | Pages with a contrast violation | 0 |
 | Pages `ACCEPTED` | 0 |
-| Pages `REVIEWED` | 48 |
-| Pages `NEEDS_FIX` | 12 |
-| Pages `NOT_REVIEWED` | 3 |
+| Pages `REVIEWED` | 61 |
+| Pages `NEEDS_FIX` | 2 |
+| Pages `NOT_REVIEWED` | 0 |
 
 ## Per-page status
 
@@ -41,32 +41,32 @@
 | `/accounting/periods` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/accounting/profit-loss` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/accounting/trial-balance` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
-| `/audit` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 1 |
-| `/contracts` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
+| `/audit` | REVIEWED | 1440 | 8 | 0 | 0 | 1 |
+| `/contracts` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/contracts/1` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
 | `/contracts/1/edit` | REVIEWED | 768 | 8 | 0 | 0 | 0 |
 | `/contracts/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/contracts/templates` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
-| `/contracts/templates/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/contracts/templates/1/edit` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
 | `/contracts/templates/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/customers` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 1 |
-| `/customers/1` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
+| `/customers/1` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/customers/1/edit` | REVIEWED | 768 | 8 | 0 | 0 | 0 |
 | `/customers/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/employees` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 1 |
-| `/employees/1` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
+| `/employees/1` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/employees/1/edit` | REVIEWED | 768 | 8 | 0 | 0 | 0 |
 | `/employees/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/invoices` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
-| `/invoices/create` | NEEDS_FIX | 360, 390, 1440 | 8 | 0 | 0 | 1 |
+| `/invoices/create` | REVIEWED | 360, 390, 1440 | 8 | 0 | 0 | 1 |
 | `/notes` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
-| `/notes/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/notes/1/edit` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
 | `/notes/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/organization` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/payroll` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/payroll/payslips/1` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
-| `/payroll/periods/1` | NEEDS_FIX | 360, 390, 430, 576, 768, 1024, 1280, 1440 | 8 | 0 | 0 | 1 |
-| `/projects` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
+| `/payroll/periods/1` | REVIEWED | 360, 390, 430, 576, 768, 1024, 1280, 1440 | 8 | 0 | 0 | 1 |
+| `/projects` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/projects/1` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
 | `/projects/1/credentials` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/projects/1/credentials/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
@@ -75,11 +75,11 @@
 | `/reports/contracts` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/reports/expert-workload` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/reports/work-items` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
-| `/settings` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 1 |
+| `/settings` | REVIEWED | 1440 | 8 | 0 | 0 | 1 |
 | `/settings/access-requirements` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
-| `/settings/access-requirements/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/settings/access-requirements/1/edit` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
 | `/settings/access-requirements/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
-| `/settings/contract-types` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 3 |
+| `/settings/contract-types` | REVIEWED | 1440 | 8 | 0 | 0 | 3 |
 | `/settings/contract-types/1/edit` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/settings/contract-types/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/settings/payroll-rules` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
@@ -95,7 +95,7 @@
 | `/settings/seo-packages/1/edit` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/settings/seo-packages/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/work-items` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
-| `/work-items/1` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 1 |
+| `/work-items/1` | REVIEWED | 1440 | 8 | 0 | 0 | 1 |
 
 ## Defects recorded
 
@@ -116,7 +116,7 @@
 | V-04 | `/settings/roles/1/edit` | See /settings/roles/create. | Open — Phase 6 information architecture. | captures/settings-roles-1-edit__1440.png |
 | V-04 | `/settings/roles/create` | A permission matrix is presented as a form field grid: 8 separate sections each with a 2-column list, leaving large horizontal gaps at 1440 and a very tall page overall. | Open — Phase 6 will restructure this as a matrix with area rows and permission columns, or a dense grouped list with select-all per area. Not changed in Phase 5 because the fix is information architecture, not styling. | captures/settings-roles-create__1440.png |
 | V-09 | `/settings` | See settings. | Fixed in 2a3c09f, 8e1f6f5. | captures/settings__1440.png |
-| V-03 | `/work-items/1` | See work-items-1. | Fixed in 006bdd2. | captures/work-items-1__1440.png |
+| V-03 | `/work-items/1` | The attach-file form on a کارتابل item rendered the browser's own file control, so a Persian RTL page read «No file chosen» and «Choose File». | Fixed in 006bdd2: the shared file-field component replaces the native control, and the input carries aria-label «فایل صورت‌حساب». | measured: neither "Choose File" nor "No file chosen" appears on /work-items/1, /contracts/1 or /invoices/create; the input renders inside .v-filefield with a Persian accessible name |
 
 ## What is not covered
 

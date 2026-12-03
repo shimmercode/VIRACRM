@@ -1,9 +1,18 @@
 {
   "route": "/employees/1",
-  "status": "NEEDS_FIX",
-  "viewed": [390, 768, 1440],
-  "notes": "Employment particulars, the contract upload form, and a salary-history card at the bottom. The two fields that looked empty (end date, agreed amount) do carry placeholders — ۱۴۰۴/۱۲/۲۹ and ۰ — which are too faint to read in a 1x thumbnail; at 3x they are present and correct.",
+  "status": "REVIEWED",
+  "viewed": [
+    390,
+    768,
+    1440
+  ],
+  "notes": "Employment particulars, the contract upload form, and a salary-history card at the bottom. The two fields that looked empty (end date, agreed amount) do carry placeholders — ۱۴۰۴/۱۲/۲۹ and ۰ — which are too faint to read in a 1x thumbnail; at 3x they are present and correct. Re-verified by measurement after the fix: The page contains neither \"Choose File\" nor \"No file chosen\" (measured).",
   "defects": [
-    { "id": "V-13", "problem": "The contract upload form rendered «No file chosen» and «Choose File» in English.", "fix": "Fixed in 006bdd2 by the same x-file-field component used for the invoice file. This capture predates the fix and is kept as the before image rather than re-shot, so the before state stays visible in the record.", "evidence": "before: captures/employees-1__1440.png" }
+    {
+      "id": "V-13",
+      "problem": "The contract upload form rendered «No file chosen» and «Choose File» in English.",
+      "fix": "Fixed in 006bdd2 by the same x-file-field component used for the invoice file. This capture predates the fix and is kept as the before image rather than re-shot, so the before state stays visible in the record.",
+      "evidence": "before: captures/employees-1__1440.png"
+    }
   ]
 }

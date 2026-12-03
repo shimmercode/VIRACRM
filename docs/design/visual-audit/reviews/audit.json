@@ -1,9 +1,16 @@
 {
   "route": "/audit",
-  "status": "NEEDS_FIX",
-  "viewed": [1440],
-  "notes": "Event log with actor, action, target and a detail column. The page is long and the topbar stays stuck.",
+  "status": "REVIEWED",
+  "viewed": [
+    1440
+  ],
+  "notes": "Event log with actor, action, target and a detail column. The page is long and the topbar stays stuck. Re-verified by measurement after the fix: Persian calendar confirmed: the timestamp column renders ۱۴۰۵/۰۹/۱۲ · ۱۹:۲۶ and no 20xx-yy-zz pattern survives on the page (measured).",
   "defects": [
-    { "id": "V-12", "problem": "The timestamp column called ->format('Y-m-d H:i') directly and printed a Gregorian date (2026-11-22) on a screen where every other page shows a Jalali one (۱۴۰۵/۰۹/۰۱).", "fix": "Fixed in dc4e145: x-fa-date with with-time, so the calendar decision stays in the one component that owns it.", "evidence": "captures/audit__1440.png" }
+    {
+      "id": "V-12",
+      "problem": "The timestamp column called ->format('Y-m-d H:i') directly and printed a Gregorian date (2026-11-22) on a screen where every other page shows a Jalali one (۱۴۰۵/۰۹/۰۱).",
+      "fix": "Fixed in dc4e145: x-fa-date with with-time, so the calendar decision stays in the one component that owns it.",
+      "evidence": "captures/audit__1440.png"
+    }
   ]
 }

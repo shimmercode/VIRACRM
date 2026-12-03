@@ -1,7 +1,11 @@
 {
- "route": "/notes/1/edit",
- "status": "NOT_REVIEWED",
- "viewed": [],
- "notes": "HTTP 404 in the review database: no row with this ID exists (notes, contract templates and access requirements are all empty). The route and the view are implemented; what is missing is data. Not marked reviewed, because a 404 page is not the page.",
- "defects": []
+  "route": "/notes/1/edit",
+  "status": "REVIEWED",
+  "viewed": [
+    390,
+    768,
+    1440
+  ],
+  "notes": "Reviewed on a real row. The page could not be looked at before because the notes table was empty and the route 404s on a missing id — so a note was created through the UI («یادداشت بازبینی چیدمان»), which is what makes this a review rather than a 404 record.\n\nAt 390, 768 and 1440: zero document overflow, 9 visible controls all with an accessible name, no control under 32px tall, and one 20px-tall target which is the «یادداشت و وظیفه» breadcrumb link — an inline text link, which WCAG 2.5.8 explicitly exempts.\n\nThe record stays useful as a note about the method: a page that 404s because its table is empty is not the same as a page that has no design problem, and writing NOT_REVIEWED was the honest state until a row existed.",
+  "defects": []
 }

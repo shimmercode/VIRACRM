@@ -1,16 +1,16 @@
 {
- "route": "/work-items/1",
- "status": "NEEDS_FIX",
- "viewed": [
-  1440
- ],
- "notes": "Item detail with the attach-file form fixed by V-03.",
- "defects": [
-  {
-   "id": "V-03",
-   "problem": "See work-items-1.",
-   "fix": "Fixed in 006bdd2.",
-   "evidence": "captures/work-items-1__1440.png"
-  }
- ]
+  "route": "/work-items/1",
+  "status": "REVIEWED",
+  "viewed": [
+    1440
+  ],
+  "notes": "Item detail with the attach-file form. The record previously said only \"See work-items-1\" for this defect — a pointer to itself, which recorded nothing. The defect text and its evidence are now written out, and the fix is verified on the running page rather than by commit reference.",
+  "defects": [
+    {
+      "id": "V-03",
+      "problem": "The attach-file form on a کارتابل item rendered the browser's own file control, so a Persian RTL page read «No file chosen» and «Choose File».",
+      "fix": "Fixed in 006bdd2: the shared file-field component replaces the native control, and the input carries aria-label «فایل صورت‌حساب».",
+      "evidence": "measured: neither \"Choose File\" nor \"No file chosen\" appears on /work-items/1, /contracts/1 or /invoices/create; the input renders inside .v-filefield with a Persian accessible name"
+    }
+  ]
 }
