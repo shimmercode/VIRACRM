@@ -63,8 +63,8 @@
         @endif
     </section>
 
-    <div class="v-dash-grid">
-        {{-- §2 کارتابل — four buckets, real work items only. --}}
+        <div class="v-dash-grid">
+            <div class="v-dash-grid__col">
         <section class="v-card">
             <header class="v-card__head">
                 <h2 class="v-card__title">کارتابل</h2>
@@ -156,6 +156,8 @@
                 @endif
             </div>
         </section>
+            </div>
+            <div class="v-dash-grid__col">
 
         {{-- §2 contract expiry warnings — the real warning list. --}}
         @if ($counts['active_contracts'] !== null)
@@ -226,6 +228,8 @@
                     @endif
                 </div>
             </section>
+            </div>
+        </div>
         @endif
     </div>
 @endsection

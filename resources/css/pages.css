@@ -213,7 +213,38 @@
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
     gap: var(--vira-space-5);
+    /*
+     * Two independent columns, not two rows of one grid.
+     *
+     * With plain `align-items: start` the کارتابل card set the row height and
+     * the two cards beside it simply stopped, leaving about 300px of empty
+     * background under «قراردادهای نزدیک به انقضا» (measured: کارتابل 662px,
+     * the right column 260 + 273px). On a page whose whole job is "what needs
+     * my attention today", a third of the right column being blank reads as
+     * missing data rather than as whitespace.
+     *
+     * `masonry` is not available in this browser, so each column is its own
+     * flex stack and the grid has a single row of two items. The columns then
+     * fill independently and the shorter one distributes its own spare space.
+     */
     align-items: start;
+    column-gap: var(--vira-space-5);
+    row-gap: 0;
+}
+
+.v-dash-grid > * {
+    min-width: 0;
+}
+
+/*
+ * The grid is declared as one row with two columns, and each column's cards are
+ * stacked by their own container. Callers pass the column, not the cards.
+ */
+.v-dash-grid__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vira-space-5);
+    min-width: 0;
 }
 @media (max-width: 1023px) {
     .v-dash-grid {
