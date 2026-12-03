@@ -561,8 +561,23 @@ a.v-stat:focus-visible {
     padding: var(--vira-space-3) var(--vira-space-4);
     border-bottom: 1px solid var(--vira-border);
     white-space: nowrap;
+    /*
+     * Sticky on the block axis only.
+     *
+     * With `top: 0` alone, a header cell inside a horizontally scrolling
+     * wrapper also sticks on the inline axis in RTL and pulls itself to the
+     * scrollport's left edge, outside <main>. Measured on /payroll/periods/1 at
+     * 768px: th.v-table__actions sat at x=-33 and added 17px to the document
+     * scrollWidth while the wrapper itself clipped correctly.
+     *
+     * `left: auto; right: auto` pins the inline axis back to normal flow, so the
+     * header still sticks while scrolling vertically and moves with the table
+     * when scrolling horizontally — which is what a reader expects.
+     */
     position: sticky;
     top: 0;
+    inset-inline-start: auto;
+    inset-inline-end: auto;
     z-index: 1;
 }
 .v-table thead th a {
@@ -1800,6 +1815,21 @@ a.v-stat:focus-visible {
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    /*
+     * A sticky <thead> inside a horizontally scrolling wrapper leaks.
+     *
+     * Measured on /payroll/periods/1 at 768px: the wrapper clipped the table
+     * correctly (clientWidth 734, scrollWidth 784) and still contributed 17px
+     * to the document's scrollWidth, because the sticky header cell resolves
+     * its containing block against the scrollport rather than the wrapper, and
+     * `th.v-table__actions` ended up at x=-33 — 33px outside <main>. The body
+     * hid it, so it looked like nothing was wrong until the document width was
+     * compared with the viewport.
+     *
+     * `contain: paint` makes the wrapper establish its own paint and layout
+     * containment, so the sticky cell cannot contribute geometry to an ancestor.
+     */
+    contain: paint;
 }
 
 /* ── Small helpers used across pages ──────────────────────────────────── */

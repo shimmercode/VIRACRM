@@ -76,7 +76,7 @@ gate را الکی قرمز می‌کند. آنچه طرح و دادهٔ نمو�
 
 | فایل | اندازه | SHA-256 (۱۶ رقم) |
 |---|---:|---|
-| `public/build/css/app.css` | 175.2 KB | `79059c145c8d81d7` |
+| `public/build/css/app.css` | 177.6 KB | `fa781cae7579386f` |
 | `public/build/js/app.js` | 37.1 KB | `e4313dd51a0d21e0` |
 
 ## وابستگی‌ها

@@ -807,7 +807,16 @@
 /* The wrapper is the only element allowed to scroll horizontally. */
 .v-tablewrap {
     overflow-x: auto;
-    overflow-y: visible;
+    /*
+     * `visible` on the block axis was chosen so a dropdown opened from a row
+     * could escape the wrapper. In practice it also let a 784px table report
+     * its width to the document at 768px (below the 1023px shell breakpoint,
+     * where .v-content is no longer the scroll container), producing 17px of
+     * document overflow. `clip` keeps the wrapper as the containing block for
+     * what it scrolls without opening a second scrollbar, which is what
+     * `visible` was standing in for.
+     */
+    overflow-y: clip;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -864,7 +873,15 @@
     }
 
     .v-content {
-        overflow: visible;
+        /*
+         * The block axis must escape so the page scrolls as one document on a
+         * phone, but the inline axis must keep its containment: `overflow:
+         * visible` on both axes re-opened the 17px document overflow from a
+         * 784px table at 768px that the desktop shell had been hiding. Only the
+         * block axis is relaxed.
+         */
+        overflow-y: visible;
+        overflow-x: hidden;
     }
 }
 
