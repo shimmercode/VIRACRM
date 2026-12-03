@@ -1,0 +1,15 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §3",
+ "requirements": [
+  {
+   "id": "REQ-۳-01",
+   "status": "IMPLEMENTED",
+   "evidence": "Independent customer record with a type selector (حقیقی / حقوقی); the form switches its field set on type. Verified on /customers/create and /customers/1/edit."
+  },
+  {
+   "id": "REQ-۳-02",
+   "status": "IMPLEMENTED",
+   "evidence": "Every listed field exists: type, name/company, mobile plus secondary phone, national or registration ID, address, website(s), acquisition source, status. Field grid measured — 14 fields, rows of 2x409px or 1x834px, no gaps."
+  }
+ ]
+}

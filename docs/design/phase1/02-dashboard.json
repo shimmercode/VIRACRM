@@ -1,0 +1,45 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §2",
+ "requirements": [
+  {
+   "id": "REQ-۲-01",
+   "status": "IMPLEMENTED",
+   "evidence": "The dashboard is the root route and carries five KPIs, open items, recent activity and an expiry strip without navigating away. Verified on / at 390/768/1440."
+  },
+  {
+   "id": "REQ-۲-02",
+   "status": "IMPLEMENTED",
+   "evidence": "Five distinct KPI cards: customers, active contracts, contracts near expiry, active projects, overdue tasks. Counted from the DOM on / — a first reading of the strip suggested duplicates and was wrong."
+  },
+  {
+   "id": "REQ-۲-03",
+   "status": "PARTIAL",
+   "evidence": "The warning window is configurable — contracts.expiry_warning_days, default 30, read by Contract::displayStatus() and the dashboard. But the requirement asks for several thresholds (30/15/7/3 days). One integer is stored, so the product shows a single window rather than a ladder of escalating warnings."
+  },
+  {
+   "id": "REQ-۲-04",
+   "status": "IMPLEMENTED",
+   "evidence": "SEO invoice and report due dates appear as کارتابل items; ReminderSchedule fires exactly two calendar days before each, per §5-2. The dashboard work strip and /work-items both surface them."
+  },
+  {
+   "id": "REQ-۲-05",
+   "status": "IMPLEMENTED",
+   "evidence": "Notes carry title, body, due date, priority and done status; the dashboard recent-notes card shows them, filtered by permission."
+  },
+  {
+   "id": "REQ-۲-06",
+   "status": "IMPLEMENTED",
+   "evidence": "Every work item, contract-expiry row and project renders a link to the record it concerns; the customer dossier links onward to contracts, projects and invoices."
+  },
+  {
+   "id": "REQ-۲-07",
+   "status": "IMPLEMENTED",
+   "evidence": "کارتابل tabs separate overdue, today and upcoming; done items leave the open list. The dashboard's overdue stat is toned as danger when non-zero."
+  },
+  {
+   "id": "REQ-۲-08",
+   "status": "IMPLEMENTED",
+   "evidence": "Marking an item done removes it from the open list while the row and its history remain; the audit log records the transition."
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §13",
+ "requirements": [
+  {
+   "id": "REQ-۱۳-01",
+   "status": "IMPLEMENTED",
+   "evidence": "Very-high priority 1: customers, contracts, contract templates and PDF, dashboard and contract expiry warning — all built and visually reviewed."
+  },
+  {
+   "id": "REQ-۱۳-02",
+   "status": "IMPLEMENTED",
+   "evidence": "Very-high priority 2: SEO projects, invoice and report date fields, the two-day automatic reminder and overdue display in the main کارتابل — all built; ReminderSchedule is the engine."
+  },
+  {
+   "id": "REQ-۱۳-03",
+   "status": "IMPLEMENTED",
+   "evidence": "Very-high priority 3: project credentials, mandatory SEO access items and password-protected PDF output — all built, including the confidential PDF entry point."
+  },
+  {
+   "id": "REQ-۱۳-04",
+   "status": "IMPLEMENTED",
+   "evidence": "High priority: design projects, search and reporting — three reports with exports."
+  },
+  {
+   "id": "REQ-۱۳-05",
+   "status": "IMPLEMENTED",
+   "evidence": "High priority: personnel records, project allocation and the monthly payslip."
+  },
+  {
+   "id": "REQ-۱۳-06",
+   "status": "IMPLEMENTED",
+   "evidence": "Supplementary: advanced roles, further management reports and workflow development. Roles and permissions exist; no additional management reports beyond the three were added, which matches \"supplementary\" rather than being a gap."
+  }
+ ]
+}

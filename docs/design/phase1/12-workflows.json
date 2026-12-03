@@ -1,0 +1,35 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §12",
+ "requirements": [
+  {
+   "id": "REQ-۱۲-01",
+   "status": "IMPLEMENTED",
+   "evidence": "Customer → dossier → contract → contract PDF → final version kept. Each step is a real route; the dossier links onward to the contract rather than duplicating it."
+  },
+  {
+   "id": "REQ-۱۲-02",
+   "status": "IMPLEMENTED",
+   "evidence": "Customer → SEO project → package, amount, dates and keywords → credentials. The credential requirement gate blocks finalisation until the mandatory access items exist."
+  },
+  {
+   "id": "REQ-۱۲-03",
+   "status": "IMPLEMENTED",
+   "evidence": "Invoice date → automatic reminder two days before → dashboard → issue → done. ReminderSchedule supplies the offset; issuing closes the item and records number, amount, date and file."
+  },
+  {
+   "id": "REQ-۱۲-04",
+   "status": "IMPLEMENTED",
+   "evidence": "Report date → independent reminder two days before → dashboard → report prepared → done. Separate WorkItem kind, so the two never close each other."
+  },
+  {
+   "id": "REQ-۱۲-05",
+   "status": "IMPLEMENTED",
+   "evidence": "Contract end date → expiry warning on the dashboard and as a badge on the list → renew or record termination. Renewal creates a new contract linked to its predecessor."
+  },
+  {
+   "id": "REQ-۱۲-06",
+   "status": "IMPLEMENTED",
+   "evidence": "Employee → project allocation → monthly payroll → payslip PDF → print. PayrollCalculator computes from recorded inputs; PayslipPdf renders RTL for print and signature."
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §10",
+ "requirements": [
+  {
+   "id": "REQ-۱۰-01",
+   "status": "IMPLEMENTED",
+   "evidence": "Users with unique usernames and a role; the admin role is seeded separately from ordinary roles. users.username is unique at the database level."
+  },
+  {
+   "id": "REQ-۱۰-02",
+   "status": "IMPLEMENTED",
+   "evidence": "57 permissions across 8 areas, covering customers, contracts, projects, credentials, payroll, financials and settings. Enforced in controllers and by policy, not only in the sidebar."
+  },
+  {
+   "id": "REQ-۱۰-03",
+   "status": "IMPLEMENTED",
+   "evidence": "Money and credential visibility are separate permissions (invoices.view, payroll.view, credentials.reveal). A route the user may not see is refused server-side — the controller does not even fetch the rows."
+  },
+  {
+   "id": "REQ-۱۰-04",
+   "status": "IMPLEMENTED",
+   "evidence": "The audit log records create, update, delete, credential reveal and confidential export, with actor, action, target, IP and time. Verified by the audit attribution suite: 21 pass, 0 fail, 1219/1219 attributions correct."
+  },
+  {
+   "id": "REQ-۱۰-05",
+   "status": "IMPLEMENTED",
+   "evidence": "BackupBuilder, BackupCipher, BackupRestorer and RetentionPolicy are implemented, with a documented restore drill. Whether a scheduled backup actually runs on the target host is a deployment question and is carried as C-1, open."
+  },
+  {
+   "id": "REQ-۱۰-06",
+   "status": "BLOCKED",
+   "evidence": "A password policy exists (Laravel Password rule on self-service change, is_active refusal on login), but \"use a secure connection\" and \"deactivate access\" can only be verified on the real host: TLS termination is outside the application and this environment has no TLS. Carried as C-1, not scored as passing."
+  }
+ ]
+}

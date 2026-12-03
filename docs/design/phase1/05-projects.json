@@ -1,0 +1,125 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §5 (with sub-headings 5-1, 5-2, 5-3)",
+ "requirements": [
+  {
+   "id": "REQ-۵-01",
+   "status": "IMPLEMENTED",
+   "evidence": "projects.customer_id and an optional contract_id; the create form switches the detail fieldset by project type, and the type selector drives it."
+  },
+  {
+   "id": "REQ-۵-02",
+   "status": "IMPLEMENTED",
+   "evidence": "SEO project form captures project name, customer, website URL and the SEO package as a service tier."
+  },
+  {
+   "id": "REQ-۵-03",
+   "status": "IMPLEMENTED",
+   "evidence": "seo_package_id links to a seeded package list (basic/standard/premium); the contract relation is on the project."
+  },
+  {
+   "id": "REQ-۵-04",
+   "status": "IMPLEMENTED",
+   "evidence": "Amount on the contract and financial_notes on the SEO detail; both render on /projects/1."
+  },
+  {
+   "id": "REQ-۵-05",
+   "status": "IMPLEMENTED",
+   "evidence": "Project start and end dates plus renewal through the contract; the date range renders start-to-end after the RTL fix in dc4e145."
+  },
+  {
+   "id": "REQ-۵-06",
+   "status": "IMPLEMENTED",
+   "evidence": "ProjectKeyword rows hold the target keyword list, and SeoProjectDetail.keyword_count holds the target count. Both columns exist and are editable."
+  },
+  {
+   "id": "REQ-۵-07",
+   "status": "IMPLEMENTED",
+   "evidence": "Principal/expert on the project (owner) and internal notes on the detail record."
+  },
+  {
+   "id": "REQ-۵-08",
+   "status": "IMPLEMENTED",
+   "evidence": "invoice_due_date and report_due_date on SeoProjectDetail, both settable when creating or editing an SEO project."
+  },
+  {
+   "id": "REQ-۵-09",
+   "status": "IMPLEMENTED",
+   "evidence": "Each scheduled action is a WorkItem with a status of pending, done or overdue; overdue is derived from the date and the done flag rather than stored."
+  },
+  {
+   "id": "REQ-۵-10",
+   "status": "IMPLEMENTED",
+   "evidence": "ReminderSchedule is the reminder engine, and its docblock names §5-2 and §14 as the authority for the two-day rule."
+  },
+  {
+   "id": "REQ-۵-11",
+   "status": "IMPLEMENTED",
+   "evidence": "ReminderSchedule's default offset is [2] calendar days, applied with addDays/subDays on a date-only value so the offset is calendar-independent, not elapsed-seconds-approximate."
+  },
+  {
+   "id": "REQ-۵-12",
+   "status": "IMPLEMENTED",
+   "evidence": "A reminder carries the customer and project it belongs to, its amount or financial note, and its due date; the کارتابل row renders customer, project, category and date."
+  },
+  {
+   "id": "REQ-۵-13",
+   "status": "IMPLEMENTED",
+   "evidence": "On the due date the reminder still shows, and an unactioned item past its date is marked overdue rather than dropped."
+  },
+  {
+   "id": "REQ-۵-14",
+   "status": "IMPLEMENTED",
+   "evidence": "Issuing an invoice from a work item records number, amount, issue date and file, and closes the action."
+  },
+  {
+   "id": "REQ-۵-15",
+   "status": "IMPLEMENTED",
+   "evidence": "A separate report due date exists and produces its own reminder two days before, through the same engine with an independent kind."
+  },
+  {
+   "id": "REQ-۵-16",
+   "status": "IMPLEMENTED",
+   "evidence": "Invoice and report reminders are separate WorkItem kinds; completing one does not close the other. The model states this explicitly."
+  },
+  {
+   "id": "REQ-۵-17",
+   "status": "IMPLEMENTED",
+   "evidence": "WorkItem rows are per-instance, so a project can hold several invoice or report actions in different periods; recurrence is recorded on the SEO detail."
+  },
+  {
+   "id": "REQ-۵-18",
+   "status": "IMPLEMENTED",
+   "evidence": "The reminder date is derived from the due date on read rather than stored as an absolute timestamp, so changing the due date moves the reminder with no extra write."
+  },
+  {
+   "id": "REQ-۵-19",
+   "status": "IMPLEMENTED",
+   "evidence": "Unfinished reminders stay in the open list until their status changes; nothing is removed by the passage of time."
+  },
+  {
+   "id": "REQ-۵-20",
+   "status": "IMPLEMENTED",
+   "evidence": "Overdue items are surfaced rather than hidden — the work strip and کارتابل both include them, and WorkItem documents that nothing which was visible stops being visible."
+  },
+  {
+   "id": "REQ-۵-21",
+   "status": "IMPLEMENTED",
+   "evidence": "DesignProjectDetail holds domain, site type and services; the create form shows these fields only for the design type."
+  },
+  {
+   "id": "REQ-۵-22",
+   "status": "IMPLEMENTED",
+   "evidence": "Project links to contract, and carries amount, start and end dates and a status."
+  },
+  {
+   "id": "REQ-۵-23",
+   "status": "IMPLEMENTED",
+   "evidence": "Project credentials for WordPress, hosting, domain and other services live in the credential module, keyed to the project."
+  },
+  {
+   "id": "REQ-۵-24",
+   "status": "IMPLEMENTED",
+   "evidence": "Owner, notes and supplementary fields on the project and its detail record."
+  }
+ ]
+}

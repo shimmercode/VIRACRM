@@ -1,0 +1,35 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §1",
+ "requirements": [
+  {
+   "id": "REQ-۱-01",
+   "status": "IMPLEMENTED",
+   "evidence": "Customers, contracts, projects, credentials and personnel each have their own module and detail route: 163 routes, 63 reachable pages captured at eight widths. Measured by .arena/q-routes.php, not asserted."
+  },
+  {
+   "id": "REQ-۱-02",
+   "status": "IMPLEMENTED",
+   "evidence": "Contracts and projects carry customer_id and are reachable from the customer dossier; the customer page lists contracts, projects, notes, work items and invoices rather than duplicating them. Cross-checked on /customers/1, which renders all six sections."
+  },
+  {
+   "id": "REQ-۱-03",
+   "status": "IMPLEMENTED",
+   "evidence": "Dashboard shows overdue tasks as a stat and as a tab; کارتابل lists every open item with a due date. Verified on / and /work-items."
+  },
+  {
+   "id": "REQ-۱-04",
+   "status": "IMPLEMENTED",
+   "evidence": "Search and filter bars on customers, contracts, projects, invoices, notes, work items, audit and accounting; PDF export on contract, project, credential sheet and payslip. Twelve filter bars counted in the views, three PDF routes in the router."
+  },
+  {
+   "id": "REQ-۱-05",
+   "status": "IMPLEMENTED",
+   "evidence": "Role and permission model with 57 permissions across 8 areas, enforced server-side in controllers and by policy; a screenshot of the roles screen is in the Phase 5 record."
+  },
+  {
+   "id": "REQ-۱-06",
+   "status": "IMPLEMENTED",
+   "evidence": "Credential secrets are encrypted at rest with envelope encryption (EnvelopeEncrypter, CredentialVault), reveal is gated on a permission and audited. Access is denied by controller logic, not by hiding markup."
+  }
+ ]
+}

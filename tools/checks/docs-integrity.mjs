@@ -142,6 +142,20 @@ check('T-DOC-page-inventory-browser-current', pageInventory.status === 0,
     : (pageInventory.stderr || pageInventory.stdout || '').trim().split('\n')[0]);
 
 /*
+ * The Phase 1 compliance matrix is generated from the employer's own document
+ * joined to owner-written records. Checking it here means a record edited
+ * without regenerating, or a source document that moved, fails the build
+ * instead of leaving a report that disagrees with its evidence.
+ */
+const phase1 = spawnSync(process.execPath, ['tools/generate-phase1-matrix.mjs', '--check'], {
+  cwd: ROOT, encoding: 'utf8', timeout: 120_000,
+});
+check('T-DOC-phase1-matrix-current', phase1.status === 0,
+  phase1.status === 0
+    ? 'PHASE1_REQUIREMENT_COMPLIANCE.md matches the source document and the records'
+    : (phase1.stderr || phase1.stdout || '').trim().split('\n')[0]);
+
+/*
  * The visual acceptance document is generated from measurements plus the
  * per-page review files, and it must not drift from them: an acceptance report
  * that disagrees with its own evidence is worse than no report, because it is

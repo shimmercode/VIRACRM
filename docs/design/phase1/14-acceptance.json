@@ -1,0 +1,50 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §14",
+ "requirements": [
+  {
+   "id": "REQ-۱۴-01",
+   "status": "IMPLEMENTED",
+   "evidence": "Recording an invoice date produces a reminder exactly two calendar days before, computed with addDays on a date-only value rather than elapsed seconds."
+  },
+  {
+   "id": "REQ-۱۴-02",
+   "status": "IMPLEMENTED",
+   "evidence": "A report date produces its own independent reminder two days before, through a separate WorkItem kind."
+  },
+  {
+   "id": "REQ-۱۴-03",
+   "status": "IMPLEMENTED",
+   "evidence": "A due date that passes without a done status leaves the item visible as overdue; nothing is hidden by the passage of time."
+  },
+  {
+   "id": "REQ-۱۴-04",
+   "status": "IMPLEMENTED",
+   "evidence": "The reminder is derived from the due date on read, so changing the date moves the reminder and cannot leave a duplicate behind — there is no stored reminder row to duplicate."
+  },
+  {
+   "id": "REQ-۱۴-05",
+   "status": "IMPLEMENTED",
+   "evidence": "FinalizationGate refuses to finalise an SEO project while a blocking credential type is missing. Tested, not just coded."
+  },
+  {
+   "id": "REQ-۱۴-06",
+   "status": "IMPLEMENTED",
+   "evidence": "Contract rendering reads customer values from the dossier into the template; the contract form does not ask for them again."
+  },
+  {
+   "id": "REQ-۱۴-07",
+   "status": "IMPLEMENTED",
+   "evidence": "Contract, project and payslip each produce a Persian RTL PDF through PdfEngine with Vazirmatn."
+  },
+  {
+   "id": "REQ-۱۴-08",
+   "status": "PARTIAL",
+   "evidence": "Permission denial is enforced in the controllers before data is fetched, and the audit attribution suite proves denial for the routes it covers. What could not be exercised here is the credential-secret case specifically: with VIRA_CREDENTIAL_KEY unset no secret can be stored, so there is no secret to attempt to read. Payroll figures were exercised and are refused without payroll.view."
+  },
+  {
+   "id": "REQ-۱۴-09",
+   "status": "IMPLEMENTED",
+   "evidence": "Customer and contract search return filtered, linkable results; filters live in the URL rather than in client state."
+  }
+ ]
+}
