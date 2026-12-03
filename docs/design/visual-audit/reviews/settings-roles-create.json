@@ -1,0 +1,9 @@
+{
+  "route": "/settings/roles/create",
+  "status": "NEEDS_FIX",
+  "viewed": [390, 768, 1440],
+  "notes": "57 permissions across 8 areas render as a two-column checkbox grid inside a 1119px card. Each permission is 388px wide, so most area boxes hold two items and leave the row half empty. The page is not broken — it is badly organised for its job.",
+  "defects": [
+    { "id": "V-04", "problem": "A permission matrix is presented as a form field grid: 8 separate sections each with a 2-column list, leaving large horizontal gaps at 1440 and a very tall page overall.", "fix": "Open — Phase 6 will restructure this as a matrix with area rows and permission columns, or a dense grouped list with select-all per area. Not changed in Phase 5 because the fix is information architecture, not styling.", "evidence": "captures/settings-roles-create__1440.png" }
+  ]
+}

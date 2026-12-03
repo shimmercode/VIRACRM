@@ -1,0 +1,9 @@
+{
+  "route": "/invoices/create",
+  "status": "NEEDS_FIX",
+  "viewed": [360, 390, 1440],
+  "notes": "Line-item table with a starting row cloned by app.js.",
+  "defects": [
+    { "id": "V-08", "problem": "The three line-item inputs had no accessible name. Column headers are <th>, which an input inside a <td> does not inherit, so a screen reader announced all three as “edit text”.", "fix": "Fixed in 6a9c60f: aria-label on description, quantity and unit price. Verified on the initial row and on a row cloned by app.js, which inherits the attribute.", "evidence": "a11y suite T-ACCESS-NAME now reports all visible controls named" }
+  ]
+}

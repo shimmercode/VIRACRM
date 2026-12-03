@@ -1,0 +1,9 @@
+{
+  "route": "/payroll/periods/1",
+  "status": "NEEDS_FIX",
+  "viewed": [360, 390, 430, 576, 768, 1024, 1280, 1440],
+  "notes": "The only route of 66 that overflowed its viewport, at 768px only. A first reading of the capture suggested a clipped amount; cell measurement disproved it (130px text in a 133px box) and the «missing» amount belonged to a fifth card that had wrapped to a second row outside the crop.",
+  "defects": [
+    { "id": "V-07", "problem": "17px of document-level horizontal overflow at 768px. Below the 1023px shell breakpoint .v-content stopped being the scroll container and the breakpoint set overflow:visible on both axes, so a table that genuinely needs 784px leaked its width to the document.", "fix": "Fixed in dd1756d: only the block axis is relaxed at that breakpoint. Document overflow is now 0 at all eight widths; the table still scrolls horizontally where it should and still becomes cards at 390.", "evidence": "before: captures/payroll-periods-1__768.png · after: /tmp/v7/payroll-periods-1__768.png" }
+  ]
+}

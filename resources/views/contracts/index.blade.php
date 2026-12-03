@@ -213,11 +213,31 @@
                                         —
                                     @endif
                                 </td>
+                                {{--
+                                    Each date is isolated; the range is not.
+
+                                    This cell used to be `<span dir="ltr">` around the
+                                    whole range, so the browser laid the range out
+                                    left-to-right: the start date landed on the LEFT
+                                    and the end date on the right. In a right-to-left
+                                    page the eye enters from the right, so a reader met
+                                    the expiry date first and the start date second —
+                                    the range read backwards. Measured on contract 3:
+                                    visual order was ۱۴۰۶/۰۲/۲۱ at x=614 then
+                                    ۱۴۰۵/۰۷/۱۱ at x=549, while the record has
+                                    start=2026-10-03 and end=2027-05-11.
+
+                                    A Jalali date is a number, so it needs LTR
+                                    direction; the range around it does not. Wrapping
+                                    only the digits keeps the sequence in the reading
+                                    direction and the em dash where it belongs.
+                                --}}
                                 <td class="v-table__nowrap">
-                                    <span dir="ltr" class="v-small">
-                                        <x-fa-date :value="$contract->start_date" />
+                                    <span class="v-small">
+                                        <span dir="ltr"><x-fa-date :value="$contract->start_date" /></span>
                                         @if ($contract->end_date)
-                                            — <x-fa-date :value="$contract->end_date" />
+                                            <span aria-hidden="true">—</span>
+                                            <span dir="ltr"><x-fa-date :value="$contract->end_date" /></span>
                                         @endif
                                     </span>
                                 </td>

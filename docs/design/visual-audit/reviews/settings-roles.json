@@ -1,0 +1,7 @@
+{
+  "route": "/settings/roles",
+  "status": "REVIEWED",
+  "viewed": [390, 768, 1440],
+  "notes": "System roles now carry a «سیستمی» badge and no delete button, and the two-line cell renders title and description on separate lines. Counted 4 badges and 0 delete buttons in the DOM. Numerals verified as Persian throughout by codepoint (U+06F0–U+06F9), not by eye — an earlier reading of «۰» as Latin was wrong.",
+  "defects": []
+}

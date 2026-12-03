@@ -1,0 +1,7 @@
+{
+  "route": "/accounting/periods",
+  "status": "REVIEWED",
+  "viewed": [1440],
+  "notes": "Three rows, all open, all with zero entries. The zeros are real (periods 1404-1406 have no documents yet) and the 'باز' badge is correct because every end date is in the future. Actions column offers «بستن دوره» per open row.",
+  "defects": []
+}

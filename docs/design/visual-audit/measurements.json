@@ -1,0 +1,457 @@
+{
+ "generatedAt": "2026-12-03T17:53:30.746Z",
+ "source": "/tmp/v7 manifest (66 routes x 8 widths)",
+ "widths": [
+  360,
+  390,
+  430,
+  576,
+  768,
+  1024,
+  1280,
+  1440
+ ],
+ "pages": [
+  {
+   "route": "/",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/accounting/balance-sheet",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/accounting/chart",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/accounting/journal",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/accounting/payments",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/accounting/periods",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/accounting/profit-loss",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/accounting/trial-balance",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/audit",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/contracts",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/contracts/1",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/contracts/1/edit",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/contracts/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/contracts/templates",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/contracts/templates/1/edit",
+   "captures": 8,
+   "all200": false,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/contracts/templates/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/customers",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/customers/1",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/customers/1/edit",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/customers/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/employees",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/employees/1",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/employees/1/edit",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/employees/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/invoices",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/invoices/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/notes",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/notes/1/edit",
+   "captures": 8,
+   "all200": false,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/notes/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/organization",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/payroll",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/payroll/payslips/1",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/payroll/periods/1",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/projects",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/projects/1",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/projects/1/credentials",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/projects/1/credentials/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/projects/1/edit",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/projects/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/reports/contracts",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/reports/expert-workload",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/reports/work-items",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/access-requirements",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/access-requirements/1/edit",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/access-requirements/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/contract-types",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/contract-types/1/edit",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/contract-types/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/payroll-rules",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/payroll-rules/1/edit",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/payroll-rules/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/project-types",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/project-types/1/edit",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/project-types/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/roles",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/roles/1/edit",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/roles/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/seo-packages",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/seo-packages/1/edit",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/settings/seo-packages/create",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/work-items",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  },
+  {
+   "route": "/work-items/1",
+   "captures": 8,
+   "all200": true,
+   "maxOverflow": 0,
+   "contrastViolations": 0
+  }
+ ]
+}

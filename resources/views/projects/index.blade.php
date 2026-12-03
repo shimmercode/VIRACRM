@@ -214,13 +214,18 @@
                                     @endif
                                 </td>
                                 <td>{{ $project->typeLabel() }}</td>
+                                {{-- Isolate each date, never the range: an LTR range in
+                                     an RTL page puts the start date on the left and the
+                                     end date on the right, so the range reads backwards.
+                                     Same defect and same reasoning as the contracts list. --}}
                                 <td class="v-table__nowrap">
-                                    <span dir="ltr" class="v-small">
+                                    <span class="v-small">
                                         @if ($project->start_date)
-                                            <x-fa-date :value="$project->start_date" />
+                                            <span dir="ltr"><x-fa-date :value="$project->start_date" /></span>
                                         @endif
                                         @if ($project->end_date)
-                                            — <x-fa-date :value="$project->end_date" />
+                                            <span aria-hidden="true">—</span>
+                                            <span dir="ltr"><x-fa-date :value="$project->end_date" /></span>
                                         @endif
                                         @if (! $project->start_date && ! $project->end_date)
                                             —

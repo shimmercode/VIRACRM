@@ -1,0 +1,9 @@
+{
+  "route": "/settings",
+  "status": "NEEDS_FIX",
+  "viewed": [390, 768, 1440],
+  "notes": "Four groups: contracts, general, PDF templates, reminders. Two rows are now stated facts with a «ثابت» badge instead of editable inputs.",
+  "defects": [
+    { "id": "V-09", "problem": "reminders.invoice_offset_days and calendar.display were editable and read by nothing; general.company_name was editable and the login page spelled the name out by hand instead.", "fix": "Fixed in 2a3c09f and 8e1f6f5: the two requirement-fixed values are stated and refused on write, company_name is now read by the login page. Proven end to end by changing the value and observing the login footer change.", "evidence": "before: captures/settings__1440.png (pre-fix) · after: /tmp/settings-reminders.png" }
+  ]
+}

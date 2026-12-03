@@ -1,0 +1,7 @@
+{
+  "route": "/projects/1",
+  "status": "REVIEWED",
+  "viewed": [390, 768, 1440],
+  "notes": "The SEO notice banner is a 4-line list. Measured 97% text fill inside its box, so the coloured area is filled, not empty. Line length at 1440 exceeds a comfortable reading measure — recorded as a Phase 6 typographic item, not a defect.",
+  "defects": []
+}

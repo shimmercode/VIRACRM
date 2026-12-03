@@ -1,0 +1,9 @@
+{
+  "route": "/customers",
+  "status": "REVIEWED",
+  "viewed": [390, 768, 1440],
+  "notes": "Mobile is a card reflow with text-labelled actions, not a squeezed table. Header, filters and pagination all survive at 390.",
+  "defects": [
+    { "id": "V-01", "problem": "The عملیات column is cramped: two icon buttons sit flush against the table edge at 768 and 1024.", "fix": "Open — column width budget revisited in Phase 7 with the rest of the table density work.", "evidence": "captures/customers__768.png, customers__1024.png" }
+  ]
+}

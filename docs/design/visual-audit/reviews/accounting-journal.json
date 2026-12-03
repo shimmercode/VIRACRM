@@ -1,0 +1,9 @@
+{
+ "route": "/accounting/journal",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Section tab bar, filter row (search, status, source, apply) and an empty state with an illustration, a title and a sentence naming the action that will fill it. The active tab was checked at 2x: purple, bold, raised white chip on a sunken bar.",
+ "defects": []
+}

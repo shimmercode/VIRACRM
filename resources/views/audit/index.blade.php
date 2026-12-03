@@ -172,8 +172,19 @@
                                     : null;
                             @endphp
                             <tr>
-                                <td dir="ltr" class="v-table__ltr">
-                                    <span class="v-muted">{{ $log->created_at?->format('Y-m-d H:i') }}</span>
+                                {{--
+                                    Jalali, like every other date in the product.
+
+                                    This cell called ->format('Y-m-d H:i') directly, which
+                                    is how a Gregorian date reaches a Persian screen: it
+                                    renders 2026-11-22 where every other page shows
+                                    ۱۴۰۵/۰۹/۰۱, and a Persian-speaking reader reads that as
+                                    a different day rather than as a different calendar.
+                                    x-fa-date owns the calendar decision; the time comes
+                                    from `withTime`.
+                                --}}
+                                <td class="v-table__nowrap">
+                                    <span class="v-muted"><x-fa-date :value="$log->created_at" with-time /></span>
                                 </td>
                                 <td>
                                     <span class="v-table__primary">{{ $log->user?->name ?? '—' }}</span>

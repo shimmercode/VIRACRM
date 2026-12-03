@@ -1,0 +1,9 @@
+{
+  "route": "/payroll",
+  "status": "REVIEWED",
+  "viewed": [360, 390, 1440],
+  "notes": "The create-period form is a flex row with align-items:flex-end in RTL, which is why the button appears mid-row — correct, not misplaced. The rules card is a <ul class=\"v-list\">, not a table, so it has no headers by design. The genuine defect was a duplicated sentence.",
+  "defects": [
+    { "id": "V-06", "problem": "The payroll rule row printed its title and then its method label, and for the only shipped method those are the same sentence with a different parenthetical («تصمیم OD-16» above «مصوب OD-16»).", "fix": "Fixed in d990ac0: the second line now states whether the rule is active and what that means on this screen.", "evidence": "before: captures/payroll__1440.png (pre-fix) · after: /tmp/payroll-after.png" }
+  ]
+}

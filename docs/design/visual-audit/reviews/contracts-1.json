@@ -1,0 +1,7 @@
+{
+  "route": "/contracts/1",
+  "status": "REVIEWED",
+  "viewed": [390, 768, 1440],
+  "notes": "Expiry warning banner, contract particulars, parties and renewal all present. The banner measures 1121px wide with 97% text fill (1087px), so the perceived emptiness in a thumbnail was line spacing, not dead space. Banner and particulars both reflow correctly at 390.",
+  "defects": []
+}
