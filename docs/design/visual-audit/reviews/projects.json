@@ -1,0 +1,9 @@
+{
+  "route": "/projects",
+  "status": "NEEDS_FIX",
+  "viewed": [390, 768, 1440],
+  "notes": "Three rows, ordered by status; the deadline column carries a red countdown badge and the dates read start-to-end once fixed below.",
+  "defects": [
+    { "id": "V-11", "problem": "Same reversed date range as the contracts list: dir=\"ltr\" around the whole start/end pair.", "fix": "Fixed in dc4e145 with the same reasoning.", "evidence": "/tmp/date-ab.png" }
+  ]
+}

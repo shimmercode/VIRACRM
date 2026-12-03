@@ -1,0 +1,9 @@
+{
+ "route": "/reports/expert-workload",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "A KPI strip of four figures over a grouped bar chart with two series (expert workload and invoice workload), then per-expert breakdown cards and an empty state. This is the only real chart in the product; the legend is inline and both series are labelled, not colour-only.",
+ "defects": []
+}

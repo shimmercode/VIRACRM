@@ -55,10 +55,10 @@
                                         @endif
                                     </td>
                                     <td dir="ltr">{{ $role->code }}</td>
-                                    <td class="v-table__num">{{ \App\Support\Money::toPersianDigits((string) $role->permissions_count) }}</td>
-                                    <td class="v-table__num">{{ \App\Support\Money::toPersianDigits((string) $role->users_count) }}</td>
+                                    <td class="v-table__actions">{{ \App\Support\Money::toPersianDigits((string) $role->permissions_count) }}</td>
+                                    <td class="v-table__actions">{{ \App\Support\Money::toPersianDigits((string) $role->users_count) }}</td>
                                     @if (auth()->user()->hasPermission('users.manage'))
-                                        <td class="v-table__num">
+                                        <td class="v-table__actions">
                                             <a href="{{ route('settings.roles.edit', $role) }}"
                                                class="v-btn v-btn--ghost v-btn--sm">ویرایش</a>
                                             @if ($role->users_count === 0 && ! $role->is_system)

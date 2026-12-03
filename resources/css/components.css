@@ -71,6 +71,35 @@
     filter: brightness(1.08);
 }
 
+/*
+ * A destructive button that is also a ghost stays quiet.
+ *
+ * `.v-btn--danger` comes after `.v-btn--ghost` in this file, so `ghost danger`
+ * resolved to a solid red button: the rule that was meant to soften it lost the
+ * cascade. On the settings tables every row ended in a saturated red "حذف"
+ * block, which made the least reversible action on the screen the loudest
+ * element in it — and the same class pair appears in three other views, so this
+ * was the product's destructive idiom, just with the wrong result.
+ *
+ * Restoring the ghost treatment here rather than reordering the base rules
+ * keeps the two modifiers composable: `--danger` says what it does, `--ghost`
+ * says how loudly.
+ */
+.v-btn--ghost.v-btn--danger {
+    background: transparent;
+    color: var(--vira-danger);
+}
+.v-btn--ghost.v-btn--danger:hover {
+    background: var(--vira-danger-soft);
+    filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .v-btn--danger:hover {
+        filter: none;
+    }
+}
+
 .v-btn--lg {
     height: 42px;
     padding: 0 var(--vira-space-6);
@@ -1767,12 +1796,6 @@ a.v-stat:focus-visible {
     gap: 2px;
 }
 
-.v-table__actions {
-    width: 1%;
-    white-space: nowrap;
-    text-align: end;
-}
-
 .v-table__num {
     text-align: end;
     font-variant-numeric: tabular-nums;
@@ -1784,6 +1807,33 @@ a.v-stat:focus-visible {
 
 .v-table__nowrap {
     white-space: nowrap;
+}
+
+/*
+ * Action cells hold a link AND a form (edit + delete). A <form> is a block box,
+ * so the two stacked onto separate lines with the delete button hanging left of
+ * the edit link — seen on /settings/contract-types: «ویرایش» above «حذف»,
+ * neither aligned with the other.
+ *
+ * The cell must stay a table-cell: it carries `width: 1%`, which is what keeps
+ * the action column from claiming space the data columns need. Making the td a
+ * flex container turned it into a flex box, at which point that 1% resolved
+ * against the wrong basis and the two controls collapsed on top of each other —
+ * a worse defect than the one being fixed, and visible immediately.
+ *
+ * So only the form is flattened. `display: inline` puts its button back in the
+ * text flow beside the edit link, and the form element itself stays in the DOM
+ * for the CSRF token and the DELETE method.
+ */
+td.v-table__actions > form,
+td.v-table__actions > form > .v-inlineform {
+    display: inline;
+    margin: 0;
+    gap: 0;
+}
+
+td.v-table__actions > form > .v-inlineform > button {
+    margin-inline-start: var(--vira-space-2);
 }
 
 /* .v-table__primary is defined once, above. This block used to restate

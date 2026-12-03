@@ -61,7 +61,7 @@
                                         </span>
                                     </td>
                                     @if (auth()->user()->hasPermission('settings.manage'))
-                                        <td class="v-table__num">
+                                        <td class="v-table__actions">
                                             <a href="{{ route('settings.seo-packages.edit', $package) }}"
                                                class="v-btn v-btn--ghost v-btn--sm">ویرایش</a>
                                             {{-- A package with projects on it cannot be deleted, only

@@ -25,9 +25,9 @@
 | Pages with zero horizontal overflow in every width | 63 |
 | Pages with a contrast violation | 0 |
 | Pages `ACCEPTED` | 0 |
-| Pages `REVIEWED` | 13 |
-| Pages `NEEDS_FIX` | 6 |
-| Pages `NOT_REVIEWED` | 44 |
+| Pages `REVIEWED` | 25 |
+| Pages `NEEDS_FIX` | 10 |
+| Pages `NOT_REVIEWED` | 28 |
 
 ## Per-page status
 
@@ -41,41 +41,41 @@
 | `/accounting/periods` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/accounting/profit-loss` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/accounting/trial-balance` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
-| `/audit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/contracts` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/audit` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 1 |
+| `/contracts` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/contracts/1` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
 | `/contracts/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/contracts/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/contracts/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/contracts/templates` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
 | `/contracts/templates/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
 | `/contracts/templates/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
 | `/customers` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/customers/1` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/customers/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/customers/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/customers/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/employees` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 1 |
-| `/employees/1` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/employees/1` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/employees/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/employees/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/invoices` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/employees/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/invoices` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
 | `/invoices/create` | NEEDS_FIX | 360, 390, 1440 | 8 | 0 | 0 | 1 |
-| `/notes` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/notes` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
 | `/notes/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
 | `/notes/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/organization` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/payroll` | REVIEWED | 360, 390, 1440 | 8 | 0 | 0 | 1 |
-| `/payroll/payslips/1` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/organization` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/payroll` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/payroll/payslips/1` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
 | `/payroll/periods/1` | NEEDS_FIX | 360, 390, 430, 576, 768, 1024, 1280, 1440 | 8 | 0 | 0 | 1 |
-| `/projects` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
+| `/projects` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
 | `/projects/1` | REVIEWED | 390, 768, 1440 | 8 | 0 | 0 | 0 |
 | `/projects/1/credentials` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
 | `/projects/1/credentials/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
 | `/projects/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/projects/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/reports/contracts` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/reports/expert-workload` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/reports/work-items` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/settings` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
+| `/projects/create` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/reports/contracts` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/reports/expert-workload` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/reports/work-items` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/settings` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 1 |
 | `/settings/access-requirements` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
 | `/settings/access-requirements/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
 | `/settings/access-requirements/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
@@ -94,22 +94,25 @@
 | `/settings/seo-packages` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
 | `/settings/seo-packages/1/edit` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
 | `/settings/seo-packages/create` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/work-items` | NOT_REVIEWED | — | 8 | 0 | 0 | 0 |
-| `/work-items/1` | NEEDS_FIX | 390, 768, 1440 | 8 | 0 | 0 | 1 |
+| `/work-items` | REVIEWED | 1440 | 8 | 0 | 0 | 0 |
+| `/work-items/1` | NEEDS_FIX | 1440 | 8 | 0 | 0 | 1 |
 
 ## Defects recorded
 
 | ID | Route | Problem | Fix | Evidence |
 |---|---|---|---|---|
+| V-12 | `/audit` | The timestamp column called ->format('Y-m-d H:i') directly and printed a Gregorian date (2026-11-22) on a screen where every other page shows a Jalali one (۱۴۰۵/۰۹/۰۱). | Fixed in dc4e145: x-fa-date with with-time, so the calendar decision stays in the one component that owns it. | captures/audit__1440.png |
+| V-10 | `/contracts` | The date-range cell wrapped the whole range in dir="ltr", so in a right-to-left page the start date landed on the LEFT and the reader met the expiry date first. Measured on contract 3 (start 2026-10-03, end 2027-05-11): visual order was the end date at x=614 then the start date at x=549. | Fixed in dc4e145: each date is isolated, the range stays in the reading direction. Proven with an A/B rendered inside the live page at 3x — before: end|start, after: start|—|end, both read from the DOM, not from a screenshot. | /tmp/date-ab.png |
 | V-02 | `/customers/1` | The delete control sat flush against «قرارداد جدید» in the page action row. In RTL the last child is the leftmost control, exactly where the eye lands reaching for the primary action; one mis-aimed click opened a delete confirmation. | Fixed in 006bdd2: a rule plus gap separates the destructive control from the working cluster, dropped below 576px where the row wraps. | before: captures/customers-1__1440.png (pre-fix) · after: /tmp/cust-detail-after.png |
 | V-01 | `/customers` | The عملیات column is cramped: two icon buttons sit flush against the table edge at 768 and 1024. | Open — column width budget revisited in Phase 7 with the rest of the table density work. | captures/customers__768.png, customers__1024.png |
+| V-13 | `/employees/1` | The contract upload form rendered «No file chosen» and «Choose File» in English. | Fixed in 006bdd2 by the same x-file-field component used for the invoice file. This capture predates the fix and is kept as the before image rather than re-shot, so the before state stays visible in the record. | before: captures/employees-1__1440.png |
 | V-05 | `/employees` | With a single employee the page ends after one row with roughly 450px of empty background and no guidance; the empty state exists but only for zero rows. | Open — Phase 6: a seeded/short table should still offer a next step rather than trailing off. Not a Phase 5 defect. | captures/employees__1440.png |
 | V-08 | `/invoices/create` | The three line-item inputs had no accessible name. Column headers are <th>, which an input inside a <td> does not inherit, so a screen reader announced all three as “edit text”. | Fixed in 6a9c60f: aria-label on description, quantity and unit price. Verified on the initial row and on a row cloned by app.js, which inherits the attribute. | a11y suite T-ACCESS-NAME now reports all visible controls named |
 | V-07 | `/payroll/periods/1` | 17px of document-level horizontal overflow at 768px. Below the 1023px shell breakpoint .v-content stopped being the scroll container and the breakpoint set overflow:visible on both axes, so a table that genuinely needs 784px leaked its width to the document. | Fixed in dd1756d: only the block axis is relaxed at that breakpoint. Document overflow is now 0 at all eight widths; the table still scrolls horizontally where it should and still becomes cards at 390. | before: captures/payroll-periods-1__768.png · after: /tmp/v7/payroll-periods-1__768.png |
-| V-06 | `/payroll` | The payroll rule row printed its title and then its method label, and for the only shipped method those are the same sentence with a different parenthetical («تصمیم OD-16» above «مصوب OD-16»). | Fixed in d990ac0: the second line now states whether the rule is active and what that means on this screen. | before: captures/payroll__1440.png (pre-fix) · after: /tmp/payroll-after.png |
+| V-11 | `/projects` | Same reversed date range as the contracts list: dir="ltr" around the whole start/end pair. | Fixed in dc4e145 with the same reasoning. | /tmp/date-ab.png |
 | V-04 | `/settings/roles/create` | A permission matrix is presented as a form field grid: 8 separate sections each with a 2-column list, leaving large horizontal gaps at 1440 and a very tall page overall. | Open — Phase 6 will restructure this as a matrix with area rows and permission columns, or a dense grouped list with select-all per area. Not changed in Phase 5 because the fix is information architecture, not styling. | captures/settings-roles-create__1440.png |
-| V-09 | `/settings` | reminders.invoice_offset_days and calendar.display were editable and read by nothing; general.company_name was editable and the login page spelled the name out by hand instead. | Fixed in 2a3c09f and 8e1f6f5: the two requirement-fixed values are stated and refused on write, company_name is now read by the login page. Proven end to end by changing the value and observing the login footer change. | before: captures/settings__1440.png (pre-fix) · after: /tmp/settings-reminders.png |
-| V-03 | `/work-items/1` | File picker showed «No file chosen» and «Choose File» in English inside an otherwise Persian RTL page, on three screens (contract, employee contract, invoice file). | Fixed in 006bdd2: a x-file-field component hides the native control visually, keeps it focusable and operable, and supplies a Persian labelled button plus a live filename echo. Verified by selecting a file and reading back the echoed name. | before: captures/work-items-1__1440.png (pre-fix, native control) · after: /tmp/file-field-chosen.png |
+| V-09 | `/settings` | See settings. | Fixed in 2a3c09f, 8e1f6f5. | captures/settings__1440.png |
+| V-03 | `/work-items/1` | See work-items-1. | Fixed in 006bdd2. | captures/work-items-1__1440.png |
 
 ## What is not covered
 

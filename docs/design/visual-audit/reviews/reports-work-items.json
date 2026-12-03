@@ -1,0 +1,9 @@
+{
+ "route": "/reports/work-items",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Five stat cards, then a filter bar (status, priority, expert, from, to) with an apply button, then a by-type breakdown and a by-customer breakdown, each in a table with a footer total. The two footer totals are printed in a distinct row rather than visually merged with data rows.",
+ "defects": []
+}

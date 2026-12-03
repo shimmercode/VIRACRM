@@ -1,0 +1,9 @@
+{
+ "route": "/work-items",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Card-based list of کارتابل items: customer and project on one line, category underneath, Jalali creation date, and a status badge in amber. Rows are cards rather than a table, which is the right call for a phone and still reads at 1440.",
+ "defects": []
+}

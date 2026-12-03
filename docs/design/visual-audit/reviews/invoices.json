@@ -1,0 +1,7 @@
+{
+  "route": "/invoices",
+  "status": "REVIEWED",
+  "viewed": [390, 768, 1440],
+  "notes": "Empty state with an illustration and a sentence pointing at «ثبت فاکتور جدید». Three stat cards above it read zero, which is truthful.",
+  "defects": []
+}

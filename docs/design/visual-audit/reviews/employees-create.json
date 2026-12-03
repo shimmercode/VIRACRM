@@ -1,0 +1,9 @@
+{
+ "route": "/employees/create",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Personal particulars, employment terms and collaboration terms. The national ID field carries a Latin-digit mask example rather than Persian, consistent with formatAscii for typed values.",
+ "defects": []
+}

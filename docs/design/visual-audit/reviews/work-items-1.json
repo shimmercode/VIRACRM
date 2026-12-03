@@ -1,9 +1,16 @@
 {
-  "route": "/work-items/1",
-  "status": "NEEDS_FIX",
-  "viewed": [390, 768, 1440],
-  "notes": "The invoice file attach form rendered the browser's native control, whose own label is drawn in the browser's language.",
-  "defects": [
-    { "id": "V-03", "problem": "File picker showed «No file chosen» and «Choose File» in English inside an otherwise Persian RTL page, on three screens (contract, employee contract, invoice file).", "fix": "Fixed in 006bdd2: a x-file-field component hides the native control visually, keeps it focusable and operable, and supplies a Persian labelled button plus a live filename echo. Verified by selecting a file and reading back the echoed name.", "evidence": "before: captures/work-items-1__1440.png (pre-fix, native control) · after: /tmp/file-field-chosen.png" }
-  ]
+ "route": "/work-items/1",
+ "status": "NEEDS_FIX",
+ "viewed": [
+  1440
+ ],
+ "notes": "Item detail with the attach-file form fixed by V-03.",
+ "defects": [
+  {
+   "id": "V-03",
+   "problem": "See work-items-1.",
+   "fix": "Fixed in 006bdd2.",
+   "evidence": "captures/work-items-1__1440.png"
+  }
+ ]
 }
