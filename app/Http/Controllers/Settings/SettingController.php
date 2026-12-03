@@ -95,6 +95,7 @@ class SettingController extends Controller
         $userId = (int) $request->user()->id;
         $changed = 0;
         $changedKeys = [];
+        $refused = 0;
 
         foreach ($validated['values'] as $id => $value) {
             // Re-check membership: `validate` guarantees shape, not that the id
@@ -105,6 +106,23 @@ class SettingController extends Controller
             }
 
             $setting = $settings->get($id);
+
+            /*
+             * A locked setting is fixed by a written requirement and is not
+             * editable. The screen no longer renders an input for it, but the
+             * screen is not the guard: a crafted POST carrying its id would
+             * otherwise rewrite the row, write a settings_history entry and an
+             * audit event claiming an administrator changed a value that the
+             * application never reads. Skipping it silently would hide the
+             * attempt, so it is refused and recorded.
+             */
+            if (\App\Models\Setting::isLocked($setting->key)) {
+                AuditRecorder::denied('settings.manage', $setting);
+                $refused++;
+
+                continue;
+            }
+
             $current = (string) $setting->value;
 
             if ((string) $value === $current) {
@@ -131,6 +149,20 @@ class SettingController extends Controller
                 changes: ['keys' => $changedKeys, 'changed' => $changed],
                 userId: $userId,
             );
+        }
+
+        /*
+         * A refusal is reported, not swallowed. Saying "0 settings updated"
+         * after a POST that carried a locked key would let an administrator
+         * believe the value simply matched, when in fact their change was
+         * rejected on principle.
+         */
+        if ($refused > 0) {
+            return redirect()
+                ->route('settings.index')
+                ->with('warning', $refused === 1
+                    ? 'یک مقدار ثابت است و تغییر نکرد؛ مقادیر ثابت را سند نیازمندی‌ها تعیین می‌کند.'
+                    : $refused . ' مقدار ثابت است و تغییر نکرد؛ مقادیر ثابت را سند نیازمندی‌ها تعیین می‌کند.');
         }
 
         return redirect()

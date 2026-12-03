@@ -66,16 +66,26 @@
                                      required marker. A `text` template may be cleared on
                                      purpose (it falls back to the built-in copy), so
                                      marking it required would contradict the rule. --}}
-                                @if ($setting->type !== 'text')
+                                @if ($setting->type !== 'text' && ! \App\Models\Setting::isLocked($setting->key))
                                     <span class="v-req" aria-hidden="true">*</span>
                                 @endif
                             </label>
 
-                            @if ($setting->type === 'boolean')
+                            @if (\App\Models\Setting::isLocked($setting->key))
+                                {{-- A requirement-fixed value. Stating it is honest;
+                                     offering an input that changes nothing is not.
+                                     The value is shown, not hidden: an administrator
+                                     reading this screen should be able to see the
+                                     number the system actually uses. --}}
+                                <p class="v-fixedvalue">
+                                    <span class="v-fixedvalue__value">{{ $pd($setting->value) }}</span>
+                                    <span class="v-badge v-badge--muted">ثابت</span>
+                                </p>
+                            @elseif ($setting->type === 'boolean')
                                 <select id="setting-{{ $setting->key }}" name="{{ $f }}"
                                         class="v-select{{ $err($f) }}">
-                                    <option value="1" @selected((string) $val($setting->key, $setting) === '1')>فعال</option>
-                                    <option value="0" @selected((string) $val($setting->key, $setting) === '0')>غیرفعال</option>
+                                    <option value="1" @selected((string) $val($setting) === '1')>فعال</option>
+                                    <option value="0" @selected((string) $val($setting) === '0')>غیرفعال</option>
                                 </select>
                             @elseif ($setting->type === 'text')
                                 {{-- §15 «قالب‌های PDF»: a document notice is a

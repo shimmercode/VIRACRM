@@ -607,6 +607,26 @@ a.v-stat:focus-visible {
 .v-table__title {
     display: inline;
 }
+
+/* ── Requirement-fixed settings value ────────────────────────────────────
+   Shown instead of an input when Setting::isLocked(). Reads as a stated
+   fact, not as a disabled control: a disabled input invites the reader to
+   look for the permission that would enable it, and there is none. */
+.v-fixedvalue {
+    display: flex;
+    align-items: center;
+    gap: var(--vira-space-2);
+    min-height: 38px;
+    margin: 0;
+}
+
+.v-fixedvalue__value {
+    font-size: var(--vira-text-md);
+    font-weight: var(--vira-weight-medium);
+    color: var(--vira-text);
+    /* The number is the point of the row; make it read like a figure. */
+    font-variant-numeric: tabular-nums;
+}
 .v-table__meta {
     font-size: var(--vira-text-xs);
     color: var(--vira-text-muted);

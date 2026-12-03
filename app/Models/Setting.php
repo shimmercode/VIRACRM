@@ -18,6 +18,30 @@ class Setting extends Model
     /** @var array<string, mixed>|null */
     private static ?array $cache = null;
 
+    /**
+     * Settings whose value is fixed by a written requirement rather than by an
+     * administrator. They stay in the table — the value, its history and the
+     * audit trail are real — but the screen states them instead of offering an
+     * input, and the save path refuses them.
+     *
+     * reminders.invoice_offset_days is the only entry today. The client
+     * requirement names the number ("دو روز تقویمی پیش از تاریخ ثبت‌شده
+     * فاکتور") and WorkItem::REMINDER_DAYS implements it, so editing this row
+     * could never change behaviour. The key was editable and unread for a long
+     * time; this list is what stops the screen and the code from disagreeing
+     * about it again.
+     *
+     * @var list<string>
+     */
+    public const LOCKED = [
+        'reminders.invoice_offset_days',
+    ];
+
+    public static function isLocked(string $key): bool
+    {
+        return in_array($key, self::LOCKED, true);
+    }
+
     public static function get(string $key, mixed $default = null): mixed
     {
         if (self::$cache === null) {
