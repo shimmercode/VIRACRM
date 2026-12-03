@@ -151,6 +151,29 @@ const migrationCount = tracked.filter((f) => f.startsWith('database/migrations/'
 const checkCount = tracked.filter((f) => f.startsWith('tools/checks/')).length;
 const testCount = tracked.filter((f) => f.startsWith('tests/')).length;
 
+/*
+ * THE SUITE COUNT IS READ FROM THE RUNNER, NOT TYPED HERE.
+ *
+ * This line said "36 suites" while the runner had 104. A number inside a
+ * generated document is a copy, and copies drift silently - the manifest claimed
+ * a roster one third of its real size and nothing failed, because the only thing
+ * checked was that the manifest matched its own generator.
+ *
+ * Counting the `id:` entries in the roster keeps the document tied to the thing
+ * it describes. If the roster changes, the manifest changes with it.
+ */
+const suiteCount = (() => {
+  try {
+    const src = fs.readFileSync(path.join(ROOT, 'tools/checks/run-all.mjs'), 'utf8');
+    const start = src.indexOf('const SUITES = ');
+    const end = src.indexOf('\n];', start);
+    const roster = src.slice(start, end === -1 ? src.length : end);
+    return (roster.match(/\{ id: '/g) || []).length;
+  } catch {
+    return '؟';
+  }
+})();
+
 let md = `# فهرست اقلام انتشار (Release Manifest)
 
 > **تولیدشده.** با \`node tools/generate-release-manifest.mjs\` از درخت کاری ساخته
@@ -289,11 +312,12 @@ md += `
 پیش از انتشار باید همه سبز باشند:
 
 \`\`\`bash
-node tools/checks/run-all.mjs          # ۳۶ سوئیت
+node tools/checks/run-all.mjs          # ${suiteCount} سوئیت
 \`\`\`
 
 جزئیات آخرین اجرا در [\`REGRESSION_TEST_REPORT.md\`](REGRESSION_TEST_REPORT.md).
 `;
+
 
 if (process.argv.includes('--check')) {
   const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';

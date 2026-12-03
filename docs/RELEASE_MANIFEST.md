@@ -138,7 +138,7 @@ PHP: `^8.2`
 پیش از انتشار باید همه سبز باشند:
 
 ```bash
-node tools/checks/run-all.mjs          # ۳۶ سوئیت
+node tools/checks/run-all.mjs          # 104 سوئیت
 ```
 
 جزئیات آخرین اجرا در [`REGRESSION_TEST_REPORT.md`](REGRESSION_TEST_REPORT.md).
