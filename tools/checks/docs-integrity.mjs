@@ -113,6 +113,35 @@ check('T-DOC-page-inventory-current', inventory.status === 0,
     : (inventory.stderr || inventory.stdout || '').trim().split('\n')[0]);
 
 /*
+ * The Phase 2 and Phase 4 deliverables are generated too, and for the same
+ * reason as everything else here: the decision register restates owner
+ * decisions that live in another file, and the page inventory restates what a
+ * browser observed. Either one becomes a lie the moment its source changes and
+ * the document does not, and neither would fail anything.
+ */
+const decisionRegister = spawnSync(process.execPath, ['tools/generate-decision-register.mjs', '--check'], {
+  cwd: ROOT, encoding: 'utf8', timeout: 120_000,
+});
+check('T-DOC-phase2-register-current', decisionRegister.status === 0,
+  decisionRegister.status === 0
+    ? 'PHASE2_DECISION_REGISTER.md matches the register of record'
+    : (decisionRegister.stderr || decisionRegister.stdout || '').trim().split('\n')[0]);
+
+/*
+ * The page inventory is expensive to regenerate (it drives a browser across
+ * every route) and its source JSON is dated, so only the markdown-vs-json
+ * comparison runs here. A scan that predates a route change is caught by
+ * tests-ci/visual instead, where a browser is already running.
+ */
+const pageInventory = spawnSync(process.execPath, ['tools/generate-page-inventory-md.mjs', '--check'], {
+  cwd: ROOT, encoding: 'utf8', timeout: 120_000,
+});
+check('T-DOC-page-inventory-browser-current', pageInventory.status === 0,
+  pageInventory.status === 0
+    ? 'PAGE_INVENTORY.md matches the browser scan'
+    : (pageInventory.stderr || pageInventory.stdout || '').trim().split('\n')[0]);
+
+/*
  * The schema and RBAC documents are generated from the live database, for the
  * same reason as the page inventory: a hand-maintained access-control matrix is
  * wrong the first time someone adds a permission, and it still looks

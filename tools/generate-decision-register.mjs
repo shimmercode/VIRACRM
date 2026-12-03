@@ -17,7 +17,6 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SRC = path.join(ROOT, 'docs/FINAL_IMPLEMENTATION_DECISION_REGISTER.md');
@@ -152,9 +151,17 @@ const PHASE_DECISIONS = [
 ];
 
 /* ── render ───────────────────────────────────────────────────────────── */
-const head = (() => {
-  try { return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { return 'unknown'; }
-})();
+/*
+ * Do NOT stamp the commit into the document.
+ *
+ * The first version did, and the T-DOC check then failed on every commit: the
+ * file was correct when generated and stale one commit later, purely because
+ * HEAD had moved. A guard that cries wolf after every unrelated commit gets
+ * switched off, and then the drift it was meant to catch goes unnoticed.
+ *
+ * Provenance belongs in the file's own git history, which cannot lie about
+ * which commit produced which bytes.
+ */
 
 const L = [];
 L.push('# Phase 2 — Decision Register');
@@ -164,7 +171,7 @@ L.push('> parsed from `docs/FINAL_IMPLEMENTATION_DECISION_REGISTER.md`, which re
 L.push('> Nothing here reopens an approved decision; §3 records, per decision, whether this');
 L.push('> phase touched it. `--check` fails when this file and its two sources disagree.');
 L.push('');
-L.push(`- Generated from commit: \`${head}\``);
+L.push(`- Generated at: \`${new Date().toISOString().slice(0, 10)}\``);
 L.push(`- Source of owner decisions: \`docs/FINAL_IMPLEMENTATION_DECISION_REGISTER.md\``);
 L.push(`- Decisions parsed: ${decisions.length}`);
 L.push('');
