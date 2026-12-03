@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-01T11:19:33.326Z",
+  "generatedAt": "2026-12-03T12:05:04.504Z",
   "environment": {
-    "appServer": "http://127.0.0.1:39915",
-    "browserOrigin": "http://audit.local:36969/",
+    "appServer": "http://127.0.0.1:41957",
+    "browserOrigin": "http://audit.local:44235/",
     "assetUrlSetting": "ASSET_URL=/",
     "note": "Vite is not used by this project; assets are concatenated by tools/build-assets.mjs and referenced with asset()."
   },
   "emittedUrls": {
     "stylesheets": [
-      "/build/css/app.css?v=1796042679"
+      "/build/css/app.css?v=1796299083"
     ],
     "preloads": [
       "/build/fonts/Vazirmatn-Regular.woff2"
     ],
     "scripts": [
-      "/build/js/app.js?v=1796042679"
+      "/build/js/app.js?v=1796299083"
     ],
     "images": [],
     "total": 3,
@@ -27,15 +27,15 @@
     "scanned": [
       {
         "file": "public/build/css/app.css",
-        "bytes": 165075
+        "bytes": 177999
       },
       {
         "file": "public/build/js/app.js",
-        "bytes": 31259
+        "bytes": 37941
       },
       {
         "file": "resources/views/layouts/app.blade.php",
-        "bytes": 3762
+        "bytes": 3782
       },
       {
         "file": "resources/views/layouts/plain.blade.php",
@@ -53,10 +53,10 @@
     {
       "type": "document",
       "status": 302,
-      "url": "http://audit.local:36969/",
+      "url": "http://audit.local:44235/",
       "path": "/",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/",
+      "finalUrl": "http://audit.local:44235/",
       "redirected": false,
       "contentType": "text/html; charset=utf-8",
       "contentLength": "",
@@ -65,10 +65,10 @@
     {
       "type": "document",
       "status": 200,
-      "url": "http://audit.local:36969/login",
+      "url": "http://audit.local:44235/login",
       "path": "/login",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/login",
+      "finalUrl": "http://audit.local:44235/login",
       "redirected": true,
       "contentType": "text/html; charset=utf-8",
       "contentLength": "",
@@ -77,10 +77,10 @@
     {
       "type": "stylesheet",
       "status": 200,
-      "url": "http://audit.local:36969/build/css/app.css?v=1796042679",
+      "url": "http://audit.local:44235/build/css/app.css?v=1796299083",
       "path": "/build/css/app.css",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/css/app.css?v=1796042679",
+      "finalUrl": "http://audit.local:44235/build/css/app.css?v=1796299083",
       "redirected": false,
       "contentType": "text/css; charset=utf-8",
       "contentLength": "",
@@ -89,10 +89,10 @@
     {
       "type": "font",
       "status": 200,
-      "url": "http://audit.local:36969/build/fonts/Vazirmatn-Regular.woff2",
+      "url": "http://audit.local:44235/build/fonts/Vazirmatn-Regular.woff2",
       "path": "/build/fonts/Vazirmatn-Regular.woff2",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/fonts/Vazirmatn-Regular.woff2",
+      "finalUrl": "http://audit.local:44235/build/fonts/Vazirmatn-Regular.woff2",
       "redirected": false,
       "contentType": "font/woff2",
       "contentLength": "",
@@ -101,10 +101,10 @@
     {
       "type": "script",
       "status": 200,
-      "url": "http://audit.local:36969/build/js/app.js?v=1796042679",
+      "url": "http://audit.local:44235/build/js/app.js?v=1796299083",
       "path": "/build/js/app.js",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/js/app.js?v=1796042679",
+      "finalUrl": "http://audit.local:44235/build/js/app.js?v=1796299083",
       "redirected": false,
       "contentType": "text/javascript; charset=utf-8",
       "contentLength": "",
@@ -113,10 +113,10 @@
     {
       "type": "font",
       "status": 200,
-      "url": "http://audit.local:36969/build/fonts/Vazirmatn-Bold.woff2",
+      "url": "http://audit.local:44235/build/fonts/Vazirmatn-Bold.woff2",
       "path": "/build/fonts/Vazirmatn-Bold.woff2",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/fonts/Vazirmatn-Bold.woff2",
+      "finalUrl": "http://audit.local:44235/build/fonts/Vazirmatn-Bold.woff2",
       "redirected": false,
       "contentType": "font/woff2",
       "contentLength": "",
@@ -125,10 +125,10 @@
     {
       "type": "font",
       "status": 200,
-      "url": "http://audit.local:36969/build/fonts/Vazirmatn-Medium.woff2",
+      "url": "http://audit.local:44235/build/fonts/Vazirmatn-Medium.woff2",
       "path": "/build/fonts/Vazirmatn-Medium.woff2",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/fonts/Vazirmatn-Medium.woff2",
+      "finalUrl": "http://audit.local:44235/build/fonts/Vazirmatn-Medium.woff2",
       "redirected": false,
       "contentType": "font/woff2",
       "contentLength": "",
@@ -137,10 +137,10 @@
     {
       "type": "document",
       "status": 200,
-      "url": "http://audit.local:36969/login",
+      "url": "http://audit.local:44235/login",
       "path": "/login",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/login",
+      "finalUrl": "http://audit.local:44235/login",
       "redirected": false,
       "contentType": "text/html; charset=utf-8",
       "contentLength": "",
@@ -149,10 +149,10 @@
     {
       "type": "font",
       "status": 200,
-      "url": "http://audit.local:36969/build/fonts/Vazirmatn-Regular.woff2",
+      "url": "http://audit.local:44235/build/fonts/Vazirmatn-Regular.woff2",
       "path": "/build/fonts/Vazirmatn-Regular.woff2",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/fonts/Vazirmatn-Regular.woff2",
+      "finalUrl": "http://audit.local:44235/build/fonts/Vazirmatn-Regular.woff2",
       "redirected": false,
       "contentType": "font/woff2",
       "contentLength": "",
@@ -161,10 +161,10 @@
     {
       "type": "stylesheet",
       "status": 200,
-      "url": "http://audit.local:36969/build/css/app.css?v=1796042679",
+      "url": "http://audit.local:44235/build/css/app.css?v=1796299083",
       "path": "/build/css/app.css",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/css/app.css?v=1796042679",
+      "finalUrl": "http://audit.local:44235/build/css/app.css?v=1796299083",
       "redirected": false,
       "contentType": "text/css; charset=utf-8",
       "contentLength": "",
@@ -173,10 +173,10 @@
     {
       "type": "script",
       "status": 200,
-      "url": "http://audit.local:36969/build/js/app.js?v=1796042679",
+      "url": "http://audit.local:44235/build/js/app.js?v=1796299083",
       "path": "/build/js/app.js",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/js/app.js?v=1796042679",
+      "finalUrl": "http://audit.local:44235/build/js/app.js?v=1796299083",
       "redirected": false,
       "contentType": "text/javascript; charset=utf-8",
       "contentLength": "",
@@ -185,10 +185,10 @@
     {
       "type": "font",
       "status": 200,
-      "url": "http://audit.local:36969/build/fonts/Vazirmatn-Medium.woff2",
+      "url": "http://audit.local:44235/build/fonts/Vazirmatn-Medium.woff2",
       "path": "/build/fonts/Vazirmatn-Medium.woff2",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/fonts/Vazirmatn-Medium.woff2",
+      "finalUrl": "http://audit.local:44235/build/fonts/Vazirmatn-Medium.woff2",
       "redirected": false,
       "contentType": "font/woff2",
       "contentLength": "",
@@ -197,10 +197,10 @@
     {
       "type": "font",
       "status": 200,
-      "url": "http://audit.local:36969/build/fonts/Vazirmatn-Bold.woff2",
+      "url": "http://audit.local:44235/build/fonts/Vazirmatn-Bold.woff2",
       "path": "/build/fonts/Vazirmatn-Bold.woff2",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/fonts/Vazirmatn-Bold.woff2",
+      "finalUrl": "http://audit.local:44235/build/fonts/Vazirmatn-Bold.woff2",
       "redirected": false,
       "contentType": "font/woff2",
       "contentLength": "",
@@ -221,10 +221,10 @@
     {
       "type": "document",
       "status": 302,
-      "url": "http://audit.local:36969/?cachebust=1796123982582",
+      "url": "http://audit.local:44235/?cachebust=1796299513448",
       "path": "/",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/?cachebust=1796123982582",
+      "finalUrl": "http://audit.local:44235/?cachebust=1796299513448",
       "redirected": false,
       "contentType": "text/html; charset=utf-8",
       "contentLength": "",
@@ -233,10 +233,10 @@
     {
       "type": "document",
       "status": 200,
-      "url": "http://audit.local:36969/login",
+      "url": "http://audit.local:44235/login",
       "path": "/login",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/login",
+      "finalUrl": "http://audit.local:44235/login",
       "redirected": true,
       "contentType": "text/html; charset=utf-8",
       "contentLength": "",
@@ -245,10 +245,10 @@
     {
       "type": "font",
       "status": 200,
-      "url": "http://audit.local:36969/build/fonts/Vazirmatn-Regular.woff2",
+      "url": "http://audit.local:44235/build/fonts/Vazirmatn-Regular.woff2",
       "path": "/build/fonts/Vazirmatn-Regular.woff2",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/fonts/Vazirmatn-Regular.woff2",
+      "finalUrl": "http://audit.local:44235/build/fonts/Vazirmatn-Regular.woff2",
       "redirected": false,
       "contentType": "font/woff2",
       "contentLength": "",
@@ -257,10 +257,10 @@
     {
       "type": "stylesheet",
       "status": 200,
-      "url": "http://audit.local:36969/build/css/app.css?v=1796042679",
+      "url": "http://audit.local:44235/build/css/app.css?v=1796299083",
       "path": "/build/css/app.css",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/css/app.css?v=1796042679",
+      "finalUrl": "http://audit.local:44235/build/css/app.css?v=1796299083",
       "redirected": false,
       "contentType": "text/css; charset=utf-8",
       "contentLength": "",
@@ -269,10 +269,10 @@
     {
       "type": "script",
       "status": 200,
-      "url": "http://audit.local:36969/build/js/app.js?v=1796042679",
+      "url": "http://audit.local:44235/build/js/app.js?v=1796299083",
       "path": "/build/js/app.js",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/js/app.js?v=1796042679",
+      "finalUrl": "http://audit.local:44235/build/js/app.js?v=1796299083",
       "redirected": false,
       "contentType": "text/javascript; charset=utf-8",
       "contentLength": "",
@@ -281,10 +281,10 @@
     {
       "type": "font",
       "status": 200,
-      "url": "http://audit.local:36969/build/fonts/Vazirmatn-Medium.woff2",
+      "url": "http://audit.local:44235/build/fonts/Vazirmatn-Medium.woff2",
       "path": "/build/fonts/Vazirmatn-Medium.woff2",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/fonts/Vazirmatn-Medium.woff2",
+      "finalUrl": "http://audit.local:44235/build/fonts/Vazirmatn-Medium.woff2",
       "redirected": false,
       "contentType": "font/woff2",
       "contentLength": "",
@@ -293,10 +293,10 @@
     {
       "type": "font",
       "status": 200,
-      "url": "http://audit.local:36969/build/fonts/Vazirmatn-Bold.woff2",
+      "url": "http://audit.local:44235/build/fonts/Vazirmatn-Bold.woff2",
       "path": "/build/fonts/Vazirmatn-Bold.woff2",
       "sameOrigin": true,
-      "finalUrl": "http://audit.local:36969/build/fonts/Vazirmatn-Bold.woff2",
+      "finalUrl": "http://audit.local:44235/build/fonts/Vazirmatn-Bold.woff2",
       "redirected": false,
       "contentType": "font/woff2",
       "contentLength": "",
@@ -320,7 +320,7 @@
     }
   },
   "dom": {
-    "href": "/build/css/app.css?v=1796042679",
+    "href": "/build/css/app.css?v=1796299083",
     "sheetsLoaded": true,
     "font": "Vazirmatn",
     "bg": "rgb(246, 245, 248)"
@@ -331,16 +331,16 @@
   },
   "directFetch": [
     {
-      "path": "/build/css/app.css?v=1796042679",
+      "path": "/build/css/app.css?v=1796299083",
       "status": 200,
       "contentType": "text/css; charset=utf-8",
-      "bytes": 165075
+      "bytes": 177999
     },
     {
-      "path": "/build/js/app.js?v=1796042679",
+      "path": "/build/js/app.js?v=1796299083",
       "status": 200,
       "contentType": "text/javascript; charset=utf-8",
-      "bytes": 31259
+      "bytes": 37941
     },
     {
       "path": "/build/fonts/Vazirmatn-Regular.woff2",

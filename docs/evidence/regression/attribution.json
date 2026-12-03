@@ -1,0 +1,2903 @@
+{
+  "run_id": "run-6a9c60f-20261203T123245",
+  "commit_sha": "6a9c60f6a2071ae201c5fb0d9b6793478ad79a75",
+  "generated_at": "2026-12-03T12:32:45.516Z",
+  "browser": "Chromium 158.0.8127.0",
+  "playwright": "1.65.2",
+  "viewport_policy": "each suite declares its own; conformance suites sweep their configured widths",
+  "environment": {
+    "app_env": null,
+    "review_surface": null,
+    "base_db": null,
+    "isolated_flow_root": null,
+    "note": "Private dev server per suite on an ephemeral port, private database copy per suite. No shared database is touched."
+  },
+  "totals": {
+    "suites": 21,
+    "pass": 20,
+    "fail": 0,
+    "blocked": 1,
+    "assertions_passed": 1208,
+    "assertions_total": 1208
+  },
+  "suites": [
+    {
+      "suite_id": "asset-basepath",
+      "result": "PASS",
+      "assertions_passed": 3,
+      "assertions_total": 3,
+      "verdict_basis": "numbered",
+      "checks": [],
+      "checks_recorded": 0,
+      "fatal": null
+    },
+    {
+      "suite_id": "asset-origin",
+      "result": "PASS",
+      "assertions_passed": 7,
+      "assertions_total": 7,
+      "verdict_basis": "numbered",
+      "checks": [],
+      "checks_recorded": 0,
+      "fatal": null
+    },
+    {
+      "suite_id": "calendar",
+      "result": "PASS",
+      "assertions_passed": 5,
+      "assertions_total": 5,
+      "verdict_basis": "line tally",
+      "checks": [
+        {
+          "test_id": "T-FA-DATE",
+          "result": "PASS",
+          "detail": "/                  Jalali only"
+        },
+        {
+          "test_id": "T-FA-DATE",
+          "result": "PASS",
+          "detail": "/customers         Jalali only"
+        },
+        {
+          "test_id": "T-FA-DATE",
+          "result": "PASS",
+          "detail": "/contracts         Jalali only"
+        },
+        {
+          "test_id": "T-FA-DATE",
+          "result": "PASS",
+          "detail": "/customers/1       Jalali only"
+        },
+        {
+          "test_id": "T-FA-DATE",
+          "result": "PASS",
+          "detail": "/contracts/3       Jalali only"
+        }
+      ],
+      "checks_recorded": 5,
+      "fatal": null
+    },
+    {
+      "suite_id": "console-perf",
+      "result": "PASS",
+      "assertions_passed": 103,
+      "assertions_total": 103,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "T-PG-dashboard-status",
+          "result": "PASS",
+          "detail": "GET / -> 200 in 2337ms"
+        },
+        {
+          "test_id": "T-PG-dashboard-pageerror",
+          "result": "PASS",
+          "detail": "no uncaught exception"
+        },
+        {
+          "test_id": "T-PG-dashboard-console",
+          "result": "PASS",
+          "detail": "no console.error"
+        },
+        {
+          "test_id": "T-PG-dashboard-requests",
+          "result": "PASS",
+          "detail": "no failed or 4xx/5xx request"
+        },
+        {
+          "test_id": "T-PG-dashboard-external",
+          "result": "PASS",
+          "detail": "every request same-origin"
+        },
+        {
+          "test_id": "T-PG-dashboard-budget",
+          "result": "PASS",
+          "detail": "load 2337ms (budget 15000ms)"
+        },
+        {
+          "test_id": "T-PG-customers-status",
+          "result": "PASS",
+          "detail": "GET /customers -> 200 in 1879ms"
+        },
+        {
+          "test_id": "T-PG-customers-pageerror",
+          "result": "PASS",
+          "detail": "no uncaught exception"
+        },
+        {
+          "test_id": "T-PG-customers-console",
+          "result": "PASS",
+          "detail": "no console.error"
+        },
+        {
+          "test_id": "T-PG-customers-requests",
+          "result": "PASS",
+          "detail": "no failed or 4xx/5xx request"
+        },
+        {
+          "test_id": "T-PG-customers-external",
+          "result": "PASS",
+          "detail": "every request same-origin"
+        },
+        {
+          "test_id": "T-PG-customers-budget",
+          "result": "PASS",
+          "detail": "load 1879ms (budget 15000ms)"
+        },
+        {
+          "test_id": "T-PG-customers-create-status",
+          "result": "PASS",
+          "detail": "GET /customers/create -> 200 in 1834ms"
+        },
+        {
+          "test_id": "T-PG-customers-create-pageerror",
+          "result": "PASS",
+          "detail": "no uncaught exception"
+        },
+        {
+          "test_id": "T-PG-customers-create-console",
+          "result": "PASS",
+          "detail": "no console.error"
+        },
+        {
+          "test_id": "T-PG-customers-create-requests",
+          "result": "PASS",
+          "detail": "no failed or 4xx/5xx request"
+        },
+        {
+          "test_id": "T-PG-customers-create-external",
+          "result": "PASS",
+          "detail": "every request same-origin"
+        },
+        {
+          "test_id": "T-PG-customers-create-budget",
+          "result": "PASS",
+          "detail": "load 1834ms (budget 15000ms)"
+        },
+        {
+          "test_id": "T-PG-customer-detail-status",
+          "result": "PASS",
+          "detail": "GET /customers/1 -> 200 in 2281ms"
+        },
+        {
+          "test_id": "T-PG-customer-detail-pageerror",
+          "result": "PASS",
+          "detail": "no uncaught exception"
+        },
+        {
+          "test_id": "T-PG-customer-detail-console",
+          "result": "PASS",
+          "detail": "no console.error"
+        },
+        {
+          "test_id": "T-PG-customer-detail-requests",
+          "result": "PASS",
+          "detail": "no failed or 4xx/5xx request"
+        },
+        {
+          "test_id": "T-PG-customer-detail-external",
+          "result": "PASS",
+          "detail": "every request same-origin"
+        },
+        {
+          "test_id": "T-PG-customer-detail-budget",
+          "result": "PASS",
+          "detail": "load 2281ms (budget 15000ms)"
+        },
+        {
+          "test_id": "T-PG-contracts-status",
+          "result": "PASS",
+          "detail": "GET /contracts -> 200 in 2200ms"
+        },
+        {
+          "test_id": "T-PG-contracts-pageerror",
+          "result": "PASS",
+          "detail": "no uncaught exception"
+        },
+        {
+          "test_id": "T-PG-contracts-console",
+          "result": "PASS",
+          "detail": "no console.error"
+        },
+        {
+          "test_id": "T-PG-contracts-requests",
+          "result": "PASS",
+          "detail": "no failed or 4xx/5xx request"
+        },
+        {
+          "test_id": "T-PG-contracts-external",
+          "result": "PASS",
+          "detail": "every request same-origin"
+        },
+        {
+          "test_id": "T-PG-contracts-budget",
+          "result": "PASS",
+          "detail": "load 2200ms (budget 15000ms)"
+        },
+        {
+          "test_id": "T-PG-contracts-create-status",
+          "result": "PASS",
+          "detail": "GET /contracts/create -> 200 in 1929ms"
+        },
+        {
+          "test_id": "T-PG-contracts-create-pageerror",
+          "result": "PASS",
+          "detail": "no uncaught exception"
+        },
+        {
+          "test_id": "T-PG-contracts-create-console",
+          "result": "PASS",
+          "detail": "no console.error"
+        },
+        {
+          "test_id": "T-PG-contracts-create-requests",
+          "result": "PASS",
+          "detail": "no failed or 4xx/5xx request"
+        },
+        {
+          "test_id": "T-PG-contracts-create-external",
+          "result": "PASS",
+          "detail": "every request same-origin"
+        },
+        {
+          "test_id": "T-PG-contracts-create-budget",
+          "result": "PASS",
+          "detail": "load 1929ms (budget 15000ms)"
+        },
+        {
+          "test_id": "T-PG-projects-status",
+          "result": "PASS",
+          "detail": "GET /projects -> 200 in 1908ms"
+        },
+        {
+          "test_id": "T-PG-projects-pageerror",
+          "result": "PASS",
+          "detail": "no uncaught exception"
+        },
+        {
+          "test_id": "T-PG-projects-console",
+          "result": "PASS",
+          "detail": "no console.error"
+        },
+        {
+          "test_id": "T-PG-projects-requests",
+          "result": "PASS",
+          "detail": "no failed or 4xx/5xx request"
+        },
+        {
+          "test_id": "T-PG-projects-external",
+          "result": "PASS",
+          "detail": "every request same-origin"
+        },
+        {
+          "test_id": "T-PG-projects-budget",
+          "result": "PASS",
+          "detail": "load 1908ms (budget 15000ms)"
+        },
+        {
+          "test_id": "T-PG-projects-create-status",
+          "result": "PASS",
+          "detail": "GET /projects/create -> 200 in 1908ms"
+        },
+        {
+          "test_id": "T-PG-projects-create-pageerror",
+          "result": "PASS",
+          "detail": "no uncaught exception"
+        },
+        {
+          "test_id": "T-PG-projects-create-console",
+          "result": "PASS",
+          "detail": "no console.error"
+        },
+        {
+          "test_id": "T-PG-projects-create-requests",
+          "result": "PASS",
+          "detail": "no failed or 4xx/5xx request"
+        },
+        {
+          "test_id": "T-PG-projects-create-external",
+          "result": "PASS",
+          "detail": "every request same-origin"
+        },
+        {
+          "test_id": "T-PG-projects-create-budget",
+          "result": "PASS",
+          "detail": "load 1908ms (budget 15000ms)"
+        },
+        {
+          "test_id": "T-PG-project-detail-status",
+          "result": "PASS",
+          "detail": "GET /projects/1 -> 200 in 2290ms"
+        },
+        {
+          "test_id": "T-PG-project-detail-pageerror",
+          "result": "PASS",
+          "detail": "no uncaught exception"
+        },
+        {
+          "test_id": "T-PG-project-detail-console",
+          "result": "PASS",
+          "detail": "no console.error"
+        },
+        {
+          "test_id": "T-PG-project-detail-requests",
+          "result": "PASS",
+          "detail": "no failed or 4xx/5xx request"
+        },
+        {
+          "test_id": "T-PG-project-detail-external",
+          "result": "PASS",
+          "detail": "every request same-origin"
+        },
+        {
+          "test_id": "T-PG-project-detail-budget",
+          "result": "PASS",
+          "detail": "load 2290ms (budget 15000ms)"
+        },
+        {
+          "test_id": "T-PG-work-items-status",
+          "result": "PASS",
+          "detail": "GET /work-items -> 200 in 2338ms"
+        },
+        {
+          "test_id": "T-PG-work-items-pageerror",
+          "result": "PASS",
+          "detail": "no uncaught exception"
+        },
+        {
+          "test_id": "T-PG-work-items-console",
+          "result": "PASS",
+          "detail": "no console.error"
+        },
+        {
+          "test_id": "T-PG-work-items-requests",
+          "result": "PASS",
+          "detail": "no failed or 4xx/5xx request"
+        },
+        {
+          "test_id": "T-PG-work-items-external",
+          "result": "PASS",
+          "detail": "every request same-origin"
+        },
+        {
+          "test_id": "T-PG-work-items-budget",
+          "result": "PASS",
+          "detail": "load 2338ms (budget 15000ms)"
+        }
+      ],
+      "checks_recorded": 103,
+      "fatal": ""
+    },
+    {
+      "suite_id": "credential-shots",
+      "result": "PASS",
+      "assertions_passed": 6,
+      "assertions_total": 6,
+      "verdict_basis": "line tally",
+      "checks": [
+        {
+          "test_id": "390px",
+          "result": "PASS",
+          "detail": "revealButton=true leaked=false  ../../../tmp/shots-run/credentials-390.png"
+        },
+        {
+          "test_id": "768px",
+          "result": "PASS",
+          "detail": "revealButton=true leaked=false  ../../../tmp/shots-run/credentials-768.png"
+        },
+        {
+          "test_id": "1280px",
+          "result": "PASS",
+          "detail": "revealButton=true leaked=false  ../../../tmp/shots-run/credentials-1280.png"
+        },
+        {
+          "test_id": "1440px",
+          "result": "PASS",
+          "detail": "revealButton=true leaked=false  ../../../tmp/shots-run/credentials-1440.png"
+        },
+        {
+          "test_id": "reveal",
+          "result": "PASS",
+          "detail": "populates the output element"
+        },
+        {
+          "test_id": "credential-shots:",
+          "result": "PASS",
+          "detail": "4 widths, secret never in the list DOM"
+        }
+      ],
+      "checks_recorded": 6,
+      "fatal": null
+    },
+    {
+      "suite_id": "design-system",
+      "result": "PASS",
+      "assertions_passed": 10,
+      "assertions_total": 10,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "T-DS-01",
+          "result": "PASS",
+          "detail": "no selector is given conflicting properties across files"
+        },
+        {
+          "test_id": "T-DS-02",
+          "result": "PASS",
+          "detail": "no duplicate selector within a file declares a conflicting property"
+        },
+        {
+          "test_id": "T-DS-03",
+          "result": "PASS",
+          "detail": "every var(--vira-*) reference resolves to a defined token"
+        },
+        {
+          "test_id": "T-DS-04",
+          "result": "PASS",
+          "detail": "no colour-only property is given a shadow/gradient token"
+        },
+        {
+          "test_id": "T-DS-05",
+          "result": "PASS",
+          "detail": "no raw hex colour outside tokens.css"
+        },
+        {
+          "test_id": "T-DS-06",
+          "result": "PASS",
+          "detail": "a prefers-reduced-motion block neutralises duration tokens"
+        },
+        {
+          "test_id": "T-DS-08",
+          "result": "PASS",
+          "detail": "every animation either uses a duration token or is disabled for reduced motion"
+        },
+        {
+          "test_id": "T-DS-07",
+          "result": "PASS",
+          "detail": "braces are balanced in every stylesheet"
+        },
+        {
+          "test_id": "T-DS-09",
+          "result": "PASS",
+          "detail": "design-system token copy matches the shipped stylesheet"
+        },
+        {
+          "test_id": "T-DS-10",
+          "result": "PASS",
+          "detail": "no design document names a framework the product does not ship"
+        }
+      ],
+      "checks_recorded": 10,
+      "fatal": null
+    },
+    {
+      "suite_id": "docs-integrity",
+      "result": "PASS",
+      "assertions_passed": 53,
+      "assertions_total": 53,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "T-DOC-PROJECT_STATUS",
+          "result": "PASS",
+          "detail": "docs/PROJECT_STATUS.md (8687 B)"
+        },
+        {
+          "test_id": "T-DOC-REQUIREMENTS_TRACEABILITY",
+          "result": "PASS",
+          "detail": "docs/REQUIREMENTS_TRACEABILITY.md (63143 B)"
+        },
+        {
+          "test_id": "T-DOC-ARCHITECTURE",
+          "result": "PASS",
+          "detail": "docs/ARCHITECTURE.md (5917 B)"
+        },
+        {
+          "test_id": "T-DOC-DATABASE_MAP",
+          "result": "PASS",
+          "detail": "docs/DATABASE_MAP.md (4725 B)"
+        },
+        {
+          "test_id": "T-DOC-SECURITY_REVIEW",
+          "result": "PASS",
+          "detail": "docs/SECURITY_REVIEW.md (7614 B)"
+        },
+        {
+          "test_id": "T-DOC-DESIGN_SYSTEM",
+          "result": "PASS",
+          "detail": "docs/DESIGN_SYSTEM.md (5112 B)"
+        },
+        {
+          "test_id": "T-DOC-UI_UX_AUDIT",
+          "result": "PASS",
+          "detail": "docs/UI_UX_AUDIT.md (5891 B)"
+        },
+        {
+          "test_id": "T-DOC-ACCOUNTING_DESIGN",
+          "result": "PASS",
+          "detail": "docs/phase-3/ACCOUNTING_DESIGN.md (22084 B)"
+        },
+        {
+          "test_id": "T-DOC-TEST_STRATEGY",
+          "result": "PASS",
+          "detail": "docs/TEST_STRATEGY.md (9779 B)"
+        },
+        {
+          "test_id": "T-DOC-REGRESSION_LOCK",
+          "result": "PASS",
+          "detail": "docs/REGRESSION_LOCK.md (2366 B)"
+        },
+        {
+          "test_id": "T-DOC-HOST_COMPATIBILITY",
+          "result": "PASS",
+          "detail": "docs/HOST_COMPATIBILITY.md (3159 B)"
+        },
+        {
+          "test_id": "T-DOC-DEPLOYMENT_GUIDE",
+          "result": "PASS",
+          "detail": "docs/DEPLOYMENT_GUIDE.md (9391 B)"
+        },
+        {
+          "test_id": "T-DOC-BACKUP_RECOVERY",
+          "result": "PASS",
+          "detail": "docs/BACKUP_RECOVERY.md (2949 B)"
+        },
+        {
+          "test_id": "T-DOC-OPEN_DECISIONS",
+          "result": "PASS",
+          "detail": "docs/OPEN_DECISIONS.md (12986 B)"
+        },
+        {
+          "test_id": "T-DOC-CHANGELOG",
+          "result": "PASS",
+          "detail": "docs/CHANGELOG.md (17391 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_RESEARCH",
+          "result": "PASS",
+          "detail": "docs/FILE_COLLABORATION_RESEARCH.md (33340 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_STORAGE_ARCH",
+          "result": "PASS",
+          "detail": "docs/FILE_STORAGE_ARCHITECTURE.md (15941 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_REQUIREMENTS",
+          "result": "PASS",
+          "detail": "docs/FILE_WORKSPACE_REQUIREMENTS.md (24822 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_PERMISSION_MATRIX",
+          "result": "PASS",
+          "detail": "docs/FILE_PERMISSION_MATRIX.md (19398 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_ERD",
+          "result": "PASS",
+          "detail": "docs/FILE_WORKSPACE_ERD.md (26555 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_VERSIONING_LOCKING",
+          "result": "PASS",
+          "detail": "docs/FILE_VERSIONING_AND_LOCKING.md (15485 B)"
+        },
+        {
+          "test_id": "T-DOC-WINDOWS_WEBDAV",
+          "result": "PASS",
+          "detail": "docs/WINDOWS_WEBDAV_COMPATIBILITY.md (14316 B)"
+        },
+        {
+          "test_id": "T-DOC-WEBDAV_VPS_ARCH",
+          "result": "PASS",
+          "detail": "docs/WEBDAV_VPS_ARCHITECTURE.md (15248 B)"
+        },
+        {
+          "test_id": "T-DOC-WEBDAV_BRIDGE",
+          "result": "PASS",
+          "detail": "docs/WEBDAV_CRM_AUTHORIZATION_BRIDGE.md (15528 B)"
+        },
+        {
+          "test_id": "T-DOC-ONLINE_OFFICE",
+          "result": "PASS",
+          "detail": "docs/ONLINE_OFFICE_INTEGRATION.md (10523 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_THREAT_MODEL",
+          "result": "PASS",
+          "detail": "docs/FILE_SECURITY_THREAT_MODEL.md (14090 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_CAPACITY",
+          "result": "PASS",
+          "detail": "docs/FILE_STORAGE_CAPACITY_PLAN.md (11396 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_TEST_PLAN",
+          "result": "PASS",
+          "detail": "docs/FILE_WORKSPACE_TEST_PLAN.md (21518 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_DEPLOYMENT",
+          "result": "PASS",
+          "detail": "docs/FILE_WORKSPACE_DEPLOYMENT.md (13644 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_BACKUP",
+          "result": "PASS",
+          "detail": "docs/FILE_BACKUP_AND_RECOVERY.md (12379 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_OPEN_DECISIONS",
+          "result": "PASS",
+          "detail": "docs/FILE_WORKSPACE_OPEN_DECISIONS.md (9795 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_ACCEPTANCE",
+          "result": "PASS",
+          "detail": "docs/FILE_WORKSPACE_ACCEPTANCE_CRITERIA.md (13110 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_TRACEABILITY",
+          "result": "PASS",
+          "detail": "docs/FILE_WORKSPACE_TRACEABILITY.md (30442 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_ADR",
+          "result": "PASS",
+          "detail": "docs/adr/ADR-FILE-001-file-workspace-architecture.md (4277 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_DECISION_REGISTER",
+          "result": "PASS",
+          "detail": "docs/FILE_WORKSPACE_DECISION_REGISTER.md (56438 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_CLIENT_PACK",
+          "result": "PASS",
+          "detail": "docs/FILE_WORKSPACE_CLIENT_DECISION_PACK.md (18919 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_ORG_MODEL",
+          "result": "PASS",
+          "detail": "docs/FILE_ORGANIZATIONAL_MODEL.md (20603 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_ADR_EVIDENCE",
+          "result": "PASS",
+          "detail": "docs/FILE_WORKSPACE_ADR_EVIDENCE.md (14102 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_DECISION_MATRIX",
+          "result": "PASS",
+          "detail": "docs/FILE_WORKSPACE_DECISION_MATRIX.md (11607 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_POC_STATUS",
+          "result": "PASS",
+          "detail": "docs/FILE_WORKSPACE_POC_STATUS.md (10450 B)"
+        },
+        {
+          "test_id": "T-DOC-FILE_ORG_GUARD",
+          "result": "PASS",
+          "detail": "docs/FILE_ORGANIZATIONAL_MODEL_GUARD.md (14872 B)"
+        },
+        {
+          "test_id": "T-DOC-traceability-current",
+          "result": "PASS",
+          "detail": "document matches the catalogue"
+        },
+        {
+          "test_id": "T-DOC-page-inventory-current",
+          "result": "PASS",
+          "detail": "document matches the catalogue"
+        },
+        {
+          "test_id": "T-DOC-database-schema-current",
+          "result": "PASS",
+          "detail": "DATABASE_SCHEMA.md matches the database"
+        },
+        {
+          "test_id": "T-DOC-rbac-matrix-current",
+          "result": "PASS",
+          "detail": "RBAC_PERMISSION_MATRIX.md matches the seeded roles"
+        },
+        {
+          "test_id": "T-DOC-release-manifest-current",
+          "result": "PASS",
+          "detail": "RELEASE_MANIFEST.md matches the working tree"
+        },
+        {
+          "test_id": "T-DOC-referenced-paths",
+          "result": "PASS",
+          "detail": "every concrete path named in the FILE docs exists"
+        },
+        {
+          "test_id": "T-DOC-decision-matrix-current",
+          "result": "PASS",
+          "detail": "decision matrix matches its classification source"
+        },
+        {
+          "test_id": "T-DOC-file-traceability-current",
+          "result": "PASS",
+          "detail": "file requirements traceability matches its source"
+        },
+        {
+          "test_id": "T-DOC-status-vocabulary",
+          "result": "PASS",
+          "detail": "97 requirements use the permitted statuses"
+        },
+        {
+          "test_id": "T-DOC-status-evidence",
+          "result": "PASS",
+          "detail": "every requirement carries an evidence field"
+        },
+        {
+          "test_id": "T-DOC-gate-a-intact",
+          "result": "PASS",
+          "detail": "3 Gate A documents present"
+        },
+        {
+          "test_id": "T-DOC-artefacts-exist",
+          "result": "PASS",
+          "detail": "every artefact named in the plan's traceability table resolves (10 names)"
+        }
+      ],
+      "checks_recorded": 53,
+      "fatal": null
+    },
+    {
+      "suite_id": "filter-chips",
+      "result": "PASS",
+      "assertions_passed": 22,
+      "assertions_total": 22,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "T-CHIP-CUST-count",
+          "result": "PASS",
+          "detail": "3 chips for 3 active filters (q, type, status)"
+        },
+        {
+          "test_id": "T-CHIP-CUST-q-own",
+          "result": "PASS",
+          "detail": "drops q; keeps type,status + sort"
+        },
+        {
+          "test_id": "T-CHIP-CUST-q-sort",
+          "result": "PASS",
+          "detail": "sort/dir preserved (company_name/asc)"
+        },
+        {
+          "test_id": "T-CHIP-CUST-type-own",
+          "result": "PASS",
+          "detail": "drops type; keeps q,status + sort"
+        },
+        {
+          "test_id": "T-CHIP-CUST-type-sort",
+          "result": "PASS",
+          "detail": "sort/dir preserved (company_name/asc)"
+        },
+        {
+          "test_id": "T-CHIP-CUST-status-own",
+          "result": "PASS",
+          "detail": "drops status; keeps q,type + sort"
+        },
+        {
+          "test_id": "T-CHIP-CUST-status-sort",
+          "result": "PASS",
+          "detail": "sort/dir preserved (company_name/asc)"
+        },
+        {
+          "test_id": "T-CHIP-CUST-clear",
+          "result": "PASS",
+          "detail": "clear-all href drops all filters"
+        },
+        {
+          "test_id": "T-CHIP-CUST-links",
+          "result": "PASS",
+          "detail": "all chips are focusable <a> elements"
+        },
+        {
+          "test_id": "T-CHIP-CUST-names",
+          "result": "PASS",
+          "detail": "every chip has an aria-label (e.g. \"حذف فیلتر جست‌وجو: آرمان\")"
+        },
+        {
+          "test_id": "T-CHIP-CUST-follow",
+          "result": "PASS",
+          "detail": "after following: 2 chips, status select=\"\""
+        },
+        {
+          "test_id": "T-CHIP-CUST-keep",
+          "result": "PASS",
+          "detail": "other filters survived: type=\"legal\" q=\"آرمان\""
+        },
+        {
+          "test_id": "T-CHIP-EMPTY-none",
+          "result": "PASS",
+          "detail": "0 chips with no active filter"
+        },
+        {
+          "test_id": "T-CHIP-EMPTY-clear",
+          "result": "PASS",
+          "detail": "no clear-all link when nothing is filtered"
+        },
+        {
+          "test_id": "T-CHIP-CONT-count",
+          "result": "PASS",
+          "detail": "3 chips for 3 active filters"
+        },
+        {
+          "test_id": "T-CHIP-CONT-independent",
+          "result": "PASS",
+          "detail": "q:ok status:ok type:ok"
+        },
+        {
+          "test_id": "T-CHIP-CONT-jalali",
+          "result": "PASS",
+          "detail": "date chip \"از تاریخ ۱۴۰۵/۰۴/۱۰\" is Jalali, not Gregorian"
+        },
+        {
+          "test_id": "T-CHIP-OVF-390",
+          "result": "PASS",
+          "detail": "3 chips, page 0px, chip row 0px"
+        },
+        {
+          "test_id": "T-CHIP-OVF-430",
+          "result": "PASS",
+          "detail": "3 chips, page 0px, chip row 0px"
+        },
+        {
+          "test_id": "T-CHIP-OVF-768",
+          "result": "PASS",
+          "detail": "3 chips, page 0px, chip row 0px"
+        },
+        {
+          "test_id": "T-CHIP-OVF-1024",
+          "result": "PASS",
+          "detail": "3 chips, page 0px, chip row 0px"
+        },
+        {
+          "test_id": "T-CHIP-OVF-1440",
+          "result": "PASS",
+          "detail": "3 chips, page 0px, chip row 0px"
+        }
+      ],
+      "checks_recorded": 22,
+      "fatal": null
+    },
+    {
+      "suite_id": "login-shots",
+      "result": "PASS",
+      "assertions_passed": 24,
+      "assertions_total": 24,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "T-LOGIN-STATUS-desktop-1440",
+          "result": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "test_id": "T-LOGIN-RESP-desktop-1440",
+          "result": "PASS",
+          "detail": "overflowX=0px"
+        },
+        {
+          "test_id": "T-LOGIN-RTL-desktop-1440",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-LOGIN-FORM-desktop-1440",
+          "result": "PASS",
+          "detail": "fields=true, submit visible=true"
+        },
+        {
+          "test_id": "T-LOGIN-TYPE-desktop-1440",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-LOGIN-GRID-desktop-1440",
+          "result": "PASS",
+          "detail": "body display=block"
+        },
+        {
+          "test_id": "T-LOGIN-STATUS-tablet-768",
+          "result": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "test_id": "T-LOGIN-RESP-tablet-768",
+          "result": "PASS",
+          "detail": "overflowX=0px"
+        },
+        {
+          "test_id": "T-LOGIN-RTL-tablet-768",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-LOGIN-FORM-tablet-768",
+          "result": "PASS",
+          "detail": "fields=true, submit visible=true"
+        },
+        {
+          "test_id": "T-LOGIN-TYPE-tablet-768",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-LOGIN-GRID-tablet-768",
+          "result": "PASS",
+          "detail": "body display=block"
+        },
+        {
+          "test_id": "T-LOGIN-STATUS-phone-430",
+          "result": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "test_id": "T-LOGIN-RESP-phone-430",
+          "result": "PASS",
+          "detail": "overflowX=0px"
+        },
+        {
+          "test_id": "T-LOGIN-RTL-phone-430",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-LOGIN-FORM-phone-430",
+          "result": "PASS",
+          "detail": "fields=true, submit visible=true"
+        },
+        {
+          "test_id": "T-LOGIN-TYPE-phone-430",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-LOGIN-GRID-phone-430",
+          "result": "PASS",
+          "detail": "body display=block"
+        },
+        {
+          "test_id": "T-LOGIN-STATUS-phone-390",
+          "result": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "test_id": "T-LOGIN-RESP-phone-390",
+          "result": "PASS",
+          "detail": "overflowX=0px"
+        },
+        {
+          "test_id": "T-LOGIN-RTL-phone-390",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-LOGIN-FORM-phone-390",
+          "result": "PASS",
+          "detail": "fields=true, submit visible=true"
+        },
+        {
+          "test_id": "T-LOGIN-TYPE-phone-390",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-LOGIN-GRID-phone-390",
+          "result": "PASS",
+          "detail": "body display=block"
+        }
+      ],
+      "checks_recorded": 24,
+      "fatal": null
+    },
+    {
+      "suite_id": "overflow-1024",
+      "result": "PASS",
+      "assertions_passed": 48,
+      "assertions_total": 48,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "T-OVF-customers-768-doc",
+          "result": "PASS",
+          "detail": "page overflow 0px at 768px"
+        },
+        {
+          "test_id": "T-OVF-customers-768-wrap",
+          "result": "PASS",
+          "detail": "table wrapper overflow 0px (was 33 at 1024)"
+        },
+        {
+          "test_id": "T-OVF-customers-768-readable",
+          "result": "PASS",
+          "detail": "table 734px in 734px wrapper (min readable 620)"
+        },
+        {
+          "test_id": "T-OVF-customers-768-table",
+          "result": "PASS",
+          "detail": "table display=table (must stay a table at 768px)"
+        },
+        {
+          "test_id": "T-OVF-customers-768-offenders",
+          "result": "PASS",
+          "detail": "nothing extends past the viewport"
+        },
+        {
+          "test_id": "T-OVF-contracts-768-doc",
+          "result": "PASS",
+          "detail": "page overflow 0px at 768px"
+        },
+        {
+          "test_id": "T-OVF-contracts-768-wrap",
+          "result": "PASS",
+          "detail": "table wrapper overflow 0px (was 33 at 1024)"
+        },
+        {
+          "test_id": "T-OVF-contracts-768-readable",
+          "result": "PASS",
+          "detail": "table 734px in 734px wrapper (min readable 620)"
+        },
+        {
+          "test_id": "T-OVF-contracts-768-table",
+          "result": "PASS",
+          "detail": "table display=table (must stay a table at 768px)"
+        },
+        {
+          "test_id": "T-OVF-contracts-768-offenders",
+          "result": "PASS",
+          "detail": "nothing extends past the viewport"
+        },
+        {
+          "test_id": "T-OVF-customers-1024-doc",
+          "result": "PASS",
+          "detail": "page overflow 0px at 1024px"
+        },
+        {
+          "test_id": "T-OVF-customers-1024-wrap",
+          "result": "PASS",
+          "detail": "table wrapper overflow 0px (was 33 at 1024)"
+        },
+        {
+          "test_id": "T-OVF-customers-1024-readable",
+          "result": "PASS",
+          "detail": "table 703px in 703px wrapper (min readable 620)"
+        },
+        {
+          "test_id": "T-OVF-customers-1024-table",
+          "result": "PASS",
+          "detail": "table display=table (must stay a table at 1024px)"
+        },
+        {
+          "test_id": "T-OVF-customers-1024-offenders",
+          "result": "PASS",
+          "detail": "nothing extends past the viewport"
+        },
+        {
+          "test_id": "T-OVF-contracts-1024-doc",
+          "result": "PASS",
+          "detail": "page overflow 0px at 1024px"
+        },
+        {
+          "test_id": "T-OVF-contracts-1024-wrap",
+          "result": "PASS",
+          "detail": "table wrapper overflow 0px (was 33 at 1024)"
+        },
+        {
+          "test_id": "T-OVF-contracts-1024-readable",
+          "result": "PASS",
+          "detail": "table 703px in 703px wrapper (min readable 620)"
+        },
+        {
+          "test_id": "T-OVF-contracts-1024-table",
+          "result": "PASS",
+          "detail": "table display=table (must stay a table at 1024px)"
+        },
+        {
+          "test_id": "T-OVF-contracts-1024-offenders",
+          "result": "PASS",
+          "detail": "nothing extends past the viewport"
+        },
+        {
+          "test_id": "T-OVF-customers-1280-doc",
+          "result": "PASS",
+          "detail": "page overflow 0px at 1280px"
+        },
+        {
+          "test_id": "T-OVF-customers-1280-wrap",
+          "result": "PASS",
+          "detail": "table wrapper overflow 0px (was 33 at 1024)"
+        },
+        {
+          "test_id": "T-OVF-customers-1280-readable",
+          "result": "PASS",
+          "detail": "table 959px in 959px wrapper (min readable 620)"
+        },
+        {
+          "test_id": "T-OVF-customers-1280-table",
+          "result": "PASS",
+          "detail": "table display=table (must stay a table at 1280px)"
+        },
+        {
+          "test_id": "T-OVF-customers-1280-offenders",
+          "result": "PASS",
+          "detail": "nothing extends past the viewport"
+        },
+        {
+          "test_id": "T-OVF-contracts-1280-doc",
+          "result": "PASS",
+          "detail": "page overflow 0px at 1280px"
+        },
+        {
+          "test_id": "T-OVF-contracts-1280-wrap",
+          "result": "PASS",
+          "detail": "table wrapper overflow 0px (was 33 at 1024)"
+        },
+        {
+          "test_id": "T-OVF-contracts-1280-readable",
+          "result": "PASS",
+          "detail": "table 959px in 959px wrapper (min readable 620)"
+        },
+        {
+          "test_id": "T-OVF-contracts-1280-table",
+          "result": "PASS",
+          "detail": "table display=table (must stay a table at 1280px)"
+        },
+        {
+          "test_id": "T-OVF-contracts-1280-offenders",
+          "result": "PASS",
+          "detail": "nothing extends past the viewport"
+        },
+        {
+          "test_id": "T-OVF-customers-1440-doc",
+          "result": "PASS",
+          "detail": "page overflow 0px at 1440px"
+        },
+        {
+          "test_id": "T-OVF-customers-1440-wrap",
+          "result": "PASS",
+          "detail": "table wrapper overflow 0px (was 33 at 1024)"
+        },
+        {
+          "test_id": "T-OVF-customers-1440-readable",
+          "result": "PASS",
+          "detail": "table 1119px in 1119px wrapper (min readable 620)"
+        },
+        {
+          "test_id": "T-OVF-customers-1440-table",
+          "result": "PASS",
+          "detail": "table display=table (must stay a table at 1440px)"
+        },
+        {
+          "test_id": "T-OVF-customers-1440-offenders",
+          "result": "PASS",
+          "detail": "nothing extends past the viewport"
+        },
+        {
+          "test_id": "T-OVF-contracts-1440-doc",
+          "result": "PASS",
+          "detail": "page overflow 0px at 1440px"
+        },
+        {
+          "test_id": "T-OVF-contracts-1440-wrap",
+          "result": "PASS",
+          "detail": "table wrapper overflow 0px (was 33 at 1024)"
+        },
+        {
+          "test_id": "T-OVF-contracts-1440-readable",
+          "result": "PASS",
+          "detail": "table 1119px in 1119px wrapper (min readable 620)"
+        },
+        {
+          "test_id": "T-OVF-contracts-1440-table",
+          "result": "PASS",
+          "detail": "table display=table (must stay a table at 1440px)"
+        },
+        {
+          "test_id": "T-OVF-contracts-1440-offenders",
+          "result": "PASS",
+          "detail": "nothing extends past the viewport"
+        },
+        {
+          "test_id": "T-OVF-customers-390-cards",
+          "result": "PASS",
+          "detail": "6 cards, table display=none at 390px"
+        },
+        {
+          "test_id": "T-OVF-customers-390-overflow",
+          "result": "PASS",
+          "detail": "wrapper 0px, page 0px"
+        },
+        {
+          "test_id": "T-OVF-contracts-390-cards",
+          "result": "PASS",
+          "detail": "5 cards, table display=none at 390px"
+        },
+        {
+          "test_id": "T-OVF-contracts-390-overflow",
+          "result": "PASS",
+          "detail": "wrapper 0px, page 0px"
+        },
+        {
+          "test_id": "T-OVF-customers-360-cards",
+          "result": "PASS",
+          "detail": "6 cards, table display=none at 360px"
+        },
+        {
+          "test_id": "T-OVF-customers-360-overflow",
+          "result": "PASS",
+          "detail": "wrapper 0px, page 0px"
+        },
+        {
+          "test_id": "T-OVF-contracts-360-cards",
+          "result": "PASS",
+          "detail": "5 cards, table display=none at 360px"
+        },
+        {
+          "test_id": "T-OVF-contracts-360-overflow",
+          "result": "PASS",
+          "detail": "wrapper 0px, page 0px"
+        }
+      ],
+      "checks_recorded": 48,
+      "fatal": null
+    },
+    {
+      "suite_id": "regression-matrix",
+      "result": "PASS",
+      "assertions_passed": 249,
+      "assertions_total": 249,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "T-MX-login-360-ovf",
+          "result": "PASS",
+          "detail": "page overflow 0px"
+        },
+        {
+          "test_id": "T-MX-login-360-rtl",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MX-login-360-submit",
+          "result": "PASS",
+          "detail": "submit button inside the viewport"
+        },
+        {
+          "test_id": "T-MX-login-360-type",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-MX-login-360-date",
+          "result": "PASS",
+          "detail": "no Gregorian date in the rendered text"
+        },
+        {
+          "test_id": "T-MX-login-390-ovf",
+          "result": "PASS",
+          "detail": "page overflow 0px"
+        },
+        {
+          "test_id": "T-MX-login-390-rtl",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MX-login-390-submit",
+          "result": "PASS",
+          "detail": "submit button inside the viewport"
+        },
+        {
+          "test_id": "T-MX-login-390-type",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-MX-login-390-date",
+          "result": "PASS",
+          "detail": "no Gregorian date in the rendered text"
+        },
+        {
+          "test_id": "T-MX-login-430-ovf",
+          "result": "PASS",
+          "detail": "page overflow 0px"
+        },
+        {
+          "test_id": "T-MX-login-430-rtl",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MX-login-430-submit",
+          "result": "PASS",
+          "detail": "submit button inside the viewport"
+        },
+        {
+          "test_id": "T-MX-login-430-type",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-MX-login-430-date",
+          "result": "PASS",
+          "detail": "no Gregorian date in the rendered text"
+        },
+        {
+          "test_id": "T-MX-login-576-ovf",
+          "result": "PASS",
+          "detail": "page overflow 0px"
+        },
+        {
+          "test_id": "T-MX-login-576-rtl",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MX-login-576-submit",
+          "result": "PASS",
+          "detail": "submit button inside the viewport"
+        },
+        {
+          "test_id": "T-MX-login-576-type",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-MX-login-576-date",
+          "result": "PASS",
+          "detail": "no Gregorian date in the rendered text"
+        },
+        {
+          "test_id": "T-MX-login-768-ovf",
+          "result": "PASS",
+          "detail": "page overflow 0px"
+        },
+        {
+          "test_id": "T-MX-login-768-rtl",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MX-login-768-submit",
+          "result": "PASS",
+          "detail": "submit button inside the viewport"
+        },
+        {
+          "test_id": "T-MX-login-768-type",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-MX-login-768-date",
+          "result": "PASS",
+          "detail": "no Gregorian date in the rendered text"
+        },
+        {
+          "test_id": "T-MX-login-1024-ovf",
+          "result": "PASS",
+          "detail": "page overflow 0px"
+        },
+        {
+          "test_id": "T-MX-login-1024-rtl",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MX-login-1024-submit",
+          "result": "PASS",
+          "detail": "submit button inside the viewport"
+        },
+        {
+          "test_id": "T-MX-login-1024-type",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-MX-login-1024-date",
+          "result": "PASS",
+          "detail": "no Gregorian date in the rendered text"
+        },
+        {
+          "test_id": "T-MX-login-1280-ovf",
+          "result": "PASS",
+          "detail": "page overflow 0px"
+        },
+        {
+          "test_id": "T-MX-login-1280-rtl",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MX-login-1280-submit",
+          "result": "PASS",
+          "detail": "submit button inside the viewport"
+        },
+        {
+          "test_id": "T-MX-login-1280-type",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-MX-login-1280-date",
+          "result": "PASS",
+          "detail": "no Gregorian date in the rendered text"
+        },
+        {
+          "test_id": "T-MX-login-1440-ovf",
+          "result": "PASS",
+          "detail": "page overflow 0px"
+        },
+        {
+          "test_id": "T-MX-login-1440-rtl",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MX-login-1440-submit",
+          "result": "PASS",
+          "detail": "submit button inside the viewport"
+        },
+        {
+          "test_id": "T-MX-login-1440-type",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-MX-login-1440-date",
+          "result": "PASS",
+          "detail": "no Gregorian date in the rendered text"
+        },
+        {
+          "test_id": "T-MX-customers-360-ovf",
+          "result": "PASS",
+          "detail": "page overflow 0px"
+        },
+        {
+          "test_id": "T-MX-customers-360-rtl",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MX-customers-360-type",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-MX-customers-360-date",
+          "result": "PASS",
+          "detail": "no Gregorian date in main content"
+        },
+        {
+          "test_id": "T-MX-customers-360-kbd",
+          "result": "PASS",
+          "detail": "23 focusable controls"
+        },
+        {
+          "test_id": "T-MX-customers-360-wrap",
+          "result": "PASS",
+          "detail": "list wrapper overflow 0px (cards)"
+        },
+        {
+          "test_id": "T-MX-customers-360-rows",
+          "result": "PASS",
+          "detail": "6 cards"
+        },
+        {
+          "test_id": "T-MX-customers-360-primary",
+          "result": "PASS",
+          "detail": "6/6 records show a name"
+        },
+        {
+          "test_id": "T-MX-customers-360-actions",
+          "result": "PASS",
+          "detail": "12 action controls for 6 records (no actions lost)"
+        },
+        {
+          "test_id": "T-MX-customers-360-brand",
+          "result": "PASS",
+          "detail": "primary=#450073 gold=#d2ab67 (must equal #450073 / #D2AB67)"
+        },
+        {
+          "test_id": "T-MX-customers-390-ovf",
+          "result": "PASS",
+          "detail": "page overflow 0px"
+        },
+        {
+          "test_id": "T-MX-customers-390-rtl",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MX-customers-390-type",
+          "result": "PASS",
+          "detail": "smallest font 12px"
+        },
+        {
+          "test_id": "T-MX-customers-390-date",
+          "result": "PASS",
+          "detail": "no Gregorian date in main content"
+        },
+        {
+          "test_id": "T-MX-customers-390-kbd",
+          "result": "PASS",
+          "detail": "23 focusable controls"
+        },
+        {
+          "test_id": "T-MX-customers-390-wrap",
+          "result": "PASS",
+          "detail": "list wrapper overflow 0px (cards)"
+        },
+        {
+          "test_id": "T-MX-customers-390-rows",
+          "result": "PASS",
+          "detail": "6 cards"
+        },
+        {
+          "test_id": "T-MX-customers-390-primary",
+          "result": "PASS",
+          "detail": "6/6 records show a name"
+        },
+        {
+          "test_id": "T-MX-customers-390-actions",
+          "result": "PASS",
+          "detail": "12 action controls for 6 records (no actions lost)"
+        },
+        {
+          "test_id": "T-MX-customers-390-brand",
+          "result": "PASS",
+          "detail": "primary=#450073 gold=#d2ab67 (must equal #450073 / #D2AB67)"
+        }
+      ],
+      "checks_recorded": 249,
+      "fatal": null
+    },
+    {
+      "suite_id": "review-authz",
+      "result": "PASS",
+      "assertions_passed": 9,
+      "assertions_total": 9,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "A1",
+          "result": "PASS",
+          "detail": "Viewer → admin preview by direct URL           expected 403, got 403  — the exact bypass reported earlier"
+        },
+        {
+          "test_id": "A2",
+          "result": "PASS",
+          "detail": "Employee → admin preview by direct URL         expected 403, got 403  — account_manager lacks users.view"
+        },
+        {
+          "test_id": "A3",
+          "result": "PASS",
+          "detail": "Read-only → restricted route (/customers/create) expected 403, got 403  — enforced by route middleware, not by the menu"
+        },
+        {
+          "test_id": "A4",
+          "result": "PASS",
+          "detail": "Unauthorized direct URL (no session)           expected deny, got deny  — status 200, landed on /login"
+        },
+        {
+          "test_id": "A5",
+          "result": "PASS",
+          "detail": "Unauthorized API request (Accept: json)        expected deny, got deny  — HTTP 401"
+        },
+        {
+          "test_id": "A6",
+          "result": "PASS",
+          "detail": "Role revocation — demoted user loses create    expected 403, got 403  — employee demoted to viewer in the DB; create now refused"
+        },
+        {
+          "test_id": "A7",
+          "result": "PASS",
+          "detail": "Session after role change — new rights apply   expected yes, got yes  — before 403, after 200 with the same cookie"
+        },
+        {
+          "test_id": "A8",
+          "result": "PASS",
+          "detail": "Invalid user state — deactivated user rejected expected deny, got deny  — before 200, after deactivation 403 → /customers"
+        },
+        {
+          "test_id": "A9",
+          "result": "PASS",
+          "detail": "Missing permission — catalogue gate holds      expected 403, got 403  — org preview requires users.view; manager lacks it"
+        }
+      ],
+      "checks_recorded": 9,
+      "fatal": null
+    },
+    {
+      "suite_id": "review-embed",
+      "result": "PASS",
+      "assertions_passed": 9,
+      "assertions_total": 9,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "page",
+          "result": "PASS",
+          "detail": "loads inside an iframe                    frame attached"
+        },
+        {
+          "test_id": "stylesheet",
+          "result": "PASS",
+          "detail": "loads (no mixed content)            1 sheet(s), applied=true"
+        },
+        {
+          "test_id": "asset",
+          "result": "PASS",
+          "detail": "URLs are root-relative                   href=/build/css/app.css?v=1796299083"
+        },
+        {
+          "test_id": "page",
+          "result": "PASS",
+          "detail": "is styled (custom font applied)           font=Vazirmatn, bg=rgb(246, 245, 248)"
+        },
+        {
+          "test_id": "sign-in",
+          "result": "PASS",
+          "detail": "works in the browser                   /"
+        },
+        {
+          "test_id": "catalogue",
+          "result": "PASS",
+          "detail": "renders                              title: VIRA CRM · ويرا"
+        },
+        {
+          "test_id": "preview",
+          "result": "PASS",
+          "detail": "page renders its banner                v-review-banner present"
+        },
+        {
+          "test_id": "preview",
+          "result": "PASS",
+          "detail": "page has a way back                    breadcrumb present"
+        },
+        {
+          "test_id": "no",
+          "result": "PASS",
+          "detail": "console errors on load                      clean"
+        }
+      ],
+      "checks_recorded": 9,
+      "fatal": null
+    },
+    {
+      "suite_id": "review-roles",
+      "result": "BLOCKED_ENVIRONMENT",
+      "assertions_passed": null,
+      "assertions_total": null,
+      "verdict_basis": null,
+      "checks": [],
+      "checks_recorded": 0,
+      "fatal": "RuntimeError"
+    },
+    {
+      "suite_id": "review-shots",
+      "result": "PASS",
+      "assertions_passed": 203,
+      "assertions_total": 203,
+      "verdict_basis": "catalogue sweep",
+      "checks": [
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "review-index             status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "review-health            status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "dashboard                status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "customers                status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "customers-create         status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "contracts                status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "contracts-create         status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "projects                 status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "projects-create          status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-employees        status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-payroll          status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-notes            status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-search           status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-reports          status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-users            status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-roles            status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-accounting       status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-accounting-income status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-accounting-cash  status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-accounting-receivables status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-accounting-reports status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-settings         status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-project-credentials status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-admin            status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-drive            status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-drive-permissions status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-drive-versions   status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-org              status=200 1024px"
+        },
+        {
+          "test_id": "1024",
+          "result": "PASS",
+          "detail": "preview-project-team     status=200 1024px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "review-index             status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "review-health            status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "dashboard                status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "customers                status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "customers-create         status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "contracts                status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "contracts-create         status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "projects                 status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "projects-create          status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-employees        status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-payroll          status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-notes            status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-search           status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-reports          status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-users            status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-roles            status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-accounting       status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-accounting-income status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-accounting-cash  status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-accounting-receivables status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-accounting-reports status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-settings         status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-project-credentials status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-admin            status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-drive            status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-drive-permissions status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-drive-versions   status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-org              status=200 1280px"
+        },
+        {
+          "test_id": "1280",
+          "result": "PASS",
+          "detail": "preview-project-team     status=200 1280px"
+        },
+        {
+          "test_id": "1440",
+          "result": "PASS",
+          "detail": "review-index             status=200 1440px"
+        },
+        {
+          "test_id": "1440",
+          "result": "PASS",
+          "detail": "review-health            status=200 1440px"
+        }
+      ],
+      "checks_recorded": 87,
+      "fatal": null
+    },
+    {
+      "suite_id": "table-cards",
+      "result": "PASS",
+      "assertions_passed": 21,
+      "assertions_total": 21,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "T-CARD-customers-active",
+          "result": "PASS",
+          "detail": "cards rendered (6 cards for 6 rows)"
+        },
+        {
+          "test_id": "T-CARD-customers-rows",
+          "result": "PASS",
+          "detail": "6 cards, 6 rows"
+        },
+        {
+          "test_id": "T-CARD-customers-tablehidden",
+          "result": "PASS",
+          "detail": "table display=none at 390px"
+        },
+        {
+          "test_id": "T-CARD-customers-noscroll",
+          "result": "PASS",
+          "detail": "wrapper overflow 0px (was 257px before card view)"
+        },
+        {
+          "test_id": "T-CARD-customers-fields",
+          "result": "PASS",
+          "detail": "4 labelled field(s) on the first card"
+        },
+        {
+          "test_id": "T-CARD-customers-labels",
+          "result": "PASS",
+          "detail": "empty field labels: 0"
+        },
+        {
+          "test_id": "T-CARD-customers-actions",
+          "result": "PASS",
+          "detail": "2 action control(s) visible without scrolling"
+        },
+        {
+          "test_id": "T-CARD-customers-title",
+          "result": "PASS",
+          "detail": "card title \"شرکت آرمان داده پرداز\""
+        },
+        {
+          "test_id": "T-CARD-customers-desktop",
+          "result": "PASS",
+          "detail": "table display=table at 1440px (must stay a table)"
+        },
+        {
+          "test_id": "T-CARD-customers-aria",
+          "result": "PASS",
+          "detail": "table aria-hidden=false on desktop (duplicate announcement guarded)"
+        },
+        {
+          "test_id": "T-CARD-contracts-active",
+          "result": "PASS",
+          "detail": "cards rendered (5 cards for 5 rows)"
+        },
+        {
+          "test_id": "T-CARD-contracts-rows",
+          "result": "PASS",
+          "detail": "5 cards, 5 rows"
+        },
+        {
+          "test_id": "T-CARD-contracts-tablehidden",
+          "result": "PASS",
+          "detail": "table display=none at 390px"
+        },
+        {
+          "test_id": "T-CARD-contracts-noscroll",
+          "result": "PASS",
+          "detail": "wrapper overflow 0px (was 257px before card view)"
+        },
+        {
+          "test_id": "T-CARD-contracts-fields",
+          "result": "PASS",
+          "detail": "4 labelled field(s) on the first card"
+        },
+        {
+          "test_id": "T-CARD-contracts-labels",
+          "result": "PASS",
+          "detail": "empty field labels: 0"
+        },
+        {
+          "test_id": "T-CARD-contracts-actions",
+          "result": "PASS",
+          "detail": "2 action control(s) visible without scrolling"
+        },
+        {
+          "test_id": "T-CARD-contracts-title",
+          "result": "PASS",
+          "detail": "card title \"قرارداد راه‌اندازی فروشگاه اینترنتی\""
+        },
+        {
+          "test_id": "T-CARD-contracts-desktop",
+          "result": "PASS",
+          "detail": "table display=table at 1440px (must stay a table)"
+        },
+        {
+          "test_id": "T-CARD-contracts-aria",
+          "result": "PASS",
+          "detail": "table aria-hidden=false on desktop (duplicate announcement guarded)"
+        },
+        {
+          "test_id": "T-CARD-nojs",
+          "result": "PASS",
+          "detail": "no-JS context loads a page without the enhancement breaking it"
+        }
+      ],
+      "checks_recorded": 21,
+      "fatal": null
+    },
+    {
+      "suite_id": "traceability-map",
+      "result": "PASS",
+      "assertions_passed": 10,
+      "assertions_total": 10,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "T-TM-01",
+          "result": "PASS",
+          "detail": "tools/traceability-map.json matches the catalogue, the status map and the suites"
+        },
+        {
+          "test_id": "T-TM-02",
+          "result": "PASS",
+          "detail": "97 records for 97 status entries; duplicates: none"
+        },
+        {
+          "test_id": "T-TM-03",
+          "result": "PASS",
+          "detail": "every status is one of VERIFIED/PARTIAL/BLOCKED/NOT_VERIFIED/OUT_OF_SCOPE/NOT_IMPLEMENTED"
+        },
+        {
+          "test_id": "T-TM-04",
+          "result": "PASS",
+          "detail": "recounted BLOCKED=5 NOT_VERIFIED=1 OUT_OF_SCOPE=12 PARTIAL=17 VERIFIED=62; the map says BLOCKED=5 NOT_VERIFIED=1 OUT_OF_SCOPE=12 PARTIAL=17 VERIFIED=62"
+        },
+        {
+          "test_id": "T-TM-05",
+          "result": "PASS",
+          "detail": "every test id the map calls implemented is declared by a suite"
+        },
+        {
+          "test_id": "T-TM-06",
+          "result": "PASS",
+          "detail": "41 requirements are reported as having no test, and none of them secretly has one"
+        },
+        {
+          "test_id": "T-TM-07",
+          "result": "PASS",
+          "detail": "32 distinct suites named as evidence, all present on disk"
+        },
+        {
+          "test_id": "T-TM-08",
+          "result": "PASS",
+          "detail": "every CR mapping points at a requirement that is really in the catalogue"
+        },
+        {
+          "test_id": "T-TM-09",
+          "result": "PASS",
+          "detail": "requirement ids are unique (97)"
+        },
+        {
+          "test_id": "T-TM-10",
+          "result": "PASS",
+          "detail": "strict (own test id implemented): 33; loose (any evidence suite): 56; the map reports 56 and both figures are printed in the artifact"
+        }
+      ],
+      "checks_recorded": 10,
+      "fatal": null
+    },
+    {
+      "suite_id": "ui-modules",
+      "result": "PASS",
+      "assertions_passed": 83,
+      "assertions_total": 83,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "MOD-STATUS-payroll",
+          "result": "PASS",
+          "detail": "/payroll → HTTP 200"
+        },
+        {
+          "test_id": "MOD-RTL-payroll",
+          "result": "PASS",
+          "detail": "/payroll renders dir=rtl lang=fa"
+        },
+        {
+          "test_id": "MOD-FONT-payroll",
+          "result": "PASS",
+          "detail": "/payroll body font-family: Vazirmatn, system-ui, -apple-system, \"Segoe UI"
+        },
+        {
+          "test_id": "MOD-FIT-payroll",
+          "result": "PASS",
+          "detail": "/payroll fits all 8 widths down to 360px with no horizontal overflow"
+        },
+        {
+          "test_id": "MOD-SHOT-payroll",
+          "result": "PASS",
+          "detail": "2/2 screenshots captured for /payroll"
+        },
+        {
+          "test_id": "MOD-LABEL-payroll",
+          "result": "PASS",
+          "detail": "all 3 form fields on /payroll have a reachable label"
+        },
+        {
+          "test_id": "MOD-THEAD-payroll",
+          "result": "PASS",
+          "detail": "1/1 tables on /payroll have a header row"
+        },
+        {
+          "test_id": "MOD-STATUS-organization",
+          "result": "PASS",
+          "detail": "/organization → HTTP 200"
+        },
+        {
+          "test_id": "MOD-RTL-organization",
+          "result": "PASS",
+          "detail": "/organization renders dir=rtl lang=fa"
+        },
+        {
+          "test_id": "MOD-FONT-organization",
+          "result": "PASS",
+          "detail": "/organization body font-family: Vazirmatn, system-ui, -apple-system, \"Segoe UI"
+        },
+        {
+          "test_id": "MOD-FIT-organization",
+          "result": "PASS",
+          "detail": "/organization fits all 8 widths down to 360px with no horizontal overflow"
+        },
+        {
+          "test_id": "MOD-SHOT-organization",
+          "result": "PASS",
+          "detail": "2/2 screenshots captured for /organization"
+        },
+        {
+          "test_id": "MOD-LABEL-organization",
+          "result": "PASS",
+          "detail": "all 4 form fields on /organization have a reachable label"
+        },
+        {
+          "test_id": "MOD-STATUS-report-expert-workload",
+          "result": "PASS",
+          "detail": "/reports/expert-workload → HTTP 200"
+        },
+        {
+          "test_id": "MOD-RTL-report-expert-workload",
+          "result": "PASS",
+          "detail": "/reports/expert-workload renders dir=rtl lang=fa"
+        },
+        {
+          "test_id": "MOD-FONT-report-expert-workload",
+          "result": "PASS",
+          "detail": "/reports/expert-workload body font-family: Vazirmatn, system-ui, -apple-system, \"Segoe UI"
+        },
+        {
+          "test_id": "MOD-FIT-report-expert-workload",
+          "result": "PASS",
+          "detail": "/reports/expert-workload fits all 8 widths down to 360px with no horizontal overflow"
+        },
+        {
+          "test_id": "MOD-SHOT-report-expert-workload",
+          "result": "PASS",
+          "detail": "2/2 screenshots captured for /reports/expert-workload"
+        },
+        {
+          "test_id": "MOD-LABEL-report-expert-workload",
+          "result": "PASS",
+          "detail": "all 5 form fields on /reports/expert-workload have a reachable label"
+        },
+        {
+          "test_id": "MOD-STATUS-report-contracts",
+          "result": "PASS",
+          "detail": "/reports/contracts → HTTP 200"
+        },
+        {
+          "test_id": "MOD-RTL-report-contracts",
+          "result": "PASS",
+          "detail": "/reports/contracts renders dir=rtl lang=fa"
+        },
+        {
+          "test_id": "MOD-FONT-report-contracts",
+          "result": "PASS",
+          "detail": "/reports/contracts body font-family: Vazirmatn, system-ui, -apple-system, \"Segoe UI"
+        },
+        {
+          "test_id": "MOD-FIT-report-contracts",
+          "result": "PASS",
+          "detail": "/reports/contracts fits all 8 widths down to 360px with no horizontal overflow"
+        },
+        {
+          "test_id": "MOD-SHOT-report-contracts",
+          "result": "PASS",
+          "detail": "2/2 screenshots captured for /reports/contracts"
+        },
+        {
+          "test_id": "MOD-LABEL-report-contracts",
+          "result": "PASS",
+          "detail": "all 1 form fields on /reports/contracts have a reachable label"
+        },
+        {
+          "test_id": "MOD-THEAD-report-contracts",
+          "result": "PASS",
+          "detail": "1/1 tables on /reports/contracts have a header row"
+        },
+        {
+          "test_id": "MOD-STATUS-report-work-items",
+          "result": "PASS",
+          "detail": "/reports/work-items → HTTP 200"
+        },
+        {
+          "test_id": "MOD-RTL-report-work-items",
+          "result": "PASS",
+          "detail": "/reports/work-items renders dir=rtl lang=fa"
+        },
+        {
+          "test_id": "MOD-FONT-report-work-items",
+          "result": "PASS",
+          "detail": "/reports/work-items body font-family: Vazirmatn, system-ui, -apple-system, \"Segoe UI"
+        },
+        {
+          "test_id": "MOD-FIT-report-work-items",
+          "result": "PASS",
+          "detail": "/reports/work-items fits all 8 widths down to 360px with no horizontal overflow"
+        },
+        {
+          "test_id": "MOD-SHOT-report-work-items",
+          "result": "PASS",
+          "detail": "2/2 screenshots captured for /reports/work-items"
+        },
+        {
+          "test_id": "MOD-LABEL-report-work-items",
+          "result": "PASS",
+          "detail": "all 6 form fields on /reports/work-items have a reachable label"
+        },
+        {
+          "test_id": "MOD-THEAD-report-work-items",
+          "result": "PASS",
+          "detail": "1/1 tables on /reports/work-items have a header row"
+        },
+        {
+          "test_id": "MOD-STATUS-settings-index",
+          "result": "PASS",
+          "detail": "/settings → HTTP 200"
+        },
+        {
+          "test_id": "MOD-RTL-settings-index",
+          "result": "PASS",
+          "detail": "/settings renders dir=rtl lang=fa"
+        },
+        {
+          "test_id": "MOD-FONT-settings-index",
+          "result": "PASS",
+          "detail": "/settings body font-family: Vazirmatn, system-ui, -apple-system, \"Segoe UI"
+        },
+        {
+          "test_id": "MOD-FIT-settings-index",
+          "result": "PASS",
+          "detail": "/settings fits all 8 widths down to 360px with no horizontal overflow"
+        },
+        {
+          "test_id": "MOD-SHOT-settings-index",
+          "result": "PASS",
+          "detail": "2/2 screenshots captured for /settings"
+        },
+        {
+          "test_id": "MOD-LABEL-settings-index",
+          "result": "PASS",
+          "detail": "all 14 form fields on /settings have a reachable label"
+        },
+        {
+          "test_id": "MOD-STATUS-settings-roles",
+          "result": "PASS",
+          "detail": "/settings/roles → HTTP 200"
+        },
+        {
+          "test_id": "MOD-RTL-settings-roles",
+          "result": "PASS",
+          "detail": "/settings/roles renders dir=rtl lang=fa"
+        },
+        {
+          "test_id": "MOD-FONT-settings-roles",
+          "result": "PASS",
+          "detail": "/settings/roles body font-family: Vazirmatn, system-ui, -apple-system, \"Segoe UI"
+        },
+        {
+          "test_id": "MOD-FIT-settings-roles",
+          "result": "PASS",
+          "detail": "/settings/roles fits all 8 widths down to 360px with no horizontal overflow"
+        },
+        {
+          "test_id": "MOD-SHOT-settings-roles",
+          "result": "PASS",
+          "detail": "2/2 screenshots captured for /settings/roles"
+        },
+        {
+          "test_id": "MOD-LABEL-settings-roles",
+          "result": "PASS",
+          "detail": "all 1 form fields on /settings/roles have a reachable label"
+        },
+        {
+          "test_id": "MOD-THEAD-settings-roles",
+          "result": "PASS",
+          "detail": "1/1 tables on /settings/roles have a header row"
+        },
+        {
+          "test_id": "MOD-STATUS-settings-seo-packages",
+          "result": "PASS",
+          "detail": "/settings/seo-packages → HTTP 200"
+        },
+        {
+          "test_id": "MOD-RTL-settings-seo-packages",
+          "result": "PASS",
+          "detail": "/settings/seo-packages renders dir=rtl lang=fa"
+        },
+        {
+          "test_id": "MOD-FONT-settings-seo-packages",
+          "result": "PASS",
+          "detail": "/settings/seo-packages body font-family: Vazirmatn, system-ui, -apple-system, \"Segoe UI"
+        },
+        {
+          "test_id": "MOD-FIT-settings-seo-packages",
+          "result": "PASS",
+          "detail": "/settings/seo-packages fits all 8 widths down to 360px with no horizontal overflow"
+        },
+        {
+          "test_id": "MOD-SHOT-settings-seo-packages",
+          "result": "PASS",
+          "detail": "2/2 screenshots captured for /settings/seo-packages"
+        },
+        {
+          "test_id": "MOD-LABEL-settings-seo-packages",
+          "result": "PASS",
+          "detail": "all 1 form fields on /settings/seo-packages have a reachable label"
+        },
+        {
+          "test_id": "MOD-THEAD-settings-seo-packages",
+          "result": "PASS",
+          "detail": "1/1 tables on /settings/seo-packages have a header row"
+        },
+        {
+          "test_id": "MOD-STATUS-settings-payroll-rules",
+          "result": "PASS",
+          "detail": "/settings/payroll-rules → HTTP 200"
+        },
+        {
+          "test_id": "MOD-RTL-settings-payroll-rules",
+          "result": "PASS",
+          "detail": "/settings/payroll-rules renders dir=rtl lang=fa"
+        },
+        {
+          "test_id": "MOD-FONT-settings-payroll-rules",
+          "result": "PASS",
+          "detail": "/settings/payroll-rules body font-family: Vazirmatn, system-ui, -apple-system, \"Segoe UI"
+        },
+        {
+          "test_id": "MOD-FIT-settings-payroll-rules",
+          "result": "PASS",
+          "detail": "/settings/payroll-rules fits all 8 widths down to 360px with no horizontal overflow"
+        },
+        {
+          "test_id": "MOD-SHOT-settings-payroll-rules",
+          "result": "PASS",
+          "detail": "2/2 screenshots captured for /settings/payroll-rules"
+        },
+        {
+          "test_id": "MOD-LABEL-settings-payroll-rules",
+          "result": "PASS",
+          "detail": "all 1 form fields on /settings/payroll-rules have a reachable label"
+        },
+        {
+          "test_id": "MOD-THEAD-settings-payroll-rules",
+          "result": "PASS",
+          "detail": "1/1 tables on /settings/payroll-rules have a header row"
+        }
+      ],
+      "checks_recorded": 83,
+      "fatal": null
+    },
+    {
+      "suite_id": "ui-shots-auth",
+      "result": "PASS",
+      "assertions_passed": 3,
+      "assertions_total": 3,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "SHOT-LOGIN",
+          "result": "PASS",
+          "detail": "login renders at all eight widths with dir=rtl, Vazirmatn, both credential fields labelled and no horizontal overflow (1440px:ok 1280px:ok 1024px:ok 768px:ok 57"
+        },
+        {
+          "test_id": "SHOT-EMPLOYEES",
+          "result": "PASS",
+          "detail": "employees renders 200 at all eight widths with no horizontal overflow (1440px:200 1280px:200 1024px:200 768px:200 576px:200 430px:200 390px:200 360px:200)"
+        },
+        {
+          "test_id": "SHOT-COUNT",
+          "result": "PASS",
+          "detail": "16 images written to docs/phase-2/evidence/2c (login + employees, eight widths each)"
+        }
+      ],
+      "checks_recorded": 3,
+      "fatal": null
+    },
+    {
+      "suite_id": "ui-shots",
+      "result": "PASS",
+      "assertions_passed": 330,
+      "assertions_total": 330,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "T-UI-LOGIN",
+          "result": "PASS",
+          "detail": "login reached /"
+        },
+        {
+          "test_id": "T-STATUS-dashboard-desktop-1440",
+          "result": "PASS",
+          "detail": "HTTP 200 for /"
+        },
+        {
+          "test_id": "T-RESP-dashboard-desktop-1440",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=1440/1440"
+        },
+        {
+          "test_id": "T-RTL-dashboard-desktop-1440",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-SIDEBAR-dashboard-desktop-1440",
+          "result": "PASS",
+          "detail": "right=1440 (viewport 1440), visible=true"
+        },
+        {
+          "test_id": "T-STATUS-dashboard-laptop-1280",
+          "result": "PASS",
+          "detail": "HTTP 200 for /"
+        },
+        {
+          "test_id": "T-RESP-dashboard-laptop-1280",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=1280/1280"
+        },
+        {
+          "test_id": "T-RTL-dashboard-laptop-1280",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-SIDEBAR-dashboard-laptop-1280",
+          "result": "PASS",
+          "detail": "right=1280 (viewport 1280), visible=true"
+        },
+        {
+          "test_id": "T-STATUS-dashboard-tablet-1024",
+          "result": "PASS",
+          "detail": "HTTP 200 for /"
+        },
+        {
+          "test_id": "T-RESP-dashboard-tablet-1024",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=1024/1024"
+        },
+        {
+          "test_id": "T-RTL-dashboard-tablet-1024",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-SIDEBAR-dashboard-tablet-1024",
+          "result": "PASS",
+          "detail": "right=1024 (viewport 1024), visible=true"
+        },
+        {
+          "test_id": "T-STATUS-dashboard-tablet-768",
+          "result": "PASS",
+          "detail": "HTTP 200 for /"
+        },
+        {
+          "test_id": "T-RESP-dashboard-tablet-768",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=768/768"
+        },
+        {
+          "test_id": "T-RTL-dashboard-tablet-768",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MOBILE-dashboard-tablet-768",
+          "result": "PASS",
+          "detail": "sidebar hidden=true topbar=true"
+        },
+        {
+          "test_id": "T-STATUS-dashboard-tablet-576",
+          "result": "PASS",
+          "detail": "HTTP 200 for /"
+        },
+        {
+          "test_id": "T-RESP-dashboard-tablet-576",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=576/576"
+        },
+        {
+          "test_id": "T-RTL-dashboard-tablet-576",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MOBILE-dashboard-tablet-576",
+          "result": "PASS",
+          "detail": "sidebar hidden=true topbar=true"
+        },
+        {
+          "test_id": "T-STATUS-dashboard-phone-430",
+          "result": "PASS",
+          "detail": "HTTP 200 for /"
+        },
+        {
+          "test_id": "T-RESP-dashboard-phone-430",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=430/430"
+        },
+        {
+          "test_id": "T-RTL-dashboard-phone-430",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MOBILE-dashboard-phone-430",
+          "result": "PASS",
+          "detail": "sidebar hidden=true topbar=true"
+        },
+        {
+          "test_id": "T-STATUS-dashboard-phone-390",
+          "result": "PASS",
+          "detail": "HTTP 200 for /"
+        },
+        {
+          "test_id": "T-RESP-dashboard-phone-390",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=390/390"
+        },
+        {
+          "test_id": "T-RTL-dashboard-phone-390",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MOBILE-dashboard-phone-390",
+          "result": "PASS",
+          "detail": "sidebar hidden=true topbar=true"
+        },
+        {
+          "test_id": "T-STATUS-dashboard-phone-360",
+          "result": "PASS",
+          "detail": "HTTP 200 for /"
+        },
+        {
+          "test_id": "T-RESP-dashboard-phone-360",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=360/360"
+        },
+        {
+          "test_id": "T-RTL-dashboard-phone-360",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MOBILE-dashboard-phone-360",
+          "result": "PASS",
+          "detail": "sidebar hidden=true topbar=true"
+        },
+        {
+          "test_id": "T-STATUS-customers-list-desktop-1440",
+          "result": "PASS",
+          "detail": "HTTP 200 for /customers"
+        },
+        {
+          "test_id": "T-RESP-customers-list-desktop-1440",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=1440/1440 offenders: v-actions,v-iconbtn v-iconbtn--sm,v-iconbtn v-iconbtn--sm,v-actions,v-iconbtn v-iconbtn--sm"
+        },
+        {
+          "test_id": "T-RTL-customers-list-desktop-1440",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-SIDEBAR-customers-list-desktop-1440",
+          "result": "PASS",
+          "detail": "right=1440 (viewport 1440), visible=true"
+        },
+        {
+          "test_id": "T-STATUS-customers-list-laptop-1280",
+          "result": "PASS",
+          "detail": "HTTP 200 for /customers"
+        },
+        {
+          "test_id": "T-RESP-customers-list-laptop-1280",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=1280/1280 offenders: v-actions,v-iconbtn v-iconbtn--sm,v-iconbtn v-iconbtn--sm,v-actions,v-iconbtn v-iconbtn--sm"
+        },
+        {
+          "test_id": "T-RTL-customers-list-laptop-1280",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-SIDEBAR-customers-list-laptop-1280",
+          "result": "PASS",
+          "detail": "right=1280 (viewport 1280), visible=true"
+        },
+        {
+          "test_id": "T-STATUS-customers-list-tablet-1024",
+          "result": "PASS",
+          "detail": "HTTP 200 for /customers"
+        },
+        {
+          "test_id": "T-RESP-customers-list-tablet-1024",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=1024/1024 offenders: v-actions,v-iconbtn v-iconbtn--sm,v-iconbtn v-iconbtn--sm,v-actions,v-iconbtn v-iconbtn--sm"
+        },
+        {
+          "test_id": "T-RTL-customers-list-tablet-1024",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-SIDEBAR-customers-list-tablet-1024",
+          "result": "PASS",
+          "detail": "right=1024 (viewport 1024), visible=true"
+        },
+        {
+          "test_id": "T-STATUS-customers-list-tablet-768",
+          "result": "PASS",
+          "detail": "HTTP 200 for /customers"
+        },
+        {
+          "test_id": "T-RESP-customers-list-tablet-768",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=768/768 offenders: v-actions,v-iconbtn v-iconbtn--sm,v-iconbtn v-iconbtn--sm,v-actions,v-iconbtn v-iconbtn--sm"
+        },
+        {
+          "test_id": "T-RTL-customers-list-tablet-768",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MOBILE-customers-list-tablet-768",
+          "result": "PASS",
+          "detail": "sidebar hidden=true topbar=true"
+        },
+        {
+          "test_id": "T-STATUS-customers-list-tablet-576",
+          "result": "PASS",
+          "detail": "HTTP 200 for /customers"
+        },
+        {
+          "test_id": "T-RESP-customers-list-tablet-576",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=576/576"
+        },
+        {
+          "test_id": "T-RTL-customers-list-tablet-576",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MOBILE-customers-list-tablet-576",
+          "result": "PASS",
+          "detail": "sidebar hidden=true topbar=true"
+        },
+        {
+          "test_id": "T-STATUS-customers-list-phone-430",
+          "result": "PASS",
+          "detail": "HTTP 200 for /customers"
+        },
+        {
+          "test_id": "T-RESP-customers-list-phone-430",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=430/430"
+        },
+        {
+          "test_id": "T-RTL-customers-list-phone-430",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        },
+        {
+          "test_id": "T-MOBILE-customers-list-phone-430",
+          "result": "PASS",
+          "detail": "sidebar hidden=true topbar=true"
+        },
+        {
+          "test_id": "T-STATUS-customers-list-phone-390",
+          "result": "PASS",
+          "detail": "HTTP 200 for /customers"
+        },
+        {
+          "test_id": "T-RESP-customers-list-phone-390",
+          "result": "PASS",
+          "detail": "overflowX=0px doc=390/390"
+        },
+        {
+          "test_id": "T-RTL-customers-list-phone-390",
+          "result": "PASS",
+          "detail": "dir=rtl lang=fa"
+        }
+      ],
+      "checks_recorded": 330,
+      "fatal": null
+    },
+    {
+      "suite_id": "version-shots",
+      "result": "PASS",
+      "assertions_passed": 10,
+      "assertions_total": 10,
+      "verdict_basis": "numbered",
+      "checks": [
+        {
+          "test_id": "T-VER-LOGIN",
+          "result": "PASS",
+          "detail": "logged in, landed on /"
+        },
+        {
+          "test_id": "T-VER-RENDERED",
+          "result": "PASS",
+          "detail": "footer reads «ویرا 1.0.0» and VERSION is 1.0.0"
+        },
+        {
+          "test_id": "T-VER-VISIBLE",
+          "result": "PASS",
+          "detail": "1440x51 px at 0,900"
+        },
+        {
+          "test_id": "T-VER-360",
+          "result": "PASS",
+          "detail": "360px: version present, no horizontal overflow"
+        },
+        {
+          "test_id": "T-VER-390",
+          "result": "PASS",
+          "detail": "390px: version present, no horizontal overflow"
+        },
+        {
+          "test_id": "T-VER-430",
+          "result": "PASS",
+          "detail": "430px: version present, no horizontal overflow"
+        },
+        {
+          "test_id": "T-VER-768",
+          "result": "PASS",
+          "detail": "768px: version present, no horizontal overflow"
+        },
+        {
+          "test_id": "T-VER-1024",
+          "result": "PASS",
+          "detail": "1024px: version present, no horizontal overflow"
+        },
+        {
+          "test_id": "T-VER-1440",
+          "result": "PASS",
+          "detail": "1440px: version present, no horizontal overflow"
+        },
+        {
+          "test_id": "T-VER-EVIDENCE",
+          "result": "PASS",
+          "detail": "12 screenshots written (6 viewport + 6 full-page)"
+        }
+      ],
+      "checks_recorded": 10,
+      "fatal": null
+    }
+  ]
+}

@@ -153,6 +153,11 @@ function renderRequest({ method, uri, cookie, body, contentType, host, accept, u
         ...(process.env.SESSION_SECURE_COOKIE ? { SESSION_SECURE_COOKIE: process.env.SESSION_SECURE_COOKIE } : {}),
         ...(process.env.APP_KEY ? { APP_KEY: process.env.APP_KEY } : {}),
         ...(process.env.APP_NAME ? { APP_NAME: process.env.APP_NAME } : {}),
+        // The review surface is only mounted when this is true, and it was
+        // missing from this allow-list: run-all set the variable, the renderer
+        // never saw it, and every /review URL 404'd while the suite reported
+        // the app had no review pages. Pass it through like the rest.
+        ...(process.env.VIRA_REVIEW_ENABLED ? { VIRA_REVIEW_ENABLED: process.env.VIRA_REVIEW_ENABLED } : {}),
       },
     })
   );

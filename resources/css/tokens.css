@@ -118,6 +118,13 @@
     --vira-radius-md: 12px;
     --vira-radius-full: 999px;
 
+    /* ── Scroll affordance ─────────────────────────────────────────────
+       The sidebar holds more destinations than fit on a laptop screen, so its
+       scroll container fades out at the bottom edge to signal there is more.
+       Expressed as a gradient token rather than raw colours at the use site so
+       the "no hex outside tokens.css" rule holds. */
+    --vira-fade-scroll: linear-gradient(to bottom, #000 calc(100% - 28px), transparent 100%);
+
     /* ── Elevation ──────────────────────────────────────────────────────
        Shadows are barely visible by design; borders do the separating. */
     --vira-shadow-xs: 0 1px 2px rgba(33, 27, 43, 0.04);

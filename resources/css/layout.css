@@ -90,8 +90,8 @@
        discoverable without spending vertical space on a "more" affordance. */
     scrollbar-width: thin;
     scrollbar-color: var(--vira-border-strong) transparent;
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent 100%);
+    -webkit-mask-image: var(--vira-fade-scroll);
+    mask-image: var(--vira-fade-scroll);
 }
 
 /* Reading to the very end should not leave the last item faded out, so the
@@ -111,7 +111,7 @@
 
 .v-sidebar__nav::-webkit-scrollbar-thumb {
     background: var(--vira-border-strong);
-    border-radius: var(--vira-radius-pill, 999px);
+    border-radius: var(--vira-radius-full);
     border: 2px solid var(--vira-surface);
 }
 
