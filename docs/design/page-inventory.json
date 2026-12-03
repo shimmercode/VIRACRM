@@ -1,0 +1,3267 @@
+{
+  "generated_at": "2026-12-03T12:43:07.837Z",
+  "base": "http://127.0.0.1:4173",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "route_source": "/tmp/routes.txt",
+  "pages": [
+    {
+      "route": "/",
+      "url": "http://127.0.0.1:4173/",
+      "status": 200,
+      "dom": {
+        "title": "داشبورد · ويرا",
+        "h1": "وقت بخیر، مدیر سامانه",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          }
+        ],
+        "tables": [],
+        "inputs": 1,
+        "unlabelled": [],
+        "empty_state": true,
+        "empty_text": "یادداشت بازی نیست",
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 3,
+        "cards": 3,
+        "kpis": 5,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/root.png"
+    },
+    {
+      "route": "/accounting/balance-sheet",
+      "url": "http://127.0.0.1:4173/accounting/balance-sheet",
+      "status": 200,
+      "dom": {
+        "title": "ترازنامه · ويرا",
+        "h1": "ترازنامه",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/accounting/balance-sheet",
+            "role": null,
+            "in_header": false,
+            "fields": 1,
+            "submit": "اعمال"
+          }
+        ],
+        "tables": [],
+        "inputs": 2,
+        "unlabelled": [],
+        "empty_state": true,
+        "empty_text": "هنوز سندی ثبت نشده است",
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 0,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/accounting/balance-sheet",
+            "role": null,
+            "in_header": false,
+            "fields": 1,
+            "submit": "اعمال",
+            "path": "/accounting/balance-sheet"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/accounting-balance-sheet.png"
+    },
+    {
+      "route": "/accounting/chart",
+      "url": "http://127.0.0.1:4173/accounting/chart",
+      "status": 200,
+      "dom": {
+        "title": "نمودار حساب‌ها · ويرا",
+        "h1": "نمودار حساب‌ها",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "کد",
+              "عنوان",
+              "ماهیت",
+              "نوع"
+            ],
+            "rows": 9,
+            "columns": 4,
+            "sortable": false,
+            "paginated": false
+          },
+          {
+            "head": [
+              "کد",
+              "عنوان",
+              "ماهیت",
+              "نوع"
+            ],
+            "rows": 6,
+            "columns": 4,
+            "sortable": false,
+            "paginated": false
+          },
+          {
+            "head": [
+              "کد",
+              "عنوان",
+              "ماهیت",
+              "نوع"
+            ],
+            "rows": 4,
+            "columns": 4,
+            "sortable": false,
+            "paginated": false
+          },
+          {
+            "head": [
+              "کد",
+              "عنوان",
+              "ماهیت",
+              "نوع"
+            ],
+            "rows": 5,
+            "columns": 4,
+            "sortable": false,
+            "paginated": false
+          },
+          {
+            "head": [
+              "کد",
+              "عنوان",
+              "ماهیت",
+              "نوع"
+            ],
+            "rows": 12,
+            "columns": 4,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 1,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 77,
+        "cards": 5,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/accounting-chart.png"
+    },
+    {
+      "route": "/accounting/journal",
+      "url": "http://127.0.0.1:4173/accounting/journal",
+      "status": 200,
+      "dom": {
+        "title": "اسناد حسابداری · ويرا",
+        "h1": "اسناد حسابداری",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/accounting/journal",
+            "role": null,
+            "in_header": false,
+            "fields": 3,
+            "submit": "اعمال"
+          }
+        ],
+        "tables": [],
+        "inputs": 4,
+        "unlabelled": [],
+        "empty_state": true,
+        "empty_text": "سندی یافت نشد",
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/accounting/journal",
+            "role": null,
+            "in_header": false,
+            "fields": 3,
+            "submit": "اعمال",
+            "path": "/accounting/journal"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/accounting-journal.png"
+    },
+    {
+      "route": "/accounting/payments",
+      "url": "http://127.0.0.1:4173/accounting/payments",
+      "status": 200,
+      "dom": {
+        "title": "دریافت و پرداخت · ويرا",
+        "h1": "دریافت و پرداخت",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/accounting/payments",
+            "role": null,
+            "in_header": false,
+            "fields": 1,
+            "submit": "اعمال"
+          }
+        ],
+        "tables": [],
+        "inputs": 2,
+        "unlabelled": [],
+        "empty_state": true,
+        "empty_text": "پرداختی ثبت نشده است",
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/accounting/payments",
+            "role": null,
+            "in_header": false,
+            "fields": 1,
+            "submit": "اعمال",
+            "path": "/accounting/payments"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/accounting-payments.png"
+    },
+    {
+      "route": "/accounting/periods",
+      "url": "http://127.0.0.1:4173/accounting/periods",
+      "status": 200,
+      "dom": {
+        "title": "دوره‌های مالی · ويرا",
+        "h1": "دوره‌های مالی",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/accounting/periods/3/close",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "بستن دوره"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/accounting/periods/2/close",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "بستن دوره"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/accounting/periods/1/close",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "بستن دوره"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "کد",
+              "عنوان",
+              "از",
+              "تا",
+              "اسناد",
+              "وضعیت",
+              "عملیات"
+            ],
+            "rows": 3,
+            "columns": 7,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 1,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 6,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [],
+        "shell_forms": 5
+      },
+      "screenshot": "/tmp/inventory-shots/accounting-periods.png"
+    },
+    {
+      "route": "/accounting/profit-loss",
+      "url": "http://127.0.0.1:4173/accounting/profit-loss",
+      "status": 200,
+      "dom": {
+        "title": "سود و زیان · ويرا",
+        "h1": "سود و زیان",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/accounting/profit-loss",
+            "role": null,
+            "in_header": false,
+            "fields": 1,
+            "submit": "اعمال"
+          }
+        ],
+        "tables": [],
+        "inputs": 2,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 0,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/accounting/profit-loss",
+            "role": null,
+            "in_header": false,
+            "fields": 1,
+            "submit": "اعمال",
+            "path": "/accounting/profit-loss"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/accounting-profit-loss.png"
+    },
+    {
+      "route": "/accounting/trial-balance",
+      "url": "http://127.0.0.1:4173/accounting/trial-balance",
+      "status": 200,
+      "dom": {
+        "title": "تراز آزمایشی · ويرا",
+        "h1": "تراز آزمایشی",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/accounting/trial-balance",
+            "role": null,
+            "in_header": false,
+            "fields": 1,
+            "submit": "اعمال"
+          }
+        ],
+        "tables": [],
+        "inputs": 2,
+        "unlabelled": [],
+        "empty_state": true,
+        "empty_text": "در این دوره سندی ثبت نشده است",
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 0,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/accounting/trial-balance",
+            "role": null,
+            "in_header": false,
+            "fields": 1,
+            "submit": "اعمال",
+            "path": "/accounting/trial-balance"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/accounting-trial-balance.png"
+    },
+    {
+      "route": "/audit",
+      "url": "http://127.0.0.1:4173/audit",
+      "status": 200,
+      "dom": {
+        "title": "گزارش رویدادها · ويرا",
+        "h1": "گزارش رویدادها",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/audit",
+            "role": null,
+            "in_header": false,
+            "fields": 6,
+            "submit": "اعمال"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "زمان",
+              "کاربر",
+              "رویداد",
+              "موجودیت",
+              "شرح",
+              "تغییرات"
+            ],
+            "rows": 30,
+            "columns": 6,
+            "sortable": false,
+            "paginated": true
+          }
+        ],
+        "inputs": 7,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 60,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 1,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/audit",
+            "role": null,
+            "in_header": false,
+            "fields": 6,
+            "submit": "اعمال",
+            "path": "/audit"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/audit.png"
+    },
+    {
+      "route": "/contracts",
+      "url": "http://127.0.0.1:4173/contracts",
+      "status": 200,
+      "dom": {
+        "title": "قراردادها · ويرا",
+        "h1": "قراردادها",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/contracts",
+            "role": null,
+            "in_header": false,
+            "fields": 3,
+            "submit": "اعمال"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "قرارداد",
+              "مشتری",
+              "بازهٔ زمانی",
+              "وضعیت",
+              "مبلغ",
+              "عملیات"
+            ],
+            "rows": 5,
+            "columns": 6,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 4,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "قرارداد جدید"
+        ],
+        "badges": 10,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/contracts",
+            "role": null,
+            "in_header": false,
+            "fields": 3,
+            "submit": "اعمال",
+            "path": "/contracts"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/contracts.png"
+    },
+    {
+      "route": "/contracts/create",
+      "url": "http://127.0.0.1:4173/contracts/create",
+      "status": 200,
+      "dom": {
+        "title": "قرارداد جدید · ويرا",
+        "h1": "ثبت قرارداد جدید",
+        "breadcrumb": [
+          "داشبورد قراردادها قرارداد جدید",
+          "داشبورد",
+          "قراردادها"
+        ],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/contracts",
+            "role": null,
+            "in_header": false,
+            "fields": 9,
+            "submit": "ثبت قرارداد"
+          }
+        ],
+        "tables": [],
+        "inputs": 10,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 0,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/contracts",
+            "role": null,
+            "in_header": false,
+            "fields": 9,
+            "submit": "ثبت قرارداد",
+            "path": "/contracts"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/contracts-create.png"
+    },
+    {
+      "route": "/contracts/templates",
+      "url": "http://127.0.0.1:4173/contracts/templates",
+      "status": 200,
+      "dom": {
+        "title": "قالب‌های قرارداد · ويرا",
+        "h1": "قالب‌های قرارداد",
+        "breadcrumb": [
+          "داشبورد قراردادها قالب‌ها",
+          "داشبورد",
+          "قراردادها"
+        ],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          }
+        ],
+        "tables": [],
+        "inputs": 1,
+        "unlabelled": [],
+        "empty_state": true,
+        "empty_text": "هنوز قالبی ثبت نشده است",
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "قالب جدید"
+        ],
+        "badges": 0,
+        "cards": 2,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/contracts-templates.png"
+    },
+    {
+      "route": "/contracts/templates/create",
+      "url": "http://127.0.0.1:4173/contracts/templates/create",
+      "status": 200,
+      "dom": {
+        "title": "قالب قرارداد جدید · ويرا",
+        "h1": "ثبت قالب قرارداد",
+        "breadcrumb": [
+          "داشبورد قالب‌ها قالب جدید",
+          "داشبورد",
+          "قالب‌ها"
+        ],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/contracts/templates",
+            "role": null,
+            "in_header": false,
+            "fields": 5,
+            "submit": "ثبت قالب"
+          }
+        ],
+        "tables": [],
+        "inputs": 6,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 0,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/contracts/templates",
+            "role": null,
+            "in_header": false,
+            "fields": 5,
+            "submit": "ثبت قالب",
+            "path": "/contracts/templates"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/contracts-templates-create.png"
+    },
+    {
+      "route": "/customers",
+      "url": "http://127.0.0.1:4173/customers",
+      "status": 200,
+      "dom": {
+        "title": "مشتریان · ويرا",
+        "h1": "مشتریان",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": null,
+            "in_header": false,
+            "fields": 3,
+            "submit": "اعمال"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "مشتری",
+              "نوع",
+              "راه تماس",
+              "وضعیت",
+              "قرارداد",
+              "عملیات"
+            ],
+            "rows": 6,
+            "columns": 6,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 4,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "مشتری جدید"
+        ],
+        "badges": 12,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": null,
+            "in_header": false,
+            "fields": 3,
+            "submit": "اعمال",
+            "path": "/customers"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/customers.png"
+    },
+    {
+      "route": "/customers/create",
+      "url": "http://127.0.0.1:4173/customers/create",
+      "status": 200,
+      "dom": {
+        "title": "مشتری جدید · ويرا",
+        "h1": "ثبت مشتری جدید",
+        "breadcrumb": [
+          "داشبورد مشتریان مشتری جدید",
+          "داشبورد",
+          "مشتریان"
+        ],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": null,
+            "in_header": false,
+            "fields": 21,
+            "submit": "ثبت مشتری"
+          }
+        ],
+        "tables": [],
+        "inputs": 22,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 0,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": null,
+            "in_header": false,
+            "fields": 21,
+            "submit": "ثبت مشتری",
+            "path": "/customers"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/customers-create.png"
+    },
+    {
+      "route": "/employees",
+      "url": "http://127.0.0.1:4173/employees",
+      "status": 200,
+      "dom": {
+        "title": "پرسنل · ويرا",
+        "h1": "پرسنل",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/employees",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "اعمال"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "کارمند",
+              "کد پرسنلی",
+              "سِمت",
+              "واحد",
+              "تماس",
+              "شروع همکاری",
+              "وضعیت",
+              "فیش‌ها",
+              "عملیات"
+            ],
+            "rows": 1,
+            "columns": 9,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 5,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "کارمند جدید"
+        ],
+        "badges": 2,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/employees",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "اعمال",
+            "path": "/employees"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/employees.png"
+    },
+    {
+      "route": "/employees/create",
+      "url": "http://127.0.0.1:4173/employees/create",
+      "status": 200,
+      "dom": {
+        "title": "کارمند جدید · ويرا",
+        "h1": "ثبت پروندهٔ پرسنلی",
+        "breadcrumb": [
+          "داشبورد پرسنل کارمند جدید",
+          "داشبورد",
+          "پرسنل"
+        ],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/employees",
+            "role": null,
+            "in_header": false,
+            "fields": 15,
+            "submit": "ثبت پروندهٔ پرسنلی"
+          }
+        ],
+        "tables": [],
+        "inputs": 16,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 0,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/employees",
+            "role": null,
+            "in_header": false,
+            "fields": 15,
+            "submit": "ثبت پروندهٔ پرسنلی",
+            "path": "/employees"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/employees-create.png"
+    },
+    {
+      "route": "/invoices",
+      "url": "http://127.0.0.1:4173/invoices",
+      "status": 200,
+      "dom": {
+        "title": "فاکتورها · ويرا",
+        "h1": "فاکتورها",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/invoices",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "اعمال"
+          }
+        ],
+        "tables": [],
+        "inputs": 5,
+        "unlabelled": [],
+        "empty_state": true,
+        "empty_text": "فاکتوری یافت نشد",
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "فاکتور جدید"
+        ],
+        "badges": 0,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/invoices",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "اعمال",
+            "path": "/invoices"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/invoices.png"
+    },
+    {
+      "route": "/invoices/create",
+      "url": "http://127.0.0.1:4173/invoices/create",
+      "status": 200,
+      "dom": {
+        "title": "فاکتور جدید · ويرا",
+        "h1": "فاکتور جدید",
+        "breadcrumb": [
+          "فاکتورها فاکتور جدید",
+          "فاکتورها"
+        ],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/invoices",
+            "role": null,
+            "in_header": false,
+            "fields": 12,
+            "submit": "ذخیره پیش‌نویس"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "شرح",
+              "تعداد",
+              "مبلغ واحد (ریال)",
+              "جمع ردیف"
+            ],
+            "rows": 1,
+            "columns": 5,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 13,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 3,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/invoices",
+            "role": null,
+            "in_header": false,
+            "fields": 12,
+            "submit": "ذخیره پیش‌نویس",
+            "path": "/invoices"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/invoices-create.png"
+    },
+    {
+      "route": "/notes",
+      "url": "http://127.0.0.1:4173/notes",
+      "status": 200,
+      "dom": {
+        "title": "یادداشت و وظیفه · ويرا",
+        "h1": "یادداشت و وظیفه",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/notes",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "اعمال"
+          }
+        ],
+        "tables": [],
+        "inputs": 5,
+        "unlabelled": [],
+        "empty_state": true,
+        "empty_text": "یادداشتی با این فیلترها نیست",
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "یادداشت جدید"
+        ],
+        "badges": 0,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/notes",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "اعمال",
+            "path": "/notes"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/notes.png"
+    },
+    {
+      "route": "/notes/create",
+      "url": "http://127.0.0.1:4173/notes/create",
+      "status": 200,
+      "dom": {
+        "title": "یادداشت جدید · ويرا",
+        "h1": "یادداشت جدید",
+        "breadcrumb": [
+          "یادداشت و وظیفه یادداشت جدید",
+          "یادداشت و وظیفه"
+        ],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/notes",
+            "role": null,
+            "in_header": false,
+            "fields": 8,
+            "submit": "ثبت یادداشت"
+          }
+        ],
+        "tables": [],
+        "inputs": 9,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/notes",
+            "role": null,
+            "in_header": false,
+            "fields": 8,
+            "submit": "ثبت یادداشت",
+            "path": "/notes"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/notes-create.png"
+    },
+    {
+      "route": "/organization",
+      "url": "http://127.0.0.1:4173/organization",
+      "status": 200,
+      "dom": {
+        "title": "ساختار سازمانی · ويرا",
+        "h1": "ساختار سازمانی",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/organization/departments",
+            "role": null,
+            "in_header": false,
+            "fields": 3,
+            "submit": "افزودن واحد"
+          }
+        ],
+        "tables": [],
+        "inputs": 4,
+        "unlabelled": [],
+        "empty_state": true,
+        "empty_text": "هنوز واحدی ثبت نشده است",
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 3,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/organization/departments",
+            "role": null,
+            "in_header": false,
+            "fields": 3,
+            "submit": "افزودن واحد",
+            "path": "/organization/departments"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/organization.png"
+    },
+    {
+      "route": "/payroll",
+      "url": "http://127.0.0.1:4173/payroll",
+      "status": 200,
+      "dom": {
+        "title": "حقوق و دستمزد · ويرا",
+        "h1": "حقوق و دستمزد",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/payroll/periods",
+            "role": null,
+            "in_header": false,
+            "fields": 2,
+            "submit": "ایجاد دوره"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "دوره",
+              "وضعیت",
+              "تعداد فیش",
+              "جمع ناخالص",
+              "جمع خالص",
+              "انتشار",
+              "عملیات"
+            ],
+            "rows": 1,
+            "columns": 7,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 3,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 3,
+        "cards": 3,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/payroll/periods",
+            "role": null,
+            "in_header": false,
+            "fields": 2,
+            "submit": "ایجاد دوره",
+            "path": "/payroll/periods"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/payroll.png"
+    },
+    {
+      "route": "/projects",
+      "url": "http://127.0.0.1:4173/projects",
+      "status": 200,
+      "dom": {
+        "title": "پروژه‌ها · ويرا",
+        "h1": "پروژه‌ها",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/projects",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "اعمال"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "پروژه",
+              "مشتری",
+              "نوع",
+              "بازهٔ زمانی",
+              "وضعیت",
+              "مبلغ",
+              "عملیات"
+            ],
+            "rows": 3,
+            "columns": 7,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 5,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "پروژه جدید"
+        ],
+        "badges": 6,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/projects",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "اعمال",
+            "path": "/projects"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/projects.png"
+    },
+    {
+      "route": "/projects/create",
+      "url": "http://127.0.0.1:4173/projects/create",
+      "status": 200,
+      "dom": {
+        "title": "پروژه جدید · ويرا",
+        "h1": "ثبت پروژه جدید",
+        "breadcrumb": [
+          "داشبورد پروژه‌ها پروژه جدید",
+          "داشبورد",
+          "پروژه‌ها"
+        ],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/projects",
+            "role": null,
+            "in_header": false,
+            "fields": 20,
+            "submit": "ثبت پروژه"
+          }
+        ],
+        "tables": [],
+        "inputs": 21,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 0,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/projects",
+            "role": null,
+            "in_header": false,
+            "fields": 20,
+            "submit": "ثبت پروژه",
+            "path": "/projects"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/projects-create.png"
+    },
+    {
+      "route": "/reports/contracts",
+      "url": "http://127.0.0.1:4173/reports/contracts",
+      "status": 200,
+      "dom": {
+        "title": "گزارش قراردادها · ويرا",
+        "h1": "گزارش قراردادها",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "قرارداد",
+              "مشتری",
+              "وضعیت",
+              "تاریخ پایان",
+              "روزهای باقیمانده",
+              "مبلغ"
+            ],
+            "rows": 3,
+            "columns": 6,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 1,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 3,
+        "cards": 1,
+        "kpis": 5,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/reports-contracts.png"
+    },
+    {
+      "route": "/reports/expert-workload",
+      "url": "http://127.0.0.1:4173/reports/expert-workload",
+      "status": 200,
+      "dom": {
+        "title": "گزارش بار کاری کارشناسان · ويرا",
+        "h1": "بار کاری کارشناسان",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/reports/expert-workload",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "اعمال فیلتر"
+          }
+        ],
+        "tables": [],
+        "inputs": 5,
+        "unlabelled": [],
+        "empty_state": true,
+        "empty_text": "انتسابی با این فیلترها یافت نشد",
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 0,
+        "kpis": 2,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/reports/expert-workload",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "اعمال فیلتر",
+            "path": "/reports/expert-workload"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/reports-expert-workload.png"
+    },
+    {
+      "route": "/reports/work-items",
+      "url": "http://127.0.0.1:4173/reports/work-items",
+      "status": 200,
+      "dom": {
+        "title": "گزارش فاکتورها و گزارش‌های موعددار · ويرا",
+        "h1": "گزارش فاکتورها و گزارش‌های موعددار",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/reports/work-items",
+            "role": null,
+            "in_header": false,
+            "fields": 5,
+            "submit": "اعمال فیلتر"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "اقدام",
+              "پروژه",
+              "مشتری",
+              "نوع",
+              "تاریخ سررسید",
+              "وضعیت",
+              "مبلغ صورت‌حساب"
+            ],
+            "rows": 3,
+            "columns": 7,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 6,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 3,
+        "cards": 1,
+        "kpis": 6,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/reports/work-items",
+            "role": null,
+            "in_header": false,
+            "fields": 5,
+            "submit": "اعمال فیلتر",
+            "path": "/reports/work-items"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/reports-work-items.png"
+    },
+    {
+      "route": "/settings",
+      "url": "http://127.0.0.1:4173/settings",
+      "status": 200,
+      "dom": {
+        "title": "تنظیمات سامانه · ويرا",
+        "h1": "تنظیمات سامانه",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings",
+            "role": null,
+            "in_header": false,
+            "fields": 13,
+            "submit": "ذخیرهٔ تنظیمات"
+          }
+        ],
+        "tables": [],
+        "inputs": 14,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 0,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings",
+            "role": null,
+            "in_header": false,
+            "fields": 13,
+            "submit": "ذخیرهٔ تنظیمات",
+            "path": "/settings"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/settings.png"
+    },
+    {
+      "route": "/settings/access-requirements",
+      "url": "http://127.0.0.1:4173/settings/access-requirements",
+      "status": 200,
+      "dom": {
+        "title": "دسترسی‌های الزامی · ويرا",
+        "h1": "دسترسی‌های الزامی",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/access-requirements/1",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/access-requirements/2",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/access-requirements/3",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "نوع پروژه",
+              "دسترسی",
+              "الزامی",
+              "مانع نهایی‌سازی"
+            ],
+            "rows": 3,
+            "columns": 5,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 1,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "دسترسی جدید"
+        ],
+        "badges": 12,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [],
+        "shell_forms": 5
+      },
+      "screenshot": "/tmp/inventory-shots/settings-access-requirements.png"
+    },
+    {
+      "route": "/settings/access-requirements/create",
+      "url": "http://127.0.0.1:4173/settings/access-requirements/create",
+      "status": 200,
+      "dom": {
+        "title": "دسترسی الزامی جدید · ويرا",
+        "h1": "دسترسی الزامی جدید",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/access-requirements",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "ثبت دسترسی"
+          }
+        ],
+        "tables": [],
+        "inputs": 5,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/access-requirements",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "ثبت دسترسی",
+            "path": "/settings/access-requirements"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/settings-access-requirements-create.png"
+    },
+    {
+      "route": "/settings/contract-types",
+      "url": "http://127.0.0.1:4173/settings/contract-types",
+      "status": 200,
+      "dom": {
+        "title": "انواع قرارداد · ويرا",
+        "h1": "انواع قرارداد",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/contract-types/1",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/contract-types/2",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/contract-types/3",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/contract-types/4",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "نوع قرارداد",
+              "کد",
+              "قراردادها",
+              "وضعیت"
+            ],
+            "rows": 4,
+            "columns": 5,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 1,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "نوع جدید"
+        ],
+        "badges": 8,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [],
+        "shell_forms": 6
+      },
+      "screenshot": "/tmp/inventory-shots/settings-contract-types.png"
+    },
+    {
+      "route": "/settings/contract-types/create",
+      "url": "http://127.0.0.1:4173/settings/contract-types/create",
+      "status": 200,
+      "dom": {
+        "title": "نوع قرارداد جدید · ويرا",
+        "h1": "نوع قرارداد جدید",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/contract-types",
+            "role": null,
+            "in_header": false,
+            "fields": 5,
+            "submit": "ثبت نوع قرارداد"
+          }
+        ],
+        "tables": [],
+        "inputs": 6,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/contract-types",
+            "role": null,
+            "in_header": false,
+            "fields": 5,
+            "submit": "ثبت نوع قرارداد",
+            "path": "/settings/contract-types"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/settings-contract-types-create.png"
+    },
+    {
+      "route": "/settings/payroll-rules",
+      "url": "http://127.0.0.1:4173/settings/payroll-rules",
+      "status": 200,
+      "dom": {
+        "title": "روش محاسبهٔ حقوق · ويرا",
+        "h1": "روش محاسبهٔ حقوق",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "قاعده",
+              "روش",
+              "دوره‌ها",
+              "وضعیت",
+              "تأیید"
+            ],
+            "rows": 1,
+            "columns": 6,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 1,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "قاعدهٔ جدید"
+        ],
+        "badges": 4,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/settings-payroll-rules.png"
+    },
+    {
+      "route": "/settings/payroll-rules/create",
+      "url": "http://127.0.0.1:4173/settings/payroll-rules/create",
+      "status": 200,
+      "dom": {
+        "title": "قاعدهٔ حقوق جدید · ويرا",
+        "h1": "قاعدهٔ حقوق جدید",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/payroll-rules",
+            "role": null,
+            "in_header": false,
+            "fields": 6,
+            "submit": "ثبت قاعده"
+          }
+        ],
+        "tables": [],
+        "inputs": 7,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/payroll-rules",
+            "role": null,
+            "in_header": false,
+            "fields": 6,
+            "submit": "ثبت قاعده",
+            "path": "/settings/payroll-rules"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/settings-payroll-rules-create.png"
+    },
+    {
+      "route": "/settings/project-types",
+      "url": "http://127.0.0.1:4173/settings/project-types",
+      "status": 200,
+      "dom": {
+        "title": "انواع پروژه · ويرا",
+        "h1": "انواع پروژه",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "نوع پروژه",
+              "کد",
+              "پروژه‌ها",
+              "بخش اختصاصی",
+              "وضعیت"
+            ],
+            "rows": 2,
+            "columns": 6,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 1,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "نوع جدید"
+        ],
+        "badges": 8,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/settings-project-types.png"
+    },
+    {
+      "route": "/settings/project-types/create",
+      "url": "http://127.0.0.1:4173/settings/project-types/create",
+      "status": 200,
+      "dom": {
+        "title": "نوع پروژه جدید · ويرا",
+        "h1": "نوع پروژه جدید",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/project-types",
+            "role": null,
+            "in_header": false,
+            "fields": 3,
+            "submit": "ثبت نوع پروژه"
+          }
+        ],
+        "tables": [],
+        "inputs": 4,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/project-types",
+            "role": null,
+            "in_header": false,
+            "fields": 3,
+            "submit": "ثبت نوع پروژه",
+            "path": "/settings/project-types"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/settings-project-types-create.png"
+    },
+    {
+      "route": "/settings/roles",
+      "url": "http://127.0.0.1:4173/settings/roles",
+      "status": 200,
+      "dom": {
+        "title": "نقش‌ها و مجوزها · ويرا",
+        "h1": "نقش‌ها و مجوزها",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/roles/2",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/roles/3",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/roles/4",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "نقش",
+              "کد",
+              "مجوزها",
+              "کاربران"
+            ],
+            "rows": 4,
+            "columns": 5,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 1,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "نقش جدید"
+        ],
+        "badges": 0,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [],
+        "shell_forms": 5
+      },
+      "screenshot": "/tmp/inventory-shots/settings-roles.png"
+    },
+    {
+      "route": "/settings/roles/create",
+      "url": "http://127.0.0.1:4173/settings/roles/create",
+      "status": 200,
+      "dom": {
+        "title": "نقش جدید · ويرا",
+        "h1": "نقش جدید",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/roles",
+            "role": null,
+            "in_header": false,
+            "fields": 60,
+            "submit": "ثبت نقش"
+          }
+        ],
+        "tables": [],
+        "inputs": 61,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 20,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/roles",
+            "role": null,
+            "in_header": false,
+            "fields": 60,
+            "submit": "ثبت نقش",
+            "path": "/settings/roles"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/settings-roles-create.png"
+    },
+    {
+      "route": "/settings/seo-packages",
+      "url": "http://127.0.0.1:4173/settings/seo-packages",
+      "status": 200,
+      "dom": {
+        "title": "پکیج‌های سئو · ويرا",
+        "h1": "پکیج‌های سئو",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/seo-packages/1",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/seo-packages/2",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/seo-packages/3",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "حذف"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "پکیج",
+              "کد",
+              "سقف کلمات",
+              "پروژه‌ها",
+              "وضعیت"
+            ],
+            "rows": 3,
+            "columns": 6,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 1,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "پکیج جدید"
+        ],
+        "badges": 6,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [],
+        "shell_forms": 5
+      },
+      "screenshot": "/tmp/inventory-shots/settings-seo-packages.png"
+    },
+    {
+      "route": "/settings/seo-packages/create",
+      "url": "http://127.0.0.1:4173/settings/seo-packages/create",
+      "status": 200,
+      "dom": {
+        "title": "پکیج سئوی جدید · ويرا",
+        "h1": "پکیج سئوی جدید",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/seo-packages",
+            "role": null,
+            "in_header": false,
+            "fields": 6,
+            "submit": "ثبت پکیج"
+          }
+        ],
+        "tables": [],
+        "inputs": 7,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [],
+        "badges": 0,
+        "cards": 1,
+        "kpis": 0,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/settings/seo-packages",
+            "role": null,
+            "in_header": false,
+            "fields": 6,
+            "submit": "ثبت پکیج",
+            "path": "/settings/seo-packages"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/settings-seo-packages-create.png"
+    },
+    {
+      "route": "/work-items",
+      "url": "http://127.0.0.1:4173/work-items",
+      "status": 200,
+      "dom": {
+        "title": "کارتابل · ويرا",
+        "h1": "کارتابل",
+        "breadcrumb": [],
+        "forms": [
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/logout",
+            "role": null,
+            "in_header": false,
+            "fields": 0,
+            "submit": "خروج از حساب"
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/customers",
+            "role": "search",
+            "in_header": true,
+            "fields": 1,
+            "submit": null
+          },
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/work-items",
+            "role": null,
+            "in_header": false,
+            "fields": 3,
+            "submit": "اعمال"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/work-items",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "ثبت"
+          }
+        ],
+        "tables": [
+          {
+            "head": [
+              "مورد",
+              "پروژه / مشتری",
+              "سررسید",
+              "وضعیت",
+              "عملیات"
+            ],
+            "rows": 6,
+            "columns": 5,
+            "sortable": false,
+            "paginated": false
+          }
+        ],
+        "inputs": 8,
+        "unlabelled": [],
+        "empty_state": false,
+        "empty_text": null,
+        "modals": 1,
+        "drawers": 1,
+        "tabs": 0,
+        "dropdowns": 2,
+        "filters": 0,
+        "primary_actions": [
+          "مورد جدید"
+        ],
+        "badges": 12,
+        "cards": 2,
+        "kpis": 4,
+        "charts": 0,
+        "pagination": 0,
+        "sidebar_present": true,
+        "main_present": true,
+        "skip_link": true,
+        "dir": "rtl",
+        "lang": "fa",
+        "page_forms": [
+          {
+            "method": "get",
+            "action": "http://127.0.0.1:4173/work-items",
+            "role": null,
+            "in_header": false,
+            "fields": 3,
+            "submit": "اعمال",
+            "path": "/work-items"
+          },
+          {
+            "method": "post",
+            "action": "http://127.0.0.1:4173/work-items",
+            "role": null,
+            "in_header": false,
+            "fields": 4,
+            "submit": "ثبت",
+            "path": "/work-items"
+          }
+        ],
+        "shell_forms": 2
+      },
+      "screenshot": "/tmp/inventory-shots/work-items.png"
+    }
+  ]
+}
