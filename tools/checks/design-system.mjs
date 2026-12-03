@@ -46,6 +46,15 @@
  *   T-DS-08  motion tokens exist and are zeroed under prefers-reduced-motion
  *   T-DS-09  design-system/vira-crm/tokens.css matches the shipped tokens exactly
  *   T-DS-10  no design document names a framework the product does not ship
+ *   T-DS-11  every product class a view emits has a CSS rule
+ *
+ * T-DS-11 is here because .rtl-mirror was applied to every chevron and arrow in
+ * the product and defined in no stylesheet. Nothing failed: the class was
+ * present, the markup was valid, the icon rendered — pointing the wrong way,
+ * because the rule that would have flipped it did not exist. A class that is
+ * applied everywhere and defined nowhere is indistinguishable from a working one
+ * until somebody looks at the screen. The same pass found v-badge--muted on the
+ * settings screen with no rule behind it.
  *
  * T-DS-09 is here because the design-system copy had drifted 21 tokens behind
  * the product: it was missing the entire motion scale, so anyone building from
@@ -684,6 +693,54 @@ check('T-DS-10', 'no design document names a framework the product does not ship
         `design documentation promises a runtime that is not shipped: ${offenders.join('; ')}`);
 
     return `${docs.length} design documents; no framework is named that is not loaded or imported somewhere`;
+});
+
+/* ── T-DS-11: classes applied but never styled ───────────────────────────── */
+
+check('T-DS-11', 'every product class a view emits has a CSS rule', () => {
+    /*
+     * Walks the Blade views for class="..." literals and the CSS for selectors,
+     * then reports product-owned classes that no rule mentions.
+     *
+     * Scoped to v-*, is-* and rtl-mirror on purpose. Utility classes come from
+     * Tailwind and are generated from templates this check cannot read; flagging
+     * them would produce a wall of false positives and the check would be turned
+     * off within a week.
+     */
+    const viewsDir = path.join(ROOT, 'resources/views');
+
+    const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((ent) => {
+        const full = path.join(dir, ent.name);
+        if (ent.isDirectory()) return walk(full);
+        return ent.name.endsWith('.blade.php') ? [full] : [];
+    });
+
+    const used = new Map(); // class -> first file that emitted it
+
+    for (const file of walk(viewsDir)) {
+        const src = fs.readFileSync(file, 'utf8');
+        for (const [, literal] of src.matchAll(/class="([^"{]*)"/g)) {
+            for (const cls of literal.split(/\s+/).filter(Boolean)) {
+                if (!/^(v-|is-)/.test(cls) && cls !== 'rtl-mirror') continue;
+                if (!used.has(cls)) used.set(cls, path.relative(ROOT, file));
+            }
+        }
+    }
+
+    const defined = new Set();
+
+    for (const { css } of SOURCES) {
+        for (const [, name] of css.matchAll(/\.([a-zA-Z][\w-]*)/g)) {
+            defined.add(name);
+        }
+    }
+
+    const orphans = [...used].filter(([cls]) => !defined.has(cls));
+
+    assert(orphans.length === 0,
+        `applied but never styled: ${orphans.map(([c, f]) => `${c} (${f})`).join(', ')}`);
+
+    return `${used.size} product classes across the views, every one has a rule`;
 });
 
 /* ── report ──────────────────────────────────────────────────────────────── */

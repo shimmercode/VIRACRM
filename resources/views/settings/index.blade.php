@@ -79,7 +79,7 @@
                                      number the system actually uses. --}}
                                 <p class="v-fixedvalue">
                                     <span class="v-fixedvalue__value">{{ $pd($setting->value) }}</span>
-                                    <span class="v-badge v-badge--muted">ثابت</span>
+                                    <span class="v-badge v-badge--neutral">ثابت</span>
                                 </p>
                             @elseif ($setting->type === 'boolean')
                                 <select id="setting-{{ $setting->key }}" name="{{ $f }}"

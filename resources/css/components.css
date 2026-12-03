@@ -771,73 +771,10 @@ a.v-stat:focus-visible {
 
 /* ── Pagination ──────────────────────────────────────────────────────────── */
 
-/*
- * The pager had no base rule at all: .v-pagination__btn was written down once,
- * inside a media query, as a min-height. So «قبلی» and «بعدی» rendered as bare
- * text — measured 24px and 29px wide, no padding, no border, no weight — sitting
- * beside a styled «صفحهٔ ۱ از ۳». The control that advances the list looked
- * like a caption.
- *
- * These are links styled as buttons, which needs the anchor reset (no
- * underline, inherited colour) as much as the button styling.
- */
 .v-pagination {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: var(--vira-space-3);
-    flex-wrap: wrap;
-    padding-block: var(--vira-space-4);
-}
-
-.v-pagination__btn {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--vira-space-2);
-    min-height: 36px;
-    padding-inline: var(--vira-space-3);
-    border: 1px solid var(--vira-border);
-    border-radius: var(--vira-radius-sm);
-    background: var(--vira-surface);
-    color: var(--vira-primary);
-    font-size: var(--vira-text-sm);
-    font-weight: 600;
-    text-decoration: none;
-    transition: background var(--vira-duration-fast) var(--vira-ease),
-                border-color var(--vira-duration-fast) var(--vira-ease);
-}
-
-.v-pagination__btn:hover {
-    background: var(--vira-primary-soft);
-    border-color: var(--vira-primary);
-}
-
-.v-pagination__btn:active {
-    transform: translateY(1px);
-}
-
-/*
- * The disabled state is a <span> with aria-disabled, not a real disabled
- * control, so it needs the styling explicitly. Without this rule the
- * out-of-range direction rendered in full-strength text and the reader had no
- * way to tell it from the direction that would actually navigate.
- */
-.v-pagination__btn.is-disabled,
-.v-pagination__btn.is-disabled:hover {
-    background: var(--vira-surface-sunken);
-    border-color: var(--vira-border);
-    color: var(--vira-text-muted);
-    cursor: not-allowed;
-    transform: none;
-}
-
-.v-pagination__info {
-    color: var(--vira-text-muted);
-    font-size: var(--vira-text-sm);
-    font-variant-numeric: tabular-nums;
-}
-
-t: space-between;
+    justify-content: space-between;
     gap: var(--vira-space-4);
     padding: var(--vira-space-3) var(--vira-space-5);
     border-top: 1px solid var(--vira-border);
@@ -879,6 +816,54 @@ t: space-between;
 .v-pagination__page--disabled {
     opacity: 0.4;
     pointer-events: none;
+}
+
+/*
+ * The previous/next controls had no styling of their own.
+ *
+ * They rendered as bare text — measured 24px and 29px wide, no padding, no
+ * border, no weight — beside a properly styled «صفحهٔ ۱ از ۳». The control that
+ * advances the list looked like a caption. These are <a> and <span> elements
+ * styled as buttons, which needs the anchor reset (no underline, inherited
+ * colour) as much as the button styling.
+ */
+.v-pagination__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vira-space-2);
+    min-height: 36px;
+    padding-inline: var(--vira-space-3);
+    border: 1px solid var(--vira-border);
+    border-radius: var(--vira-radius-sm);
+    background: var(--vira-surface);
+    color: var(--vira-primary);
+    font-size: var(--vira-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background var(--vira-duration-fast) var(--vira-ease),
+                border-color var(--vira-duration-fast) var(--vira-ease);
+}
+.v-pagination__btn:hover {
+    background: var(--vira-primary-soft);
+    border-color: var(--vira-primary);
+}
+.v-pagination__btn:active {
+    transform: translateY(1px);
+}
+
+/*
+ * The out-of-range direction is a <span aria-disabled>, not a real disabled
+ * control, so it needs the treatment written out. Before this rule it rendered
+ * in full-strength text and a reader could not tell it from the direction that
+ * would actually navigate.
+ */
+.v-pagination__btn.is-disabled,
+.v-pagination__btn.is-disabled:hover {
+    background: var(--vira-surface-sunken);
+    border-color: var(--vira-border);
+    color: var(--vira-text-muted);
+    cursor: not-allowed;
+    transform: none;
 }
 
 /* ── Breadcrumb ──────────────────────────────────────────────────────────── */
