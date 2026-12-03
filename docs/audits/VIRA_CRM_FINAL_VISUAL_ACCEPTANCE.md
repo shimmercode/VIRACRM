@@ -21,7 +21,7 @@
 | Pages in scope | 63 |
 | Widths captured per page | 8 (360, 390, 430, 576, 768, 1024, 1280, 1440) |
 | Captures on disk | 504 |
-| Pages with HTTP 200 in every width | 61 |
+| Pages with HTTP 200 in every width | 63 |
 | Pages with zero horizontal overflow in every width | 63 |
 | Pages with a contrast violation | 0 |
 | Pages `ACCEPTED` | 0 |
