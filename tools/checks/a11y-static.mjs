@@ -45,6 +45,8 @@
  *
  *   node tools/checks/a11y-static.mjs
  */
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -79,7 +81,48 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
 /* ── collect the documents once ──────────────────────────────────────────── */
 
 const renderer = path.join(ROOT, 'tools/render-page.mjs');
-const db = process.env.VIRA_BASE_DB || '/tmp/vira-regression.sqlite';
+const source = process.env.VIRA_BASE_DB || '/tmp/vira-regression.sqlite';
+
+/*
+ * SIGN IN WITH A PASSWORD THIS SUITE SETS, NOT ONE IT HOPES FOR.
+ *
+ * render-page.mjs signs in as `admin` with VIRA_ADMIN_PASSWORD or the default
+ * 'RenderPass!2026'. Nothing here established that the seeded database holds
+ * that password, and it does not: every route answered 302 to /login, so all
+ * 22 documents were redirect bodies. Three checks then failed — one <h1>,
+ * lang/dir, "substantial content, not a shell" — and every one of them was
+ * reading a redirect, not a page. Six other checks passed on those same empty
+ * documents, which is the more alarming half: an accessibility audit of a
+ * redirect is not an audit.
+ *
+ * form-progressive.mjs already does this correctly — it patches a throwaway
+ * copy and never touches the source. Same approach here: the copy is patched,
+ * the source database is opened read-only by nothing at all.
+ */
+const db = path.join(os.tmpdir(), `vira-a11y-${process.pid}.sqlite`);
+fs.copyFileSync(source, db);
+
+const prepare = path.join(os.tmpdir(), `vira-a11y-prepare-${process.pid}.php`);
+fs.writeFileSync(prepare, `<?php
+$d = new PDO('sqlite:' . $argv[1]);
+$d->exec('DELETE FROM sessions');
+$hash = password_hash(getenv('VIRA_ADMIN_PASSWORD') ?: 'RenderPass!2026', PASSWORD_BCRYPT);
+$d->prepare('UPDATE users SET password = ?, must_change_password = 0, is_active = 1 WHERE username = ?')
+  ->execute([$hash, 'admin']);
+echo "prepared\n";
+`);
+
+const prep = spawnSync(process.execPath, [path.join(ROOT, 'docs/tools/php-cli.mjs'), prepare, db], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    env: { ...process.env, PHP_WASM_PATH: process.env.PHP_WASM_PATH || '/tmp/phpwasm/node_modules' },
+    timeout: 120_000,
+});
+
+if (prep.status !== 0) {
+    console.error('could not prepare the isolated database:', prep.stderr || prep.stdout);
+    process.exit(1);
+}
 
 const outDir = path.join(ROOT, '.arena/a11y');
 spawnSync('mkdir', ['-p', outDir]);

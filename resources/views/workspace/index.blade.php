@@ -117,7 +117,7 @@
                         </span>
 
                         <span class="v-ws__actions">
-                            <a class="v-btn v-btn--quiet v-btn--sm"
+                            <a class="v-btn v-btn--ghost v-btn--sm"
                                href="{{ route('workspace.files.download', ['workspace' => $workspace->id, 'file' => $file->uuid]) }}">
                                 <x-icon name="download" :size="15" /> دریافت
                             </a>

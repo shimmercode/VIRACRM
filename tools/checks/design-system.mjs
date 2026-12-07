@@ -47,6 +47,7 @@
  *   T-DS-09  design-system/vira-crm/tokens.css matches the shipped tokens exactly
  *   T-DS-10  no design document names a framework the product does not ship
  *   T-DS-11  every product class a view emits has a CSS rule
+ *   T-DS-12  every stylesheet in resources/css/ is reachable from app.css
  *
  * T-DS-11 is here because .rtl-mirror was applied to every chevron and arrow in
  * the product and defined in no stylesheet. Nothing failed: the class was
@@ -93,8 +94,27 @@ function assert(cond, message) {
 
 /* ── parsing ─────────────────────────────────────────────────────────────── */
 
-const FILES = ['tokens.css', 'app.css', 'layout.css', 'components.css', 'pages.css', 'review.css']
-    .filter((f) => fs.existsSync(path.join(CSS_DIR, f)));
+/*
+ * EVERY stylesheet in resources/css/, not a hand-written list.
+ *
+ * This was ['tokens.css', 'app.css', 'layout.css', 'components.css',
+ * 'pages.css', 'review.css'] — six names, typed by hand. workspace.css was
+ * added to the product later, imported by app.css and therefore shipped, and
+ * never added here. T-DS-11 then reported 22 .v-ws* classes as "applied but
+ * never styled" when every one of them has a rule in that file. The guard was
+ * measuring its own list, not the product.
+ *
+ * The list also silently ignored any future stylesheet, so the same false
+ * failure was waiting for the next one. tokens.css must stay FIRST: the token
+ * inventory below is read from it by name and other checks assume its rules
+ * are parsed before the rest.
+ */
+const FILES = [
+    'tokens.css',
+    ...fs.readdirSync(CSS_DIR)
+        .filter((f) => f.endsWith('.css') && f !== 'tokens.css')
+        .sort(),
+].filter((f) => fs.existsSync(path.join(CSS_DIR, f)));
 
 function read(file) {
     return fs.readFileSync(path.join(CSS_DIR, file), 'utf8');
@@ -771,6 +791,47 @@ check('T-DS-11', 'every product class a view emits has a CSS rule', () => {
         `applied but never styled: ${orphans.map(([c, f]) => `${c} (${f})`).join(', ')}`);
 
     return `${used.size} product classes across the views, every one has a rule`;
+});
+
+/*
+ * T-DS-12 — every stylesheet in resources/css/ is actually imported.
+ *
+ * T-DS-11 read a hand-written list of six stylesheets and could not see
+ * workspace.css, which had been added, imported by app.css, and shipped. That
+ * blindness produced 22 false "unstyled" findings and hid four real ones and a
+ * whole broken token namespace behind them.
+ *
+ * Discovery now makes a NEW file visible even if nobody remembers to import it
+ * — and that is its own failure mode: a stylesheet the build never inlines is
+ * dead weight whose rules exist in the repository and in no browser. This check
+ * closes the other end. A file that is present and unimported is either a
+ * mistake or an orphan, and both are worth one line of explanation.
+ */
+check('T-DS-12', 'every stylesheet is reachable from app.css', () => {
+    const entry = fs.readFileSync(path.join(CSS_DIR, 'app.css'), 'utf8');
+
+    // Follow @import transitively, the same way build-assets.mjs inlines them.
+    const reached = new Set(['app.css']);
+    const queue = ['app.css'];
+
+    while (queue.length) {
+        const current = queue.shift();
+        const src = fs.readFileSync(path.join(CSS_DIR, current), 'utf8');
+        for (const [, target] of src.matchAll(/@import\s+['"]([^'"]+)['"]\s*;/g)) {
+            if (!reached.has(target)) {
+                reached.add(target);
+                queue.push(target);
+            }
+        }
+    }
+
+    const present = fs.readdirSync(CSS_DIR).filter((f) => f.endsWith('.css'));
+    const orphans = present.filter((f) => !reached.has(f));
+
+    assert(orphans.length === 0,
+        `present but never imported, so never shipped: ${orphans.join(', ')}`);
+
+    return `${present.length} stylesheets, every one reachable from app.css`;
 });
 
 /* ── report ──────────────────────────────────────────────────────────────── */

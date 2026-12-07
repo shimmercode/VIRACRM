@@ -13,7 +13,7 @@
 .v-ws {
     display: grid;
     grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
-    gap: var(--v-space-4, 1rem);
+    gap: var(--vira-space-4, 1rem);
     align-items: start;
 }
 
@@ -29,8 +29,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--v-space-1, 0.25rem);
-    margin-block: var(--v-space-3, 0.75rem);
+    gap: var(--vira-space-1, 0.25rem);
+    margin-block: var(--vira-space-3, 0.75rem);
     font-size: 0.875rem;
 }
 
@@ -39,34 +39,34 @@
     align-items: center;
     gap: 0.3rem;
     padding: 0.2rem 0.45rem;
-    border-radius: var(--v-radius-sm, 4px);
-    color: var(--v-text-muted, #5b6472);
+    border-radius: var(--vira-radius-sm, 4px);
+    color: var(--vira-text-secondary);
     text-decoration: none;
 }
 
 .v-ws-crumbs__item:hover {
-    background: var(--v-surface-2, #f1f3f5);
-    color: var(--v-text, #1c2430);
+    background: var(--vira-surface-hover);
+    color: var(--vira-text);
 }
 
 .v-ws-crumbs__sep {
-    color: var(--v-text-faint, #98a1ad);
+    color: var(--vira-text-muted);
 }
 
 /* ── folder tree ───────────────────────────────────────────────────────── */
 
 .v-ws__tree {
-    padding: var(--v-space-3, 0.75rem);
-    background: var(--v-surface, #fff);
-    border: 1px solid var(--v-border, #e2e6ea);
-    border-radius: var(--v-radius-md, 8px);
+    padding: var(--vira-space-3, 0.75rem);
+    background: var(--vira-surface);
+    border: 1px solid var(--vira-border);
+    border-radius: var(--vira-radius-md, 8px);
 }
 
 .v-ws__tree-title {
-    margin: 0 0 var(--v-space-2, 0.5rem);
+    margin: 0 0 var(--vira-space-2, 0.5rem);
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--v-text-muted, #5b6472);
+    color: var(--vira-text-secondary);
 }
 
 .v-ws-tree,
@@ -81,54 +81,100 @@
     padding-inline-start: 0.85rem;
 }
 
+/*
+ * The <li> wrapper. It carries the class and nothing styled it — harmless today
+ * because the UL reset already removes markers, and exactly the kind of thing
+ * that stops being harmless when somebody adds a rule expecting a hook here.
+ * Declared so the hook is real.
+ */
+.v-ws-tree__node {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
 .v-ws-tree__link {
     display: flex;
     align-items: center;
     gap: 0.4rem;
     padding: 0.3rem 0.45rem;
-    border-radius: var(--v-radius-sm, 4px);
-    color: var(--v-text, #1c2430);
+    border-radius: var(--vira-radius-sm, 4px);
+    color: var(--vira-text);
     font-size: 0.875rem;
     text-decoration: none;
 }
 
 .v-ws-tree__link:hover {
-    background: var(--v-surface-2, #f1f3f5);
+    background: var(--vira-surface-hover);
 }
 
 .v-ws-tree__link.is-active {
-    background: var(--v-primary-soft, #e8f0fe);
+    background: var(--vira-primary-soft);
     font-weight: 600;
 }
 
 /* ── contents list ─────────────────────────────────────────────────────── */
 
 .v-ws__main {
-    padding: var(--v-space-3, 0.75rem);
-    background: var(--v-surface, #fff);
-    border: 1px solid var(--v-border, #e2e6ea);
-    border-radius: var(--v-radius-md, 8px);
+    padding: var(--vira-space-3, 0.75rem);
+    background: var(--vira-surface);
+    border: 1px solid var(--vira-border);
+    border-radius: var(--vira-radius-md, 8px);
 }
 
 .v-ws__list {
     list-style: none;
-    margin: var(--v-space-3, 0.75rem) 0 0;
+    margin: var(--vira-space-3, 0.75rem) 0 0;
     padding: 0;
 }
 
 .v-ws__row {
     display: flex;
     align-items: center;
-    gap: var(--v-space-2, 0.5rem);
+    gap: var(--vira-space-2, 0.5rem);
     padding: 0.5rem 0.4rem;
-    border-block-end: 1px solid var(--v-border-subtle, #eef1f4);
+    border-block-end: 1px solid var(--vira-border);
 }
 
 .v-ws__row:last-child {
     border-block-end: 0;
 }
 
+/*
+ * The version chip ("v3") beside a file name.
+ *
+ * Applied in the view with no rule behind it, so it rendered as bare text at
+ * the meta size and collided with the date beside it. A quiet chip separates
+ * it from the metadata without competing for attention with the file name.
+ */
+.v-ws__version {
+    display: inline-block;
+    padding: 0.05rem 0.35rem;
+    border-radius: var(--vira-radius-sm, 4px);
+    background: var(--vira-surface-hover);
+    color: var(--vira-text-secondary);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+}
+
 .v-ws__row--file[draggable='true'] {
+    cursor: grab;
+}
+
+/*
+ * A folder row is the same row without the file affordances.
+ *
+ * The class was applied in the view and defined nowhere, so folder and file
+ * rows were visually identical — the only cue that one opens and one downloads
+ * was the name. Weight on the label restores that cue without adding a new
+ * colour, and rows keep one height so a mixed list stays on a grid.
+ */
+.v-ws__row--folder .v-ws__name {
+    font-weight: 600;
+}
+
+.v-ws__row--folder[draggable='true'] {
     cursor: grab;
 }
 
@@ -145,12 +191,25 @@
  * reason.
  */
 .v-ws__row.is-refused {
-    animation: v-ws-refuse 1.2s ease-out;
+    animation: v-ws-refuse var(--vira-duration-fast) ease-out;
+}
+
+/*
+ * The refusal flash is the only motion in this file, and it is the one that
+ * matters least to functionality — the status line below the list carries the
+ * reason in words. Reduced motion keeps the colour change and drops the
+ * timing, so a user who asked for no animation still sees that the drop was
+ * refused.
+ */
+@media (prefers-reduced-motion: reduce) {
+    .v-ws__row.is-refused {
+        animation: none;
+    }
 }
 
 @keyframes v-ws-refuse {
     0%, 100% { background: transparent; }
-    20%, 60% { background: var(--v-danger-soft, #fdecec); }
+    20%, 60% { background: var(--vira-danger-soft); }
 }
 
 .v-ws__name {
@@ -159,7 +218,7 @@
     gap: 0.4rem;
     min-width: 0;
     flex: 1 1 auto;
-    color: var(--v-text, #1c2430);
+    color: var(--vira-text);
     font-size: 0.9rem;
     text-decoration: none;
     overflow: hidden;
@@ -168,7 +227,7 @@
 }
 
 .v-ws__meta {
-    color: var(--v-text-faint, #98a1ad);
+    color: var(--vira-text-muted);
     font-size: 0.78rem;
     font-variant-numeric: tabular-nums;
 }
@@ -182,9 +241,9 @@
 /* The whole row is a drop zone, and it has to LOOK like one while hovering. */
 [data-drop-target].is-droppable,
 .v-ws-tree__link.is-droppable {
-    outline: 2px dashed var(--v-primary, #2563eb);
+    outline: 2px dashed var(--vira-primary);
     outline-offset: -2px;
-    background: var(--v-primary-soft, #e8f0fe);
+    background: var(--vira-primary-soft);
 }
 
 /* ── upload ────────────────────────────────────────────────────────────── */
@@ -193,7 +252,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--v-space-2, 0.5rem);
+    gap: var(--vira-space-2, 0.5rem);
 }
 
 .v-ws__upload input[type='file'] {
@@ -206,18 +265,18 @@
     height: 0.4rem;
     border: 0;
     border-radius: 999px;
-    accent-color: var(--v-primary, #2563eb);
+    accent-color: var(--vira-primary);
 }
 
 .v-ws__empty {
-    margin: var(--v-space-3, 0.75rem) 0;
-    color: var(--v-text-muted, #5b6472);
+    margin: var(--vira-space-3, 0.75rem) 0;
+    color: var(--vira-text-secondary);
     font-size: 0.875rem;
 }
 
 .v-ws__status {
-    margin: var(--v-space-2, 0.5rem) 0 0;
+    margin: var(--vira-space-2, 0.5rem) 0 0;
     min-height: 1.2em;
-    color: var(--v-text-muted, #5b6472);
+    color: var(--vira-text-secondary);
     font-size: 0.85rem;
 }

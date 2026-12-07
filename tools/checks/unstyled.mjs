@@ -37,6 +37,30 @@ const css = loadCss('app.css');
 const defined = new Set();
 for (const m of css.matchAll(/\.([a-zA-Z][\w-]*)/g)) defined.add(m[1]);
 
+/*
+ * ALSO COUNT THE INLINE <style> BLOCKS IN THE VIEWS.
+ *
+ * A rule may legitimately live in the view that needs it. The installer does
+ * exactly that, with a written reason: a wizard that ships disabled must not
+ * grow the product stylesheet. Its seven .v-inst__* classes are defined in
+ * resources/views/install/layout.blade.php, so they render correctly — and this
+ * check reported every one of them as unstyled, because it only read
+ * resources/css/.
+ *
+ * This is the same blind spot DesignSystemTest T-DS-11 already fixed in
+ * design-system.mjs; unstyled.mjs was not updated at the time. A check that can
+ * only see one of the two places a rule may live measures "does this class
+ * appear in the files I happened to read", not "is this class styled".
+ */
+for (const file of walk(path.join(ROOT, 'resources/views'))) {
+  const source = fs.readFileSync(file, 'utf8');
+  const styles = [...source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+  for (const block of styles) {
+    const withoutComments = block.replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const m of withoutComments.matchAll(/\.([a-zA-Z][\w-]*)/g)) defined.add(m[1]);
+  }
+}
+
 // ── classes used in Blade ────────────────────────────────────────────────
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
