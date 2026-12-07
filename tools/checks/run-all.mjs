@@ -117,6 +117,35 @@ const NODE = process.execPath;
  * or incorrect key length" — which surfaces as a bare 500 only on pages that
  * start a session, so a suite can look green while every real page is broken.
  */
+/*
+ * BROWSER DEFAULTS, DETECTED RATHER THAN TYPED.
+ *
+ * Seventeen suites are `kind: 'browser'`. They read three variables —
+ * VIRA_PLAYWRIGHT, VIRA_CHROMIUM, VIRA_CHROMIUM_LIBS — through
+ * lib/browser-flow.mjs. Nothing in the runner used to set them, so a full run
+ * had to be preceded by a hand-typed export line, which is exactly the kind of
+ * step that gets forgotten and then reads as an environment failure.
+ *
+ * tools/dev/provision-chromium.sh puts the pieces at these paths. Defaulting
+ * here means `node tools/checks/run-all.mjs` is enough, and a runner that has
+ * a system Chromium can still override with the variables.
+ *
+ * LD_LIBRARY_PATH is the one that matters and is easy to miss: the browser is
+ * launched by browser-flow.mjs with its own env, so the path must reach the
+ * CHILD process this runner spawns, not just this one.
+ */
+const BROWSER_DEFAULTS = {
+  VIRA_PLAYWRIGHT: process.env.VIRA_PLAYWRIGHT || '/tmp/browser/node_modules',
+  VIRA_CHROMIUM: process.env.VIRA_CHROMIUM || '/tmp/chromium',
+  VIRA_CHROMIUM_LIBS: process.env.VIRA_CHROMIUM_LIBS || '/tmp/nsslib',
+};
+
+if (!process.env.LD_LIBRARY_PATH?.includes(BROWSER_DEFAULTS.VIRA_CHROMIUM_LIBS)) {
+  process.env.LD_LIBRARY_PATH = [BROWSER_DEFAULTS.VIRA_CHROMIUM_LIBS, process.env.LD_LIBRARY_PATH]
+    .filter(Boolean)
+    .join(':');
+}
+
 const SUITE_ENV = {
   APP_ENV: 'testing',
   APP_NAME: 'VIRA CRM',
@@ -146,6 +175,9 @@ const SUITE_ENV = {
    * It stays false in production; .env.example ships VIRA_REVIEW_ENABLED=false.
    */
   VIRA_REVIEW_ENABLED: process.env.VIRA_REVIEW_ENABLED || 'true',
+  // Paths, not binaries: browser-flow.mjs launches the browser itself and
+  // needs to find all three.
+  ...BROWSER_DEFAULTS,
 };
 
 const SUITES = (() => {

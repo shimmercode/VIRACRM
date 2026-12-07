@@ -472,7 +472,7 @@
   {
     "id": "T-RESP-customer-detail-phone-360",
     "ok": true,
-    "detail": "overflowX=0px doc=360/360 offenders: v-stat v-stat--static,v-stat__value v-stat__value--money"
+    "detail": "overflowX=0px doc=360/360 offenders: v-stats v-stats--compact,v-stat v-stat--static,v-stat__value v-stat__value--money"
   },
   {
     "id": "T-RTL-customer-detail-phone-360",
@@ -812,7 +812,7 @@
   {
     "id": "T-RESP-contract-detail-desktop-1440",
     "ok": true,
-    "detail": "overflowX=0px doc=1440/1440 "
+    "detail": "overflowX=0px doc=1440/1440 offenders: INPUT"
   },
   {
     "id": "T-RTL-contract-detail-desktop-1440",
@@ -832,7 +832,7 @@
   {
     "id": "T-RESP-contract-detail-laptop-1280",
     "ok": true,
-    "detail": "overflowX=0px doc=1280/1280 "
+    "detail": "overflowX=0px doc=1280/1280 offenders: INPUT"
   },
   {
     "id": "T-RTL-contract-detail-laptop-1280",
@@ -852,7 +852,7 @@
   {
     "id": "T-RESP-contract-detail-tablet-1024",
     "ok": true,
-    "detail": "overflowX=0px doc=1024/1024 "
+    "detail": "overflowX=0px doc=1024/1024 offenders: INPUT"
   },
   {
     "id": "T-RTL-contract-detail-tablet-1024",
@@ -872,7 +872,7 @@
   {
     "id": "T-RESP-contract-detail-tablet-768",
     "ok": true,
-    "detail": "overflowX=0px doc=768/768 "
+    "detail": "overflowX=0px doc=768/768 offenders: INPUT"
   },
   {
     "id": "T-RTL-contract-detail-tablet-768",
@@ -892,7 +892,7 @@
   {
     "id": "T-RESP-contract-detail-tablet-576",
     "ok": true,
-    "detail": "overflowX=0px doc=576/576 "
+    "detail": "overflowX=0px doc=576/576 offenders: INPUT"
   },
   {
     "id": "T-RTL-contract-detail-tablet-576",
@@ -912,7 +912,7 @@
   {
     "id": "T-RESP-contract-detail-phone-430",
     "ok": true,
-    "detail": "overflowX=0px doc=430/430 "
+    "detail": "overflowX=0px doc=430/430 offenders: INPUT"
   },
   {
     "id": "T-RTL-contract-detail-phone-430",
@@ -932,7 +932,7 @@
   {
     "id": "T-RESP-contract-detail-phone-390",
     "ok": true,
-    "detail": "overflowX=0px doc=390/390 "
+    "detail": "overflowX=0px doc=390/390 offenders: INPUT"
   },
   {
     "id": "T-RTL-contract-detail-phone-390",
@@ -952,7 +952,7 @@
   {
     "id": "T-RESP-contract-detail-phone-360",
     "ok": true,
-    "detail": "overflowX=0px doc=360/360 "
+    "detail": "overflowX=0px doc=360/360 offenders: INPUT"
   },
   {
     "id": "T-RTL-contract-detail-phone-360",
@@ -1637,7 +1637,7 @@
   {
     "id": "T-HEAD-GAP",
     "ok": true,
-    "detail": "topbar→title gap 20px (title 22px)"
+    "detail": "topbar→title gap 26px (title 22px)"
   },
   {
     "id": "T-FOCUS",

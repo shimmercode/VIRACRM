@@ -37,8 +37,30 @@ const git = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' })
  * stable across the commit boundary. Ignored paths (vendor/, node_modules/,
  * .arena/) stay excluded, so generated junk is still not counted.
  */
-const tracked = git(['ls-files', '--cached', '--others', '--exclude-standard'])
+/*
+ * EVIDENCE IMAGES ARE EXCLUDED FROM THE COUNT, AND HERE IS WHY.
+ *
+ * The browser suites write screenshots into docs/evidence/ and docs/phase-2/
+ * evidence/ on every run. The images are re-rendered — a font metric changes by
+ * a pixel and the file is different — so the tracked-file count and the PNG
+ * total both move whenever a UI suite runs, even though nothing about the
+ * release changed.
+ *
+ * That made this document go stale by itself during a full regression run: the
+ * manifest was correct when written, then the run photographed eleven pages and
+ * the check called it STALE. The same reasoning already applies to
+ * database/database.sqlite below, which is excluded for exactly this reason, and
+ * a check that goes stale on its own trains people to ignore it.
+ *
+ * They are excluded from the INVENTORY COUNT, not from the release. They are
+ * still tracked, still shipped, and still reviewed — see docs/evidence.
+ */
+const EVIDENCE_DIRS = ['docs/evidence/', 'docs/phase-2/evidence/'];
+
+const allTracked = git(['ls-files', '--cached', '--others', '--exclude-standard'])
   .split('\n').filter(Boolean);
+const evidence = allTracked.filter((f) => EVIDENCE_DIRS.some((d) => f.startsWith(d)));
+const tracked = allTracked.filter((f) => !EVIDENCE_DIRS.some((d) => f.startsWith(d)));
 
 const sha = (rel) => {
   try {
@@ -188,7 +210,8 @@ let md = `# فهرست اقلام انتشار (Release Manifest)
 
 | مورد | تعداد |
 |---|---:|
-| فایل‌های انتشار (tracked + غیر‌ignore) | **${tracked.length}** |
+| فایل‌های انتشار (tracked + غیر‌ignore، بدون تصاویر شاهد) | **${tracked.length}** |
+| تصاویر شاهد (شمارش‌نشده — هر اجرا بازتولید می‌شوند) | ${evidence.length} |
 | فایل PHP | ${phpCount} |
 | قالب Blade | ${viewCount} |
 | مهاجرت پایگاه داده | ${migrationCount} |
