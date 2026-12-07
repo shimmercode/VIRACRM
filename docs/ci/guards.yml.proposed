@@ -109,3 +109,26 @@ jobs:
 
           A green run of this workflow does not mean those passed.
           EOF
+
+# ─────────────────────────────────────────────────────────────────────────────
+# WHY THIS FILE IS NOT AT .github/workflows/guards.yml
+#
+# It was, in the working tree. Pushing it was refused:
+#
+#   refusing to allow a GitHub App to create or update workflow
+#   `.github/workflows/guards.yml` without `workflows` permission
+#
+# The remote branch does not contain the file at all, so the push was an
+# attempt to CREATE a workflow, which needs a permission this session's GitHub
+# App does not have. The content is real and was written to be used; it lives
+# here so it is not lost.
+#
+# TO ACTIVATE (someone with `workflows` permission, or a human with a token):
+#
+#   mkdir -p .github/workflows
+#   git mv docs/ci/guards.yml.proposed .github/workflows/guards.yml
+#   git commit -m "ci: run the guard suite on every push"
+#
+# Until then CI is not wired, and the release verdict must not claim it is. That
+# is recorded in FINAL_RELEASE_READINESS.md.
+# ─────────────────────────────────────────────────────────────────────────────
