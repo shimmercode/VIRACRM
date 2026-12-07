@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-07T15:44:12.385Z",
+  "rules": [
+    "One gate's success never verifies another.",
+    "An unrun suite is never PROVEN.",
+    "PROVEN_IMPLEMENTATION_ONLY means the code is proven and the host leg is not.",
+    "Every gate records its original criteria, implementation, test evidence, host evidence, status and blocker separately."
+  ],
+  "hostObservation": {
+    "composerLock": true,
+    "composerBinary": false,
+    "mysqlBinary": false,
+    "docker": false,
+    "cron": false,
+    "anyCert": false
+  },
+  "violations": [],
+  "gates": [
+    {
+      "id": "PG-1",
+      "title": "Composer reproducibility",
+      "original_criteria": "A clean checkout installs the same dependency tree from a committed lock file, with no network step that cannot be repeated.",
+      "implementation": "composer.json declares the requirements. composer.lock pins all 81 packages to a 40-character commit reference with a verified dist.shasum, and its content-hash is computed with Composer's own algorithm so composer treats it as fresh instead of re-resolving. `tools/dev/install-from-lock.py` installs that tree into an empty directory using nothing but composer.lock, and `tools/dev/autoload-from-packages.py` builds an autoloader from the installed packages.",
+      "test_evidence": "A clean install was performed from the lock into /tmp/clean-vendor (81/81 packages, every shasum verified, no vendor/ present). Laravel 12.40.0 loaded FROM that tree, bootstrap ran, 21 migrations applied (67 tables), the seeder created a user and 183 routes registered; 4 test classes passed against it. Recorded with the lock's sha256 in docs/requirements/evidence/pg1-clean-install.json and re-checked against the lock on disk.",
+      "host_evidence": "composer.lock (81/81 pinned) was installed into an empty directory and the application booted on that tree. composer itself never ran: the phar redirects to a host this sandbox cannot reach, so the install was performed by the from-lock installer.",
+      "current_status": "PROVEN_IMPLEMENTATION_ONLY",
+      "remaining_blocker": "The install was performed by tools/dev/install-from-lock.py, not by composer: the phar redirects to a host this sandbox cannot reach. Reproducing the tree with the real composer client, on a host with network access, is the remaining step."
+    },
+    {
+      "id": "PG-2",
+      "title": "MySQL backup and restore",
+      "original_criteria": "A backup is taken from MySQL and restored into an independent MySQL instance, with the row counts and referential integrity verified after restore.",
+      "implementation": "MysqlDumpSnapshotSource and the restore path support a mysql dump container. BackupRestorer refuses an sqlite container on a mysql host and vice versa, so a wrong-engine restore fails loudly instead of producing a broken database.",
+      "test_evidence": "backup-driver-matrix exercises the driver selection logic. The actual mysqldump→restore round trip has never run: there is no MySQL server in this sandbox.",
+      "host_evidence": "No mysqld, mariadbd, mysql, docker or podman. cdn.mysql.com is blocked.",
+      "current_status": "BLOCKED",
+      "remaining_blocker": "A reachable MySQL server is required to execute the round trip. The code path exists and is guarded, but an executed MySQL restore has never been observed."
+    },
+    {
+      "id": "PG-3",
+      "title": "Scheduled backup and cron",
+      "original_criteria": "The backup runs on a schedule managed by the host, unattended, and a failure is visible.",
+      "implementation": "The scheduler path is wired and `scheduler-flow` proves the application-side execution works, including idempotency. The cron entry itself is a host artefact.",
+      "test_evidence": "scheduler-flow 6/6 — proves the command runs correctly when invoked. It says nothing about whether anything invokes it on a schedule.",
+      "host_evidence": "No crontab and no cron daemon in this sandbox. Nothing schedules anything here.",
+      "current_status": "BLOCKED",
+      "remaining_blocker": "A host cron entry, and one observed unattended run, are required. Note that this is PG-3 and not a condition of PG-5."
+    },
+    {
+      "id": "PG-4",
+      "title": "TLS and trusted proxies",
+      "original_criteria": "The application is served over TLS on the real domain, and proxy headers are trusted only from the actual proxy, so client IPs and scheme cannot be spoofed.",
+      "implementation": "config/trustedproxy and the security-header middleware are wired; the app honours X-Forwarded-* only from configured proxies.",
+      "test_evidence": "tls-proxy and security-headers assert the application-side behaviour over real HTTP, including cookie flags and header policy. Both are behavioural, not certificate checks.",
+      "host_evidence": "No certificate on a real domain. A behavioural test is not a certificate.",
+      "current_status": "BLOCKED",
+      "remaining_blocker": "A certificate issued for the production domain, terminating on the real proxy, is required. It cannot be obtained from inside the sandbox."
+    },
+    {
+      "id": "PG-5",
+      "title": "Private-file backup and restore with SHA-256",
+      "original_criteria": "Private files under storage/app/private are backed up into an archive that contains the files and a manifest with a SHA-256 per file; the archive is encrypted with a key separate from other keys; a restore puts the files back and their SHA-256 is verified afterwards; nothing is disclosed; retention is defined.",
+      "implementation": "BackupBuilder collects storage/app/private and writes a manifest carrying sha256 and bytes per file and for the database. BackupCipher seals it with AES-256-GCM under a key independent of APP_KEY. BackupRestorer verifies at seven gates before writing anything. RetentionPolicy returns a keep/remove plan without deleting.",
+      "test_evidence": "backup-private-files 16/16 EXECUTED: seven files restored byte-identical, SHA-256 compared AFTER restore; a 0-byte file survives; a Persian filename survives; duplicate basenames stay distinct; nested folders recreated; a flipped byte and a truncated archive are both refused at the GCM gate; a wrong key is refused; a refused restore writes nothing; the container holds no plaintext; the database restores into an INDEPENDENT file with 58 tables, matching rows, integrity_check ok and 0 FK violations; the source is unchanged.",
+      "host_evidence": "None. Every run above was inside this sandbox against a throwaway tree. No scheduled backup has been observed to run or restore on a host.",
+      "current_status": "PROVEN_IMPLEMENTATION_ONLY",
+      "remaining_blocker": "The operational leg: an unattended scheduled backup that actually runs and restores on the host. That depends on PG-3 and is tracked there, not here. Backup monitoring is also still absent.",
+      "explicitly_not": "Acrobat or desktop PDF reader verification — that is REQ-06.07, a separate human-proof limitation. Cron is PG-3. Neither is a condition of PG-5."
+    }
+  ]
+}

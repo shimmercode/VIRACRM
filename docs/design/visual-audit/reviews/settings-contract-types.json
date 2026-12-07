@@ -1,0 +1,28 @@
+{
+  "route": "/settings/contract-types",
+  "status": "REVIEWED",
+  "viewed": [
+    1440
+  ],
+  "notes": "Four contract types with code, per-type contract counts and an active badge. The page copy explains that a type already used on a contract is deactivated rather than deleted. The row actions exposed three separate defects, all fixed and all verified at 2x after each attempt. Re-verified by measurement after the fix: The danger button background is rgba(0,0,0,0) with danger-coloured text — the ghost treatment, measured — and no action cell carries v-table__num any more.",
+  "defects": [
+    {
+      "id": "V-14",
+      "problem": "The delete button rendered as a solid saturated red block. `.v-btn--danger` comes after `.v-btn--ghost` in the stylesheet, so the `ghost danger` pair lost the ghost treatment and every row ended in the loudest possible element for the least reversible action.",
+      "fix": "Fixed in 81f3986: `.v-btn--ghost.v-btn--danger` restores the transparent background and soft hover, so the two modifiers stay composable. Contrast measured: 6.21:1 on the soft danger tint, 7.14:1 on white.",
+      "evidence": "/tmp/ct-card.png"
+    },
+    {
+      "id": "V-15",
+      "problem": "The action cell carried class `v-table__num` — the number cell's class, which right-aligns and applies tabular figures. Same in all six settings tables.",
+      "fix": "Fixed in 81f3986: all six corrected to `v-table__actions`.",
+      "evidence": "grep -rn 'v-table__actions' resources/views/settings/*/index.blade.php"
+    },
+    {
+      "id": "V-16",
+      "problem": "After the first two fixes, «ویرایش» and «حذف» still stacked onto two lines because a <form> is a block box. The first attempt at this — making the td a flex container — collapsed the two controls on top of each other, because a td with width:1% stops being a table-cell and 1% then resolves against the wrong basis.",
+      "fix": "Fixed in 81f3986 by flattening only the form to display:inline, keeping the cell a table-cell. Verified by computed style (tdDisplay=table-cell) and by looking at the 2x crop.",
+      "evidence": "/tmp/ct-card.png"
+    }
+  ]
+}

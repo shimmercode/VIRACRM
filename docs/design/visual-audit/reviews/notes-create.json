@@ -1,0 +1,9 @@
+{
+ "route": "/notes/create",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Title, body, due date, priority, owner, project and customer. Priority defaults to «عادی»; the two related-record selects lead with the empty option so a note can be filed without either.",
+ "defects": []
+}

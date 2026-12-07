@@ -1,0 +1,7 @@
+{
+  "route": "/notes",
+  "status": "REVIEWED",
+  "viewed": [390, 768, 1440],
+  "notes": "Empty state for the ledger; the filter row is above it.",
+  "defects": []
+}

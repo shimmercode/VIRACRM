@@ -1,0 +1,1027 @@
+{
+  "results": [
+    {
+      "short": "AccountingLedgerTest",
+      "class": "AccountingLedgerTest",
+      "assertions": 74,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 8938.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "ApacheExposureTest",
+      "class": "ApacheExposureTest",
+      "assertions": 50,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 26.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "AttachmentStorageTest",
+      "class": "AttachmentStorageTest",
+      "assertions": 41,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 3879.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "AuditRedactionTest",
+      "class": "AuditRedactionTest",
+      "assertions": 36,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 91.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "AuditTrailTest",
+      "class": "AuditTrailTest",
+      "assertions": 40,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 806.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "AuthorizationTest",
+      "class": "AuthorizationTest",
+      "assertions": 160,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 4225.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "BackupDriverMatrixTest",
+      "class": "BackupDriverMatrixTest",
+      "assertions": 38,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 877.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "BackupRestoreTest",
+      "class": "BackupRestoreTest",
+      "assertions": 127,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 2665.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "BladeDirectiveInAttributeTest",
+      "class": "BladeDirectiveInAttributeTest",
+      "assertions": 3,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 191.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4CommandWiringTest",
+      "class": "C4CommandWiringTest",
+      "assertions": 26,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1055.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4CriticalRemediationTest",
+      "class": "C4CriticalRemediationTest",
+      "assertions": 74,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 532.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4InstallFromZeroTest",
+      "class": "C4InstallFromZeroTest",
+      "assertions": 96,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 4438.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4InstallKeyTrapTest",
+      "class": "C4InstallKeyTrapTest",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 354.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4KeyPolicyTest",
+      "class": "C4KeyPolicyTest",
+      "assertions": 59,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 417.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4LedgerSecurityTest",
+      "class": "C4LedgerSecurityTest",
+      "assertions": 68,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 496.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4ManifestScenarioTest",
+      "class": "C4ManifestScenarioTest",
+      "assertions": 43,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 16.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4MigrationCycleTest",
+      "class": "C4MigrationCycleTest",
+      "assertions": 153,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 5665.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4MigrationGuardTest",
+      "class": "C4MigrationGuardTest",
+      "assertions": 60,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 425.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4PreflightTargetsTest",
+      "class": "C4PreflightTargetsTest",
+      "assertions": 20,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1157.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4RecoveryIntegrityTest",
+      "class": "C4RecoveryIntegrityTest",
+      "assertions": 58,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 390.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4RemediationRound1Test",
+      "class": "C4RemediationRound1Test",
+      "assertions": 37,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 411.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4WebSecurityTest",
+      "class": "C4WebSecurityTest",
+      "assertions": 39,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 2825.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "ContractRendererTest",
+      "class": "ContractRendererTest",
+      "assertions": 37,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 4728.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "CredentialVaultTest",
+      "class": "CredentialVaultTest",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 711.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "CustomerDedupAndSearchTest",
+      "class": "CustomerDedupAndSearchTest",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 776.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "CustomerDeduplicationTest",
+      "class": "CustomerDeduplicationTest",
+      "assertions": 46,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 2590.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "CustomerDossierTest",
+      "class": "CustomerDossierTest",
+      "assertions": 28,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 2823.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "DatabaseSchemaTest",
+      "class": "DatabaseSchemaTest",
+      "assertions": 85,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 704.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "DesignSystemTest",
+      "class": "DesignSystemTest",
+      "assertions": 36,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 512.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "DomainConstraintsTest",
+      "class": "DomainConstraintsTest",
+      "assertions": 20,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 689.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "EnvelopeEncrypterTest",
+      "class": "EnvelopeEncrypterTest",
+      "assertions": 26,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 29.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "ExpertWorkloadReportTest",
+      "class": "ExpertWorkloadReportTest",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 747.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "FileRetentionTest",
+      "class": "FileRetentionTest",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1832.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "FileUploadRateLimitTest",
+      "class": "FileUploadRateLimitTest",
+      "assertions": 9,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1602.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "FileWorkspaceTest",
+      "class": "FileWorkspaceTest",
+      "assertions": 59,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 7090.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "FinalizationGateTest",
+      "class": "FinalizationGateTest",
+      "assertions": 20,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 814.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "InstallationIdentityTest",
+      "class": "InstallationIdentityTest",
+      "assertions": 34,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 384.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "InstallerTest",
+      "class": "InstallerTest",
+      "assertions": 86,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 512.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "JalaliDateTest",
+      "class": "JalaliDateTest",
+      "assertions": 56,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 181.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "MoneyTest",
+      "class": "MoneyTest",
+      "assertions": 52,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 45.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "PayrollTest",
+      "class": "PayrollTest",
+      "assertions": 27,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 5931.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "PdfDocumentTest",
+      "class": "PdfDocumentTest",
+      "assertions": 49,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 3811.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "PdfProtectionTest",
+      "class": "PdfProtectionTest",
+      "assertions": 56,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 3049.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "PhpFloorCompatibilityTest",
+      "class": "PhpFloorCompatibilityTest",
+      "assertions": 29,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 16.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "ProjectDateToReminderChainTest",
+      "class": "ProjectDateToReminderChainTest",
+      "assertions": 19,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 759.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "QaProcessTest",
+      "class": "QaProcessTest",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 17.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "ReminderCycleTest",
+      "class": "ReminderCycleTest",
+      "assertions": 22,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1126.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "ReminderFlowProbeTest",
+      "class": "ReminderFlowProbeTest",
+      "assertions": 32,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1139.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "ReminderScheduleTest",
+      "class": "ReminderScheduleTest",
+      "assertions": 43,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 147.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "ReminderWindowTest",
+      "class": "ReminderWindowTest",
+      "assertions": 24,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 4893.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "SeoWorkItemGenerationTest",
+      "class": "SeoWorkItemGenerationTest",
+      "assertions": 82,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 4281.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "StaticReferenceIntegrityTest",
+      "class": "StaticReferenceIntegrityTest",
+      "assertions": 5,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 92.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "WorkItemAndNoteLifecycleTest",
+      "class": "WorkItemAndNoteLifecycleTest",
+      "assertions": 36,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 3962.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "WorkItemDetailHttpTest",
+      "class": "WorkItemDetailHttpTest",
+      "assertions": 19,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 2213.0,
+      "source": "phpunit"
+    },
+    {
+      "short": "accounting-flow",
+      "class": "accounting-flow",
+      "assertions": 19,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 4393,
+      "source": "flow"
+    },
+    {
+      "short": "admin-config",
+      "class": "admin-config",
+      "assertions": 24,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 258843,
+      "source": "flow"
+    },
+    {
+      "short": "app-env-immutability",
+      "class": "app-env-immutability",
+      "assertions": 5,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 20600,
+      "source": "flow"
+    },
+    {
+      "short": "attachments-flow",
+      "class": "attachments-flow",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 66354,
+      "source": "flow"
+    },
+    {
+      "short": "audit-log-page",
+      "class": "audit-log-page",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 92984,
+      "source": "flow"
+    },
+    {
+      "short": "authed-flow",
+      "class": "authed-flow",
+      "assertions": 20,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 54037,
+      "source": "flow"
+    },
+    {
+      "short": "authz-flow",
+      "class": "authz-flow",
+      "assertions": 11,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 36862,
+      "source": "flow"
+    },
+    {
+      "short": "backup-driver-matrix",
+      "class": "backup-driver-matrix",
+      "assertions": 23,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 34790,
+      "source": "flow"
+    },
+    {
+      "short": "backup-hardening",
+      "class": "backup-hardening",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 40235,
+      "source": "flow"
+    },
+    {
+      "short": "backup-private-files",
+      "class": "backup-private-files",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 17451,
+      "source": "flow"
+    },
+    {
+      "short": "contract-report",
+      "class": "contract-report",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 80303,
+      "source": "flow"
+    },
+    {
+      "short": "contracts-flow",
+      "class": "contracts-flow",
+      "assertions": 25,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 82388,
+      "source": "flow"
+    },
+    {
+      "short": "credential-export-audit",
+      "class": "credential-export-audit",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 83322,
+      "source": "flow"
+    },
+    {
+      "short": "credential-flow",
+      "class": "credential-flow",
+      "assertions": 21,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 63620,
+      "source": "flow"
+    },
+    {
+      "short": "crud-flow",
+      "class": "crud-flow",
+      "assertions": 18,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 61081,
+      "source": "flow"
+    },
+    {
+      "short": "customer-create",
+      "class": "customer-create",
+      "assertions": 8,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 39539,
+      "source": "flow"
+    },
+    {
+      "short": "customer-dedup",
+      "class": "customer-dedup",
+      "assertions": 12,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 114909,
+      "source": "flow"
+    },
+    {
+      "short": "customer-dossier",
+      "class": "customer-dossier",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 69764,
+      "source": "flow"
+    },
+    {
+      "short": "cutover-runbook",
+      "class": "cutover-runbook",
+      "assertions": 18,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 36,
+      "source": "flow"
+    },
+    {
+      "short": "e2e-workflows",
+      "class": "e2e-workflows",
+      "assertions": 32,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 195349,
+      "source": "flow"
+    },
+    {
+      "short": "evidence-protection",
+      "class": "evidence-protection",
+      "assertions": 5,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 4785,
+      "source": "flow"
+    },
+    {
+      "short": "expert-workload",
+      "class": "expert-workload",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 57450,
+      "source": "flow"
+    },
+    {
+      "short": "file-retention-suite",
+      "class": "file-retention-suite",
+      "assertions": 10,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 8677,
+      "source": "flow"
+    },
+    {
+      "short": "file-workspace-flow",
+      "class": "file-workspace-flow",
+      "assertions": 44,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 120916,
+      "source": "flow"
+    },
+    {
+      "short": "gates",
+      "class": "gates",
+      "assertions": 10,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 74,
+      "source": "flow"
+    },
+    {
+      "short": "global-search",
+      "class": "global-search",
+      "assertions": 9,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 39562,
+      "source": "flow"
+    },
+    {
+      "short": "key-management",
+      "class": "key-management",
+      "assertions": 11,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1783,
+      "source": "flow"
+    },
+    {
+      "short": "login-flow",
+      "class": "login-flow",
+      "assertions": 8,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 25701,
+      "source": "flow"
+    },
+    {
+      "short": "migration-safety",
+      "class": "migration-safety",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 27612,
+      "source": "flow"
+    },
+    {
+      "short": "navigation-clarity",
+      "class": "navigation-clarity",
+      "assertions": 11,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 72308,
+      "source": "flow"
+    },
+    {
+      "short": "non-superadmin-permissions",
+      "class": "non-superadmin-permissions",
+      "assertions": 9,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 58941,
+      "source": "flow"
+    },
+    {
+      "short": "organization-flow",
+      "class": "organization-flow",
+      "assertions": 15,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 83066,
+      "source": "flow"
+    },
+    {
+      "short": "payroll-flow",
+      "class": "payroll-flow",
+      "assertions": 27,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 96751,
+      "source": "flow"
+    },
+    {
+      "short": "pdf-flow",
+      "class": "pdf-flow",
+      "assertions": 44,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 113713,
+      "source": "flow"
+    },
+    {
+      "short": "phase4-integration",
+      "class": "phase4-integration",
+      "assertions": 26,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 243154,
+      "source": "flow"
+    },
+    {
+      "short": "project-assignment",
+      "class": "project-assignment",
+      "assertions": 15,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 104695,
+      "source": "flow"
+    },
+    {
+      "short": "project-flow",
+      "class": "project-flow",
+      "assertions": 33,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 108388,
+      "source": "flow"
+    },
+    {
+      "short": "project-keyword",
+      "class": "project-keyword",
+      "assertions": 15,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 148444,
+      "source": "flow"
+    },
+    {
+      "short": "reminder-e2e",
+      "class": "reminder-e2e",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 39851,
+      "source": "flow"
+    },
+    {
+      "short": "reminder-window",
+      "class": "reminder-window",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 47029,
+      "source": "flow"
+    },
+    {
+      "short": "requirements-counts",
+      "class": "requirements-counts",
+      "assertions": 10,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 118,
+      "source": "flow"
+    },
+    {
+      "short": "requirements-reconcile",
+      "class": "requirements-reconcile",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 117,
+      "source": "flow"
+    },
+    {
+      "short": "reschedule",
+      "class": "reschedule",
+      "assertions": 10,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 68166,
+      "source": "flow"
+    },
+    {
+      "short": "route-smoke",
+      "class": "route-smoke",
+      "assertions": 8,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 528788,
+      "source": "flow"
+    },
+    {
+      "short": "rtl-static",
+      "class": "rtl-static",
+      "assertions": 8,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 21052,
+      "source": "flow"
+    },
+    {
+      "short": "scheduler-flow",
+      "class": "scheduler-flow",
+      "assertions": 6,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 13443,
+      "source": "flow"
+    },
+    {
+      "short": "security-deployment",
+      "class": "security-deployment",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 114654,
+      "source": "flow"
+    },
+    {
+      "short": "security-headers",
+      "class": "security-headers",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 34592,
+      "source": "flow"
+    },
+    {
+      "short": "security-throttle-idor",
+      "class": "security-throttle-idor",
+      "assertions": 12,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 75158,
+      "source": "flow"
+    },
+    {
+      "short": "seo-packages",
+      "class": "seo-packages",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 124392,
+      "source": "flow"
+    },
+    {
+      "short": "seo-website",
+      "class": "seo-website",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 99211,
+      "source": "flow"
+    },
+    {
+      "short": "settings-page",
+      "class": "settings-page",
+      "assertions": 24,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 185957,
+      "source": "flow"
+    },
+    {
+      "short": "template-to-pdf",
+      "class": "template-to-pdf",
+      "assertions": 12,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 69964,
+      "source": "flow"
+    },
+    {
+      "short": "tls-proxy",
+      "class": "tls-proxy",
+      "assertions": 12,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 20664,
+      "source": "flow"
+    },
+    {
+      "short": "traceability-map",
+      "class": "traceability-map",
+      "assertions": 10,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 161,
+      "source": "flow"
+    },
+    {
+      "short": "work-item-flow",
+      "class": "work-item-flow",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 70094,
+      "source": "flow"
+    },
+    {
+      "short": "work-item-report",
+      "class": "work-item-report",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 92416,
+      "source": "flow"
+    },
+    {
+      "short": "xlsx-flow",
+      "class": "xlsx-flow",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 48482,
+      "source": "flow"
+    },
+    {
+      "short": "xlsx-format-validation",
+      "class": "xlsx-format-validation",
+      "assertions": 24,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1427,
+      "source": "flow"
+    }
+  ],
+  "generated_at": "2026-12-07T11:39:38.650Z",
+  "provenance": {
+    "phpunit": "php-wasm 8.3, tests/run.php, one class per process, merged from per-class JSON reports",
+    "flow": "browser flows, carried forward unchanged from the previous merge: they are not re-run here",
+    "note": "The PHP half of this file is FRESH: 54/54 classes pass, 2422 assertions, 0 failures. The flow half is INHERITED — nothing in this session re-ran the browser suites, so their numbers are whatever the previous merge recorded. Combining the two is why this file is called merged-run and not tests-run: a reader must be able to tell which half moved."
+  }
+}

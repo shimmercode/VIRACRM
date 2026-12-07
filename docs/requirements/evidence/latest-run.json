@@ -1,0 +1,1038 @@
+{
+  "results": [
+    {
+      "short": "AuditRedactionTest",
+      "class": "AuditRedactionTest",
+      "assertions": 36,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 197,
+      "source": "phpunit"
+    },
+    {
+      "short": "EnvelopeEncrypterTest",
+      "class": "EnvelopeEncrypterTest",
+      "assertions": 26,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 28,
+      "source": "phpunit"
+    },
+    {
+      "short": "JalaliDateTest",
+      "class": "JalaliDateTest",
+      "assertions": 56,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 457,
+      "source": "phpunit"
+    },
+    {
+      "short": "MoneyTest",
+      "class": "MoneyTest",
+      "assertions": 52,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 2,
+      "source": "phpunit"
+    },
+    {
+      "short": "ReminderScheduleTest",
+      "class": "ReminderScheduleTest",
+      "assertions": 43,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 22,
+      "source": "phpunit"
+    },
+    {
+      "short": "AccountingLedgerTest",
+      "class": "AccountingLedgerTest",
+      "assertions": 74,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 15617,
+      "source": "phpunit"
+    },
+    {
+      "short": "ApacheExposureTest",
+      "class": "ApacheExposureTest",
+      "assertions": 50,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1,
+      "source": "phpunit"
+    },
+    {
+      "short": "AttachmentStorageTest",
+      "class": "AttachmentStorageTest",
+      "assertions": 39,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 3917,
+      "source": "phpunit"
+    },
+    {
+      "short": "AuditTrailTest",
+      "class": "AuditTrailTest",
+      "assertions": 40,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 540,
+      "source": "phpunit"
+    },
+    {
+      "short": "AuthorizationTest",
+      "class": "AuthorizationTest",
+      "assertions": 156,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 6280,
+      "source": "phpunit"
+    },
+    {
+      "short": "BackupDriverMatrixTest",
+      "class": "BackupDriverMatrixTest",
+      "assertions": 38,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 895,
+      "source": "phpunit"
+    },
+    {
+      "short": "BackupRestoreTest",
+      "class": "BackupRestoreTest",
+      "assertions": 127,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 2798,
+      "source": "phpunit"
+    },
+    {
+      "short": "BladeDirectiveInAttributeTest",
+      "class": "BladeDirectiveInAttributeTest",
+      "assertions": 3,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 154,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4CommandWiringTest",
+      "class": "C4CommandWiringTest",
+      "assertions": 26,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1256,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4CriticalRemediationTest",
+      "class": "C4CriticalRemediationTest",
+      "assertions": 74,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 175,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4InstallFromZeroTest",
+      "class": "C4InstallFromZeroTest",
+      "assertions": 96,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 5532,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4InstallKeyTrapTest",
+      "class": "C4InstallKeyTrapTest",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4KeyPolicyTest",
+      "class": "C4KeyPolicyTest",
+      "assertions": 59,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 24,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4LedgerSecurityTest",
+      "class": "C4LedgerSecurityTest",
+      "assertions": 68,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 134,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4ManifestScenarioTest",
+      "class": "C4ManifestScenarioTest",
+      "assertions": 42,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 15,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4MigrationCycleTest",
+      "class": "C4MigrationCycleTest",
+      "assertions": 145,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 8862,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4MigrationGuardTest",
+      "class": "C4MigrationGuardTest",
+      "assertions": 59,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 10,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4PreflightTargetsTest",
+      "class": "C4PreflightTargetsTest",
+      "assertions": 19,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 733,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4RecoveryIntegrityTest",
+      "class": "C4RecoveryIntegrityTest",
+      "assertions": 58,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 19,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4RemediationRound1Test",
+      "class": "C4RemediationRound1Test",
+      "assertions": 37,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 34,
+      "source": "phpunit"
+    },
+    {
+      "short": "C4WebSecurityTest",
+      "class": "C4WebSecurityTest",
+      "assertions": 36,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1972,
+      "source": "phpunit"
+    },
+    {
+      "short": "ContractRendererTest",
+      "class": "ContractRendererTest",
+      "assertions": 37,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 6483,
+      "source": "phpunit"
+    },
+    {
+      "short": "CredentialVaultTest",
+      "class": "CredentialVaultTest",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 292,
+      "source": "phpunit"
+    },
+    {
+      "short": "CustomerDedupAndSearchTest",
+      "class": "CustomerDedupAndSearchTest",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 330,
+      "source": "phpunit"
+    },
+    {
+      "short": "CustomerDeduplicationTest",
+      "class": "CustomerDeduplicationTest",
+      "assertions": 46,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 2927,
+      "source": "phpunit"
+    },
+    {
+      "short": "CustomerDossierTest",
+      "class": "CustomerDossierTest",
+      "assertions": 28,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 3672,
+      "source": "phpunit"
+    },
+    {
+      "short": "DatabaseSchemaTest",
+      "class": "DatabaseSchemaTest",
+      "assertions": 85,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 326,
+      "source": "phpunit"
+    },
+    {
+      "short": "DesignSystemTest",
+      "class": "DesignSystemTest",
+      "assertions": 36,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 58,
+      "source": "phpunit"
+    },
+    {
+      "short": "DomainConstraintsTest",
+      "class": "DomainConstraintsTest",
+      "assertions": 20,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 463,
+      "source": "phpunit"
+    },
+    {
+      "short": "ExpertWorkloadReportTest",
+      "class": "ExpertWorkloadReportTest",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 425,
+      "source": "phpunit"
+    },
+    {
+      "short": "FinalizationGateTest",
+      "class": "FinalizationGateTest",
+      "assertions": 20,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 376,
+      "source": "phpunit"
+    },
+    {
+      "short": "InstallationIdentityTest",
+      "class": "InstallationIdentityTest",
+      "assertions": 34,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 9,
+      "source": "phpunit"
+    },
+    {
+      "short": "InstallerTest",
+      "class": "InstallerTest",
+      "assertions": 86,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 78,
+      "source": "phpunit"
+    },
+    {
+      "short": "PayrollTest",
+      "class": "PayrollTest",
+      "assertions": 27,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 8891,
+      "source": "phpunit"
+    },
+    {
+      "short": "PdfDocumentTest",
+      "class": "PdfDocumentTest",
+      "assertions": 49,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 5245,
+      "source": "phpunit"
+    },
+    {
+      "short": "PdfProtectionTest",
+      "class": "PdfProtectionTest",
+      "assertions": 56,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 4228,
+      "source": "phpunit"
+    },
+    {
+      "short": "PhpFloorCompatibilityTest",
+      "class": "PhpFloorCompatibilityTest",
+      "assertions": 29,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1,
+      "source": "phpunit"
+    },
+    {
+      "short": "ProjectDateToReminderChainTest",
+      "class": "ProjectDateToReminderChainTest",
+      "assertions": 19,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 433,
+      "source": "phpunit"
+    },
+    {
+      "short": "QaProcessTest",
+      "class": "QaProcessTest",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 3,
+      "source": "phpunit"
+    },
+    {
+      "short": "ReminderCycleTest",
+      "class": "ReminderCycleTest",
+      "assertions": 22,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1009,
+      "source": "phpunit"
+    },
+    {
+      "short": "ReminderFlowProbeTest",
+      "class": "ReminderFlowProbeTest",
+      "assertions": 32,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1003,
+      "source": "phpunit"
+    },
+    {
+      "short": "ReminderWindowTest",
+      "class": "ReminderWindowTest",
+      "assertions": 24,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 6627,
+      "source": "phpunit"
+    },
+    {
+      "short": "SeoWorkItemGenerationTest",
+      "class": "SeoWorkItemGenerationTest",
+      "assertions": 82,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 6169,
+      "source": "phpunit"
+    },
+    {
+      "short": "StaticReferenceIntegrityTest",
+      "class": "StaticReferenceIntegrityTest",
+      "assertions": 5,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 117,
+      "source": "phpunit"
+    },
+    {
+      "short": "WorkItemAndNoteLifecycleTest",
+      "class": "WorkItemAndNoteLifecycleTest",
+      "assertions": 36,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 4993,
+      "source": "phpunit"
+    },
+    {
+      "short": "WorkItemDetailHttpTest",
+      "class": "WorkItemDetailHttpTest",
+      "assertions": 19,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1999,
+      "source": "phpunit"
+    },
+    {
+      "short": "accounting-flow",
+      "class": "accounting-flow",
+      "assertions": 19,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 40636,
+      "source": "flow"
+    },
+    {
+      "short": "admin-config",
+      "class": "admin-config",
+      "assertions": 24,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 213487,
+      "source": "flow"
+    },
+    {
+      "short": "app-env-immutability",
+      "class": "app-env-immutability",
+      "assertions": 5,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 17662,
+      "source": "flow"
+    },
+    {
+      "short": "attachments-flow",
+      "class": "attachments-flow",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 53148,
+      "source": "flow"
+    },
+    {
+      "short": "audit-log-page",
+      "class": "audit-log-page",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 72997,
+      "source": "flow"
+    },
+    {
+      "short": "authed-flow",
+      "class": "authed-flow",
+      "assertions": 20,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 43292,
+      "source": "flow"
+    },
+    {
+      "short": "authz-flow",
+      "class": "authz-flow",
+      "assertions": 11,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 29424,
+      "source": "flow"
+    },
+    {
+      "short": "backup-driver-matrix",
+      "class": "backup-driver-matrix",
+      "assertions": 23,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 25625,
+      "source": "flow"
+    },
+    {
+      "short": "backup-hardening",
+      "class": "backup-hardening",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 30274,
+      "source": "flow"
+    },
+    {
+      "short": "backup-private-files",
+      "class": "backup-private-files",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 13656,
+      "source": "flow"
+    },
+    {
+      "short": "contract-report",
+      "class": "contract-report",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 63613,
+      "source": "flow"
+    },
+    {
+      "short": "contracts-flow",
+      "class": "contracts-flow",
+      "assertions": 25,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 63994,
+      "source": "flow"
+    },
+    {
+      "short": "credential-export-audit",
+      "class": "credential-export-audit",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 65046,
+      "source": "flow"
+    },
+    {
+      "short": "credential-flow",
+      "class": "credential-flow",
+      "assertions": 21,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 50255,
+      "source": "flow"
+    },
+    {
+      "short": "crud-flow",
+      "class": "crud-flow",
+      "assertions": 18,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 47658,
+      "source": "flow"
+    },
+    {
+      "short": "customer-create",
+      "class": "customer-create",
+      "assertions": 8,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 30099,
+      "source": "flow"
+    },
+    {
+      "short": "customer-dedup",
+      "class": "customer-dedup",
+      "assertions": 12,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 87377,
+      "source": "flow"
+    },
+    {
+      "short": "customer-dossier",
+      "class": "customer-dossier",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 52122,
+      "source": "flow"
+    },
+    {
+      "short": "cutover-runbook",
+      "class": "cutover-runbook",
+      "assertions": 18,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 47,
+      "source": "flow"
+    },
+    {
+      "short": "e2e-workflows",
+      "class": "e2e-workflows",
+      "assertions": 32,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 149337,
+      "source": "flow"
+    },
+    {
+      "short": "evidence-protection",
+      "class": "evidence-protection",
+      "assertions": 5,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 4134,
+      "source": "flow"
+    },
+    {
+      "short": "expert-workload",
+      "class": "expert-workload",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 44242,
+      "source": "flow"
+    },
+    {
+      "short": "gates",
+      "class": "gates",
+      "assertions": 10,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 89,
+      "source": "flow"
+    },
+    {
+      "short": "global-search",
+      "class": "global-search",
+      "assertions": 9,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 29598,
+      "source": "flow"
+    },
+    {
+      "short": "key-management",
+      "class": "key-management",
+      "assertions": 11,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1310,
+      "source": "flow"
+    },
+    {
+      "short": "login-flow",
+      "class": "login-flow",
+      "assertions": 8,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 19881,
+      "source": "flow"
+    },
+    {
+      "short": "migration-safety",
+      "class": "migration-safety",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 18650,
+      "source": "flow"
+    },
+    {
+      "short": "navigation-clarity",
+      "class": "navigation-clarity",
+      "assertions": 11,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 50592,
+      "source": "flow"
+    },
+    {
+      "short": "non-superadmin-permissions",
+      "class": "non-superadmin-permissions",
+      "assertions": 9,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 42368,
+      "source": "flow"
+    },
+    {
+      "short": "organization-flow",
+      "class": "organization-flow",
+      "assertions": 15,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 62232,
+      "source": "flow"
+    },
+    {
+      "short": "payroll-flow",
+      "class": "payroll-flow",
+      "assertions": 27,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 73762,
+      "source": "flow"
+    },
+    {
+      "short": "pdf-flow",
+      "class": "pdf-flow",
+      "assertions": 44,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 85300,
+      "source": "flow"
+    },
+    {
+      "short": "phase4-integration",
+      "class": "phase4-integration",
+      "assertions": 26,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 178502,
+      "source": "flow"
+    },
+    {
+      "short": "project-assignment",
+      "class": "project-assignment",
+      "assertions": 15,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 79811,
+      "source": "flow"
+    },
+    {
+      "short": "project-flow",
+      "class": "project-flow",
+      "assertions": 33,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 82056,
+      "source": "flow"
+    },
+    {
+      "short": "project-keyword",
+      "class": "project-keyword",
+      "assertions": 15,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 154535,
+      "source": "flow"
+    },
+    {
+      "short": "reminder-e2e",
+      "class": "reminder-e2e",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 29748,
+      "source": "flow"
+    },
+    {
+      "short": "reminder-window",
+      "class": "reminder-window",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 34572,
+      "source": "flow"
+    },
+    {
+      "short": "requirements-counts",
+      "class": "requirements-counts",
+      "assertions": 10,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 46,
+      "source": "flow"
+    },
+    {
+      "short": "requirements-reconcile",
+      "class": "requirements-reconcile",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 43,
+      "source": "flow"
+    },
+    {
+      "short": "reschedule",
+      "class": "reschedule",
+      "assertions": 10,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 48990,
+      "source": "flow"
+    },
+    {
+      "short": "route-smoke",
+      "class": "route-smoke",
+      "assertions": 8,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 368498,
+      "source": "flow"
+    },
+    {
+      "short": "rtl-static",
+      "class": "rtl-static",
+      "assertions": 8,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 15087,
+      "source": "flow"
+    },
+    {
+      "short": "scheduler-flow",
+      "class": "scheduler-flow",
+      "assertions": 6,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 10359,
+      "source": "flow"
+    },
+    {
+      "short": "security-deployment",
+      "class": "security-deployment",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 87083,
+      "source": "flow"
+    },
+    {
+      "short": "security-headers",
+      "class": "security-headers",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 25295,
+      "source": "flow"
+    },
+    {
+      "short": "security-throttle-idor",
+      "class": "security-throttle-idor",
+      "assertions": 12,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 53879,
+      "source": "flow"
+    },
+    {
+      "short": "seo-packages",
+      "class": "seo-packages",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 93245,
+      "source": "flow"
+    },
+    {
+      "short": "seo-website",
+      "class": "seo-website",
+      "assertions": 14,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 79994,
+      "source": "flow"
+    },
+    {
+      "short": "settings-page",
+      "class": "settings-page",
+      "assertions": 24,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 146855,
+      "source": "flow"
+    },
+    {
+      "short": "template-to-pdf",
+      "class": "template-to-pdf",
+      "assertions": 12,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 58981,
+      "source": "flow"
+    },
+    {
+      "short": "tls-proxy",
+      "class": "tls-proxy",
+      "assertions": 12,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 16956,
+      "source": "flow"
+    },
+    {
+      "short": "traceability-map",
+      "class": "traceability-map",
+      "assertions": 10,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 143,
+      "source": "flow"
+    },
+    {
+      "short": "work-item-flow",
+      "class": "work-item-flow",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 58123,
+      "source": "flow"
+    },
+    {
+      "short": "work-item-report",
+      "class": "work-item-report",
+      "assertions": 13,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 96445,
+      "source": "flow"
+    },
+    {
+      "short": "xlsx-flow",
+      "class": "xlsx-flow",
+      "assertions": 16,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 39993,
+      "source": "flow"
+    },
+    {
+      "short": "xlsx-format-validation",
+      "class": "xlsx-format-validation",
+      "assertions": 24,
+      "failures": 0,
+      "passed": true,
+      "duration_ms": 1408,
+      "source": "flow"
+    }
+  ],
+  "generated_at": "2026-12-06T12:13:51.363Z",
+  "provenance": {
+    "php": "docs/requirements/evidence/tests-run.json",
+    "flows": "docs/requirements/evidence/flow-run.json",
+    "php_classes": 51,
+    "flow_classes": 57,
+    "refused_flow_suites": 51,
+    "refused_reasons": [
+      "a11y-static: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "a11y: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "acceptance-consistency: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "asset-basepath-matrix: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "asset-origin-audit: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "browser-run-attribution: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "calendar: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "composer-integrity: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "composer-lock-acceptance: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "console-perf: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "contrast-audit: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "contrast: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "credential-shots: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "css-audit: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "decision-audit: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "design-system: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "docs-integrity: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "filter-chips: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "final-report-claims: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "form-progressive: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "guard-selftest: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "merge-flow-evidence: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "overflow: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "page-inventory-scan: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "regression-matrix: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "requirement-evidence: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "requirement-matrix: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "review-acceptance: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "review-authz: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "review-decision-pack-current: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "review-embed: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "review-integrity: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "review-report-current: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "review-roles: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "review-seed-check: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "review-shots: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "runner-contract: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "setup-browser: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "source-extraction: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "suite-evidence: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "table-cards: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "tokens: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "ui-evidence-status: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "ui-login-shots: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "ui-modules: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "ui-shots-auth: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "ui-shots: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "unstyled: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "version-shots: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable",
+      "visual-audit-render: SKIPPED — not a flow suite (no flow-harness import) — static analyser",
+      "work-item-shots: BLOCKED — needs a headless browser; none is installed and the download CDN is unreachable"
+    ],
+    "failed_flow_suites": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "route": "/projects/create",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Project particulars, SEO details and financial details. The SEO domain field carries an inline example (https://example.ir) and a hint explaining the -2/-3 suffix rule for site separation, which is the sort of detail that otherwise gets re-learned per project.",
+ "defects": []
+}

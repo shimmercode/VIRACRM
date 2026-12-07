@@ -1,0 +1,18 @@
+{
+  "route": "/employees",
+  "status": "REVIEWED",
+  "viewed": [
+    390,
+    768,
+    1440
+  ],
+  "notes": "Nine columns, one row. The action cell is an eye icon carrying aria-label «مشاهدهٔ پروندهٔ …», and the national ID sits under the name by design — both were judged defects on a first pass and both are correct. The real issue is vertical: one row followed by ~450px of nothing. One defect was recorded against this page and has been refuted by measurement — see V-05. On a one-row table the page is simply short; it is not an empty state and it does not need one.",
+  "defects": [
+    {
+      "id": "V-05",
+      "problem": "REFUTED. The record claimed the page ended after one row with ~450px of empty background \"and no guidance\". Measured: the document is 951px tall, the single row ends at y=384, and the page carries a primary «کارمند جدید» action in the page header plus a lead sentence — «۱ پروندهٔ پرسنلی، ۱ نفر شاغل. حقوق از این پرونده نمی‌آید؛ از فیش ماهانهٔ «حقوق و دستمزد» محاسبه می‌شود.» — directly under the title. The next step is present and in the conventional place. The remaining space is a short page, which is not a defect.",
+      "fix": "No fix needed. Recorded as refuted.",
+      "evidence": "measured at 1440: rows 1, docH 951px, lastRowBottom 384px, page action «کارمند جدید» present in .v-pagehead__actions"
+    }
+  ]
+}

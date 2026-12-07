@@ -1,0 +1,9 @@
+{
+ "route": "/reports/expert-workload",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "A KPI strip of four figures over a table of per-expert workload, then an empty state. CORRECTION: an earlier version of this note described a grouped bar chart with two series. There is no chart on this page — the view contains no SVG and no chart markup at all, only a <table>. The claim came from counting <rect> elements that belonged to interface icons, not from reading the markup; a reminder that \"I saw a chart\" is not evidence. Recorded as a Phase 6 gap rather than a defect, because a table is a legitimate way to present these figures — it is simply a worse one for comparing workloads across people.",
+ "defects": []
+}

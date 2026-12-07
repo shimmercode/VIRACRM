@@ -1,0 +1,9 @@
+{
+ "route": "/reports/contracts",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Five stat cards (terminated, ended, expired, expiring soon, active), then a two-column grid of breakdown tables — by type, by month, by customer, by expert. The page explains itself in a sentence above the cards, which is unusual and welcome for a report. Counts in the cards are Jalali-labelled and the zero values carry an em dash rather than a 0.",
+ "defects": []
+}

@@ -1,0 +1,9 @@
+{
+ "route": "/settings/contract-types/create",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Three fields: title, code and sort order, plus description. Em dashes in the hints mark the boundaries of the code -2/-3 rule. Sparse card for three fields, recorded as a composition item for Phase 6 rather than a defect.",
+ "defects": []
+}

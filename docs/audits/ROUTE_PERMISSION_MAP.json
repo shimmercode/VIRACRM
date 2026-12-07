@@ -1,0 +1,607 @@
+{
+ "password": {
+  "uri": "/password",
+  "perms": [],
+  "name": "password.change",
+  "param": false
+ },
+ "/": {
+  "uri": "/",
+  "perms": [],
+  "name": "dashboard",
+  "param": false
+ },
+ "audit": {
+  "uri": "/audit",
+  "perms": [
+   "audit.view"
+  ],
+  "name": "audit.index",
+  "param": false
+ },
+ "settings": {
+  "uri": "/settings",
+  "perms": [
+   "settings.view"
+  ],
+  "name": "settings.index",
+  "param": false
+ },
+ "settings/seo-packages": {
+  "uri": "/settings/seo-packages",
+  "perms": [
+   "settings.view"
+  ],
+  "name": "settings.seo-packages.index",
+  "param": false
+ },
+ "settings/seo-packages/create": {
+  "uri": "/settings/seo-packages/create",
+  "perms": [
+   "settings.manage"
+  ],
+  "name": "settings.seo-packages.create",
+  "param": false
+ },
+ "settings/seo-packages/{seoPackage}/edit": {
+  "uri": "/settings/seo-packages/{seoPackage}/edit",
+  "perms": [
+   "settings.manage"
+  ],
+  "name": "settings.seo-packages.edit",
+  "param": true
+ },
+ "settings/contract-types": {
+  "uri": "/settings/contract-types",
+  "perms": [
+   "settings.view"
+  ],
+  "name": "settings.contract-types.index",
+  "param": false
+ },
+ "settings/contract-types/create": {
+  "uri": "/settings/contract-types/create",
+  "perms": [
+   "settings.manage"
+  ],
+  "name": "settings.contract-types.create",
+  "param": false
+ },
+ "settings/contract-types/{contractType}/edit": {
+  "uri": "/settings/contract-types/{contractType}/edit",
+  "perms": [
+   "settings.manage"
+  ],
+  "name": "settings.contract-types.edit",
+  "param": true
+ },
+ "settings/project-types": {
+  "uri": "/settings/project-types",
+  "perms": [
+   "settings.view"
+  ],
+  "name": "settings.project-types.index",
+  "param": false
+ },
+ "settings/project-types/create": {
+  "uri": "/settings/project-types/create",
+  "perms": [
+   "settings.manage"
+  ],
+  "name": "settings.project-types.create",
+  "param": false
+ },
+ "settings/project-types/{projectType}/edit": {
+  "uri": "/settings/project-types/{projectType}/edit",
+  "perms": [
+   "settings.manage"
+  ],
+  "name": "settings.project-types.edit",
+  "param": true
+ },
+ "settings/access-requirements": {
+  "uri": "/settings/access-requirements",
+  "perms": [
+   "settings.view"
+  ],
+  "name": "settings.access-requirements.index",
+  "param": false
+ },
+ "settings/access-requirements/create": {
+  "uri": "/settings/access-requirements/create",
+  "perms": [
+   "settings.manage"
+  ],
+  "name": "settings.access-requirements.create",
+  "param": false
+ },
+ "settings/access-requirements/{accessRequirement}/edit": {
+  "uri": "/settings/access-requirements/{accessRequirement}/edit",
+  "perms": [
+   "settings.manage"
+  ],
+  "name": "settings.access-requirements.edit",
+  "param": true
+ },
+ "settings/payroll-rules": {
+  "uri": "/settings/payroll-rules",
+  "perms": [
+   "settings.view"
+  ],
+  "name": "settings.payroll-rules.index",
+  "param": false
+ },
+ "settings/payroll-rules/create": {
+  "uri": "/settings/payroll-rules/create",
+  "perms": [
+   "settings.manage"
+  ],
+  "name": "settings.payroll-rules.create",
+  "param": false
+ },
+ "settings/payroll-rules/{payrollRule}/edit": {
+  "uri": "/settings/payroll-rules/{payrollRule}/edit",
+  "perms": [
+   "settings.manage"
+  ],
+  "name": "settings.payroll-rules.edit",
+  "param": true
+ },
+ "settings/roles": {
+  "uri": "/settings/roles",
+  "perms": [
+   "users.manage"
+  ],
+  "name": "settings.roles.index",
+  "param": false
+ },
+ "settings/roles/create": {
+  "uri": "/settings/roles/create",
+  "perms": [
+   "users.manage"
+  ],
+  "name": "settings.roles.create",
+  "param": false
+ },
+ "settings/roles/{role}/edit": {
+  "uri": "/settings/roles/{role}/edit",
+  "perms": [
+   "users.manage"
+  ],
+  "name": "settings.roles.edit",
+  "param": true
+ },
+ "reports/expert-workload": {
+  "uri": "/reports/expert-workload",
+  "perms": [
+   "reports.view"
+  ],
+  "name": "reports.expert-workload",
+  "param": false
+ },
+ "reports/contracts": {
+  "uri": "/reports/contracts",
+  "perms": [
+   "reports.view"
+  ],
+  "name": "reports.contracts",
+  "param": false
+ },
+ "reports/work-items": {
+  "uri": "/reports/work-items",
+  "perms": [
+   "reports.view"
+  ],
+  "name": "reports.work-items",
+  "param": false
+ },
+ "reports/work-items/export": {
+  "uri": "/reports/work-items/export",
+  "perms": [
+   "reports.view"
+  ],
+  "name": "reports.work-items.export",
+  "param": false
+ },
+ "reports/contracts/export": {
+  "uri": "/reports/contracts/export",
+  "perms": [
+   "reports.view"
+  ],
+  "name": "reports.contracts.export",
+  "param": false
+ },
+ "reports/projects/export": {
+  "uri": "/reports/projects/export",
+  "perms": [
+   "reports.view"
+  ],
+  "name": "reports.projects.export",
+  "param": false
+ },
+ "customers": {
+  "uri": "/customers",
+  "perms": [
+   "customers.view"
+  ],
+  "name": "customers.index",
+  "param": false
+ },
+ "customers/create": {
+  "uri": "/customers/create",
+  "perms": [
+   "customers.create"
+  ],
+  "name": "customers.create",
+  "param": false
+ },
+ "customers/{customer}": {
+  "uri": "/customers/{customer}",
+  "perms": [
+   "customers.view"
+  ],
+  "name": "customers.show",
+  "param": true
+ },
+ "customers/{customer}/edit": {
+  "uri": "/customers/{customer}/edit",
+  "perms": [
+   "customers.update"
+  ],
+  "name": "customers.edit",
+  "param": true
+ },
+ "contracts": {
+  "uri": "/contracts",
+  "perms": [
+   "contracts.view"
+  ],
+  "name": "contracts.index",
+  "param": false
+ },
+ "contracts/create": {
+  "uri": "/contracts/create",
+  "perms": [
+   "contracts.create"
+  ],
+  "name": "contracts.create",
+  "param": false
+ },
+ "contracts/templates": {
+  "uri": "/contracts/templates",
+  "perms": [
+   "contracts.finalize"
+  ],
+  "name": "contracts.templates.index",
+  "param": false
+ },
+ "contracts/templates/create": {
+  "uri": "/contracts/templates/create",
+  "perms": [
+   "contracts.finalize"
+  ],
+  "name": "contracts.templates.create",
+  "param": false
+ },
+ "contracts/templates/{template}/edit": {
+  "uri": "/contracts/templates/{template}/edit",
+  "perms": [
+   "contracts.finalize"
+  ],
+  "name": "contracts.templates.edit",
+  "param": true
+ },
+ "contracts/{contract}/pdf": {
+  "uri": "/contracts/{contract}/pdf",
+  "perms": [
+   "contracts.view",
+   "contracts.view_financials"
+  ],
+  "name": "contracts.pdf",
+  "param": true
+ },
+ "contracts/{contract}": {
+  "uri": "/contracts/{contract}",
+  "perms": [
+   "contracts.view"
+  ],
+  "name": "contracts.show",
+  "param": true
+ },
+ "contracts/{contract}/edit": {
+  "uri": "/contracts/{contract}/edit",
+  "perms": [
+   "contracts.update"
+  ],
+  "name": "contracts.edit",
+  "param": true
+ },
+ "contracts/{contract}/files/{file}": {
+  "uri": "/contracts/{contract}/files/{file}",
+  "perms": [
+   "files.download"
+  ],
+  "name": "contracts.files.download",
+  "param": true
+ },
+ "projects": {
+  "uri": "/projects",
+  "perms": [
+   "projects.view"
+  ],
+  "name": "projects.index",
+  "param": false
+ },
+ "projects/create": {
+  "uri": "/projects/create",
+  "perms": [
+   "projects.create"
+  ],
+  "name": "projects.create",
+  "param": false
+ },
+ "projects/{project}/pdf": {
+  "uri": "/projects/{project}/pdf",
+  "perms": [
+   "projects.view"
+  ],
+  "name": "projects.pdf",
+  "param": true
+ },
+ "projects/{project}": {
+  "uri": "/projects/{project}",
+  "perms": [
+   "projects.view"
+  ],
+  "name": "projects.show",
+  "param": true
+ },
+ "projects/{project}/edit": {
+  "uri": "/projects/{project}/edit",
+  "perms": [
+   "projects.update"
+  ],
+  "name": "projects.edit",
+  "param": true
+ },
+ "invoices": {
+  "uri": "/invoices",
+  "perms": [
+   "invoices.view"
+  ],
+  "name": "invoices.index",
+  "param": false
+ },
+ "invoices/create": {
+  "uri": "/invoices/create",
+  "perms": [
+   "invoices.create"
+  ],
+  "name": "invoices.create",
+  "param": false
+ },
+ "invoices/{invoice}": {
+  "uri": "/invoices/{invoice}",
+  "perms": [
+   "invoices.view"
+  ],
+  "name": "invoices.show",
+  "param": true
+ },
+ "accounting/chart": {
+  "uri": "/accounting/chart",
+  "perms": [
+   "accounting.view"
+  ],
+  "name": "accounting.chart",
+  "param": false
+ },
+ "accounting/trial-balance": {
+  "uri": "/accounting/trial-balance",
+  "perms": [
+   "accounting.view"
+  ],
+  "name": "accounting.trial-balance",
+  "param": false
+ },
+ "accounting/profit-loss": {
+  "uri": "/accounting/profit-loss",
+  "perms": [
+   "accounting.view"
+  ],
+  "name": "accounting.profit-loss",
+  "param": false
+ },
+ "accounting/balance-sheet": {
+  "uri": "/accounting/balance-sheet",
+  "perms": [
+   "accounting.view"
+  ],
+  "name": "accounting.balance-sheet",
+  "param": false
+ },
+ "accounting/journal": {
+  "uri": "/accounting/journal",
+  "perms": [
+   "accounting.view"
+  ],
+  "name": "accounting.journal",
+  "param": false
+ },
+ "accounting/journal/{entry}": {
+  "uri": "/accounting/journal/{entry}",
+  "perms": [
+   "accounting.view"
+  ],
+  "name": "accounting.journal.show",
+  "param": true
+ },
+ "accounting/payments": {
+  "uri": "/accounting/payments",
+  "perms": [
+   "accounting.view"
+  ],
+  "name": "accounting.payments",
+  "param": false
+ },
+ "accounting/periods": {
+  "uri": "/accounting/periods",
+  "perms": [
+   "accounting.view"
+  ],
+  "name": "accounting.periods",
+  "param": false
+ },
+ "organization": {
+  "uri": "/organization",
+  "perms": [
+   "departments.view"
+  ],
+  "name": "organization.index",
+  "param": false
+ },
+ "employees": {
+  "uri": "/employees",
+  "perms": [
+   "personnel.view"
+  ],
+  "name": "employees.index",
+  "param": false
+ },
+ "employees/create": {
+  "uri": "/employees/create",
+  "perms": [
+   "personnel.create"
+  ],
+  "name": "employees.create",
+  "param": false
+ },
+ "employees/{employee}": {
+  "uri": "/employees/{employee}",
+  "perms": [
+   "personnel.view"
+  ],
+  "name": "employees.show",
+  "param": true
+ },
+ "employees/{employee}/edit": {
+  "uri": "/employees/{employee}/edit",
+  "perms": [
+   "personnel.update"
+  ],
+  "name": "employees.edit",
+  "param": true
+ },
+ "employees/{employee}/contracts/{contract}": {
+  "uri": "/employees/{employee}/contracts/{contract}",
+  "perms": [
+   "files.download"
+  ],
+  "name": "employees.contracts.download",
+  "param": true
+ },
+ "payroll": {
+  "uri": "/payroll",
+  "perms": [
+   "payroll.view"
+  ],
+  "name": "payroll.index",
+  "param": false
+ },
+ "payroll/periods/{period}": {
+  "uri": "/payroll/periods/{period}",
+  "perms": [
+   "payroll.view"
+  ],
+  "name": "payroll.show",
+  "param": true
+ },
+ "payroll/payslips/{payslip}": {
+  "uri": "/payroll/payslips/{payslip}",
+  "perms": [
+   "payroll.view"
+  ],
+  "name": "payroll.payslip",
+  "param": true
+ },
+ "payroll/payslips/{payslip}/pdf": {
+  "uri": "/payroll/payslips/{payslip}/pdf",
+  "perms": [
+   "payroll.view"
+  ],
+  "name": "payroll.payslip.pdf",
+  "param": true
+ },
+ "work-items": {
+  "uri": "/work-items",
+  "perms": [
+   "work_items.view"
+  ],
+  "name": "work-items.index",
+  "param": false
+ },
+ "work-items/{workItem}": {
+  "uri": "/work-items/{workItem}",
+  "perms": [
+   "work_items.view"
+  ],
+  "name": "work-items.show",
+  "param": true
+ },
+ "work-items/{workItem}/invoice-file": {
+  "uri": "/work-items/{workItem}/invoice-file",
+  "perms": [
+   "files.download"
+  ],
+  "name": "work-items.invoice-file.download",
+  "param": true
+ },
+ "notes": {
+  "uri": "/notes",
+  "perms": [
+   "notes.view"
+  ],
+  "name": "notes.index",
+  "param": false
+ },
+ "notes/create": {
+  "uri": "/notes/create",
+  "perms": [
+   "notes.create"
+  ],
+  "name": "notes.create",
+  "param": false
+ },
+ "notes/{note}/edit": {
+  "uri": "/notes/{note}/edit",
+  "perms": [
+   "notes.update"
+  ],
+  "name": "notes.edit",
+  "param": true
+ },
+ "projects/{project}/credentials": {
+  "uri": "/projects/{project}/credentials",
+  "perms": [
+   "credentials.view"
+  ],
+  "name": "credentials.index",
+  "param": true
+ },
+ "projects/{project}/credentials/create": {
+  "uri": "/projects/{project}/credentials/create",
+  "perms": [
+   "credentials.manage"
+  ],
+  "name": "credentials.create",
+  "param": true
+ },
+ "projects/{project}/credentials/{credential}/edit": {
+  "uri": "/projects/{project}/credentials/{credential}/edit",
+  "perms": [
+   "credentials.manage"
+  ],
+  "name": "credentials.edit",
+  "param": true
+ }
+}

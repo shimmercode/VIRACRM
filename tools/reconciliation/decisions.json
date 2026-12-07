@@ -1,0 +1,483 @@
+{
+  "merges": [
+    {
+      "covers": "REQ-۳-01",
+      "absorbs": [
+        "CR-03-01"
+      ],
+      "reason": "One-to-one."
+    },
+    {
+      "covers": "REQ-۳-02",
+      "absorbs": [
+        "CR-03-02",
+        "CR-03-03"
+      ],
+      "reason": "C's field row records the field inventory and states that the dossier lists the customer's contracts and projects, so the central-dossier obligation is evidenced in the same row rather than a second one."
+    },
+    {
+      "covers": "REQ-۴-02",
+      "absorbs": [
+        "CR-04-02",
+        "CR-04-11"
+      ],
+      "reason": "A splits the contract fields from the rule that the form varies by contract type. C's row states both: the columns and the type-driven form."
+    },
+    {
+      "covers": "REQ-۵-02",
+      "absorbs": [
+        "CR-05-02"
+      ],
+      "reason": "One-to-one."
+    },
+    {
+      "covers": "REQ-۵-15",
+      "absorbs": [
+        "CR-05-26"
+      ],
+      "reason": "Storing report_due_date is what makes the independent report reminder possible, and it is a column on seo_project_details. The same row covers both."
+    },
+    {
+      "covers": "REQ-۶-08",
+      "absorbs": [
+        "CR-06-08",
+        "CR-06-09"
+      ],
+      "reason": "Defining the required list and refusing finalisation without it are one mechanism; C's row names FinalizationGate and the required list together."
+    },
+    {
+      "covers": "REQ-۶-09",
+      "absorbs": [
+        "CR-06-10"
+      ],
+      "reason": "One-to-one: the single-action project PDF."
+    },
+    {
+      "covers": "REQ-۶-10",
+      "absorbs": [
+        "CR-06-12",
+        "CR-06-13",
+        "CR-06-14",
+        "CR-06-16"
+      ],
+      "reason": "Encryption, access limitation, access logging and permission-gated reveal are four behaviours of one component. C records them as one BLOCKED row because none of the four can be verified while VIRA_CREDENTIAL_KEY is unset."
+    },
+    {
+      "covers": "REQ-۶-۰۹",
+      "absorbs": [
+        "CR-06-10",
+        "CR-06-11"
+      ],
+      "reason": "The single-action project PDF and the requirement that the public project PDF be separate from the confidential credential sheet. Separate classes exist (ProjectPdf, CredentialPdf); C states the PDF obligation and does not separately assert the separation."
+    },
+    {
+      "covers": "REQ-۶-۱۰",
+      "absorbs": [
+        "CR-06-12",
+        "CR-06-13",
+        "CR-06-14",
+        "CR-06-15",
+        "CR-06-16"
+      ],
+      "reason": "Encryption, access limitation, access logging, the confidentiality warning with a derived PDF password, and the permission-gated reveal: five behaviours of one component, all unverifiable while VIRA_CREDENTIAL_KEY is unset. Splitting them would multiply one blocker across five rows without adding information."
+    }
+  ],
+  "outOfScope": [
+    {
+      "id": "CR-15-07",
+      "decision": "D-1",
+      "reason": "The row itself is a meta-entry listing scope the previous reports added (Installer, Excel export) that the source document does not require. It is out of scope by definition and is recorded so the 137 count stays honest."
+    }
+  ],
+  "duplicates": [
+    {
+      "id": "CR-10-08",
+      "of": "CR-10-06",
+      "reason": "«سیاست رمز عبور مناسب» appears verbatim in both rows of the matrix. C covers it once (REQ-۱۰-06) because it is one obligation."
+    }
+  ],
+  "unpairedButPresent": [
+    {
+      "id": "CR-07-09",
+      "coversUnder": "REQ-۷-08",
+      "reason": "C's payslip row names PayslipPdf and states the printable output carries signature lines. PayslipPdf's docblock confirms «a place for the employee's signature and the manager's». The obligation is present; C folded it into the payslip row rather than giving it its own."
+    },
+    {
+      "id": "CR-07-10",
+      "coversUnder": "REQ-۷-08",
+      "reason": "Past payslips are rows in the same table with their own period, and Payslip::versions() keeps superseded revisions. C's row covers computation and PDF; the retention obligation is satisfied by the same table."
+    },
+    {
+      "id": "CR-07-11",
+      "coversUnder": "REQ-۷-08",
+      "reason": "Not a gap: Payslip has a versions() relation and the payslip view renders a «تاریخچهٔ نسخهها» card listing every revision with its reason. C's row does not mention it, which is a weakness of C's evidence text, not a missing feature."
+    },
+    {
+      "id": "CR-10-07",
+      "coversUnder": "REQ-۱۰-۰۱",
+      "reason": "users.is_active exists, is cast to boolean, and User::is_active is consulted on login and on session checks, so deactivating a user does end their access. C's user row covers account creation and roles but not deactivation — again a gap in C's row text."
+    },
+    {
+      "id": "CR-05-25",
+      "coversUnder": "REQ-۵-10",
+      "reason": "CLOSED — implemented and proved. The reminder is a row, not a label: work_item_reminders holds one event per (work item, period, fire date, offset), ReminderService creates/supersedes/closes them, and vira:sync-reminders activates everything whose fire date has arrived. ReminderFlowProbeTest drives all of it against a migrated database (26 assertions). The remaining host dependency — does the sweep actually run — is PG-3, not this row."
+    }
+  ],
+  "pairs": [
+    {
+      "a": "CR-03-01",
+      "c": "REQ-۳-01"
+    },
+    {
+      "a": "CR-03-02",
+      "c": "REQ-۳-02"
+    },
+    {
+      "a": "CR-03-03",
+      "c": "REQ-۳-02",
+      "note": "the central dossier is the customer page C's field row describes; same page, same evidence"
+    },
+    {
+      "a": "CR-03-04",
+      "c": "NONE",
+      "note": "CLOSED — VERIFIED. duplicateCandidates() matches normalized national id, normalized mobile and every extra number in customer_phones, in both directions. CustomerDedupAndSearchTest 13 assertions + customer-dedup-search-probe 17 checks. The normalized_national_id index is deliberately NOT unique (migration says «index-only») so the guard is a warning plus confirm_duplicate, which is what «تا حد امکان» asks for."
+    },
+    {
+      "a": "CR-03-05",
+      "c": "NONE",
+      "note": "CLOSED — VERIFIED. scopeSearch() covers name, phone, national id AND website domain, including a pasted URL normalised to its domain and a www. prefix. The earlier PARTIAL note said the domain axis was missing; that was false and is now retired by execution."
+    },
+    {
+      "a": "CR-04-01",
+      "c": "REQ-۴-01"
+    },
+    {
+      "a": "CR-04-02",
+      "c": "REQ-۴-02"
+    },
+    {
+      "a": "CR-04-03",
+      "c": "REQ-۴-03"
+    },
+    {
+      "a": "CR-04-04",
+      "c": "REQ-۴-04"
+    },
+    {
+      "a": "CR-04-05",
+      "c": "REQ-۴-05"
+    },
+    {
+      "a": "CR-04-06",
+      "c": "REQ-۴-06"
+    },
+    {
+      "a": "CR-04-07",
+      "c": "REQ-۴-07"
+    },
+    {
+      "a": "CR-04-08",
+      "c": "REQ-۴-08",
+      "note": "CLOSED — VERIFIED. AttachmentController::storeContractFile + POST /contracts/{contract}/files, with validation, authorization (files.upload), download and delete. The matrix said NOT_IMPLEMENTED; that was stale — the code and the route both exist."
+    },
+    {
+      "a": "CR-04-09",
+      "c": "REQ-۴-09"
+    },
+    {
+      "a": "CR-04-10",
+      "c": "REQ-۴-10"
+    },
+    {
+      "a": "CR-04-11",
+      "c": "REQ-۴-02",
+      "note": "«form varies by contract type» is in C's field row"
+    },
+    {
+      "a": "CR-05-01",
+      "c": "REQ-۵-01"
+    },
+    {
+      "a": "CR-05-02",
+      "c": "REQ-۵-02"
+    },
+    {
+      "a": "CR-05-03",
+      "c": "REQ-۵-03"
+    },
+    {
+      "a": "CR-05-04",
+      "c": "REQ-۵-04"
+    },
+    {
+      "a": "CR-05-05",
+      "c": "REQ-۵-05"
+    },
+    {
+      "a": "CR-05-06",
+      "c": "REQ-۵-06"
+    },
+    {
+      "a": "CR-05-07",
+      "c": "REQ-۵-07"
+    },
+    {
+      "a": "CR-05-08",
+      "c": "REQ-۵-08"
+    },
+    {
+      "a": "CR-05-09",
+      "c": "REQ-۵-09"
+    },
+    {
+      "a": "CR-05-10",
+      "c": "REQ-۵-10",
+      "note": "CLOSED — VERIFIED. The old PARTIAL note named the real defect correctly: fireDatesFor() computed D-2 but the dashboard showed every open item every day, so the reminder was not an event. Now ensureFor() stores fire_date two calendar days early, activateDue() promotes it on the day, and dashboard.blade.php renders $activeReminders — which it never did. ReminderCycleTest 22 assertions + dashboard-reminder-render-probe 9 checks."
+    },
+    {
+      "a": "CR-05-11",
+      "c": "REQ-۵-11"
+    },
+    {
+      "a": "CR-05-12",
+      "c": "REQ-۵-12"
+    },
+    {
+      "a": "CR-05-13",
+      "c": "REQ-۵-13"
+    },
+    {
+      "a": "CR-05-14",
+      "c": "REQ-۵-14",
+      "note": "CLOSED — VERIFIED. AttachmentController::storeInvoiceFile + POST /work-items/{item}/invoice-file writing work_items.document_attachment_id. The matrix said NOT_IMPLEMENTED; the route is at web.php:621 and the method at AttachmentController:214."
+    },
+    {
+      "a": "CR-05-15",
+      "c": "REQ-۵-15"
+    },
+    {
+      "a": "CR-05-16",
+      "c": "REQ-۵-16"
+    },
+    {
+      "a": "CR-05-17",
+      "c": "REQ-۵-17",
+      "note": "CLOSED — VERIFIED. work_items.period plus UNIQUE(project_id, kind, period) lets one project carry one row per month; the duplicate guard in the controller depends on that constraint. The matrix said NOT_IMPLEMENTED; it is the table that makes the monthly case work."
+    },
+    {
+      "a": "CR-05-18",
+      "c": "REQ-۵-18"
+    },
+    {
+      "a": "CR-05-19",
+      "c": "REQ-۵-19"
+    },
+    {
+      "a": "CR-05-20",
+      "c": "REQ-۵-20"
+    },
+    {
+      "a": "CR-05-21",
+      "c": "REQ-۵-21"
+    },
+    {
+      "a": "CR-05-22",
+      "c": "REQ-۵-22"
+    },
+    {
+      "a": "CR-05-23",
+      "c": "REQ-۵-23"
+    },
+    {
+      "a": "CR-05-24",
+      "c": "REQ-۵-24"
+    },
+    {
+      "a": "CR-05-25",
+      "c": "REQ-۵-10",
+      "note": "CLOSED: the reminder is now a created event (work_item_reminders + ReminderService + vira:sync-reminders), proved by ReminderFlowProbeTest 32 assertions EXECUTED, plus reminder-hook-safety-probe 13/13 for bulk/rollback/cascade. This row was the one genuine functional gap and it is no longer a gap. Its C row REQ-۵-10 now answers it fully."
+    },
+    {
+      "a": "CR-05-26",
+      "c": "REQ-۵-15",
+      "note": "report_due_date is stored, which is what makes the independent report reminder possible"
+    },
+    {
+      "a": "CR-06-01",
+      "c": "REQ-۶-01"
+    },
+    {
+      "a": "CR-06-02",
+      "c": "REQ-۶-02"
+    },
+    {
+      "a": "CR-06-03",
+      "c": "REQ-۶-03"
+    },
+    {
+      "a": "CR-06-04",
+      "c": "REQ-۶-04"
+    },
+    {
+      "a": "CR-06-05",
+      "c": "REQ-۶-05"
+    },
+    {
+      "a": "CR-06-06",
+      "c": "REQ-۶-06"
+    },
+    {
+      "a": "CR-06-07",
+      "c": "REQ-۶-07"
+    },
+    {
+      "a": "CR-06-08",
+      "c": "REQ-۶-08"
+    },
+    {
+      "a": "CR-06-09",
+      "c": "REQ-۶-08"
+    },
+    {
+      "a": "CR-06-10",
+      "c": "REQ-۶-09"
+    },
+    {
+      "a": "CR-06-11",
+      "c": "REQ-۶-09",
+      "note": "separate ProjectPdf/CredentialPdf classes satisfy the separation; C states the PDF obligation once"
+    },
+    {
+      "a": "CR-06-12",
+      "c": "REQ-۶-10"
+    },
+    {
+      "a": "CR-06-13",
+      "c": "REQ-۶-10"
+    },
+    {
+      "a": "CR-06-14",
+      "c": "REQ-۶-10"
+    },
+    {
+      "a": "CR-06-15",
+      "c": "REQ-۶-10",
+      "note": "credential PDF carries the warning and derives its password; C's single BLOCKED row covers it"
+    },
+    {
+      "a": "CR-06-16",
+      "c": "REQ-۶-10"
+    },
+    {
+      "a": "CR-07-01",
+      "c": "REQ-۷-01"
+    },
+    {
+      "a": "CR-07-02",
+      "c": "REQ-۷-02"
+    },
+    {
+      "a": "CR-07-03",
+      "c": "REQ-۷-03"
+    },
+    {
+      "a": "CR-07-04",
+      "c": "REQ-۷-04",
+      "note": "CLOSED — VERIFIED. AttachmentController::storeEmployeeContractFile + employee_contracts.attachment_id. The matrix said NOT_IMPLEMENTED; the method is at AttachmentController:136."
+    },
+    {
+      "a": "CR-07-05",
+      "c": "REQ-۷-05"
+    },
+    {
+      "a": "CR-07-06",
+      "c": "REQ-۷-06"
+    },
+    {
+      "a": "CR-07-07",
+      "c": "REQ-۷-07"
+    },
+    {
+      "a": "CR-07-08",
+      "c": "REQ-۷-08"
+    },
+    {
+      "a": "CR-07-09",
+      "c": "REQ-۷-08",
+      "note": "PayslipPdf docblock confirms the signature lines"
+    },
+    {
+      "a": "CR-07-10",
+      "c": "REQ-۷-08",
+      "note": "past payslips are rows with their own period; versions() keeps revisions"
+    },
+    {
+      "a": "CR-07-11",
+      "c": "REQ-۷-08",
+      "note": "Payslip::versions() and the «تاریخچهٔ نسخهها» card"
+    },
+    {
+      "a": "CR-10-01",
+      "c": "REQ-۱۰-01"
+    },
+    {
+      "a": "CR-10-02",
+      "c": "REQ-۱۰-02"
+    },
+    {
+      "a": "CR-10-03",
+      "c": "REQ-۱۰-03"
+    },
+    {
+      "a": "CR-10-04",
+      "c": "REQ-۱۰-04"
+    },
+    {
+      "a": "CR-10-05",
+      "c": "REQ-۱۰-05"
+    },
+    {
+      "a": "CR-10-06",
+      "c": "REQ-۱۰-06"
+    },
+    {
+      "a": "CR-10-07",
+      "c": "REQ-۱۰-01",
+      "note": "users.is_active is consulted on login and on session checks"
+    },
+    {
+      "a": "CR-10-08",
+      "c": "NONE",
+      "note": "duplicate of CR-10-06 — «سیاست رمز عبور مناسب» appears in both matrix rows"
+    },
+    {
+      "a": "CR-15-01",
+      "c": "REQ-۱۵-01"
+    },
+    {
+      "a": "CR-15-02",
+      "c": "REQ-۱۵-02"
+    },
+    {
+      "a": "CR-15-03",
+      "c": "REQ-۱۵-03"
+    },
+    {
+      "a": "CR-15-04",
+      "c": "REQ-۱۵-04"
+    },
+    {
+      "a": "CR-15-05",
+      "c": "REQ-۱۵-05"
+    },
+    {
+      "a": "CR-15-06",
+      "c": "REQ-۱۵-06"
+    },
+    {
+      "a": "CR-15-07",
+      "c": "NONE",
+      "note": "OUT_OF_SCOPE by definition: the matrix row enumerates scope previous reports added"
+    }
+  ]
+}

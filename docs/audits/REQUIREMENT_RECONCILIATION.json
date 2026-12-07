@@ -1,0 +1,896 @@
+{
+  "generatedFrom": {
+    "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt",
+    "decompositions": {
+      "A": {
+        "file": "docs/CLIENT_REQUIREMENTS_MASTER_MATRIX.md",
+        "rows": 137,
+        "idShape": "CR-<sec>-<n>"
+      },
+      "B": {
+        "file": "docs/requirements/mapping.yaml",
+        "rows": 137,
+        "idShape": "CR-<sec>-<n> mapped to REQ-<sec>.<n>"
+      },
+      "C": {
+        "dir": "docs/design/phase1",
+        "rows": 121,
+        "idShape": "REQ-<sec>-<n>"
+      }
+    },
+    "sourceSections": 16,
+    "sourceParagraphs": 121
+  },
+  "verdict": {
+    "finestDecomposition": "A",
+    "statement": "A is the reference because it decomposes compound sentences into separately testable obligations. C merges them, and a merged row cannot be verified in parts.",
+    "cRowCount": 121,
+    "cRowsAbsorbingMoreThanOneARow": 10,
+    "sectionsAbsentFromC": [],
+    "unaccountedDifferences": 0
+  },
+  "cStatusCounts": {
+    "IMPLEMENTED": 114,
+    "PARTIAL": 5,
+    "BLOCKED": 2
+  },
+  "sections": [
+    {
+      "section": "1",
+      "kind": "ALIGNED",
+      "aCount": 6,
+      "cCount": 6,
+      "delta": 0,
+      "pairs": [
+        {
+          "a": "CR-01-01",
+          "c": "REQ-۱-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-01-02",
+          "c": "REQ-۱-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-01-03",
+          "c": "REQ-۱-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-01-04",
+          "c": "REQ-۱-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-01-05",
+          "c": "REQ-۱-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-01-06",
+          "c": "REQ-۱-06",
+          "how": "MAPPED"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "2",
+      "kind": "ALIGNED",
+      "aCount": 8,
+      "cCount": 8,
+      "delta": 0,
+      "pairs": [
+        {
+          "a": "CR-02-01",
+          "c": "REQ-۲-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-02-02",
+          "c": "REQ-۲-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-02-03",
+          "c": "REQ-۲-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-02-04",
+          "c": "REQ-۲-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-02-05",
+          "c": "REQ-۲-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-02-06",
+          "c": "REQ-۲-06",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-02-07",
+          "c": "REQ-۲-07",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-02-08",
+          "c": "REQ-۲-08",
+          "how": "MAPPED"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "3",
+      "kind": "MERGED",
+      "aCount": 5,
+      "cCount": 2,
+      "delta": -3,
+      "pairs": [
+        {
+          "a": "CR-03-01",
+          "c": "REQ-۳-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-03-02",
+          "c": "REQ-۳-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-03-03",
+          "c": "REQ-۳-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-03-04",
+          "c": null,
+          "how": "NOT_IN_C"
+        },
+        {
+          "a": "CR-03-05",
+          "c": null,
+          "how": "NOT_IN_C"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "4",
+      "kind": "MERGED",
+      "aCount": 11,
+      "cCount": 10,
+      "delta": -1,
+      "pairs": [
+        {
+          "a": "CR-04-01",
+          "c": "REQ-۴-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-04-02",
+          "c": "REQ-۴-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-04-03",
+          "c": "REQ-۴-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-04-04",
+          "c": "REQ-۴-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-04-05",
+          "c": "REQ-۴-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-04-06",
+          "c": "REQ-۴-06",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-04-07",
+          "c": "REQ-۴-07",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-04-08",
+          "c": "REQ-۴-08",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-04-09",
+          "c": "REQ-۴-09",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-04-10",
+          "c": "REQ-۴-10",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-04-11",
+          "c": "REQ-۴-02",
+          "how": "MAPPED"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "5",
+      "kind": "MERGED",
+      "aCount": 26,
+      "cCount": 24,
+      "delta": -2,
+      "pairs": [
+        {
+          "a": "CR-05-01",
+          "c": "REQ-۵-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-02",
+          "c": "REQ-۵-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-03",
+          "c": "REQ-۵-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-04",
+          "c": "REQ-۵-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-05",
+          "c": "REQ-۵-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-06",
+          "c": "REQ-۵-06",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-07",
+          "c": "REQ-۵-07",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-08",
+          "c": "REQ-۵-08",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-09",
+          "c": "REQ-۵-09",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-10",
+          "c": "REQ-۵-10",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-11",
+          "c": "REQ-۵-11",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-12",
+          "c": "REQ-۵-12",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-13",
+          "c": "REQ-۵-13",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-14",
+          "c": "REQ-۵-14",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-15",
+          "c": "REQ-۵-15",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-16",
+          "c": "REQ-۵-16",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-17",
+          "c": "REQ-۵-17",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-18",
+          "c": "REQ-۵-18",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-19",
+          "c": "REQ-۵-19",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-20",
+          "c": "REQ-۵-20",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-21",
+          "c": "REQ-۵-21",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-22",
+          "c": "REQ-۵-22",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-23",
+          "c": "REQ-۵-23",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-24",
+          "c": "REQ-۵-24",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-25",
+          "c": "REQ-۵-10",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-05-26",
+          "c": "REQ-۵-15",
+          "how": "MAPPED"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "6",
+      "kind": "MERGED",
+      "aCount": 16,
+      "cCount": 10,
+      "delta": -6,
+      "pairs": [
+        {
+          "a": "CR-06-01",
+          "c": "REQ-۶-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-02",
+          "c": "REQ-۶-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-03",
+          "c": "REQ-۶-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-04",
+          "c": "REQ-۶-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-05",
+          "c": "REQ-۶-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-06",
+          "c": "REQ-۶-06",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-07",
+          "c": "REQ-۶-07",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-08",
+          "c": "REQ-۶-08",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-09",
+          "c": "REQ-۶-08",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-10",
+          "c": "REQ-۶-09",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-11",
+          "c": "REQ-۶-09",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-12",
+          "c": "REQ-۶-10",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-13",
+          "c": "REQ-۶-10",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-14",
+          "c": "REQ-۶-10",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-15",
+          "c": "REQ-۶-10",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-06-16",
+          "c": "REQ-۶-10",
+          "how": "MAPPED"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "7",
+      "kind": "MERGED",
+      "aCount": 11,
+      "cCount": 8,
+      "delta": -3,
+      "pairs": [
+        {
+          "a": "CR-07-01",
+          "c": "REQ-۷-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-07-02",
+          "c": "REQ-۷-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-07-03",
+          "c": "REQ-۷-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-07-04",
+          "c": "REQ-۷-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-07-05",
+          "c": "REQ-۷-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-07-06",
+          "c": "REQ-۷-06",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-07-07",
+          "c": "REQ-۷-07",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-07-08",
+          "c": "REQ-۷-08",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-07-09",
+          "c": "REQ-۷-08",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-07-10",
+          "c": "REQ-۷-08",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-07-11",
+          "c": "REQ-۷-08",
+          "how": "MAPPED"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "8",
+      "kind": "ALIGNED",
+      "aCount": 5,
+      "cCount": 5,
+      "delta": 0,
+      "pairs": [
+        {
+          "a": "CR-08-01",
+          "c": "REQ-۸-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-08-02",
+          "c": "REQ-۸-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-08-03",
+          "c": "REQ-۸-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-08-04",
+          "c": "REQ-۸-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-08-05",
+          "c": "REQ-۸-05",
+          "how": "MAPPED"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "9",
+      "kind": "ALIGNED",
+      "aCount": 7,
+      "cCount": 7,
+      "delta": 0,
+      "pairs": [
+        {
+          "a": "CR-09-01",
+          "c": "REQ-۹-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-09-02",
+          "c": "REQ-۹-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-09-03",
+          "c": "REQ-۹-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-09-04",
+          "c": "REQ-۹-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-09-05",
+          "c": "REQ-۹-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-09-06",
+          "c": "REQ-۹-06",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-09-07",
+          "c": "REQ-۹-07",
+          "how": "MAPPED"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "10",
+      "kind": "MERGED",
+      "aCount": 8,
+      "cCount": 6,
+      "delta": -2,
+      "pairs": [
+        {
+          "a": "CR-10-01",
+          "c": "REQ-۱۰-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-10-02",
+          "c": "REQ-۱۰-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-10-03",
+          "c": "REQ-۱۰-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-10-04",
+          "c": "REQ-۱۰-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-10-05",
+          "c": "REQ-۱۰-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-10-06",
+          "c": "REQ-۱۰-06",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-10-07",
+          "c": "REQ-۱۰-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-10-08",
+          "c": null,
+          "how": "NOT_IN_C"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "11",
+      "kind": "ALIGNED",
+      "aCount": 6,
+      "cCount": 6,
+      "delta": 0,
+      "pairs": [
+        {
+          "a": "CR-11-01",
+          "c": "REQ-۱۱-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-11-02",
+          "c": "REQ-۱۱-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-11-03",
+          "c": "REQ-۱۱-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-11-04",
+          "c": "REQ-۱۱-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-11-05",
+          "c": "REQ-۱۱-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-11-06",
+          "c": "REQ-۱۱-06",
+          "how": "MAPPED"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "12",
+      "kind": "ALIGNED",
+      "aCount": 6,
+      "cCount": 6,
+      "delta": 0,
+      "pairs": [
+        {
+          "a": "CR-12-01",
+          "c": "REQ-۱۲-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-12-02",
+          "c": "REQ-۱۲-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-12-03",
+          "c": "REQ-۱۲-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-12-04",
+          "c": "REQ-۱۲-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-12-05",
+          "c": "REQ-۱۲-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-12-06",
+          "c": "REQ-۱۲-06",
+          "how": "MAPPED"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "13",
+      "kind": "ALIGNED",
+      "aCount": 6,
+      "cCount": 6,
+      "delta": 0,
+      "pairs": [
+        {
+          "a": "CR-13-01",
+          "c": "REQ-۱۳-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-13-02",
+          "c": "REQ-۱۳-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-13-03",
+          "c": "REQ-۱۳-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-13-04",
+          "c": "REQ-۱۳-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-13-05",
+          "c": "REQ-۱۳-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-13-06",
+          "c": "REQ-۱۳-06",
+          "how": "MAPPED"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "14",
+      "kind": "ALIGNED",
+      "aCount": 9,
+      "cCount": 9,
+      "delta": 0,
+      "pairs": [
+        {
+          "a": "CR-14-01",
+          "c": "REQ-۱۴-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-14-02",
+          "c": "REQ-۱۴-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-14-03",
+          "c": "REQ-۱۴-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-14-04",
+          "c": "REQ-۱۴-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-14-05",
+          "c": "REQ-۱۴-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-14-06",
+          "c": "REQ-۱۴-06",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-14-07",
+          "c": "REQ-۱۴-07",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-14-08",
+          "c": "REQ-۱۴-08",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-14-09",
+          "c": "REQ-۱۴-09",
+          "how": "MAPPED"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "15",
+      "kind": "MERGED",
+      "aCount": 7,
+      "cCount": 6,
+      "delta": -1,
+      "pairs": [
+        {
+          "a": "CR-15-01",
+          "c": "REQ-۱۵-01",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-15-02",
+          "c": "REQ-۱۵-02",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-15-03",
+          "c": "REQ-۱۵-03",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-15-04",
+          "c": "REQ-۱۵-04",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-15-05",
+          "c": "REQ-۱۵-05",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-15-06",
+          "c": "REQ-۱۵-06",
+          "how": "MAPPED"
+        },
+        {
+          "a": "CR-15-07",
+          "c": null,
+          "how": "NOT_IN_C"
+        }
+      ],
+      "cRowsUnpaired": [],
+      "unexplained": []
+    },
+    {
+      "section": "ج",
+      "kind": "SECTION_C_ONLY",
+      "aCount": 0,
+      "cCount": 2,
+      "detail": "§ج exists only in C (2 rows) and is not part of the numbered source sections"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "route": "/customers/1/edit",
+ "status": "REVIEWED",
+ "viewed": [
+  768
+ ],
+ "notes": "The create form, prefilled. Two columns hold at 768 with every label and hint intact.",
+ "defects": []
+}

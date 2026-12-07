@@ -1,0 +1,100 @@
+# dependencies
+/vendor/
+/node_modules/
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+*.key
+!docs/**/*.key
+
+# build artifacts
+/public/build
+/public/hot
+/bootstrap/cache/*.php
+
+# runtime
+/storage/*.key
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/app/private/*
+!/storage/app/private/.gitkeep
+
+# Python bytecode
+#
+# `.pyc` carries the absolute paths and the interpreter version of whichever
+# machine wrote it, so it differs on every developer's box and every CI run
+# while telling the reader nothing about the source.  Three of them were
+# committed before this rule existed, which is the usual way it happens: the
+# files are invisible in a directory listing and `git add .` takes them.
+#
+# The Python SOURCE under .agents/ is kept — the skill is part of the
+# deliverable.  Only the compiled cache is ignored.
+__pycache__/
+*.py[cod]
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# review environment runtime data — a private copy of the database for the
+# client review instance. Never production data, never committed.
+/database/review/*.sqlite
+/database/review/*.sqlite-journal
+/database/review/*.sqlite-wal
+/database/review/*.sqlite-shm
+/database/review/.credentials
+
+# scratch space for one-off diagnostic scripts (never part of the deliverable)
+/.arena/
+
+# jupyter/pandas etc not needed
+/image-search/
+
+# Delivery artefacts (built ZIPs) — not source, reproduced on demand
+/delivery/
+
+# tools/resolve-vendor.py download cache — a development artefact, never shipped.
+/.vendor-cache/
+
+# PDF render scratch space (PdfEngine creates and removes it per call; a crashed
+# render can leave one behind).
+/storage/app/pdf-tmp/
+
+# Generated regression output. The log and JSON are written WHILE a run executes,
+# so tracking them made docs/RELEASE_MANIFEST.md permanently stale during every
+# run - docs-integrity reported T-DOC-release-manifest-current as a failure that
+# could never be fixed, because the act of running the suite changed the file the
+# manifest hashes. The evidence is reproducible from the command, not carried in
+# the tree.
+docs/evidence/regression/run-audit.log
+docs/evidence/regression/run-audit.json
+
+# Runtime artifact: MigrationLock creates this on the first guarded migration
+# command. It is process state, not source, and must never be committed — a
+# stale lock in the repository would block every checkout.
+/storage/framework/migration.lock
+
+# Release artefacts. A 104 MB zip does not belong in history: it would be
+# committed once and remain in every clone forever, and the branch already
+# carries the source it was built from. The .sha256 sidecar and manifest are
+# small, but they are meaningless without the zip, so all three stay ignored.
+/dist/
+
+# F8 installation identity (ADR-C4-13). These are per-host secrets: committing
+# one would give every installation of this product the same signing key, and
+# packaging one would ship somebody's key inside the release ZIP.
+/storage/app/.vira-install-id
+/storage/app/.vira-install-secret
+
+# The install token is generated on first page load (Installer::token()) and
+# removed on successful install. A committed one is a credential in the
+# repository with no purpose: every cPanel operator would receive the same token
+# instead of one their own host generated and only they can read.
+/storage/installer.token
+/storage/installer.lock

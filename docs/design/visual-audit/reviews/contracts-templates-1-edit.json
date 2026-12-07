@@ -1,0 +1,11 @@
+{
+  "route": "/contracts/templates/1/edit",
+  "status": "REVIEWED",
+  "viewed": [
+    390,
+    768,
+    1440
+  ],
+  "notes": "Reviewed on a real row. The template table was empty, so this route 404ed and was recorded NOT_REVIEWED; a template was created through the UI («قالب بازبینی چیدمان») and the edit page then rendered.\n\nAt 390, 768 and 1440: zero document overflow, 6 visible controls all with an accessible name, and the two 16x16 inputs are checkboxes («فعال», «قالب پیش‌فرض این نوع») — the inline-control exemption in WCAG 2.5.8, not a small target.\n\nThe «جاینگهدارهای مجاز» row shows {{contract.number}} and friends in Latin. That is correct and was checked rather than assumed: these are the literal tokens the user types into the template body, so translating or reshaping them would break the substitution. A Persian label and explanation sit above them in a Persian sentence.",
+  "defects": []
+}

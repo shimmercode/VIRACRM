@@ -1,0 +1,1231 @@
+{
+  "summary": {
+    "total": 121,
+    "impl": {
+      "CODE_PRESENT": 114,
+      "CODE_PARTIAL": 5,
+      "CODE_BLOCKED": 2
+    },
+    "test": {
+      "NO_TEST": 93,
+      "TEST_EXECUTED": 28
+    },
+    "evid": {
+      "EVIDENCE_SOURCE": 93,
+      "EVIDENCE_EXECUTED": 28
+    },
+    "verified": 28
+  },
+  "rows": [
+    {
+      "id": "REQ-۱-01",
+      "section": "۱",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Customers, contracts, projects, credentials and personnel each have their own module and detail route: 163 routes, 63 reachable pages captured at eight widths. ",
+      "file": "01-principles.json"
+    },
+    {
+      "id": "REQ-۱-02",
+      "section": "۱",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Contracts and projects carry customer_id and are reachable from the customer dossier; the customer page lists contracts, projects, notes, work items and invoice",
+      "file": "01-principles.json"
+    },
+    {
+      "id": "REQ-۱-03",
+      "section": "۱",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Dashboard shows overdue tasks as a stat and as a tab; کارتابل lists every open item with a due date. Verified on / and /work-items.",
+      "file": "01-principles.json"
+    },
+    {
+      "id": "REQ-۱-04",
+      "section": "۱",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Search and filter bars on customers, contracts, projects, invoices, notes, work items, audit and accounting; PDF export on contract, project, credential sheet a",
+      "file": "01-principles.json"
+    },
+    {
+      "id": "REQ-۱-05",
+      "section": "۱",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Role and permission model with 57 permissions across 8 areas, enforced server-side in controllers and by policy; a screenshot of the roles screen is in the Phas",
+      "file": "01-principles.json"
+    },
+    {
+      "id": "REQ-۱-06",
+      "section": "۱",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Credential secrets are encrypted at rest with envelope encryption (EnvelopeEncrypter, CredentialVault), reveal is gated on a permission and audited. Access is d",
+      "file": "01-principles.json"
+    },
+    {
+      "id": "REQ-۲-01",
+      "section": "۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "The dashboard is the root route and carries five KPIs, open items, recent activity and an expiry strip without navigating away. Verified on / at 390/768/1440.",
+      "file": "02-dashboard.json"
+    },
+    {
+      "id": "REQ-۲-02",
+      "section": "۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Five distinct KPI cards: customers, active contracts, contracts near expiry, active projects, overdue tasks. Counted from the DOM on / — a first reading of the ",
+      "file": "02-dashboard.json"
+    },
+    {
+      "id": "REQ-۲-03",
+      "section": "۲",
+      "requirement": null,
+      "impl": "CODE_PARTIAL",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "The warning window is configurable — contracts.expiry_warning_days, default 30, read by Contract::displayStatus() and the dashboard. But the requirement asks fo",
+      "file": "02-dashboard.json"
+    },
+    {
+      "id": "REQ-۲-04",
+      "section": "۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "SEO invoice and report due dates appear as کارتابل items; ReminderSchedule fires exactly two calendar days before each, per §5-2. The dashboard work strip and /",
+      "file": "02-dashboard.json"
+    },
+    {
+      "id": "REQ-۲-05",
+      "section": "۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Notes carry title, body, due date, priority and done status; the dashboard recent-notes card shows them, filtered by permission.",
+      "file": "02-dashboard.json"
+    },
+    {
+      "id": "REQ-۲-06",
+      "section": "۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Every work item, contract-expiry row and project renders a link to the record it concerns; the customer dossier links onward to contracts, projects and invoices",
+      "file": "02-dashboard.json"
+    },
+    {
+      "id": "REQ-۲-07",
+      "section": "۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "کارتابل tabs separate overdue, today and upcoming; done items leave the open list. The dashboard's overdue stat is toned as danger when non-zero.",
+      "file": "02-dashboard.json"
+    },
+    {
+      "id": "REQ-۲-08",
+      "section": "۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Marking an item done removes it from the open list while the row and its history remain; the audit log records the transition.",
+      "file": "02-dashboard.json"
+    },
+    {
+      "id": "REQ-۳-01",
+      "section": "۳",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Independent customer record with a type selector (حقیقی / حقوقی); the form switches its field set on type. Verified on /customers/create and /customers/1/edit.",
+      "file": "03-customers.json"
+    },
+    {
+      "id": "REQ-۳-02",
+      "section": "۳",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Every listed field exists: type, name/company, mobile plus secondary phone, national or registration ID, address, website(s), acquisition source, status. Field ",
+      "file": "03-customers.json"
+    },
+    {
+      "id": "REQ-۴-01",
+      "section": "۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "contracts.customer_id with a one-to-many relation; the customer dossier lists every contract of that customer and the contract list groups by customer.",
+      "file": "04-contracts.json"
+    },
+    {
+      "id": "REQ-۴-02",
+      "section": "۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Title, type (contract_types, seeded with seo/design/combined/maintenance), party one and two, amount, start date, end date and status all exist as columns and a",
+      "file": "04-contracts.json"
+    },
+    {
+      "id": "REQ-۴-03",
+      "section": "۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "ContractStatus covers draft, active, expiring, ended, renewed and cancelled. Expiring is derived from the configured window and never stored, so it cannot go st",
+      "file": "04-contracts.json"
+    },
+    {
+      "id": "REQ-۴-04",
+      "section": "۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Editable contract templates with a body, a type and a live placeholder reference; /contracts/templates and /contracts/templates/create.",
+      "file": "04-contracts.json"
+    },
+    {
+      "id": "REQ-۴-05",
+      "section": "۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "ContractRenderer substitutes the contract's own and its customer's values into {{token}} placeholders. The template list documents each available token beside t",
+      "file": "04-contracts.json"
+    },
+    {
+      "id": "REQ-۴-06",
+      "section": "۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "The body is editable before finalisation; ContractFinalizer records the final version and finalised_by, and a finalised contract is no longer editable.",
+      "file": "04-contracts.json"
+    },
+    {
+      "id": "REQ-۴-07",
+      "section": "۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "ContractPdf renders <html dir=\"rtl\"> through PdfEngine with Vazirmatn; two layout defects had to be fixed for Persian to render correctly and each is recorded i",
+      "file": "04-contracts.json"
+    },
+    {
+      "id": "REQ-۴-08",
+      "section": "۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Signed-copy upload on the contract detail page, stored through the files service with a type check on content rather than extension.",
+      "file": "04-contracts.json"
+    },
+    {
+      "id": "REQ-۴-09",
+      "section": "۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "The contract list filters on customer, type, status, date range and amount with a sortable header per column.",
+      "file": "04-contracts.json"
+    },
+    {
+      "id": "REQ-۴-10",
+      "section": "۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "renewed_from_id chains a renewal to its predecessor; renewing creates a new contract rather than overwriting, so earlier versions survive. The history is reacha",
+      "file": "04-contracts.json"
+    },
+    {
+      "id": "REQ-۵-01",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "projects.customer_id and an optional contract_id; the create form switches the detail fieldset by project type, and the type selector drives it.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-02",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "SEO project form captures project name, customer, website URL and the SEO package as a service tier.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-03",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "seo_package_id links to a seeded package list (basic/standard/premium); the contract relation is on the project.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-04",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Amount on the contract and financial_notes on the SEO detail; both render on /projects/1.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-05",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Project start and end dates plus renewal through the contract; the date range renders start-to-end after the RTL fix in dc4e145.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-06",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "ProjectKeyword rows hold the target keyword list, and SeoProjectDetail.keyword_count holds the target count. Both columns exist and are editable.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-07",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Principal/expert on the project (owner) and internal notes on the detail record.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-08",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "invoice_due_date and report_due_date on SeoProjectDetail, both settable when creating or editing an SEO project.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-09",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Each scheduled action is a WorkItem with a status of pending, done or overdue; overdue is derived from the date and the done flag rather than stored.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-10",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "ReminderSchedule is the reminder engine, and its docblock names §5-2 and §14 as the authority for the two-day rule.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-11",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "ReminderSchedule's default offset is [2] calendar days, applied with addDays/subDays on a date-only value so the offset is calendar-independent, not elapsed-sec",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-12",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "A reminder carries the customer and project it belongs to, its amount or financial note, and its due date; the کارتابل row renders customer, project, category a",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-13",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "On the due date the reminder still shows, and an unactioned item past its date is marked overdue rather than dropped.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-14",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Issuing an invoice from a work item records number, amount, issue date and file, and closes the action.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-15",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "A separate report due date exists and produces its own reminder two days before, through the same engine with an independent kind.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-16",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Invoice and report reminders are separate WorkItem kinds; completing one does not close the other. The model states this explicitly.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-17",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "WorkItem rows are per-instance, so a project can hold several invoice or report actions in different periods; recurrence is recorded on the SEO detail.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-18",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "The reminder date is derived from the due date on read rather than stored as an absolute timestamp, so changing the due date moves the reminder with no extra wr",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-19",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Unfinished reminders stay in the open list until their status changes; nothing is removed by the passage of time.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-20",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Overdue items are surfaced rather than hidden — the work strip and کارتابل both include them, and WorkItem documents that nothing which was visible stops being ",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-21",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "DesignProjectDetail holds domain, site type and services; the create form shows these fields only for the design type.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-22",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Project links to contract, and carries amount, start and end dates and a status.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-23",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Project credentials for WordPress, hosting, domain and other services live in the credential module, keyed to the project.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۵-24",
+      "section": "۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Owner, notes and supplementary fields on the project and its detail record.",
+      "file": "05-projects.json"
+    },
+    {
+      "id": "REQ-۶-01",
+      "section": "۶",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Every project has a credentials section at /projects/{id}/credentials, with a PDF export of the whole sheet for handover.",
+      "file": "06-credentials.json"
+    },
+    {
+      "id": "REQ-۶-02",
+      "section": "۶",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "The WordPress credential type carries login URL, username, password and notes — the field set is defined per type in CredentialTypeSeeder.",
+      "file": "06-credentials.json"
+    },
+    {
+      "id": "REQ-۶-03",
+      "section": "۶",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Hosting credential type with panel URL, username, password and notes.",
+      "file": "06-credentials.json"
+    },
+    {
+      "id": "REQ-۶-04",
+      "section": "۶",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Domain type, and a separate registrar type for the registration panel.",
+      "file": "06-credentials.json"
+    },
+    {
+      "id": "REQ-۶-05",
+      "section": "۶",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Google Search Console credential type, including an invitation field.",
+      "file": "06-credentials.json"
+    },
+    {
+      "id": "REQ-۶-06",
+      "section": "۶",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Google Analytics credential type, including an invitation field.",
+      "file": "06-credentials.json"
+    },
+    {
+      "id": "REQ-۶-07",
+      "section": "۶",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "An \"other\" type covers any remaining service, with free-form label and URL.",
+      "file": "06-credentials.json"
+    },
+    {
+      "id": "REQ-۶-08",
+      "section": "۶",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "FinalizationGate blocks SEO project finalisation while a blocking credential type is missing. REQUIRED_FOR_SEO is wordpress, hosting, domain; the gate reads it ",
+      "file": "06-credentials.json"
+    },
+    {
+      "id": "REQ-۶-09",
+      "section": "۶",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "CredentialPdf produces the project's access sheet in one action, carrying customer and project identity, rendered RTL through PdfEngine.",
+      "file": "06-credentials.json"
+    },
+    {
+      "id": "REQ-۶-10",
+      "section": "۶",
+      "requirement": null,
+      "impl": "CODE_BLOCKED",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "The implementation exists — EnvelopeEncrypter and CredentialVault, reveal permission-gated and audited. It cannot be exercised in this review environment: VIRA_",
+      "file": "06-credentials.json"
+    },
+    {
+      "id": "REQ-۷-01",
+      "section": "۷",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Each employee has an independent record at /employees/{id} with personal particulars, employment terms and a salary history card.",
+      "file": "07-personnel.json"
+    },
+    {
+      "id": "REQ-۷-02",
+      "section": "۷",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Position, collaboration start date and collaboration status are all columns on the employee record and appear on the edit form.",
+      "file": "07-personnel.json"
+    },
+    {
+      "id": "REQ-۷-03",
+      "section": "۷",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Base salary and the calculation method are recorded; the method is a named rule (base + items, OD-16) rather than a free-text note.",
+      "file": "07-personnel.json"
+    },
+    {
+      "id": "REQ-۷-04",
+      "section": "۷",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "Employee contract file upload, stored through the files service with a content-based type check. The picker was rebuilt in 006bdd2 because the native control sp",
+      "file": "07-personnel.json"
+    },
+    {
+      "id": "REQ-۷-05",
+      "section": "۷",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Project assignments link employees to projects, and the expert-workload report counts allocated and completed projects per person.",
+      "file": "07-personnel.json"
+    },
+    {
+      "id": "REQ-۷-06",
+      "section": "۷",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Agreed amount per contract assignment plus a payroll rule holding the calculation method; PayrollCalculator applies it rather than hard-coding arithmetic in the",
+      "file": "07-personnel.json"
+    },
+    {
+      "id": "REQ-۷-07",
+      "section": "۷",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Payslip manual items cover bonus, overtime, deductions and advances as named line items on the payslip, each with an amount and a description.",
+      "file": "07-personnel.json"
+    },
+    {
+      "id": "REQ-۷-08",
+      "section": "۷",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "PayrollCalculator computes the monthly payslip from the recorded inputs; PayslipPdf renders it RTL for printing and signature.",
+      "file": "07-personnel.json"
+    },
+    {
+      "id": "REQ-۸-01",
+      "section": "۸",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "The manager can record a free note from /notes/create; the dashboard carries a recent-notes card and the کارتابل carries a یادداشت category.",
+      "file": "08-notes.json"
+    },
+    {
+      "id": "REQ-۸-02",
+      "section": "۸",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Title, body, due date, priority and done status are all columns and all on the form; priority defaults to عادی and the due date is Jalali.",
+      "file": "08-notes.json"
+    },
+    {
+      "id": "REQ-۸-03",
+      "section": "۸",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "A note can be attached to a customer, a contract or a project through three optional selects, each leading with an empty option.",
+      "file": "08-notes.json"
+    },
+    {
+      "id": "REQ-۸-04",
+      "section": "۸",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Notes with a due date become کارتابل items and appear in the overdue and today tabs like any other work item.",
+      "file": "08-notes.json"
+    },
+    {
+      "id": "REQ-۸-05",
+      "section": "۸",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Marking a note done removes it from the open list; the row and its audit trail remain.",
+      "file": "08-notes.json"
+    },
+    {
+      "id": "REQ-۹-01",
+      "section": "۹",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Search across customers, contracts, projects, invoices, notes, work items, audit and accounting — each list has its own search field, and the topbar search post",
+      "file": "09-search-reports.json"
+    },
+    {
+      "id": "REQ-۹-02",
+      "section": "۹",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Filter bars on the same lists, with filters appropriate to each record: status, type, date range, amount, customer, expert.",
+      "file": "09-search-reports.json"
+    },
+    {
+      "id": "REQ-۹-03",
+      "section": "۹",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Three reports with a real query behind each: contracts (five status buckets and four breakdowns), expert workload (grouped bar chart) and کارتابل (five buckets,",
+      "file": "09-search-reports.json"
+    },
+    {
+      "id": "REQ-۹-04",
+      "section": "۹",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Each report exports through its own route — reports.contracts.export, reports.projects.export, reports.work-items.export.",
+      "file": "09-search-reports.json"
+    },
+    {
+      "id": "REQ-۹-05",
+      "section": "۹",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Filters are server-side query parameters carried in the URL, so a filtered view is linkable and shareable rather than client-only state.",
+      "file": "09-search-reports.json"
+    },
+    {
+      "id": "REQ-۹-06",
+      "section": "۹",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Report tables carry footer totals for the money and count columns, printed in a distinct row rather than merged into the data rows.",
+      "file": "09-search-reports.json"
+    },
+    {
+      "id": "REQ-۹-07",
+      "section": "۹",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Contract, project, credential sheet and payslip each export to PDF; the three report exports are separate.",
+      "file": "09-search-reports.json"
+    },
+    {
+      "id": "REQ-۱۰-01",
+      "section": "۱۰",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Users with unique usernames and a role; the admin role is seeded separately from ordinary roles. users.username is unique at the database level.",
+      "file": "10-users-security.json"
+    },
+    {
+      "id": "REQ-۱۰-02",
+      "section": "۱۰",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "57 permissions across 8 areas, covering customers, contracts, projects, credentials, payroll, financials and settings. Enforced in controllers and by policy, no",
+      "file": "10-users-security.json"
+    },
+    {
+      "id": "REQ-۱۰-03",
+      "section": "۱۰",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Money and credential visibility are separate permissions (invoices.view, payroll.view, credentials.reveal). A route the user may not see is refused server-side ",
+      "file": "10-users-security.json"
+    },
+    {
+      "id": "REQ-۱۰-04",
+      "section": "۱۰",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "The audit log records create, update, delete, credential reveal and confidential export, with actor, action, target, IP and time. Verified by the audit attribut",
+      "file": "10-users-security.json"
+    },
+    {
+      "id": "REQ-۱۰-05",
+      "section": "۱۰",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "TEST_EXECUTED",
+      "evid": "EVIDENCE_EXECUTED",
+      "cited": "BackupBuilder, BackupCipher, BackupRestorer and RetentionPolicy are implemented, with a documented restore drill. Whether a scheduled backup actually runs on th",
+      "file": "10-users-security.json"
+    },
+    {
+      "id": "REQ-۱۰-06",
+      "section": "۱۰",
+      "requirement": null,
+      "impl": "CODE_BLOCKED",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "A password policy exists (Laravel Password rule on self-service change, is_active refusal on login), but \"use a secure connection\" and \"deactivate access\" can o",
+      "file": "10-users-security.json"
+    },
+    {
+      "id": "REQ-۱۱-01",
+      "section": "۱۱",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Persian, RTL throughout, Vazirmatn self-hosted. Contrast audit over 42 routes found 0 WCAG AA violations; the Phase 5 pass adds per-page visual review at eight ",
+      "file": "11-ui.json"
+    },
+    {
+      "id": "REQ-۱۱-02",
+      "section": "۱۱",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Every page captured at 360, 390, 430, 576, 768, 1024, 1280 and 1440 — 504 screenshots — with one overflow found and fixed (dd1756d). Tables become cards below 9",
+      "file": "11-ui.json"
+    },
+    {
+      "id": "REQ-۱۱-03",
+      "section": "۱۱",
+      "requirement": null,
+      "impl": "CODE_PARTIAL",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Forms are sectioned (fieldset + v-fsection) and the customer is recorded once and reused — the contract form reads the customer from the dossier rather than ask",
+      "file": "11-ui.json"
+    },
+    {
+      "id": "REQ-۱۱-04",
+      "section": "۱۱",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Primary, ghost, icon and danger buttons are distinct; every list has search, every record has edit and a PDF action where one applies.",
+      "file": "11-ui.json"
+    },
+    {
+      "id": "REQ-۱۱-05",
+      "section": "۱۱",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "The dashboard puts overdue work in a danger-toned stat and in its own tab, and the work strip sits above the fold; neither is modal or auto-opening.",
+      "file": "11-ui.json"
+    },
+    {
+      "id": "REQ-۱۱-06",
+      "section": "۱۱",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Jalali everywhere through x-fa-date, which owns the calendar decision. One screen still called format('Y-m-d') directly and printed a Gregorian date; found and ",
+      "file": "11-ui.json"
+    },
+    {
+      "id": "REQ-۱۲-01",
+      "section": "۱۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Customer → dossier → contract → contract PDF → final version kept. Each step is a real route; the dossier links onward to the contract rather than duplicating i",
+      "file": "12-workflows.json"
+    },
+    {
+      "id": "REQ-۱۲-02",
+      "section": "۱۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Customer → SEO project → package, amount, dates and keywords → credentials. The credential requirement gate blocks finalisation until the mandatory access items",
+      "file": "12-workflows.json"
+    },
+    {
+      "id": "REQ-۱۲-03",
+      "section": "۱۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Invoice date → automatic reminder two days before → dashboard → issue → done. ReminderSchedule supplies the offset; issuing closes the item and records number, ",
+      "file": "12-workflows.json"
+    },
+    {
+      "id": "REQ-۱۲-04",
+      "section": "۱۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Report date → independent reminder two days before → dashboard → report prepared → done. Separate WorkItem kind, so the two never close each other.",
+      "file": "12-workflows.json"
+    },
+    {
+      "id": "REQ-۱۲-05",
+      "section": "۱۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Contract end date → expiry warning on the dashboard and as a badge on the list → renew or record termination. Renewal creates a new contract linked to its prede",
+      "file": "12-workflows.json"
+    },
+    {
+      "id": "REQ-۱۲-06",
+      "section": "۱۲",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Employee → project allocation → monthly payroll → payslip PDF → print. PayrollCalculator computes from recorded inputs; PayslipPdf renders RTL for print and sig",
+      "file": "12-workflows.json"
+    },
+    {
+      "id": "REQ-۱۳-01",
+      "section": "۱۳",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Very-high priority 1: customers, contracts, contract templates and PDF, dashboard and contract expiry warning — all built and visually reviewed.",
+      "file": "13-priorities.json"
+    },
+    {
+      "id": "REQ-۱۳-02",
+      "section": "۱۳",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Very-high priority 2: SEO projects, invoice and report date fields, the two-day automatic reminder and overdue display in the main کارتابل — all built; Reminder",
+      "file": "13-priorities.json"
+    },
+    {
+      "id": "REQ-۱۳-03",
+      "section": "۱۳",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Very-high priority 3: project credentials, mandatory SEO access items and password-protected PDF output — all built, including the confidential PDF entry point.",
+      "file": "13-priorities.json"
+    },
+    {
+      "id": "REQ-۱۳-04",
+      "section": "۱۳",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "High priority: design projects, search and reporting — three reports with exports.",
+      "file": "13-priorities.json"
+    },
+    {
+      "id": "REQ-۱۳-05",
+      "section": "۱۳",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "High priority: personnel records, project allocation and the monthly payslip.",
+      "file": "13-priorities.json"
+    },
+    {
+      "id": "REQ-۱۳-06",
+      "section": "۱۳",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Supplementary: advanced roles, further management reports and workflow development. Roles and permissions exist; no additional management reports beyond the thr",
+      "file": "13-priorities.json"
+    },
+    {
+      "id": "REQ-۱۴-01",
+      "section": "۱۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Recording an invoice date produces a reminder exactly two calendar days before, computed with addDays on a date-only value rather than elapsed seconds.",
+      "file": "14-acceptance.json"
+    },
+    {
+      "id": "REQ-۱۴-02",
+      "section": "۱۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "A report date produces its own independent reminder two days before, through a separate WorkItem kind.",
+      "file": "14-acceptance.json"
+    },
+    {
+      "id": "REQ-۱۴-03",
+      "section": "۱۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "A due date that passes without a done status leaves the item visible as overdue; nothing is hidden by the passage of time.",
+      "file": "14-acceptance.json"
+    },
+    {
+      "id": "REQ-۱۴-04",
+      "section": "۱۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "The reminder is derived from the due date on read, so changing the date moves the reminder and cannot leave a duplicate behind — there is no stored reminder row",
+      "file": "14-acceptance.json"
+    },
+    {
+      "id": "REQ-۱۴-05",
+      "section": "۱۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "FinalizationGate refuses to finalise an SEO project while a blocking credential type is missing. Tested, not just coded.",
+      "file": "14-acceptance.json"
+    },
+    {
+      "id": "REQ-۱۴-06",
+      "section": "۱۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Contract rendering reads customer values from the dossier into the template; the contract form does not ask for them again.",
+      "file": "14-acceptance.json"
+    },
+    {
+      "id": "REQ-۱۴-07",
+      "section": "۱۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Contract, project and payslip each produce a Persian RTL PDF through PdfEngine with Vazirmatn.",
+      "file": "14-acceptance.json"
+    },
+    {
+      "id": "REQ-۱۴-08",
+      "section": "۱۴",
+      "requirement": null,
+      "impl": "CODE_PARTIAL",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Permission denial is enforced in the controllers before data is fetched, and the audit attribution suite proves denial for the routes it covers. What could not ",
+      "file": "14-acceptance.json"
+    },
+    {
+      "id": "REQ-۱۴-09",
+      "section": "۱۴",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Customer and contract search return filtered, linkable results; filters live in the URL rather than in client state.",
+      "file": "14-acceptance.json"
+    },
+    {
+      "id": "REQ-۱۵-01",
+      "section": "۱۵",
+      "requirement": null,
+      "impl": "CODE_PARTIAL",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "The expiry warning window is adjustable (contracts.expiry_warning_days, default 30). The requirement asks for both the duration AND the number of warnings — sev",
+      "file": "15-configurable.json"
+    },
+    {
+      "id": "REQ-۱۵-02",
+      "section": "۱۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "The invoice and report reminder offset defaults to two days and is carried as a setting (reminders.invoice_offset_days). It is deliberately locked on the settin",
+      "file": "15-configurable.json"
+    },
+    {
+      "id": "REQ-۱۵-03",
+      "section": "۱۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Contract types, project types, SEO packages and the required-access list each have a full CRUD screen in settings.",
+      "file": "15-configurable.json"
+    },
+    {
+      "id": "REQ-۱۵-04",
+      "section": "۱۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "The payroll calculation method is a named rule record with its own CRUD screen, and PayrollCalculator reads it rather than hard-coding arithmetic.",
+      "file": "15-configurable.json"
+    },
+    {
+      "id": "REQ-۱۵-05",
+      "section": "۱۵",
+      "requirement": null,
+      "impl": "CODE_PARTIAL",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Templates exist for the contract, the project, the credential sheet and the payslip — but only the contract template is editable in the product. The other three",
+      "file": "15-configurable.json"
+    },
+    {
+      "id": "REQ-۱۵-06",
+      "section": "۱۵",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Roles and permissions have a full CRUD screen, with 57 permissions, a sensitive marker, and a guard that a user cannot grant a permission they do not hold.",
+      "file": "15-configurable.json"
+    },
+    {
+      "id": "REQ-ج-01",
+      "section": "ج",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "One internal system covering customers, contracts, projects, credentials, personnel, payroll, accounting and reporting — 163 routes, 63 reachable pages. The sta",
+      "file": "closing-summary.json"
+    },
+    {
+      "id": "REQ-ج-02",
+      "section": "ج",
+      "requirement": null,
+      "impl": "CODE_PRESENT",
+      "test": "NO_TEST",
+      "evid": "EVIDENCE_SOURCE",
+      "cited": "Invoice and report dates are mandatory fields on SEO projects and are reminded two calendar days before, staying in the manager's کارتابل until actioned. Custom",
+      "file": "closing-summary.json"
+    }
+  ]
+}

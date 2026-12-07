@@ -1,0 +1,18 @@
+{
+  "route": "/customers/1",
+  "status": "REVIEWED",
+  "viewed": [
+    390,
+    768,
+    1440
+  ],
+  "notes": "Page header, stats strip, contact card, identity card, website card, dossier card and history card all render at every width. The aside column leaves dead space under تاریخچه on desktop, which is recorded as a UX item for Phase 6 rather than a visual defect. Re-measured after the fixes: the destructive control is separated from the working cluster by a 1px divider and 16px of space (edit 228–324, primary 100–220, delete 35–71 at 1440px), so V-02 is closed and the status moves to REVIEWED.",
+  "defects": [
+    {
+      "id": "V-02",
+      "problem": "The delete control sat flush against «قرارداد جدید» in the page action row. In RTL the last child is the leftmost control, exactly where the eye lands reaching for the primary action; one mis-aimed click opened a delete confirmation.",
+      "fix": "Fixed in 006bdd2: a rule plus gap separates the destructive control from the working cluster, dropped below 576px where the row wraps.",
+      "evidence": "before: captures/customers-1__1440.png (pre-fix) · after: /tmp/cust-detail-after.png"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "route": "/accounting/chart",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Shares the section tab bar and card shell with /accounting/journal, which was inspected at 2x. Not inspected on its own at phone and tablet widths.",
+ "defects": []
+}

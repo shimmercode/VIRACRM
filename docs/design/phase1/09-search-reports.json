@@ -1,0 +1,40 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §9",
+ "requirements": [
+  {
+   "id": "REQ-۹-01",
+   "status": "IMPLEMENTED",
+   "evidence": "Search across customers, contracts, projects, invoices, notes, work items, audit and accounting — each list has its own search field, and the topbar search posts to the customer index."
+  },
+  {
+   "id": "REQ-۹-02",
+   "status": "IMPLEMENTED",
+   "evidence": "Filter bars on the same lists, with filters appropriate to each record: status, type, date range, amount, customer, expert."
+  },
+  {
+   "id": "REQ-۹-03",
+   "status": "IMPLEMENTED",
+   "evidence": "Three reports with a real query behind each: contracts (five status buckets and four breakdowns), expert workload (grouped bar chart) and کارتابل (five buckets, two breakdowns)."
+  },
+  {
+   "id": "REQ-۹-04",
+   "status": "IMPLEMENTED",
+   "evidence": "Each report exports through its own route — reports.contracts.export, reports.projects.export, reports.work-items.export."
+  },
+  {
+   "id": "REQ-۹-05",
+   "status": "IMPLEMENTED",
+   "evidence": "Filters are server-side query parameters carried in the URL, so a filtered view is linkable and shareable rather than client-only state."
+  },
+  {
+   "id": "REQ-۹-06",
+   "status": "IMPLEMENTED",
+   "evidence": "Report tables carry footer totals for the money and count columns, printed in a distinct row rather than merged into the data rows."
+  },
+  {
+   "id": "REQ-۹-07",
+   "status": "IMPLEMENTED",
+   "evidence": "Contract, project, credential sheet and payslip each export to PDF; the three report exports are separate."
+  }
+ ]
+}

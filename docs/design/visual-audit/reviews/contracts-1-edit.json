@@ -1,0 +1,9 @@
+{
+ "route": "/contracts/1/edit",
+ "status": "REVIEWED",
+ "viewed": [
+  768
+ ],
+ "notes": "Parties, terms and dates prefilled; the amount field shows its stored value with tabular figures.",
+ "defects": []
+}

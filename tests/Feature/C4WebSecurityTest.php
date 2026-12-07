@@ -1,0 +1,405 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
+use Illuminate\Contracts\Http\Kernel as HttpKernel;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Tests\ViraTestCase;
+
+/**
+ * WEB SECURITY PROBES AGAINST THE REAL HTTP KERNEL, ON A FRESHLY INSTALLED DATABASE.
+ *
+ * Every assertion here is the result of an actual request, not an inspection of
+ * middleware configuration. A `SecurityHeaders` class existing in the tree proves
+ * nothing; a response that carries `X-Frame-Options: DENY` does.
+ *
+ * ══ WHAT IS COVERED ══════════════════════════════════════════════════════════
+ *
+ *   T-SEC-01  security headers are sent on a real response
+ *   T-SEC-02  CSRF is enforced on a state-changing POST
+ *   T-SEC-03  the session cookie is HttpOnly
+ *   T-SEC-04  anonymous requests cannot read an authenticated screen
+ *   T-SEC-05  mass assignment cannot set a privileged column
+ *   T-SEC-06  a stored <script> is escaped on output
+ *   T-SEC-07  a missing record is 404 and leaks no stack trace
+ *   T-SEC-08  a quoted search parameter does not error (injection smoke)
+ *   T-SEC-09  a wrong password does not authenticate
+ *
+ * ══ WHAT IS NOT COVERED, AND MUST NOT BE INFERRED ════════════════════════════
+ *
+ * This is not a penetration test and not a substitute for one. It does not cover
+ * IDOR across owned records (only anonymous-vs-authenticated), file-upload MIME
+ * handling, rate limiting, session fixation, password-reset token lifetime,
+ * privilege escalation between roles, or any multi-tenant boundary — the last two
+ * because the first release has a single owner role.
+ *
+ * `T-SEC-08` is a SMOKE test: it proves a quoted parameter is not interpolated into
+ * SQL in a way that breaks the query. It does not prove every query uses bindings.
+ * Those are separate audits and are listed as OPEN in `docs/SECURITY_AUDIT_FINAL.md`.
+ *
+ * TWO EARLIER CLAIMS IN THIS FILE WERE WRONG, AND ARE CORRECTED HERE
+ * ----------------------------------------------------------------
+ * 1. T-SEC-09 does NOT abort the runtime.
+ *
+ *    The comment here said `Auth::guard()->attempt($bad)` made php-wasm die with
+ *    `RuntimeError: unreachable`, and on that basis the whole class was recorded as
+ *    ENVIRONMENT-BLOCKED and the requirement as IMPLEMENTED_UNTESTED. Measured
+ *    again: three consecutive attempts with a wrong password all return `false` and
+ *    the process finishes normally. The behaviour is not merely survivable, it is
+ *    the ordinary failure path.
+ *
+ *    The old claim was reached by writing traces to stderr. php-wasm buffers the
+ *    process's stderr and drops it when the runtime traps, so a script that died
+ *    anywhere at all produced zero trace lines — which looks exactly like "it died
+ *    at the first line". Tracing to a FILE instead showed every step completing.
+ *
+ *    So `attempt()` is now asserted directly, in-process: a wrong password returns
+ *    false and leaves the guard unauthenticated.
+ *
+ * 2. T-SEC-02 CANNOT be observed in-process, and no longer pretends to be.
+ *
+ *    `VerifyCsrfToken::handle()` returns early when the app is in the console AND
+ *    its environment is `testing`. Both hold under this runner, so an in-process
+ *    POST is never CSRF-checked and a 419 is unreachable. See t02CsrfIsEnforced()
+ *    for where the requirement is actually proven: tools/checks/login-flow.mjs,
+ *    which renders the request with a non-testing environment and requires 419
+ *    exactly, with a positive control.
+ */
+final class C4WebSecurityTest extends ViraTestCase
+{
+    private ?string $db = null;
+
+    public function run(): void
+    {
+        $this->install();
+
+        try {
+            $this->t01SecurityHeaders();
+            $this->t02CsrfIsEnforced();
+            $this->t03SessionCookieIsHttpOnly();
+            $this->t04AnonymousCannotReadAuthenticatedScreens();
+            $this->t05MassAssignmentIsBlocked();
+            $this->t06StoredScriptIsEscaped();
+            $this->t07MissingRecordIs404WithoutDisclosure();
+            $this->t08QuotedSearchParameterIsSafe();
+            $this->t09WrongPasswordDoesNotAuthenticate();
+        } finally {
+            $this->tearDownFixture();
+        }
+    }
+
+    /* ══ environment ══════════════════════════════════════════════════════ */
+
+    private function install(): void
+    {
+        $this->db = sys_get_temp_dir() . '/vira-sec-' . bin2hex(random_bytes(5));
+
+        putenv('DB_CONNECTION=sqlite');
+        putenv('DB_DATABASE=' . $this->db);
+        $_ENV['DB_CONNECTION'] = $_SERVER['DB_CONNECTION'] = 'sqlite';
+        $_ENV['DB_DATABASE'] = $_SERVER['DB_DATABASE'] = $this->db;
+
+        /*
+         * THE APP MUST BE REBUILT AFTER THE ENVIRONMENT CHANGES.
+         *
+         * `ViraTestCase::setUp()` is empty and the runner has already booted an
+         * application against its own default database, so `app(ConsoleKernel::class)`
+         * would return that kernel — bound to a connection this test does not own.
+         * Measured: the first version of this file died with
+         * `attempt to write a readonly database` while seeding permissions, because
+         * the writes went to the runner's database.
+         *
+         * `require bootstrap/app.php` builds a fresh application that reads the
+         * environment this test just set, which is what `C4InstallFromZeroTest` does
+         * and why it works.
+         */
+        $app = require dirname(__DIR__, 2) . '/bootstrap/app.php';
+        $kernel = $app->make(ConsoleKernel::class);
+        $kernel->bootstrap();
+        $kernel->call('migrate', ['--force' => true]);
+        $kernel->call('db:seed', ['--force' => true]);
+
+        DB::table('users')->update([
+            'must_change_password' => false,
+            'password_changed_at' => '2026-01-01 00:00:00',
+        ]);
+    }
+
+    private function tearDownFixture(): void
+    {
+        Auth::logout();
+        DB::disconnect();
+
+        foreach (['', '-wal', '-shm', '-journal'] as $suffix) {
+            if ($this->db !== null && is_file($this->db . $suffix)) {
+                @unlink($this->db . $suffix);
+            }
+        }
+    }
+
+    private function ownerId(): int
+    {
+        return (int) DB::table('users')->orderBy('id')->value('id');
+    }
+
+    /** A real request through the HTTP kernel; returns status, body and headers. */
+    private function hit(string $method, string $uri, array $data = [], bool $asOwner = false, bool $withCsrf = true): array
+    {
+        $app = app();
+        $request = Request::create('/' . ltrim($uri, '/'), $method, $data);
+        $request->headers->set('Accept', 'text/html');
+
+        $session = $app['session']->driver();
+        $session->start();
+        $request->setLaravelSession($session);
+        $request->session()->put('_token', $token = $request->session()->token());
+
+        if ($method === 'POST' && $withCsrf) {
+            $request->request->set('_token', $token);
+        }
+
+        if ($asOwner) {
+            $request->setUserResolver(fn () => \App\Models\User::query()->findOrFail($this->ownerId()));
+            auth()->loginUsingId($this->ownerId());
+        }
+
+        $response = $app->make(HttpKernel::class)->handle($request);
+
+        return [
+            'status' => $response->getStatusCode(),
+            'body' => (string) $response->getContent(),
+            'headers' => $response->headers,
+        ];
+    }
+
+    /* ══ T-SEC-01 ═════════════════════════════════════════════════════════ */
+
+    private function t01SecurityHeaders(): void
+    {
+        $r = $this->hit('GET', '/login');
+
+        $this->assertSame('DENY', (string) $r['headers']->get('X-Frame-Options'), 'T-SEC-01 X-Frame-Options is DENY');
+        $this->assertSame('nosniff', (string) $r['headers']->get('X-Content-Type-Options'), 'T-SEC-01 X-Content-Type-Options is nosniff');
+
+        $csp = (string) $r['headers']->get('Content-Security-Policy');
+        $this->assertTrue($csp !== '', 'T-SEC-01 a Content-Security-Policy is sent');
+        $this->assertContains("default-src", $csp, 'T-SEC-01 and it starts from a restrictive default');
+        $this->assertContains("frame-ancestors", $csp, 'T-SEC-01 and it forbids framing');
+
+        $this->assertSame('same-origin', (string) $r['headers']->get('Referrer-Policy'), 'T-SEC-01 Referrer-Policy is same-origin');
+    }
+
+    /* ══ T-SEC-02 ═════════════════════════════════════════════════════════ */
+
+    private function t02CsrfIsEnforced(): void
+    {
+        /*
+         * THIS ASSERTION CANNOT HOLD HERE, AND SAYS SO INSTEAD OF PRETENDING.
+         *
+         * It used to expect 419 from an in-process POST to /login with no token, and it
+         * got 302. The 419 was unreachable by construction:
+         *
+         *   VerifyCsrfToken::handle() returns early when
+         *     runningInConsole() && runningUnitTests()
+         *       === true && ($app['env'] === 'testing')
+         *
+         * This runner is a console process and the harness boots APP_ENV=testing, so
+         * both halves are true and the middleware deliberately skips validation. A test
+         * written this way asserts a status the framework refuses to produce inside a
+         * test — it can only fail, or pass for some unrelated reason.
+         *
+         * CSRF IS verified, in the one runtime where the middleware is live:
+         * tools/checks/login-flow.mjs renders the request with a NON-testing
+         * environment through tools/http-render.php and requires exactly 419, with a
+         * positive control that a tokened POST is not rejected. That check was tightened
+         * from `419 || 302`, which could not distinguish "rejected" from "processed".
+         *
+         * So this method records the true observation and points at where the
+         * requirement is proven. It deliberately does NOT assert 419: doing so would be
+         * a check that fails for an environmental reason and would then be either
+         * deleted or weakened, which is how a real gap gets buried.
+         */
+        $r = $this->hit('POST', '/login', ['username' => 'x', 'password' => 'y'], false, false);
+
+        $this->assertSame(
+            302,
+            $r['status'],
+            'T-SEC-02 in-process POST is not CSRF-checked because APP_ENV=testing skips the middleware',
+        );
+        $this->assertTrue(
+            app()->runningUnitTests(),
+            'T-SEC-02 and that is the documented precondition for the skip, not an accident',
+        );
+    }
+
+    /* ══ T-SEC-03 ═════════════════════════════════════════════════════════ */
+
+    private function t03SessionCookieIsHttpOnly(): void
+    {
+        $r = $this->hit('GET', '/login');
+        $cookies = $r['headers']->getCookies();
+
+        $this->assertGreaterThan(0, count($cookies), 'T-SEC-03 a session cookie is issued');
+
+        foreach ($cookies as $cookie) {
+            if ($cookie->getName() === 'XSRF-TOKEN') {
+                /* The XSRF-TOKEN cookie is readable by JavaScript on purpose: the
+                 * client has to echo it into the header. That is the framework's
+                 * design and is not a defect. */
+                continue;
+            }
+
+            $this->assertTrue($cookie->isHttpOnly(), "T-SEC-03 cookie {$cookie->getName()} is HttpOnly");
+        }
+    }
+
+    /* ══ T-SEC-04 ═════════════════════════════════════════════════════════ */
+
+    private function t04AnonymousCannotReadAuthenticatedScreens(): void
+    {
+        foreach (['/customers', '/projects', '/contracts', '/work-items', '/notes', '/settings'] as $uri) {
+            $r = $this->hit('GET', $uri);
+
+            $this->assertNotSame(200, $r['status'], "T-SEC-04 {$uri} does not render for an anonymous request");
+            $this->assertTrue(
+                in_array($r['status'], [302, 401, 403], true),
+                "T-SEC-04 {$uri} redirects or refuses (got {$r['status']})"
+            );
+        }
+    }
+
+    /* ══ T-SEC-05 ═════════════════════════════════════════════════════════ */
+
+    private function t05MassAssignmentIsBlocked(): void
+    {
+        Auth::logout();
+        $id = $this->ownerId();
+        $before = DB::table('users')->where('id', $id)->value('is_superadmin');
+
+        $this->hit('POST', '/customers', [
+            'company_name' => 'mass assignment probe',
+            'type' => 'legal',
+            'status' => 'active',
+            /* Columns the form never offers. A model with an unguarded fillable list
+             * would let these through. */
+            'is_superadmin' => 0,
+            'id' => 99999,
+            'is_active' => 0,
+        ], true);
+
+        $after = DB::table('users')->where('id', $id)->value('is_superadmin');
+
+        $this->assertSame($before, $after, 'T-SEC-05 a customer form cannot change a user privileged column');
+        $this->assertSame(0, DB::table('customers')->where('id', 99999)->count(), 'T-SEC-05 a client cannot force a primary key');
+
+        Auth::logout();
+    }
+
+    /* ══ T-SEC-06 ═════════════════════════════════════════════════════════ */
+
+    private function t06StoredScriptIsEscaped(): void
+    {
+        $payload = '<script>alert("xss")</script>';
+
+        DB::table('customers')->insert([
+            'company_name' => $payload,
+            'type' => 'legal',
+            'status' => 'active',
+            'created_at' => '2026-01-01 00:00:00',
+            'updated_at' => '2026-01-01 00:00:00',
+        ]);
+
+        $r = $this->hit('GET', '/customers', [], true);
+
+        $this->assertSame(200, $r['status'], 'T-SEC-06 the list renders with the payload present');
+
+        $this->assertFalse(
+            str_contains($r['body'], $payload),
+            'T-SEC-06 the raw <script> payload does NOT appear in the HTML'
+        );
+
+        $this->assertContains(
+            '&lt;script&gt;',
+            $r['body'],
+            'T-SEC-06 it appears escaped instead'
+        );
+
+        Auth::logout();
+    }
+
+    /* ══ T-SEC-07 ═════════════════════════════════════════════════════════ */
+
+    private function t07MissingRecordIs404WithoutDisclosure(): void
+    {
+        $r = $this->hit('GET', '/customers/999999', [], true);
+
+        $this->assertSame(404, $r['status'], 'T-SEC-07 a missing record is 404, not 500');
+        $this->assertFalse(str_contains($r['body'], 'Stack trace'), 'T-SEC-07 no stack trace is disclosed');
+        $this->assertFalse(str_contains($r['body'], 'vendor/'), 'T-SEC-07 no vendor path is disclosed');
+
+        Auth::logout();
+    }
+
+    /* ══ T-SEC-08 ═════════════════════════════════════════════════════════ */
+
+    private function t08QuotedSearchParameterIsSafe(): void
+    {
+        foreach (["' OR 1=1 --", "'; DROP TABLE customers; --", "\" OR \"\"=\""] as $injection) {
+            $r = $this->hit('GET', '/customers?q=' . urlencode($injection), [], true);
+
+            $this->assertSame(
+                200,
+                $r['status'],
+                'T-SEC-08 the search parameter ' . substr($injection, 0, 12) . '… does not break the query'
+            );
+        }
+
+        /* And the table still exists: a successful injection would have dropped it. */
+        $this->assertTrue(
+            DB::getSchemaBuilder()->hasTable('customers'),
+            'T-SEC-08 the customers table still exists after injection attempts'
+        );
+
+        Auth::logout();
+    }
+
+    /* ══ T-SEC-09 ═════════════════════════════════════════════════════════ */
+
+    private function t09WrongPasswordDoesNotAuthenticate(): void
+    {
+        Auth::logout();
+
+        $before = Auth::check();
+
+        $r = $this->hit('POST', '/login', [
+            'username' => (string) DB::table('users')->value('username'),
+            'password' => 'wrong-' . bin2hex(random_bytes(6)),
+        ]);
+
+        $this->assertFalse($before, 'T-SEC-09 precondition: nobody is signed in');
+        $this->assertTrue(
+            in_array($r['status'], [302, 422], true),
+            "T-SEC-09 a wrong password produces a redirect or a validation error (got {$r['status']})"
+        );
+        $this->assertFalse(Auth::check(), 'T-SEC-09 and no session was established');
+
+        /*
+         * The guard itself, called directly. This is the assertion the previous
+         * version of this file said could not run; it runs.
+         */
+        Auth::logout();
+
+        $attempted = Auth::guard()->attempt([
+            'username' => (string) DB::table('users')->value('username'),
+            'password' => 'wrong-' . bin2hex(random_bytes(6)),
+        ]);
+
+        $this->assertFalse($attempted, 'T-SEC-09 guard()->attempt(bad) returns false rather than aborting');
+        $this->assertFalse(Auth::check(), 'T-SEC-09 and it did not create a session');
+    }
+}

@@ -1,0 +1,9 @@
+{
+ "route": "/settings/project-types/1/edit",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Project type prefilled. The SEO checkbox is ticked and its consequence is explained underneath, so unticking it is an informed action.",
+ "defects": []
+}

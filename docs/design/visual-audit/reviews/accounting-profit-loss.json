@@ -1,0 +1,7 @@
+{
+  "route": "/accounting/profit-loss",
+  "status": "REVIEWED",
+  "viewed": [1440],
+  "notes": "Empty state with an illustration, a title and a sentence naming the action that will fill it. The selected financial year is visible above the table. Nothing here is a defect.",
+  "defects": []
+}

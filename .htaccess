@@ -1,0 +1,87 @@
+# VIRA CRM — root .htaccess
+#
+# WHY THIS FILE EXISTS
+# --------------------
+# The safe cPanel layout is: put the application ABOVE public_html and point the
+# document root at .../viracrm/public. Many shared hosts do not allow changing
+# the document root, and then the application root itself becomes web-reachable.
+# In that layout this file is the only thing standing between a visitor and
+# /app, /vendor, /storage, .env and the database.
+#
+# It does two jobs:
+#   1. Serves the public front controller from the application root, so that
+#      https://example.com/ reaches public/index.php without moving anything.
+#   2. Denies every path that is not part of the public surface — regardless of
+#      whether the rule above matched.
+#
+# The deny rules are belt AND braces: cPanel writes its own block for .env in
+# some versions and not others, and a missing block is a credential leak. These
+# are explicit and do not rely on the host.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ── 1. Front controller ────────────────────────────────────────────────
+    # Requests for real files under public/ are served from public/ directly.
+    RewriteCond %{REQUEST_URI} ^/public/
+    RewriteRule ^public/(.*)$ public/$1 [L]
+
+    # Everything else that is not a real file or directory goes to the front
+    # controller. Real files are denied below unless they live in public/.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ public/index.php [L]
+
+    # ── 2. Deny the private trees BEFORE the directory index runs ──────────
+    RewriteRule ^(app|bootstrap|config|database|lang|resources|routes|storage|tests|vendor|tools|docs|node_modules)/ - [F,L]
+
+    # Dotfiles AND their contents. The first version of this rule was
+    # ^\.(env|git|...)$ with an anchor — it denied /.git but NOT /.git/config,
+    # because the anchor stopped the match at the directory name. A repository
+    # served over HTTP is a complete source and secret disclosure, so the rule
+    # matches the dot-name at the START of any path segment.
+    RewriteRule (^|/)\.(env|git|gitignore|editorconfig|htaccess|htpasswd|well-known)($|/) - [F,L]
+    RewriteRule ^\.(env|git|gitignore|editorconfig|htaccess|htpasswd) - [F,L]
+    RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json|vite\.config\.js|phpunit\.xml|artisan|server\.php|\.env\..*)$ - [F,L]
+</IfModule>
+
+# ── 3. Deny rules that do not need mod_rewrite ─────────────────────────────
+# If mod_rewrite is absent, requests fall through to the filesystem. These
+# <FilesMatch> blocks still refuse the secrets, which is the case that matters.
+<FilesMatch "^\.env">
+    Require all denied
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(sqlite|sqlite3|db|log|ini|sh|bak|old|orig|save|swp|dist|zip|tar|gz)$">
+    Require all denied
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "^(composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml)$">
+    Require all denied
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ── 4. Never list a directory ──────────────────────────────────────────────
+Options -Indexes
+
+# ── 5. Keep the environment out of responses ───────────────────────────────
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+</IfModule>
+
+# ── 6. PHP hardening for shared hosting ────────────────────────────────────
+<IfModule mod_php.c>
+    php_flag display_errors off
+    php_flag expose_php off
+</IfModule>

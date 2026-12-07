@@ -1,0 +1,9 @@
+{
+ "route": "/settings/seo-packages",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Three packages with code, page budget and per-package counts. The page-count column is right-aligned tabular, correct for a number.",
+ "defects": []
+}

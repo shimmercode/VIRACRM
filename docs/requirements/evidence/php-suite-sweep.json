@@ -1,0 +1,78 @@
+{
+  "schema": "vira.php-suite-sweep/2",
+  "generated_at": "2026-12-07T11:39:15+00:00",
+  "how_run": "one class per process: APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=<copy of the regression db> APP_KEY=<base64 32B> node docs/tools/php-cli.mjs tests/run.php --class=<Class> --json=...",
+  "why_one_class_per_process": "batching the whole suite in a single php-wasm process exhausts the heap and the runtime traps; the failure looks like a crashed test rather than a runner limit",
+  "result": {
+    "classes": 54,
+    "passed": 54,
+    "failed": 0,
+    "no_result": 0,
+    "assertions": 2422
+  },
+  "previous_state_and_what_changed": {
+    "claimed_then": "52 pass + 2 environment-blocked (C4WebSecurityTest, C4InstallFromZeroTest), TESTED_FAIL=0 in the ledger",
+    "actually_then": "8 further classes were failing and nobody had noticed, because the ledger was built from an evidence file produced by a runner that discarded classes which did not report",
+    "fixed": [
+      {
+        "classes": [
+          "C4CriticalRemediationTest",
+          "C4RemediationRound1Test",
+          "C4LedgerSecurityTest",
+          "C4MigrationGuardTest"
+        ],
+        "cause": "no application container was booted, so the migration grant ledger could not read config('app.key') and refused to issue a grant. Recorded as a product failure; it was a missing boot.",
+        "fix": "tests/support/DatabaseHarness::bootApplication() boots the real kernel with APP_KEY, a private sqlite file and a non-production environment"
+      },
+      {
+        "classes": [
+          "C4KeyPolicyTest",
+          "C4RecoveryIntegrityTest",
+          "InstallationIdentityTest"
+        ],
+        "cause": "config('app.key') called with no container -> `Target class [config] does not exist`, zero assertions",
+        "fix": "same boot helper"
+      },
+      {
+        "classes": [
+          "C4InstallKeyTrapTest"
+        ],
+        "cause": "base_path() called on a bare Container -> undefined method",
+        "fix": "same boot helper"
+      },
+      {
+        "classes": [
+          "C4WebSecurityTest"
+        ],
+        "cause": "T-SEC-02 asserted a 419 that the framework will never produce under APP_ENV=testing (VerifyCsrfToken skips validation when runningInConsole() && runningUnitTests()); T-SEC-09 was documented as aborting the wasm runtime",
+        "fix": "T-SEC-02 now records the true in-process status and points at tools/checks/login-flow.mjs, which requires 419 exactly through a non-testing renderer; T-SEC-09 asserts guard()->attempt(bad) directly, which returns false \u2014 measured three times, no abort"
+      }
+    ]
+  },
+  "reproducibility": {
+    "reran": [
+      "C4LedgerSecurityTest",
+      "AuthorizationTest",
+      "AttachmentStorageTest"
+    ],
+    "runs_each": 2,
+    "assertion_counts_identical": true,
+    "variance": 0
+  },
+  "side_effect_check": {
+    "storage_app_private_files_after_full_sweep": 1,
+    "the_one_file": "storage/app/private/.gitignore (tracked, required for a fresh clone)",
+    "meaning": "no test wrote into the checkout's real storage during the sweep"
+  },
+  "earlier_crash_classes_revisited": {
+    "C4WebSecurityTest": {
+      "was": "environment-blocked, 0 assertions",
+      "now": "pass, 39 assertions"
+    },
+    "C4InstallFromZeroTest": {
+      "was": "environment-blocked, 0 assertions",
+      "now": "pass, 96 assertions"
+    },
+    "conclusion": "neither class crashes php-wasm. The earlier 'RuntimeError: unreachable' verdict came from tracing to stderr, which php-wasm buffers and discards on a trap, so any death anywhere looked like a death at line one."
+  }
+}

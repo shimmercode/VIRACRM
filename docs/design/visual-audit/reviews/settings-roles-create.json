@@ -1,0 +1,18 @@
+{
+  "route": "/settings/roles/create",
+  "status": "REVIEWED",
+  "viewed": [
+    390,
+    768,
+    1440
+  ],
+  "notes": "Measured on /settings/roles/create: 18 headings, all rendered at exactly 16px/600 before the fix — «مجوزها» (the fieldset) and «حسابداری» (the area group inside it) carried identical weight, so the page read as a flat list of 18 topics with no parent. After: two distinct levels, 16px/600 for the two fieldset legends and 13px/500 with a hairline rule for the 16 area legends. Document height 1251px, horizontal overflow 0px.\n\nThe defect was recorded as \"a permission matrix presented as a field grid\" implying a table with areas as rows and permissions as columns was needed. That was not what was wrong. The two-column checkbox grid is a reasonable shape for 57 permissions and the checkbox sits correctly at the right of its label in RTL (1075 vs 882 — checked, because it looked wrong in a thumbnail). What was missing was the distinction between a section and a subsection.",
+  "defects": [
+    {
+      "id": "V-04",
+      "problem": "The permission form nested 16 area groups inside the «مجوزها» fieldset and both levels used the same legend style. Every one of the 18 headings measured 16px/600, so a section and its subsection were visually identical and the form had no hierarchy at all.",
+      "fix": "A nested .v-fsection is now a subsection: 13px/500, secondary colour, a hairline rule above it, and no card padding or border of its own.",
+      "evidence": "measured: distinct legend sizes are now 16px/600 and 13px/500; sameStyleAcrossDepths false; doc height 1251px, overflow 0px"
+    }
+  ]
+}

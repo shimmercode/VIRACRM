@@ -1,0 +1,9 @@
+{
+ "route": "/settings/contract-types/1/edit",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "The contract type prefilled: title, code and sort order, with the note that the code is what reports key on.",
+ "defects": []
+}

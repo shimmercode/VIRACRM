@@ -1,0 +1,9 @@
+{
+ "route": "/payroll/payslips/1",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Earnings and deductions as a two-column worked calculation, a result card in the aside and a breadcrumb trail. An end-of-period notice explains that the itemised statement is attached to the payslip rather than reproduced. Checked for horizontal overflow in every card: none. The dark result footer is a footer, not clipped text.",
+ "defects": []
+}

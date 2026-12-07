@@ -1,0 +1,1480 @@
+{
+  "_readme": [
+    "This file pins every dependency to a 40-character commit reference and",
+    "carries a dist.shasum per package, computed by downloading the archive.",
+    "It was NOT produced by `composer update` and does not claim to be: the",
+    "version choices are those already vendored, not the result of constraint",
+    "solving. It is verified by tools/checks/composer-lock-installable.mjs,",
+    "which re-downloads every archive and compares the hash."
+  ],
+  "content-hash": "84d94cf70615fb88488180e98d89b2cc",
+  "packages": [
+    {
+      "name": "brick/math",
+      "version": "0.14.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/brick/math.git",
+        "reference": "113a8ee2656b882d4c3164fa31aa6e12cbb7aaa2"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/brick/math/legacy.zip/113a8ee2656b882d4c3164fa31aa6e12cbb7aaa2",
+        "reference": "113a8ee2656b882d4c3164fa31aa6e12cbb7aaa2",
+        "shasum": "d861c5f3450af897af6e5b6b210680795c5673f8bce134ead3f791110a46a0ce"
+      }
+    },
+    {
+      "name": "carbonphp/carbon-doctrine-types",
+      "version": "3.2.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/CarbonPHP/carbon-doctrine-types.git",
+        "reference": "5fa5eacafd9ef47c8c6ab9143fc901ba0194d3dc"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/CarbonPHP/carbon-doctrine-types/legacy.zip/5fa5eacafd9ef47c8c6ab9143fc901ba0194d3dc",
+        "reference": "5fa5eacafd9ef47c8c6ab9143fc901ba0194d3dc",
+        "shasum": "b5e2fbc7474135637f2d69715ec5f3d234ef6d6c2fdfbdc08954b6624c2c0628"
+      }
+    },
+    {
+      "name": "dflydev/dot-access-data",
+      "version": "v3.0.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/dflydev/dflydev-dot-access-data.git",
+        "reference": "a23a2bf4f31d3518f3ecb38660c95715dfead60f"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/dflydev/dflydev-dot-access-data/legacy.zip/a23a2bf4f31d3518f3ecb38660c95715dfead60f",
+        "reference": "a23a2bf4f31d3518f3ecb38660c95715dfead60f",
+        "shasum": "d400abe06f0fe14a8e20e87f5dd0b90c31199f15aeccf63c0041d9eb34f71948"
+      }
+    },
+    {
+      "name": "doctrine/inflector",
+      "version": "2.0.10",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/doctrine/inflector.git",
+        "reference": "5817d0659c5b50c9b950feb9af7b9668e2c436bc"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/doctrine/inflector/legacy.zip/5817d0659c5b50c9b950feb9af7b9668e2c436bc",
+        "reference": "5817d0659c5b50c9b950feb9af7b9668e2c436bc",
+        "shasum": "263d70fe36532f1f59cbe920469fee52ce2c353c6e110f5b07ad8c0db871407a"
+      }
+    },
+    {
+      "name": "doctrine/lexer",
+      "version": "3.0.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/doctrine/lexer.git",
+        "reference": "71d305eaa6480d3d3460c7d053d1da7749fa9cca"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/doctrine/lexer/legacy.zip/71d305eaa6480d3d3460c7d053d1da7749fa9cca",
+        "reference": "71d305eaa6480d3d3460c7d053d1da7749fa9cca",
+        "shasum": "d93e23fc64e4d2e41d4f9efd442202219368e8a8769ad8136b8801710e861fde"
+      }
+    },
+    {
+      "name": "dragonmantank/cron-expression",
+      "version": "v3.6.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/dragonmantank/cron-expression.git",
+        "reference": "4189372ffeff09bf14f731f67a9de90c7b413ebe"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/dragonmantank/cron-expression/legacy.zip/4189372ffeff09bf14f731f67a9de90c7b413ebe",
+        "reference": "4189372ffeff09bf14f731f67a9de90c7b413ebe",
+        "shasum": "5a6842e306a1492c3845e56fca30a2647be5fafe76c316287284375ce879189b"
+      }
+    },
+    {
+      "name": "egulias/email-validator",
+      "version": "4.0.4",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/egulias/EmailValidator.git",
+        "reference": "d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/egulias/EmailValidator/legacy.zip/d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa",
+        "reference": "d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa",
+        "shasum": "76ab413a7b2a4331245bbc2a9bc447a3712ebdea969e6f7cd8dce4eff5c63f02"
+      }
+    },
+    {
+      "name": "fruitcake/php-cors",
+      "version": "v1.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/fruitcake/php-cors.git",
+        "reference": "3d158f36e7875e2f040f37bc0573956240a5a38b"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/fruitcake/php-cors/legacy.zip/3d158f36e7875e2f040f37bc0573956240a5a38b",
+        "reference": "3d158f36e7875e2f040f37bc0573956240a5a38b",
+        "shasum": "9cc729a830f46d57500e08a7b5f6e0e1570c42a3f9abe411919ec09a7b03b8dd"
+      }
+    },
+    {
+      "name": "graham-campbell/result-type",
+      "version": "v1.1.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/GrahamCampbell/Result-Type.git",
+        "reference": "3ba905c11371512af9d9bdd27d99b782216b6945"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/GrahamCampbell/Result-Type/legacy.zip/3ba905c11371512af9d9bdd27d99b782216b6945",
+        "reference": "3ba905c11371512af9d9bdd27d99b782216b6945",
+        "shasum": "87a92c18d267415f6f07c22f2bfbaf69269b5149e788a6c597c4b1a71bf37a99"
+      }
+    },
+    {
+      "name": "guzzlehttp/guzzle",
+      "version": "7.9.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/guzzle/guzzle.git",
+        "reference": "7b2f29fe81dc4da0ca0ea7d42107a0845946ea77"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/guzzle/guzzle/legacy.zip/7b2f29fe81dc4da0ca0ea7d42107a0845946ea77",
+        "reference": "7b2f29fe81dc4da0ca0ea7d42107a0845946ea77",
+        "shasum": "38c44eb0e919a4b60ad3930e06edea6f19ad0291cfa18b2a2493709fc392b37e"
+      }
+    },
+    {
+      "name": "guzzlehttp/promises",
+      "version": "2.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/guzzle/promises.git",
+        "reference": "481557b130ef3790cf82b713667b43030dc9c957"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/guzzle/promises/legacy.zip/481557b130ef3790cf82b713667b43030dc9c957",
+        "reference": "481557b130ef3790cf82b713667b43030dc9c957",
+        "shasum": "4e03bff9b9335b428ae5f39325ea22b82646392db99806181c029d8c2d520e99"
+      }
+    },
+    {
+      "name": "guzzlehttp/psr7",
+      "version": "2.7.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/guzzle/psr7.git",
+        "reference": "c2270caaabe631b3b44c85f99e5a04bbb8060d16"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/guzzle/psr7/legacy.zip/c2270caaabe631b3b44c85f99e5a04bbb8060d16",
+        "reference": "c2270caaabe631b3b44c85f99e5a04bbb8060d16",
+        "shasum": "2e9053ddfda8bac9fd7f104d26215bb9991843c07b8e3dda1aee57e4d2cfb64e"
+      }
+    },
+    {
+      "name": "guzzlehttp/uri-template",
+      "version": "v1.0.4",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/guzzle/uri-template.git",
+        "reference": "30e286560c137526eccd4ce21b2de477ab0676d2"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/guzzle/uri-template/legacy.zip/30e286560c137526eccd4ce21b2de477ab0676d2",
+        "reference": "30e286560c137526eccd4ce21b2de477ab0676d2",
+        "shasum": "45f21eefed9372dffc407234e1d80b9f684ed9f38992da434af5c4b494a1e008"
+      }
+    },
+    {
+      "name": "laravel/framework",
+      "version": "v12.40.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/laravel/framework.git",
+        "reference": "3159215d904a2b04c5b903bce0328d54f1688d0f"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/laravel/framework/legacy.zip/3159215d904a2b04c5b903bce0328d54f1688d0f",
+        "reference": "3159215d904a2b04c5b903bce0328d54f1688d0f",
+        "shasum": "5c10460c82e5c27cfebb346f930583f8097105aa991b747659df8ac5777fddb5"
+      }
+    },
+    {
+      "name": "laravel/prompts",
+      "version": "v0.3.6",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/laravel/prompts.git",
+        "reference": "86a8b692e8661d0fb308cec64f3d176821323077"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/laravel/prompts/legacy.zip/86a8b692e8661d0fb308cec64f3d176821323077",
+        "reference": "86a8b692e8661d0fb308cec64f3d176821323077",
+        "shasum": "e7aba15c3cf4d231058f92136ecbad084fcc1fc70680d26c24febc2c173cbe91"
+      }
+    },
+    {
+      "name": "laravel/serializable-closure",
+      "version": "v2.0.4",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/laravel/serializable-closure.git",
+        "reference": "b352cf0534aa1ae6b4d825d1e762e35d43f8a841"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/laravel/serializable-closure/legacy.zip/b352cf0534aa1ae6b4d825d1e762e35d43f8a841",
+        "reference": "b352cf0534aa1ae6b4d825d1e762e35d43f8a841",
+        "shasum": "fcc2c5c074e9572d6f5361158f14ea7044a14084022aff6db39f03fb32ebb663"
+      }
+    },
+    {
+      "name": "league/commonmark",
+      "version": "2.7.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/thephpleague/commonmark.git",
+        "reference": "10732241927d3971d28e7ea7b5712721fa2296ca"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/thephpleague/commonmark/legacy.zip/10732241927d3971d28e7ea7b5712721fa2296ca",
+        "reference": "10732241927d3971d28e7ea7b5712721fa2296ca",
+        "shasum": "094a3bfdf9a10fedf3ec973e702ce66e2c9659d8733c6aed38421fdb326575d4"
+      }
+    },
+    {
+      "name": "league/config",
+      "version": "v1.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/thephpleague/config.git",
+        "reference": "754b3604fb2984c71f4af4a9cbe7b57f346ec1f3"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/thephpleague/config/legacy.zip/754b3604fb2984c71f4af4a9cbe7b57f346ec1f3",
+        "reference": "754b3604fb2984c71f4af4a9cbe7b57f346ec1f3",
+        "shasum": "1ad93a2858d4479e29d29b88d0d3e4ac4221631b06959454ae4061d058414b7a"
+      }
+    },
+    {
+      "name": "league/flysystem",
+      "version": "3.30.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/thephpleague/flysystem.git",
+        "reference": "c139fd65c1f796b926f4aec0df37f6caa959a8da"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/thephpleague/flysystem/legacy.zip/c139fd65c1f796b926f4aec0df37f6caa959a8da",
+        "reference": "c139fd65c1f796b926f4aec0df37f6caa959a8da",
+        "shasum": "62247ff824ff3ea5d4f6a3a970af027acf676b09fa36363c5176cdb212efde60"
+      }
+    },
+    {
+      "name": "league/flysystem-local",
+      "version": "3.30.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/thephpleague/flysystem-local.git",
+        "reference": "6691915f77c7fb69adfb87dcd550052dc184ee10"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/thephpleague/flysystem-local/legacy.zip/6691915f77c7fb69adfb87dcd550052dc184ee10",
+        "reference": "6691915f77c7fb69adfb87dcd550052dc184ee10",
+        "shasum": "1c145289dc2789d653dfcd140a236e9697fe3ee3529433e095a2f7945a3bf29a"
+      }
+    },
+    {
+      "name": "league/mime-type-detection",
+      "version": "1.16.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/thephpleague/mime-type-detection.git",
+        "reference": "2d6702ff215bf922936ccc1ad31007edc76451b9"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/thephpleague/mime-type-detection/legacy.zip/2d6702ff215bf922936ccc1ad31007edc76451b9",
+        "reference": "2d6702ff215bf922936ccc1ad31007edc76451b9",
+        "shasum": "1ba8d6434a2f3bcc9bfce729faf1581c7039fb73afa7119770272c465d9d2f44"
+      }
+    },
+    {
+      "name": "league/uri",
+      "version": "7.5.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/thephpleague/uri.git",
+        "reference": "81fb5145d2644324614cc532b28efd0215bda430"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/thephpleague/uri/legacy.zip/81fb5145d2644324614cc532b28efd0215bda430",
+        "reference": "81fb5145d2644324614cc532b28efd0215bda430",
+        "shasum": "59154cf3f7c0a203366c12b3acc69968b7282564a3b62b38ce94edcbfdc45f2b"
+      }
+    },
+    {
+      "name": "league/uri-interfaces",
+      "version": "7.5.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/thephpleague/uri-interfaces.git",
+        "reference": "08cfc6c4f3d811584fb09c37e2849e6a7f9b0742"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/thephpleague/uri-interfaces/legacy.zip/08cfc6c4f3d811584fb09c37e2849e6a7f9b0742",
+        "reference": "08cfc6c4f3d811584fb09c37e2849e6a7f9b0742",
+        "shasum": "4fe47a77c6bec97b7f57cde9eb76b01f8e879f988a487c89a1d6ed415d7ed0a1"
+      }
+    },
+    {
+      "name": "monolog/monolog",
+      "version": "3.9.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Seldaek/monolog.git",
+        "reference": "10d85740180ecba7896c87e06a166e0c95a0e3b6"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/Seldaek/monolog/legacy.zip/10d85740180ecba7896c87e06a166e0c95a0e3b6",
+        "reference": "10d85740180ecba7896c87e06a166e0c95a0e3b6",
+        "shasum": "f51c6e93e5542a857d010c857bbac3a913796f0426d2dfbfeb4a4d62f00e582e"
+      }
+    },
+    {
+      "name": "mpdf/mpdf",
+      "version": "v8.2.5",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/mpdf/mpdf.git",
+        "reference": "e175b05e3e00977b85feb96a8cccb174ac63621f"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/mpdf/mpdf/legacy.zip/e175b05e3e00977b85feb96a8cccb174ac63621f",
+        "reference": "e175b05e3e00977b85feb96a8cccb174ac63621f",
+        "shasum": "50be611250b256f83725c6786481d24d6314ae379b0531cc8fab23aa27e88a00"
+      }
+    },
+    {
+      "name": "mpdf/psr-http-message-shim",
+      "version": "2.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/mpdf/psr-http-message-shim.git",
+        "reference": "1cf4c0b68b8461cea27411ff961482ce7687e34f"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/mpdf/psr-http-message-shim/legacy.zip/1cf4c0b68b8461cea27411ff961482ce7687e34f",
+        "reference": "1cf4c0b68b8461cea27411ff961482ce7687e34f",
+        "shasum": "8047c38ae17176e1690067794d7356943a8030b4b75f3415c6ab36dddec11bf9"
+      }
+    },
+    {
+      "name": "mpdf/psr-log-aware-trait",
+      "version": "v3.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/mpdf/psr-log-aware-trait.git",
+        "reference": "a633da6065e946cc491e1c962850344bb0bf3e78"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/mpdf/psr-log-aware-trait/legacy.zip/a633da6065e946cc491e1c962850344bb0bf3e78",
+        "reference": "a633da6065e946cc491e1c962850344bb0bf3e78",
+        "shasum": "eb85fb4090e77f3d7e342e1fe048292bbcdde0b75441e23362c645dbb8fbb2e1"
+      }
+    },
+    {
+      "name": "myclabs/deep-copy",
+      "version": "1.13.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/myclabs/DeepCopy.git",
+        "reference": "1720ddd719e16cf0db4eb1c6eca108031636d46c"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/myclabs/DeepCopy/legacy.zip/1720ddd719e16cf0db4eb1c6eca108031636d46c",
+        "reference": "1720ddd719e16cf0db4eb1c6eca108031636d46c",
+        "shasum": "962c02ffe7357c08189cf7cb51aed95dc645dc505c64260979d8256e5966f059"
+      }
+    },
+    {
+      "name": "nesbot/carbon",
+      "version": "3.10.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/briannesbitt/Carbon.git",
+        "reference": "8e3643dcd149ae0fe1d2ff4f2c8e4bbfad7c165f"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/briannesbitt/Carbon/legacy.zip/8e3643dcd149ae0fe1d2ff4f2c8e4bbfad7c165f",
+        "reference": "8e3643dcd149ae0fe1d2ff4f2c8e4bbfad7c165f",
+        "shasum": "5f904bc74f9add7e307d0a852adeee4f2523b0ff6753fa34e94361908e954a04"
+      }
+    },
+    {
+      "name": "nette/schema",
+      "version": "v1.4.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/nette/schema.git",
+        "reference": "af9fa8a86bfca9b02b10346220db26e62ef942ec"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/nette/schema/legacy.zip/af9fa8a86bfca9b02b10346220db26e62ef942ec",
+        "reference": "af9fa8a86bfca9b02b10346220db26e62ef942ec",
+        "shasum": "8784c9919c98e2b3e29872d95ad96153b493bf0d13e4f1fafc4b8ba3073053ed"
+      }
+    },
+    {
+      "name": "nette/utils",
+      "version": "v4.1.6",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/nette/utils.git",
+        "reference": "6bf24518accf32cf845bca305e0b92078700fd01"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/nette/utils/legacy.zip/6bf24518accf32cf845bca305e0b92078700fd01",
+        "reference": "6bf24518accf32cf845bca305e0b92078700fd01",
+        "shasum": "dd5ccd466c07720f936360e1a47766ebc19dc297120221ff0cfbdc85b2116d7b"
+      }
+    },
+    {
+      "name": "nunomaduro/termwind",
+      "version": "v2.3.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/nunomaduro/termwind.git",
+        "reference": "dfa08f390e509967a15c22493dc0bac5733d9123"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/nunomaduro/termwind/legacy.zip/dfa08f390e509967a15c22493dc0bac5733d9123",
+        "reference": "dfa08f390e509967a15c22493dc0bac5733d9123",
+        "shasum": "96b41959e660ecc957f30fd1605ba223d71cf0a539212166e027332f97ed92bc"
+      }
+    },
+    {
+      "name": "paragonie/random_compat",
+      "version": "v9.99.100",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/paragonie/random_compat.git",
+        "reference": "996434e5492cb4c3edcb9168db6fbb1359ef965a"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/paragonie/random_compat/legacy.zip/996434e5492cb4c3edcb9168db6fbb1359ef965a",
+        "reference": "996434e5492cb4c3edcb9168db6fbb1359ef965a",
+        "shasum": "ddcfc73490d9c864de6a52185058fb1f516cd2ba63869c4c7230b654a8a2c74f"
+      }
+    },
+    {
+      "name": "phpoption/phpoption",
+      "version": "1.9.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/schmittjoh/php-option.git",
+        "reference": "e3fac8b24f56113f7cb96af14958c0dd16330f54"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/schmittjoh/php-option/legacy.zip/e3fac8b24f56113f7cb96af14958c0dd16330f54",
+        "reference": "e3fac8b24f56113f7cb96af14958c0dd16330f54",
+        "shasum": "3827943ce902018eb7706eddddf38de7e843b4e3f5e29c9be8190026694d7c65"
+      }
+    },
+    {
+      "name": "psr/clock",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/php-fig/clock.git",
+        "reference": "e41a24703d4560fd0acb709162f73b8adfc3aa0d"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/php-fig/clock/legacy.zip/e41a24703d4560fd0acb709162f73b8adfc3aa0d",
+        "reference": "e41a24703d4560fd0acb709162f73b8adfc3aa0d",
+        "shasum": "72a2682083efc51108e5d7d0e880d45d85236100692c86d093c3f6f9205ae573"
+      }
+    },
+    {
+      "name": "psr/container",
+      "version": "2.0.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/php-fig/container.git",
+        "reference": "c71ecc56dfe541dbd90c5360474fbc405f8d5963"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/php-fig/container/legacy.zip/c71ecc56dfe541dbd90c5360474fbc405f8d5963",
+        "reference": "c71ecc56dfe541dbd90c5360474fbc405f8d5963",
+        "shasum": "3111f5b69d3a0f690f5f92d7aeacfb247f5ebd3c175088cce4b098e5d1b06ad7"
+      }
+    },
+    {
+      "name": "psr/event-dispatcher",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/php-fig/event-dispatcher.git",
+        "reference": "dbefd12671e8a14ec7f180cab83036ed26714bb0"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/php-fig/event-dispatcher/legacy.zip/dbefd12671e8a14ec7f180cab83036ed26714bb0",
+        "reference": "dbefd12671e8a14ec7f180cab83036ed26714bb0",
+        "shasum": "4d6a674cfd89a9957ead82e31ee4df785b2b1d215693add73184729a9a66d116"
+      }
+    },
+    {
+      "name": "psr/http-client",
+      "version": "1.0.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/php-fig/http-client.git",
+        "reference": "bb5906edc1c324c9a05aa0873d40117941e5fa90"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/php-fig/http-client/legacy.zip/bb5906edc1c324c9a05aa0873d40117941e5fa90",
+        "reference": "bb5906edc1c324c9a05aa0873d40117941e5fa90",
+        "shasum": "5d3fc583e721d451a0cc2073680476236199cd1680a0d9da1756e8152496deb5"
+      }
+    },
+    {
+      "name": "psr/http-factory",
+      "version": "1.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/php-fig/http-factory.git",
+        "reference": "2b4765fddfe3b508ac62f829e852b1501d3f6e8a"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/php-fig/http-factory/legacy.zip/2b4765fddfe3b508ac62f829e852b1501d3f6e8a",
+        "reference": "2b4765fddfe3b508ac62f829e852b1501d3f6e8a",
+        "shasum": "a3c397252b6c1c15e60ad6fae927d61edbf4059f3473080bb1b3b40deabf80d2"
+      }
+    },
+    {
+      "name": "psr/http-message",
+      "version": "2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/php-fig/http-message.git",
+        "reference": "402d35bcb92c70c026d1a6a9883f06b2ead23d71"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/php-fig/http-message/legacy.zip/402d35bcb92c70c026d1a6a9883f06b2ead23d71",
+        "reference": "402d35bcb92c70c026d1a6a9883f06b2ead23d71",
+        "shasum": "d561d2c36e2e3c0ee8b54e0e9652b3bfa13cd763e5e6f93400969001f3a7968d"
+      }
+    },
+    {
+      "name": "psr/log",
+      "version": "3.0.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/php-fig/log.git",
+        "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/php-fig/log/legacy.zip/f16e1d5863e37f8d8c2a01719f5b34baa2b714d3",
+        "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3",
+        "shasum": "1e8dcf2df933fc3440b29146c5ca4e93ece51c5c7a9ac9653d926ec971c90892"
+      }
+    },
+    {
+      "name": "psr/simple-cache",
+      "version": "3.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/php-fig/simple-cache.git",
+        "reference": "764e0b3939f5ca87cb904f570ef9be2d78a07865"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/php-fig/simple-cache/legacy.zip/764e0b3939f5ca87cb904f570ef9be2d78a07865",
+        "reference": "764e0b3939f5ca87cb904f570ef9be2d78a07865",
+        "shasum": "e899e363a85c26b3f1a621182b6eed2a37a71d823410ac949a1cbfd4b655ec41"
+      }
+    },
+    {
+      "name": "ralouphie/getallheaders",
+      "version": "3.0.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ralouphie/getallheaders.git",
+        "reference": "120b605dfeb996808c31b6477290a714d356e822"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/ralouphie/getallheaders/legacy.zip/120b605dfeb996808c31b6477290a714d356e822",
+        "reference": "120b605dfeb996808c31b6477290a714d356e822",
+        "shasum": "ef0165da5690da666ab4cb88bb4cec0d50372e3e7c922532c5795a3567b367af"
+      }
+    },
+    {
+      "name": "ramsey/collection",
+      "version": "2.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ramsey/collection.git",
+        "reference": "3c5990b8a5e0b79cd1cf11c2dc1229e58e93f109"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/ramsey/collection/legacy.zip/3c5990b8a5e0b79cd1cf11c2dc1229e58e93f109",
+        "reference": "3c5990b8a5e0b79cd1cf11c2dc1229e58e93f109",
+        "shasum": "97acfb39080071ee6961afb1d2593fb939a2ea3d1440d6f6e4df612caa29282e"
+      }
+    },
+    {
+      "name": "ramsey/uuid",
+      "version": "4.7.6",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ramsey/uuid.git",
+        "reference": "91039bc1faa45ba123c4328958e620d382ec7088"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/ramsey/uuid/legacy.zip/91039bc1faa45ba123c4328958e620d382ec7088",
+        "reference": "91039bc1faa45ba123c4328958e620d382ec7088",
+        "shasum": "32417812414e3929c1e0942ab136fa8e2bae1461e25af75218d809021690d958"
+      }
+    },
+    {
+      "name": "setasign/fpdi",
+      "version": "v2.6.4",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Setasign/FPDI.git",
+        "reference": "4b53852fde2734ec6a07e458a085db627c60eada"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/Setasign/FPDI/legacy.zip/4b53852fde2734ec6a07e458a085db627c60eada",
+        "reference": "4b53852fde2734ec6a07e458a085db627c60eada",
+        "shasum": "3fc1ce0e5ccdeebb7d430ae32799fcd78b19806b3b3e4aa20346bbe0e5f6dc3b"
+      }
+    },
+    {
+      "name": "symfony/clock",
+      "version": "v7.4.21",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/clock.git",
+        "reference": "07437f612dca89c1894c1db04491002b1e798f03"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/clock/legacy.zip/07437f612dca89c1894c1db04491002b1e798f03",
+        "reference": "07437f612dca89c1894c1db04491002b1e798f03",
+        "shasum": "61ed55c4a0d2fb81983359ffd75b8b92e9d7b1c78c69c57217fe1eb3beae8a8b"
+      }
+    },
+    {
+      "name": "symfony/console",
+      "version": "v7.3.10",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/console.git",
+        "reference": "a28c3e5b4df406e8fae8e9b18c40557b5dfc430c"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/console/legacy.zip/a28c3e5b4df406e8fae8e9b18c40557b5dfc430c",
+        "reference": "a28c3e5b4df406e8fae8e9b18c40557b5dfc430c",
+        "shasum": "c26eebc3e5ee3222aad8558bfa83bb2777c3c82d1ef084f10bf1a5f535ccfeb1"
+      }
+    },
+    {
+      "name": "symfony/css-selector",
+      "version": "v7.4.22",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/css-selector.git",
+        "reference": "4cdbb4a575111d771791339a9d5231155918f699"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/css-selector/legacy.zip/4cdbb4a575111d771791339a9d5231155918f699",
+        "reference": "4cdbb4a575111d771791339a9d5231155918f699",
+        "shasum": "04f4a92a516bd6dcf4466246363f217889fbfba7c73c146dd1deea5d4cf8c395"
+      }
+    },
+    {
+      "name": "symfony/deprecation-contracts",
+      "version": "v3.6.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/deprecation-contracts.git",
+        "reference": "63afe740e99a13ba87ec199bb07bbdee937a5b62"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/deprecation-contracts/legacy.zip/63afe740e99a13ba87ec199bb07bbdee937a5b62",
+        "reference": "63afe740e99a13ba87ec199bb07bbdee937a5b62",
+        "shasum": "7e357a38d42e163006ee3d5131aeabb81b3634167dc159023563a131ab969fae"
+      }
+    },
+    {
+      "name": "symfony/error-handler",
+      "version": "v7.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/error-handler.git",
+        "reference": "cf68d225bc43629de4ff54778029aee6dc191b83"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/error-handler/legacy.zip/cf68d225bc43629de4ff54778029aee6dc191b83",
+        "reference": "cf68d225bc43629de4ff54778029aee6dc191b83",
+        "shasum": "aa664effed24c50def6f36d153f8c875948a0f569fadce881b3cb5f51b42c5cc"
+      }
+    },
+    {
+      "name": "symfony/event-dispatcher",
+      "version": "v7.4.17",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/event-dispatcher.git",
+        "reference": "d269974ee93c61d03620ffee358355bfdb471d66"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/event-dispatcher/legacy.zip/d269974ee93c61d03620ffee358355bfdb471d66",
+        "reference": "d269974ee93c61d03620ffee358355bfdb471d66",
+        "shasum": "db81a45d0607975454ccbcb3e750e71e6ff7a0020ef4da0a3c85abe78124ebec"
+      }
+    },
+    {
+      "name": "symfony/event-dispatcher-contracts",
+      "version": "v3.6.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/event-dispatcher-contracts.git",
+        "reference": "59eb412e93815df44f05f342958efa9f46b1e586"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/event-dispatcher-contracts/legacy.zip/59eb412e93815df44f05f342958efa9f46b1e586",
+        "reference": "59eb412e93815df44f05f342958efa9f46b1e586",
+        "shasum": "ae27c69203ca917528252fa2fce2e05ce461befd2bfd698e32673bd26309d349"
+      }
+    },
+    {
+      "name": "symfony/finder",
+      "version": "v7.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/finder.git",
+        "reference": "ec2344cf77a48253bbca6939aa3d2477773ea63d"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/finder/legacy.zip/ec2344cf77a48253bbca6939aa3d2477773ea63d",
+        "reference": "ec2344cf77a48253bbca6939aa3d2477773ea63d",
+        "shasum": "befb4a73dce2e36c128292cb05216a3f1c104890574c51f33940e92ae5c9911e"
+      }
+    },
+    {
+      "name": "symfony/http-client-contracts",
+      "version": "v3.6.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/http-client-contracts.git",
+        "reference": "75d7043853a42837e68111812f4d964b01e5101c"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/http-client-contracts/legacy.zip/75d7043853a42837e68111812f4d964b01e5101c",
+        "reference": "75d7043853a42837e68111812f4d964b01e5101c",
+        "shasum": "72e9c3486b2c399b6269de6444d0f546d0771e535ebf13a051f3dea5c2c7dc26"
+      }
+    },
+    {
+      "name": "symfony/http-foundation",
+      "version": "v7.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/http-foundation.git",
+        "reference": "4236baf01609667d53b20371486228231eb135fd"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/http-foundation/legacy.zip/4236baf01609667d53b20371486228231eb135fd",
+        "reference": "4236baf01609667d53b20371486228231eb135fd",
+        "shasum": "e9d3100edd3c8f45389face34eb1383236fc2e272a15badc560bd1ecff600192"
+      }
+    },
+    {
+      "name": "symfony/http-kernel",
+      "version": "v7.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/http-kernel.git",
+        "reference": "ac7b8e163e8c83dce3abcc055a502d4486051a9f"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/http-kernel/legacy.zip/ac7b8e163e8c83dce3abcc055a502d4486051a9f",
+        "reference": "ac7b8e163e8c83dce3abcc055a502d4486051a9f",
+        "shasum": "32bf92767c5e287baa073e5efaa79b6b6a8192c0af80abb214ce953ead9e47d8"
+      }
+    },
+    {
+      "name": "symfony/mailer",
+      "version": "v7.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/mailer.git",
+        "reference": "0f375bbbde96ae8c78e4aa3e63aabd486e33364c"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/mailer/legacy.zip/0f375bbbde96ae8c78e4aa3e63aabd486e33364c",
+        "reference": "0f375bbbde96ae8c78e4aa3e63aabd486e33364c",
+        "shasum": "e26baa7b07936503856fd5bea8855dd1c3961d71ba821742cbcbaee86ac017d5"
+      }
+    },
+    {
+      "name": "symfony/mime",
+      "version": "v7.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/mime.git",
+        "reference": "0e7b19b2f399c31df0cdbe5d8cbf53f02f6cfcd9"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/mime/legacy.zip/0e7b19b2f399c31df0cdbe5d8cbf53f02f6cfcd9",
+        "reference": "0e7b19b2f399c31df0cdbe5d8cbf53f02f6cfcd9",
+        "shasum": "e6be8253fd6542e22c6dbf02b99a1ab504c7a57526ea267ec59469ab896a808f"
+      }
+    },
+    {
+      "name": "symfony/polyfill-ctype",
+      "version": "v1.33.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/polyfill-ctype.git",
+        "reference": "a3cc8b044a6ea513310cbd48ef7333b384945638"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/polyfill-ctype/legacy.zip/a3cc8b044a6ea513310cbd48ef7333b384945638",
+        "reference": "a3cc8b044a6ea513310cbd48ef7333b384945638",
+        "shasum": "b661f9c228134e1bd7016f4f72debc81d5e5fb6288433c1bc56e8591c5a78abf"
+      }
+    },
+    {
+      "name": "symfony/polyfill-intl-grapheme",
+      "version": "v1.33.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/polyfill-intl-grapheme.git",
+        "reference": "380872130d3a5dd3ace2f4010d95125fde5d5c70"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/polyfill-intl-grapheme/legacy.zip/380872130d3a5dd3ace2f4010d95125fde5d5c70",
+        "reference": "380872130d3a5dd3ace2f4010d95125fde5d5c70",
+        "shasum": "c63bd45587a23901739150a4cf5e3c123977844793a440abac3f05666ac29408"
+      }
+    },
+    {
+      "name": "symfony/polyfill-intl-icu",
+      "version": "v1.33.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/polyfill-intl-icu.git",
+        "reference": "bfc8fa13dbaf21d69114b0efcd72ab700fb04d0c"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/polyfill-intl-icu/legacy.zip/bfc8fa13dbaf21d69114b0efcd72ab700fb04d0c",
+        "reference": "bfc8fa13dbaf21d69114b0efcd72ab700fb04d0c",
+        "shasum": "887a81797eefa23872cef6f5af68f99d018de2780fc72f864a16b9c140e1ecc5"
+      }
+    },
+    {
+      "name": "symfony/polyfill-intl-idn",
+      "version": "v1.33.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/polyfill-intl-idn.git",
+        "reference": "9614ac4d8061dc257ecc64cba1b140873dce8ad3"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/polyfill-intl-idn/legacy.zip/9614ac4d8061dc257ecc64cba1b140873dce8ad3",
+        "reference": "9614ac4d8061dc257ecc64cba1b140873dce8ad3",
+        "shasum": "128052c78cb88f9b02ecff99dad282f9bce9128a0c42c3b1d4f759de22e5a79b"
+      }
+    },
+    {
+      "name": "symfony/polyfill-intl-normalizer",
+      "version": "v1.33.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/polyfill-intl-normalizer.git",
+        "reference": "3833d7255cc303546435cb650316bff708a1c75c"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/polyfill-intl-normalizer/legacy.zip/3833d7255cc303546435cb650316bff708a1c75c",
+        "reference": "3833d7255cc303546435cb650316bff708a1c75c",
+        "shasum": "b23bbde26285237ee98cd84bb9c799874c6a888a9974740165ae9fc4ad113863"
+      }
+    },
+    {
+      "name": "symfony/polyfill-mbstring",
+      "version": "v1.33.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/polyfill-mbstring.git",
+        "reference": "6d857f4d76bd4b343eac26d6b539585d2bc56493"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/polyfill-mbstring/legacy.zip/6d857f4d76bd4b343eac26d6b539585d2bc56493",
+        "reference": "6d857f4d76bd4b343eac26d6b539585d2bc56493",
+        "shasum": "081c7103a35ff2ac92045f136914563aae81e4f7ce87bf69dcc73dc09a242a3d"
+      }
+    },
+    {
+      "name": "symfony/polyfill-php80",
+      "version": "v1.33.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/polyfill-php80.git",
+        "reference": "0cc9dd0f17f61d8131e7df6b84bd344899fe2608"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/polyfill-php80/legacy.zip/0cc9dd0f17f61d8131e7df6b84bd344899fe2608",
+        "reference": "0cc9dd0f17f61d8131e7df6b84bd344899fe2608",
+        "shasum": "935765283ec738aec6d0432f4d8fc9805e1d2b6d09aa92ce512c7d0cc155912e"
+      }
+    },
+    {
+      "name": "symfony/polyfill-php83",
+      "version": "v1.33.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/polyfill-php83.git",
+        "reference": "17f6f9a6b1735c0f163024d959f700cfbc5155e5"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/polyfill-php83/legacy.zip/17f6f9a6b1735c0f163024d959f700cfbc5155e5",
+        "reference": "17f6f9a6b1735c0f163024d959f700cfbc5155e5",
+        "shasum": "e5620f1dfd2d19a445cf6d5f2d4dd530dca68e9b3c385f16da36b942007906c7"
+      }
+    },
+    {
+      "name": "symfony/polyfill-php84",
+      "version": "v1.33.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/polyfill-php84.git",
+        "reference": "d8ced4d875142b6a7426000426b8abc631d6b191"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/polyfill-php84/legacy.zip/d8ced4d875142b6a7426000426b8abc631d6b191",
+        "reference": "d8ced4d875142b6a7426000426b8abc631d6b191",
+        "shasum": "bdb9c0cec8ebbeb18196c6cee74c73f72d4b2865ddc19017d166f444f3a107d0"
+      }
+    },
+    {
+      "name": "symfony/polyfill-php85",
+      "version": "v1.44.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/polyfill-php85.git",
+        "reference": "94c794cb5ba51784bc259f11e9f128593297d8dc"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/polyfill-php85/legacy.zip/94c794cb5ba51784bc259f11e9f128593297d8dc",
+        "reference": "94c794cb5ba51784bc259f11e9f128593297d8dc",
+        "shasum": "44d6cf7e4170d9340aa7449f31514c1b93309423910600d19b4a15155616303b"
+      }
+    },
+    {
+      "name": "symfony/polyfill-uuid",
+      "version": "v1.33.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/polyfill-uuid.git",
+        "reference": "21533be36c24be3f4b1669c4725c7d1d2bab4ae2"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/polyfill-uuid/legacy.zip/21533be36c24be3f4b1669c4725c7d1d2bab4ae2",
+        "reference": "21533be36c24be3f4b1669c4725c7d1d2bab4ae2",
+        "shasum": "09d42093d1adb870f2cf609802f6302ba6818ca722d58f0d53f0584ce9011d6d"
+      }
+    },
+    {
+      "name": "symfony/process",
+      "version": "v7.4.24",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/process.git",
+        "reference": "e88ac51768062ad548bf2f900c52231e7e83e475"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/process/legacy.zip/e88ac51768062ad548bf2f900c52231e7e83e475",
+        "reference": "e88ac51768062ad548bf2f900c52231e7e83e475",
+        "shasum": "6048820dff6a97ccd5b836424b907037a69f3c2f75ff3e5805036a850fc5c322"
+      }
+    },
+    {
+      "name": "symfony/routing",
+      "version": "v7.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/routing.git",
+        "reference": "8e213820c5fea844ecea29203d2a308019007c15"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/routing/legacy.zip/8e213820c5fea844ecea29203d2a308019007c15",
+        "reference": "8e213820c5fea844ecea29203d2a308019007c15",
+        "shasum": "599cea2ee548025b2bc7b4d6c26719a928561fd5d617a211cdf7470e8ae00452"
+      }
+    },
+    {
+      "name": "symfony/service-contracts",
+      "version": "v3.6.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/service-contracts.git",
+        "reference": "f021b05a130d35510bd6b25fe9053c2a8a15d5d4"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/service-contracts/legacy.zip/f021b05a130d35510bd6b25fe9053c2a8a15d5d4",
+        "reference": "f021b05a130d35510bd6b25fe9053c2a8a15d5d4",
+        "shasum": "67ac7a60f6ed6536dc2b24ea2ea2b083dd2e669d2ba5faf32cf695d3c5dbe63d"
+      }
+    },
+    {
+      "name": "symfony/string",
+      "version": "v7.3.8",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/string.git",
+        "reference": "0b1f55d79b9effb940d376799dba7cf6f2dee420"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/string/legacy.zip/0b1f55d79b9effb940d376799dba7cf6f2dee420",
+        "reference": "0b1f55d79b9effb940d376799dba7cf6f2dee420",
+        "shasum": "0e7e512df053f1706bbbc65ef263778c4a3ee1622a4a3bb933884677560acdd2"
+      }
+    },
+    {
+      "name": "symfony/translation",
+      "version": "v7.4.24",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/translation.git",
+        "reference": "13b07cbe2823133c0b7ba76ebdf6d6aa57d1e546"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/translation/legacy.zip/13b07cbe2823133c0b7ba76ebdf6d6aa57d1e546",
+        "reference": "13b07cbe2823133c0b7ba76ebdf6d6aa57d1e546",
+        "shasum": "8beb88b3ae70398d13b1253b8bca2831ae331ad63c6637905795df8e4de4636a"
+      }
+    },
+    {
+      "name": "symfony/translation-contracts",
+      "version": "v3.6.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/translation-contracts.git",
+        "reference": "df210c7a2573f1913b2d17cc95f90f53a73d8f7d"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/translation-contracts/legacy.zip/df210c7a2573f1913b2d17cc95f90f53a73d8f7d",
+        "reference": "df210c7a2573f1913b2d17cc95f90f53a73d8f7d",
+        "shasum": "c3977d4e0072c9a50b75523612261543ce67c8f613a467fe614e47af692fc126"
+      }
+    },
+    {
+      "name": "symfony/uid",
+      "version": "v7.4.21",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/uid.git",
+        "reference": "3e706a245b5343ea93be9cafe84525bfb54e60fc"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/uid/legacy.zip/3e706a245b5343ea93be9cafe84525bfb54e60fc",
+        "reference": "3e706a245b5343ea93be9cafe84525bfb54e60fc",
+        "shasum": "fb25aaad15414e177b688e44db10cee25c07faf7b77286f1a49c16487fc4a97a"
+      }
+    },
+    {
+      "name": "symfony/var-dumper",
+      "version": "v7.4.24",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/var-dumper.git",
+        "reference": "04112d9b77043f1ffb2d70d78aaf09c067c80079"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/symfony/var-dumper/legacy.zip/04112d9b77043f1ffb2d70d78aaf09c067c80079",
+        "reference": "04112d9b77043f1ffb2d70d78aaf09c067c80079",
+        "shasum": "4e1869b4a48b543f57da1b50f60fa73498471c02162a3a64e5d688f868b516d4"
+      }
+    },
+    {
+      "name": "tijsverkoyen/css-to-inline-styles",
+      "version": "v2.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/tijsverkoyen/CssToInlineStyles.git",
+        "reference": "0d72ac1c00084279c1816675284073c5a337c20d"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/tijsverkoyen/CssToInlineStyles/legacy.zip/0d72ac1c00084279c1816675284073c5a337c20d",
+        "reference": "0d72ac1c00084279c1816675284073c5a337c20d",
+        "shasum": "fd5718177a3bb6c054390a80aa2f4bcc380377ac3fe39c8ddced97d9fbed3e54"
+      }
+    },
+    {
+      "name": "vlucas/phpdotenv",
+      "version": "v5.6.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/vlucas/phpdotenv.git",
+        "reference": "a59a13791077fe3d44f90e7133eb68e7d22eaff2"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/vlucas/phpdotenv/legacy.zip/a59a13791077fe3d44f90e7133eb68e7d22eaff2",
+        "reference": "a59a13791077fe3d44f90e7133eb68e7d22eaff2",
+        "shasum": "f2c3353097f16df486bc72c765825eae480119e53506d225fda706cf92602265"
+      }
+    },
+    {
+      "name": "voku/portable-ascii",
+      "version": "2.0.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/voku/portable-ascii.git",
+        "reference": "b1d923f88091c6bf09699efcd7c8a1b1bfd7351d"
+      },
+      "type": "library",
+      "license": [],
+      "description": "",
+      "dist": {
+        "type": "zip",
+        "url": "https://codeload.github.com/voku/portable-ascii/legacy.zip/b1d923f88091c6bf09699efcd7c8a1b1bfd7351d",
+        "reference": "b1d923f88091c6bf09699efcd7c8a1b1bfd7351d",
+        "shasum": "4ca943d22ad67fa94a34b9d598ca156b92a693d0c7214f2550fa548287a6bcf4"
+      }
+    }
+  ],
+  "packages-dev": [],
+  "aliases": [],
+  "minimum-stability": "stable",
+  "stability-flags": {},
+  "prefer-stable": true,
+  "prefer-lowest": false,
+  "platform": {},
+  "platform-dev": {},
+  "plugin-api-version": "2.6.0"
+}

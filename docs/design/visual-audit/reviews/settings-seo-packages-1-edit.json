@@ -1,0 +1,9 @@
+{
+ "route": "/settings/seo-packages/1/edit",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "SEO package prefilled with code, page budget and description; the zero-means-unlimited hint is present here too.",
+ "defects": []
+}

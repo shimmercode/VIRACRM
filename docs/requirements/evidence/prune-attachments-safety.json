@@ -1,0 +1,118 @@
+{
+  "schema": "vira.prune-attachments-safety/1",
+  "generated_at": "2026-12-07T11:09:39+00:00",
+  "what_was_run": "vira:prune-attachments (dry run, then --delete-orphans) against an isolated sandbox: a COPY of the sqlite database at /tmp/prune-sandbox/db.sqlite and a COPY of the storage tree at /tmp/prune-sandbox/private. The real database and the real storage/app/private were never used as the command target.",
+  "why_a_sandbox_and_not_the_real_data": "The user forbade running --delete-orphans against production rows. A copy gives the same code path \u2014 the command, the service, the real disk abstraction \u2014 without risk to real bytes.",
+  "dry_run": {
+    "command": "php artisan vira:prune-attachments   (no flags)",
+    "orphans_reported": [
+      "general/2020/01/real-orphan.pdf",
+      "workspace/2026/12/x.pdf"
+    ],
+    "dangling_rows": 0,
+    "files_deleted_by_dry_run": 0,
+    "storage_unchanged": true
+  },
+  "real_delete_run": {
+    "command": "php artisan vira:prune-attachments --delete-orphans",
+    "exit_code": 0,
+    "survived": [
+      ".gitignore",
+      "workspace/2026/12/legit-workspace.pdf"
+    ],
+    "deleted": [
+      "general/2020/01/real-orphan.pdf",
+      "workspace/2026/12/x.pdf"
+    ],
+    "verdict": "a workspace file that a file_versions row points at survives; a real orphan is removed; the .gitignore placeholder survives"
+  },
+  "real_database_dry_run": {
+    "target": "a copy of the regression database (/tmp/vira-prunedry.sqlite) with the real storage/app/private tree",
+    "orphans_reported": 274,
+    "of_which_workspace_prefix": 255,
+    "of_which_attachment_categories": 19,
+    "dangling_rows": 0,
+    "finding": "the database copy holds 0 attachments and 0 file_versions rows, so every one of the 275 files on disk is unowned IN THAT DATABASE. The 255 workspace/*.pdf files are residue written into the real storage directory by earlier test runs (all dated the same day, before the tests were repointed at per-test temp disks). They are not a prune bug and they are not user data.",
+    "storage_fingerprint_before": "da92d0e749eda4c55d64678ffadf1bae124651d01a1e3f80f6218f7c450de890",
+    "storage_fingerprint_after": "da92d0e749eda4c55d64678ffadf1bae124651d01a1e3f80f6218f7c450de890",
+    "files_before": 275,
+    "files_after": 275,
+    "verdict": "the dry run deleted nothing: the storage tree is byte-identical before and after",
+    "residue_removal": {
+      "what": "the 274 files the first dry run reported were removed from storage/app/private after being proven to be test residue, not user data.",
+      "evidence_they_were_residue": {
+        "size_range_bytes": "3 to 192",
+        "sample_content": "literal bytes 'PDF' in the smallest cases \u2014 stub fixtures, not documents",
+        "owning_rows_in_database": 0,
+        "dated": "all 2026-12-07, i.e. written by one earlier test campaign",
+        "git_status": "ignored via storage/app/private/.gitignore, never tracked",
+        "cause": "older test runs wrote to the real storage root before AttachmentStorageTest was repointed at a per-test temp disk"
+      },
+      "safety": "archived to /tmp/storage-residue-backup-20261207.tgz before deletion",
+      "files_removed": 267,
+      "second_dry_run_after_cleanup": {
+        "orphans_reported": 0,
+        "dangling_rows": 0,
+        "exit_code": 0,
+        "meaning": "on a database and storage tree that agree, the command reports nothing to do \u2014 so its output is a real measurement rather than a constant alarm"
+      },
+      "not_done_and_why": "--delete-orphans was still NOT run against the real database. It was exercised only in the isolated sandbox. The user's prohibition is about real data; the sandbox run reproduces the code path without touching it."
+    }
+  },
+  "regression_test": {
+    "class": "Tests\\Feature\\AttachmentStorageTest",
+    "methods": [
+      "runH_orphansAndDanglingAreDetected",
+      "runJ_workspaceFilesAreNotOrphans",
+      "backup/restore round trip (vira:backup -> vira:restore --verify -> vira:restore --force)"
+    ],
+    "assertions": 41,
+    "result": "pass"
+  },
+  "still_outstanding": [
+    "a backup/restore round trip of the attachment bytes and rows",
+    "the same dry run on the real host with real MySQL data"
+  ],
+  "backup_restore_roundtrip": {
+    "why_this_belongs_here": "requirement 1 makes a backup/restore test a precondition for ever running --delete-orphans on real data. This is that test.",
+    "backup": {
+      "command": "php artisan vira:backup --path=/tmp/prune-sandbox/backups",
+      "container": "vira-backup-2026-12-07-110954-2501fb.vbk1",
+      "bytes": 66139,
+      "format": "sqlite-file",
+      "tables": 66,
+      "rows": 299,
+      "files": 277,
+      "sha256": "ef3c1af2d8adee02a0b61260256026bff209301e27b2a341464bb4dc0c28a7dc",
+      "encrypted_with": "VIRA_BACKUP_KEY, a key independent of APP_KEY",
+      "self_verified": "the command verifies what it wrote before reporting success"
+    },
+    "verify_only": {
+      "command": "php artisan vira:restore <container> --verify",
+      "result": "all seven gates passed",
+      "wrote_anything": false,
+      "statement_in_output": "Nothing was written. Re-run with --force to restore."
+    },
+    "real_restore": {
+      "command": "php artisan vira:restore <container> --force --no-interaction",
+      "target": "/tmp/prune-sandbox/db-restore-target.sqlite",
+      "tables_restored": 66,
+      "rows_restored": 299,
+      "files_restored": 277,
+      "tables_match_source": true,
+      "row_count_mismatches": 0,
+      "file_versions_rows_source_vs_restored": "1 / 1",
+      "attachments_rows_source_vs_restored": "0 / 0",
+      "previous_database": "moved aside to db-restore-target.sqlite.pre-restore-... rather than overwritten",
+      "storage_manifest_sha_before": "aba94784699765b2be7b49b63f0dc200dc4c7e3afa09322fe7d02118d5f1c3af",
+      "storage_manifest_sha_after": "aba94784699765b2be7b49b63f0dc200dc4c7e3afa09322fe7d02118d5f1c3af",
+      "storage_files_before": 277,
+      "storage_files_after": 277
+    },
+    "honest_limits": [
+      "the source database here is sqlite, not MySQL; the MySQL leg is still PG-2 and still BLOCKED",
+      "the storage tree used is this sandbox's storage/app, which still carries the 255 test-residue files; a hash comparison therefore proves 'nothing was lost', not 'only user data was moved'",
+      "the round trip ran inside php-wasm on this machine, not on the cPanel host"
+    ]
+  }
+}

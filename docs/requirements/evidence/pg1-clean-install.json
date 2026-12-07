@@ -1,0 +1,83 @@
+{
+  "schema": "vira.pg1-clean-install/1",
+  "generated_at": "2026-11-22T00:00:00+00:00",
+  "claim": "composer.lock alone names a dependency tree sufficient to boot the application",
+  "lock": {
+    "sha256": "bf7bdfc4d72e2f436d4a228fe9d5bc2e34281e03cd0fef7b2eb8199d6e032e5d",
+    "content_hash": "84d94cf70615fb88488180e98d89b2cc",
+    "content_hash_matches_composer_algorithm": true,
+    "content_hash_verified_by": "independent PHP reimplementation of Composer\\Package\\Locker::getContentHash()",
+    "packages": 81,
+    "all_pinned_to_40_char_commit": true,
+    "all_have_dist_shasum": true,
+    "total_verified_bytes": 53271632,
+    "deterministic": "three consecutive pin runs produced a byte-identical lock"
+  },
+  "clean_install": {
+    "tool": "tools/dev/install-from-lock.py",
+    "target": "/tmp/clean-vendor",
+    "vendor_present_before": false,
+    "packages_installed": 81,
+    "packages_expected": 81,
+    "shasums_verified": "81/81",
+    "composer_binary_available": false,
+    "note": "composer.phar cannot be downloaded in this sandbox (redirect to release-assets.githubusercontent.com is blocked), so the install is performed by a from-lock installer rather than by composer itself. It consumes ONLY composer.lock and verifies every dist.shasum."
+  },
+  "boot": {
+    "laravel_version": "12.40.0",
+    "laravel_loaded_from": "/tmp/clean-vendor/laravel/framework/src",
+    "bootstrap_providers": "ok",
+    "migrations_applied": 21,
+    "seed_users": 1,
+    "routes_registered": 183,
+    "tables_created": 67,
+    "note": "migrations_applied counts rows in the `migrations` table (one per migration file); tables_created is the resulting table count. These are different numbers and the earlier evidence conflated them."
+  },
+  "tests_on_clean_tree": {
+    "runner": "tests/run.php with VIRA_AUTOLOAD=/tmp/clean-vendor/autoload.php",
+    "classes": {
+      "MoneyTest": {
+        "pass": 1,
+        "assertions": 52
+      },
+      "JalaliDateTest": {
+        "pass": 1,
+        "assertions": 56
+      },
+      "ReminderScheduleTest": {
+        "pass": 1,
+        "assertions": 43
+      },
+      "EnvelopeEncrypterTest": {
+        "pass": 1,
+        "assertions": 26
+      }
+    },
+    "classes_run": 4
+  },
+  "still_not_proven_by_this_environment": [
+    "composer itself running `composer install` (binary unobtainable here)",
+    "MySQL/Apache-backed runtime",
+    "network fetch of the 81 archives from a clean machine on a real host"
+  ],
+  "reproven": {
+    "why": "composer.json gained seven ext-* requirements, which changes the lock content-hash. The install, boot and test figures above were RE-RUN against the new lock rather than carried forward.",
+    "previous_lock_sha256": "441aa0b814d9a147e7e0ca1e1f9d69dc7302c91ba599433fd369c55aeef79dbf",
+    "reproduce": [
+      "rm -rf /tmp/clean-vendor",
+      "python3 tools/dev/install-from-lock.py",
+      "python3 tools/dev/autoload-from-packages.py /tmp/clean-vendor",
+      "boot bootstrap/app.php against /tmp/clean-vendor/autoload.php, then migrate",
+      "VIRA_AUTOLOAD=/tmp/clean-vendor/autoload.php tests/run.php --class=<name> for each class above"
+    ],
+    "measured": {
+      "packages_installed": 81,
+      "shasums_verified": "81/81",
+      "laravel_version": "12.40.0",
+      "bootstrap_providers": "ok",
+      "routes_registered": 183,
+      "migrations_applied": 21,
+      "tables_created": 67
+    }
+  }
+}

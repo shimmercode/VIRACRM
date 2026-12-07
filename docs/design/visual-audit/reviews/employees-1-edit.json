@@ -1,0 +1,9 @@
+{
+ "route": "/employees/1/edit",
+ "status": "REVIEWED",
+ "viewed": [
+  768
+ ],
+ "notes": "Personal particulars and collaboration terms prefilled; the national-ID field shows Latin digits, consistent with formatAscii for typed values.",
+ "defects": []
+}

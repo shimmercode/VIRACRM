@@ -1,0 +1,668 @@
+{
+  "generatedAt": "2026-12-02T06:54:18.289Z",
+  "what_this_proves": "That an image file exists for a screen at a width, and that it is a PNG whose dimensions are consistent with a real capture. Nothing more.",
+  "what_this_cannot_prove": [
+    "that the screenshot shows the intended screen",
+    "that RTL layout is correct",
+    "that the font rendered rather than falling back",
+    "that nothing overflows at 360px",
+    "that focus is visible and keyboard order is sane",
+    "that error, empty and loading states look right"
+  ],
+  "review_requirement": "Every screen stays unverified until a person looks at it, or a screen reader confirms it. The acceptance directive forbids substituting file existence for that.",
+  "capture_capability": "No Playwright in this sandbox, so no new screenshot can be taken here. The inventory indexes existing evidence; it does not regenerate it.",
+  "widths": [
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1440
+  ],
+  "summary": {
+    "screens": 9,
+    "width_slots": 54,
+    "width_slots_with_an_image": 50,
+    "width_slots_without_an_image": 4,
+    "screens_reviewed_by_a_person": 0,
+    "screens_verified": 0
+  },
+  "screens": [
+    {
+      "screen": "login",
+      "label": "ورود",
+      "route": "/login",
+      "widths": [
+        {
+          "width": 360,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/login-phone-360.png",
+          "dimensions": {
+            "width": 360,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 390,
+          "found": 2,
+          "sample": "docs/phase-2/evidence/2c/login-phone-390.png",
+          "dimensions": {
+            "width": 390,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 430,
+          "found": 2,
+          "sample": "docs/phase-2/evidence/2c/login-phone-430.png",
+          "dimensions": {
+            "width": 430,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 768,
+          "found": 2,
+          "sample": "docs/phase-2/evidence/2c/login-tablet-768.png",
+          "dimensions": {
+            "width": 768,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1024,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/login-tablet-1024.png",
+          "dimensions": {
+            "width": 1024,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1440,
+          "found": 3,
+          "sample": "docs/phase-2/evidence/2c/login-desktop-1440.png",
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "nonTrivial": true
+        }
+      ],
+      "widthsWithAnImage": 6,
+      "widthsWithSubstantialImages": 6,
+      "human_review": "PENDING",
+      "verified": false,
+      "note": "An image exists. Whether it shows the correct screen, with correct RTL, font, overflow, focus and states, has NOT been reviewed by a person."
+    },
+    {
+      "screen": "dashboard",
+      "label": "داشبورد",
+      "route": "/dashboard",
+      "widths": [
+        {
+          "width": 360,
+          "found": 5,
+          "sample": "docs/evidence/version/dashboard-full-360.png",
+          "dimensions": {
+            "width": 360,
+            "height": 1835
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 390,
+          "found": 6,
+          "sample": "docs/evidence/review/dashboard-390.png",
+          "dimensions": {
+            "width": 390,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 430,
+          "found": 5,
+          "sample": "docs/evidence/version/dashboard-full-430.png",
+          "dimensions": {
+            "width": 430,
+            "height": 1835
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 768,
+          "found": 5,
+          "sample": "docs/evidence/version/dashboard-full-768.png",
+          "dimensions": {
+            "width": 768,
+            "height": 1712
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1024,
+          "found": 5,
+          "sample": "docs/evidence/version/dashboard-full-1024.png",
+          "dimensions": {
+            "width": 1024,
+            "height": 951
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1440,
+          "found": 7,
+          "sample": "docs/evidence/review/dashboard-1440.png",
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "nonTrivial": true
+        }
+      ],
+      "widthsWithAnImage": 6,
+      "widthsWithSubstantialImages": 6,
+      "human_review": "PENDING",
+      "verified": false,
+      "note": "An image exists. Whether it shows the correct screen, with correct RTL, font, overflow, focus and states, has NOT been reviewed by a person."
+    },
+    {
+      "screen": "customers",
+      "label": "مشتریان",
+      "route": "/customers",
+      "widths": [
+        {
+          "width": 360,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/customers-list-phone-360.png",
+          "dimensions": {
+            "width": 360,
+            "height": 800
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 390,
+          "found": 3,
+          "sample": "docs/evidence/review/customers-390.png",
+          "dimensions": {
+            "width": 390,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 430,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/customers-list-phone-430.png",
+          "dimensions": {
+            "width": 430,
+            "height": 932
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 768,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/customers-list-tablet-768.png",
+          "dimensions": {
+            "width": 768,
+            "height": 1024
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1024,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/customers-list-tablet-1024.png",
+          "dimensions": {
+            "width": 1024,
+            "height": 768
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1440,
+          "found": 4,
+          "sample": "docs/evidence/review/customers-1440.png",
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "nonTrivial": true
+        }
+      ],
+      "widthsWithAnImage": 6,
+      "widthsWithSubstantialImages": 6,
+      "human_review": "PENDING",
+      "verified": false,
+      "note": "An image exists. Whether it shows the correct screen, with correct RTL, font, overflow, focus and states, has NOT been reviewed by a person."
+    },
+    {
+      "screen": "contracts",
+      "label": "قراردادها",
+      "route": "/contracts",
+      "widths": [
+        {
+          "width": 360,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/contracts-list-phone-360.png",
+          "dimensions": {
+            "width": 360,
+            "height": 800
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 390,
+          "found": 3,
+          "sample": "docs/evidence/review/contracts-390.png",
+          "dimensions": {
+            "width": 390,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 430,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/contracts-list-phone-430.png",
+          "dimensions": {
+            "width": 430,
+            "height": 932
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 768,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/contracts-list-tablet-768.png",
+          "dimensions": {
+            "width": 768,
+            "height": 1024
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1024,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/contracts-list-tablet-1024.png",
+          "dimensions": {
+            "width": 1024,
+            "height": 768
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1440,
+          "found": 6,
+          "sample": "docs/evidence/contracts/template-form-1440.png",
+          "dimensions": {
+            "width": 1440,
+            "height": 1000
+          },
+          "nonTrivial": true
+        }
+      ],
+      "widthsWithAnImage": 6,
+      "widthsWithSubstantialImages": 6,
+      "human_review": "PENDING",
+      "verified": false,
+      "note": "An image exists. Whether it shows the correct screen, with correct RTL, font, overflow, focus and states, has NOT been reviewed by a person."
+    },
+    {
+      "screen": "projects",
+      "label": "پروژه‌ها",
+      "route": "/projects",
+      "widths": [
+        {
+          "width": 360,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/projects-list-phone-360.png",
+          "dimensions": {
+            "width": 360,
+            "height": 800
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 390,
+          "found": 3,
+          "sample": "docs/evidence/review/projects-390.png",
+          "dimensions": {
+            "width": 390,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 430,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/projects-list-phone-430.png",
+          "dimensions": {
+            "width": 430,
+            "height": 932
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 768,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/projects-list-tablet-768.png",
+          "dimensions": {
+            "width": 768,
+            "height": 1024
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1024,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/projects-list-tablet-1024.png",
+          "dimensions": {
+            "width": 1024,
+            "height": 768
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1440,
+          "found": 3,
+          "sample": "docs/evidence/review/projects-1440.png",
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "nonTrivial": true
+        }
+      ],
+      "widthsWithAnImage": 6,
+      "widthsWithSubstantialImages": 6,
+      "human_review": "PENDING",
+      "verified": false,
+      "note": "An image exists. Whether it shows the correct screen, with correct RTL, font, overflow, focus and states, has NOT been reviewed by a person."
+    },
+    {
+      "screen": "employees",
+      "label": "کارکنان",
+      "route": "/employees",
+      "widths": [
+        {
+          "width": 360,
+          "found": 1,
+          "sample": "docs/phase-2/evidence/2c/employees-list-phone-360.png",
+          "dimensions": {
+            "width": 360,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 390,
+          "found": 2,
+          "sample": "docs/evidence/work-items/employees-390.png",
+          "dimensions": {
+            "width": 390,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 430,
+          "found": 2,
+          "sample": "docs/evidence/work-items/employees-430.png",
+          "dimensions": {
+            "width": 430,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 768,
+          "found": 2,
+          "sample": "docs/evidence/work-items/employees-768.png",
+          "dimensions": {
+            "width": 768,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1024,
+          "found": 2,
+          "sample": "docs/evidence/work-items/employees-1024.png",
+          "dimensions": {
+            "width": 1024,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1440,
+          "found": 2,
+          "sample": "docs/evidence/work-items/employees-1440.png",
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "nonTrivial": true
+        }
+      ],
+      "widthsWithAnImage": 6,
+      "widthsWithSubstantialImages": 6,
+      "human_review": "PENDING",
+      "verified": false,
+      "note": "An image exists. Whether it shows the correct screen, with correct RTL, font, overflow, focus and states, has NOT been reviewed by a person."
+    },
+    {
+      "screen": "payroll",
+      "label": "حقوق و دستمزد",
+      "route": "/payroll",
+      "widths": [
+        {
+          "width": 360,
+          "found": 1,
+          "sample": "docs/evidence/ui-modules/payroll-phone-360.png",
+          "dimensions": {
+            "width": 360,
+            "height": 800
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 390,
+          "found": 1,
+          "sample": "docs/evidence/work-items/payroll-390.png",
+          "dimensions": {
+            "width": 390,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 430,
+          "found": 1,
+          "sample": "docs/evidence/work-items/payroll-430.png",
+          "dimensions": {
+            "width": 430,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 768,
+          "found": 1,
+          "sample": "docs/evidence/work-items/payroll-768.png",
+          "dimensions": {
+            "width": 768,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1024,
+          "found": 1,
+          "sample": "docs/evidence/work-items/payroll-1024.png",
+          "dimensions": {
+            "width": 1024,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1440,
+          "found": 2,
+          "sample": "docs/evidence/ui-modules/payroll-desktop-1440.png",
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "nonTrivial": true
+        }
+      ],
+      "widthsWithAnImage": 6,
+      "widthsWithSubstantialImages": 6,
+      "human_review": "PENDING",
+      "verified": false,
+      "note": "An image exists. Whether it shows the correct screen, with correct RTL, font, overflow, focus and states, has NOT been reviewed by a person."
+    },
+    {
+      "screen": "work-items",
+      "label": "کارتابل",
+      "route": "/work-items",
+      "widths": [
+        {
+          "width": 360,
+          "found": 0,
+          "sample": null,
+          "dimensions": null,
+          "nonTrivial": false
+        },
+        {
+          "width": 390,
+          "found": 14,
+          "sample": "docs/evidence/work-items/accounting-chart-390.png",
+          "dimensions": {
+            "width": 390,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 430,
+          "found": 14,
+          "sample": "docs/evidence/work-items/accounting-chart-430.png",
+          "dimensions": {
+            "width": 430,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 768,
+          "found": 14,
+          "sample": "docs/evidence/work-items/accounting-chart-768.png",
+          "dimensions": {
+            "width": 768,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1024,
+          "found": 14,
+          "sample": "docs/evidence/work-items/accounting-chart-1024.png",
+          "dimensions": {
+            "width": 1024,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 1440,
+          "found": 14,
+          "sample": "docs/evidence/work-items/accounting-chart-1440.png",
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "nonTrivial": true
+        }
+      ],
+      "widthsWithAnImage": 5,
+      "widthsWithSubstantialImages": 5,
+      "human_review": "PENDING",
+      "verified": false,
+      "note": "An image exists. Whether it shows the correct screen, with correct RTL, font, overflow, focus and states, has NOT been reviewed by a person."
+    },
+    {
+      "screen": "settings",
+      "label": "تنظیمات",
+      "route": "/settings",
+      "widths": [
+        {
+          "width": 360,
+          "found": 7,
+          "sample": "docs/evidence/ui-modules/settings-access-reqs-phone-360.png",
+          "dimensions": {
+            "width": 360,
+            "height": 800
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 390,
+          "found": 1,
+          "sample": "docs/evidence/pdf-templates/settings-pdf-templates-390.png",
+          "dimensions": {
+            "width": 390,
+            "height": 900
+          },
+          "nonTrivial": true
+        },
+        {
+          "width": 430,
+          "found": 0,
+          "sample": null,
+          "dimensions": null,
+          "nonTrivial": false
+        },
+        {
+          "width": 768,
+          "found": 0,
+          "sample": null,
+          "dimensions": null,
+          "nonTrivial": false
+        },
+        {
+          "width": 1024,
+          "found": 0,
+          "sample": null,
+          "dimensions": null,
+          "nonTrivial": false
+        },
+        {
+          "width": 1440,
+          "found": 9,
+          "sample": "docs/evidence/pdf-templates/settings-full-1440.png",
+          "dimensions": {
+            "width": 1440,
+            "height": 1051
+          },
+          "nonTrivial": true
+        }
+      ],
+      "widthsWithAnImage": 3,
+      "widthsWithSubstantialImages": 3,
+      "human_review": "PENDING",
+      "verified": false,
+      "note": "An image exists. Whether it shows the correct screen, with correct RTL, font, overflow, focus and states, has NOT been reviewed by a person."
+    }
+  ]
+}

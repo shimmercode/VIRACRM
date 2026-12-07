@@ -1,0 +1,9 @@
+{
+ "route": "/settings/payroll-rules/create",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Rule particulars with the method pre-selected and explained inline; the default checkbox for a new period is inside the submitting area, which matches the rule's own semantics.",
+ "defects": []
+}

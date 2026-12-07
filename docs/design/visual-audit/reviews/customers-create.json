@@ -1,0 +1,9 @@
+{
+ "route": "/customers/create",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "A two-column field grid. Measured every field's y and width: the rows are exact — 2x409px or 1x834px throughout, no ragged rows. The uneven vertical rhythm comes from hint paragraphs of different lengths pushing the next row down (rows at y=692 and y=879 are separated by 187px because the national-ID hint wraps to three lines). That is a composition question for Phase 6, not a broken grid. Required fields carry a red asterisk; helper text sits under the field it explains.",
+ "defects": []
+}

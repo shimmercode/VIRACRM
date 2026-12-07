@@ -1,0 +1,45 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §7",
+ "requirements": [
+  {
+   "id": "REQ-۷-01",
+   "status": "IMPLEMENTED",
+   "evidence": "Each employee has an independent record at /employees/{id} with personal particulars, employment terms and a salary history card."
+  },
+  {
+   "id": "REQ-۷-02",
+   "status": "IMPLEMENTED",
+   "evidence": "Position, collaboration start date and collaboration status are all columns on the employee record and appear on the edit form."
+  },
+  {
+   "id": "REQ-۷-03",
+   "status": "IMPLEMENTED",
+   "evidence": "Base salary and the calculation method are recorded; the method is a named rule (base + items, OD-16) rather than a free-text note."
+  },
+  {
+   "id": "REQ-۷-04",
+   "status": "IMPLEMENTED",
+   "evidence": "Employee contract file upload, stored through the files service with a content-based type check. The picker was rebuilt in 006bdd2 because the native control spoke English."
+  },
+  {
+   "id": "REQ-۷-05",
+   "status": "IMPLEMENTED",
+   "evidence": "Project assignments link employees to projects, and the expert-workload report counts allocated and completed projects per person."
+  },
+  {
+   "id": "REQ-۷-06",
+   "status": "IMPLEMENTED",
+   "evidence": "Agreed amount per contract assignment plus a payroll rule holding the calculation method; PayrollCalculator applies it rather than hard-coding arithmetic in the view."
+  },
+  {
+   "id": "REQ-۷-07",
+   "status": "IMPLEMENTED",
+   "evidence": "Payslip manual items cover bonus, overtime, deductions and advances as named line items on the payslip, each with an amount and a description."
+  },
+  {
+   "id": "REQ-۷-08",
+   "status": "IMPLEMENTED",
+   "evidence": "PayrollCalculator computes the monthly payslip from the recorded inputs; PayslipPdf renders it RTL for printing and signature."
+  }
+ ]
+}

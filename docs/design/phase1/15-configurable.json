@@ -1,0 +1,35 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §15",
+ "requirements": [
+  {
+   "id": "REQ-۱۵-01",
+   "status": "PARTIAL",
+   "evidence": "The expiry warning window is adjustable (contracts.expiry_warning_days, default 30). The requirement asks for both the duration AND the number of warnings — several escalating thresholds. One integer is stored, so the ladder is not there."
+  },
+  {
+   "id": "REQ-۱۵-02",
+   "status": "IMPLEMENTED",
+   "evidence": "The invoice and report reminder offset defaults to two days and is carried as a setting (reminders.invoice_offset_days). It is deliberately locked on the settings screen because §5-2 and §14 fix it at two days; the value is stated rather than offered as a free input, and the lock is enforced server-side, not only in the markup."
+  },
+  {
+   "id": "REQ-۱۵-03",
+   "status": "IMPLEMENTED",
+   "evidence": "Contract types, project types, SEO packages and the required-access list each have a full CRUD screen in settings."
+  },
+  {
+   "id": "REQ-۱۵-04",
+   "status": "IMPLEMENTED",
+   "evidence": "The payroll calculation method is a named rule record with its own CRUD screen, and PayrollCalculator reads it rather than hard-coding arithmetic."
+  },
+  {
+   "id": "REQ-۱۵-05",
+   "status": "PARTIAL",
+   "evidence": "Templates exist for the contract, the project, the credential sheet and the payslip — but only the contract template is editable in the product. The other three are Blade/PHP renderers, so changing them is a code change, not a settings change."
+  },
+  {
+   "id": "REQ-۱۵-06",
+   "status": "IMPLEMENTED",
+   "evidence": "Roles and permissions have a full CRUD screen, with 57 permissions, a sensitive marker, and a guard that a user cannot grant a permission they do not hold."
+  }
+ ]
+}

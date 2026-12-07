@@ -1,0 +1,7 @@
+{
+  "route": "/",
+  "status": "REVIEWED",
+  "viewed": [390, 768, 1440],
+  "notes": "Five KPI cards, two lists. A first reading of the strip suggested two identical cards; the DOM shows five distinct labels (مشتریان، قراردادهای فعال، نزدیک به انقضا، پروژه‌های فعال، کارهای عقب‌افتاده) and two of them merely share the value 3 and sit adjacent in the bento. Not a defect. Empty state present on both lists.",
+  "defects": []
+}

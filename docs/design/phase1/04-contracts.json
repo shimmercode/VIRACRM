@@ -1,0 +1,55 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §4",
+ "requirements": [
+  {
+   "id": "REQ-۴-01",
+   "status": "IMPLEMENTED",
+   "evidence": "contracts.customer_id with a one-to-many relation; the customer dossier lists every contract of that customer and the contract list groups by customer."
+  },
+  {
+   "id": "REQ-۴-02",
+   "status": "IMPLEMENTED",
+   "evidence": "Title, type (contract_types, seeded with seo/design/combined/maintenance), party one and two, amount, start date, end date and status all exist as columns and appear on /contracts/1."
+  },
+  {
+   "id": "REQ-۴-03",
+   "status": "IMPLEMENTED",
+   "evidence": "ContractStatus covers draft, active, expiring, ended, renewed and cancelled. Expiring is derived from the configured window and never stored, so it cannot go stale — stated in the model's own docblock."
+  },
+  {
+   "id": "REQ-۴-04",
+   "status": "IMPLEMENTED",
+   "evidence": "Editable contract templates with a body, a type and a live placeholder reference; /contracts/templates and /contracts/templates/create."
+  },
+  {
+   "id": "REQ-۴-05",
+   "status": "IMPLEMENTED",
+   "evidence": "ContractRenderer substitutes the contract's own and its customer's values into {{token}} placeholders. The template list documents each available token beside the form."
+  },
+  {
+   "id": "REQ-۴-06",
+   "status": "IMPLEMENTED",
+   "evidence": "The body is editable before finalisation; ContractFinalizer records the final version and finalised_by, and a finalised contract is no longer editable."
+  },
+  {
+   "id": "REQ-۴-07",
+   "status": "IMPLEMENTED",
+   "evidence": "ContractPdf renders <html dir=\"rtl\"> through PdfEngine with Vazirmatn; two layout defects had to be fixed for Persian to render correctly and each is recorded in the engine's comments."
+  },
+  {
+   "id": "REQ-۴-08",
+   "status": "IMPLEMENTED",
+   "evidence": "Signed-copy upload on the contract detail page, stored through the files service with a type check on content rather than extension."
+  },
+  {
+   "id": "REQ-۴-09",
+   "status": "IMPLEMENTED",
+   "evidence": "The contract list filters on customer, type, status, date range and amount with a sortable header per column."
+  },
+  {
+   "id": "REQ-۴-10",
+   "status": "IMPLEMENTED",
+   "evidence": "renewed_from_id chains a renewal to its predecessor; renewing creates a new contract rather than overwriting, so earlier versions survive. The history is reachable from the detail page."
+  }
+ ]
+}

@@ -1,0 +1,1256 @@
+{
+  "generated_at": "2026-12-06T12:13:49.063Z",
+  "suites": [
+    {
+      "name": "a11y-static",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "a11y",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "acceptance-consistency",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "accounting-flow",
+      "ms": 40636,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 19,
+        "total": 19
+      },
+      "exit": 0
+    },
+    {
+      "name": "admin-config",
+      "ms": 213487,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 24,
+        "total": 24
+      },
+      "exit": 0
+    },
+    {
+      "name": "app-env-immutability",
+      "ms": 17662,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 5,
+        "total": 5
+      },
+      "exit": 0
+    },
+    {
+      "name": "asset-basepath-matrix",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "asset-origin-audit",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "attachments-flow",
+      "ms": 53148,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 14,
+        "total": 14
+      },
+      "exit": 0
+    },
+    {
+      "name": "audit-log-page",
+      "ms": 72997,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 16,
+        "total": 16
+      },
+      "exit": 0
+    },
+    {
+      "name": "authed-flow",
+      "ms": 43292,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 20,
+        "total": 20
+      },
+      "exit": 0
+    },
+    {
+      "name": "authz-flow",
+      "ms": 29424,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 11,
+        "total": 11
+      },
+      "exit": 0
+    },
+    {
+      "name": "backup-driver-matrix",
+      "ms": 25625,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 23,
+        "total": 23
+      },
+      "exit": 0
+    },
+    {
+      "name": "backup-hardening",
+      "ms": 30274,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 16,
+        "total": 16
+      },
+      "exit": 0
+    },
+    {
+      "name": "backup-private-files",
+      "ms": 13656,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 16,
+        "total": 16
+      },
+      "exit": 0
+    },
+    {
+      "name": "browser-run-attribution",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "calendar",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "composer-integrity",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "composer-lock-acceptance",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "console-perf",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "contract-report",
+      "ms": 63613,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 14,
+        "total": 14
+      },
+      "exit": 0
+    },
+    {
+      "name": "contracts-flow",
+      "ms": 63994,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 25,
+        "total": 25
+      },
+      "exit": 0
+    },
+    {
+      "name": "contrast-audit",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "contrast",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "credential-export-audit",
+      "ms": 65046,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 13,
+        "total": 13
+      },
+      "exit": 0
+    },
+    {
+      "name": "credential-flow",
+      "ms": 50255,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 21,
+        "total": 21
+      },
+      "exit": 0
+    },
+    {
+      "name": "credential-shots",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "crud-flow",
+      "ms": 47658,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 18,
+        "total": 18
+      },
+      "exit": 0
+    },
+    {
+      "name": "css-audit",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "customer-create",
+      "ms": 30099,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 8,
+        "total": 8
+      },
+      "exit": 0
+    },
+    {
+      "name": "customer-dedup",
+      "ms": 87377,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 12,
+        "total": 12
+      },
+      "exit": 0
+    },
+    {
+      "name": "customer-dossier",
+      "ms": 52122,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 16,
+        "total": 16
+      },
+      "exit": 0
+    },
+    {
+      "name": "cutover-runbook",
+      "ms": 47,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 18,
+        "total": 18
+      },
+      "exit": 0
+    },
+    {
+      "name": "decision-audit",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "design-system",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "docs-integrity",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "e2e-workflows",
+      "ms": 149337,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 32,
+        "total": 32
+      },
+      "exit": 0
+    },
+    {
+      "name": "evidence-protection",
+      "ms": 4134,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 5,
+        "total": 5
+      },
+      "exit": 0
+    },
+    {
+      "name": "expert-workload",
+      "ms": 44242,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 14,
+        "total": 14
+      },
+      "exit": 0
+    },
+    {
+      "name": "filter-chips",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "final-report-claims",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "form-progressive",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "gates",
+      "ms": 89,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 10,
+        "total": 10
+      },
+      "exit": 0
+    },
+    {
+      "name": "global-search",
+      "ms": 29598,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 9,
+        "total": 9
+      },
+      "exit": 0
+    },
+    {
+      "name": "guard-selftest",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "key-management",
+      "ms": 1310,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 11,
+        "total": 11
+      },
+      "exit": 0
+    },
+    {
+      "name": "login-flow",
+      "ms": 19881,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 8,
+        "total": 8
+      },
+      "exit": 0
+    },
+    {
+      "name": "merge-flow-evidence",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "migration-safety",
+      "ms": 18650,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 14,
+        "total": 14
+      },
+      "exit": 0
+    },
+    {
+      "name": "navigation-clarity",
+      "ms": 50592,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 11,
+        "total": 11
+      },
+      "exit": 0
+    },
+    {
+      "name": "non-superadmin-permissions",
+      "ms": 42368,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 9,
+        "total": 9
+      },
+      "exit": 0
+    },
+    {
+      "name": "organization-flow",
+      "ms": 62232,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 15,
+        "total": 15
+      },
+      "exit": 0
+    },
+    {
+      "name": "overflow",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "page-inventory-scan",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "payroll-flow",
+      "ms": 73762,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 27,
+        "total": 27
+      },
+      "exit": 0
+    },
+    {
+      "name": "pdf-flow",
+      "ms": 85300,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 44,
+        "total": 44
+      },
+      "exit": 0
+    },
+    {
+      "name": "phase4-integration",
+      "ms": 178502,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 26,
+        "total": 26
+      },
+      "exit": 0
+    },
+    {
+      "name": "project-assignment",
+      "ms": 79811,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 15,
+        "total": 15
+      },
+      "exit": 0
+    },
+    {
+      "name": "project-flow",
+      "ms": 82056,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 33,
+        "total": 33
+      },
+      "exit": 0
+    },
+    {
+      "name": "project-keyword",
+      "ms": 154535,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 15,
+        "total": 15
+      },
+      "exit": 0
+    },
+    {
+      "name": "regression-matrix",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "reminder-e2e",
+      "ms": 29748,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 13,
+        "total": 13
+      },
+      "exit": 0
+    },
+    {
+      "name": "reminder-window",
+      "ms": 34572,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 13,
+        "total": 13
+      },
+      "exit": 0
+    },
+    {
+      "name": "requirement-evidence",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "requirement-matrix",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "requirements-counts",
+      "ms": 46,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 10,
+        "total": 10
+      },
+      "exit": 0
+    },
+    {
+      "name": "requirements-reconcile",
+      "ms": 43,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 13,
+        "total": 13
+      },
+      "exit": 0
+    },
+    {
+      "name": "reschedule",
+      "ms": 48990,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 10,
+        "total": 10
+      },
+      "exit": 0
+    },
+    {
+      "name": "review-acceptance",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "review-authz",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "review-decision-pack-current",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "review-embed",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "review-integrity",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "review-report-current",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "review-roles",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "review-seed-check",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "review-shots",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "route-smoke",
+      "ms": 368498,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 8,
+        "total": 8
+      },
+      "exit": 0
+    },
+    {
+      "name": "rtl-static",
+      "ms": 15087,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 8,
+        "total": 8
+      },
+      "exit": 0
+    },
+    {
+      "name": "runner-contract",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "scheduler-flow",
+      "ms": 10359,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 6,
+        "total": 6
+      },
+      "exit": 0
+    },
+    {
+      "name": "security-deployment",
+      "ms": 87083,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 16,
+        "total": 16
+      },
+      "exit": 0
+    },
+    {
+      "name": "security-headers",
+      "ms": 25295,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 16,
+        "total": 16
+      },
+      "exit": 0
+    },
+    {
+      "name": "security-throttle-idor",
+      "ms": 53879,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 12,
+        "total": 12
+      },
+      "exit": 0
+    },
+    {
+      "name": "seo-packages",
+      "ms": 93245,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 14,
+        "total": 14
+      },
+      "exit": 0
+    },
+    {
+      "name": "seo-website",
+      "ms": 79994,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 14,
+        "total": 14
+      },
+      "exit": 0
+    },
+    {
+      "name": "settings-page",
+      "ms": 146855,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 24,
+        "total": 24
+      },
+      "exit": 0
+    },
+    {
+      "name": "setup-browser",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "source-extraction",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "suite-evidence",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "table-cards",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "template-to-pdf",
+      "ms": 58981,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 12,
+        "total": 12
+      },
+      "exit": 0
+    },
+    {
+      "name": "tls-proxy",
+      "ms": 16956,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 12,
+        "total": 12
+      },
+      "exit": 0
+    },
+    {
+      "name": "tokens",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "traceability-map",
+      "ms": 143,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 10,
+        "total": 10
+      },
+      "exit": 0
+    },
+    {
+      "name": "ui-evidence-status",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "ui-login-shots",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "ui-modules",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "ui-shots-auth",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "ui-shots",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "unstyled",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "version-shots",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "visual-audit-render",
+      "ms": 0,
+      "blocked": false,
+      "skipped": true,
+      "reason": "not a flow suite (no flow-harness import) — static analyser",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "work-item-flow",
+      "ms": 58123,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 16,
+        "total": 16
+      },
+      "exit": 0
+    },
+    {
+      "name": "work-item-report",
+      "ms": 96445,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 13,
+        "total": 13
+      },
+      "exit": 0
+    },
+    {
+      "name": "work-item-shots",
+      "ms": 0,
+      "blocked": true,
+      "skipped": false,
+      "reason": "needs a headless browser; none is installed and the download CDN is unreachable",
+      "ok": false,
+      "assertions": null,
+      "exit": null
+    },
+    {
+      "name": "xlsx-flow",
+      "ms": 39993,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 16,
+        "total": 16
+      },
+      "exit": 0
+    },
+    {
+      "name": "xlsx-format-validation",
+      "ms": 1408,
+      "blocked": false,
+      "skipped": false,
+      "reason": null,
+      "ok": true,
+      "assertions": {
+        "pass": 24,
+        "total": 24
+      },
+      "exit": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "route": "/projects/1/edit",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "The same form as project creation, prefilled. Domain, SEO page count and financial fields carry their current values.",
+ "defects": []
+}

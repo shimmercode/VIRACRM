@@ -1,0 +1,2003 @@
+{
+  "generatedFrom": {
+    "reviews": "docs/design/visual-audit/reviews",
+    "measurements": "docs/design/visual-audit/measurements.json"
+  },
+  "summary": {
+    "distinctRoutesReviewed": 63,
+    "linkReachablePages": 42,
+    "parameterisedRoutes": 21,
+    "note": "These two sets are not additive. The 21 parameterised routes render pages that the 42 already include in kind.",
+    "byStatus": {
+      "REVIEWED": 63
+    },
+    "byStatusLinkReachable": {
+      "REVIEWED": 42
+    },
+    "withExecutedMeasurements": 63,
+    "withZeroOverflowAtEveryWidth": 63,
+    "withZeroContrastViolations": 63,
+    "routesWithCaptures": 63,
+    "routesWithoutCaptures": 0,
+    "totalCaptures": 520,
+    "routesWithoutCapturesList": [],
+    "defectsRecorded": 17,
+    "distinctDefectIds": [
+      "V-01",
+      "V-02",
+      "V-03",
+      "V-04",
+      "V-05",
+      "V-06",
+      "V-07",
+      "V-08",
+      "V-09",
+      "V-10",
+      "V-11",
+      "V-12",
+      "V-13",
+      "V-14",
+      "V-15",
+      "V-16"
+    ],
+    "accepted": 0
+  },
+  "rows": [
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/accounting/balance-sheet",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Empty state with an illustration, a title and a sentence naming the action that will fill it. The selected financial year is visible above the table. Nothing here is a defect.",
+      "evidenceFile": "reviews/accounting-balance-sheet.json",
+      "capturePattern": "docs/design/visual-audit/captures/accounting-balance-sheet__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/accounting/chart",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Shares the section tab bar and card shell with /accounting/journal, which was inspected at 2x. Not inspected on its own at phone and tablet widths.",
+      "evidenceFile": "reviews/accounting-chart.json",
+      "capturePattern": "docs/design/visual-audit/captures/accounting-chart__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/accounting/journal",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Section tab bar, filter row (search, status, source, apply) and an empty state with an illustration, a title and a sentence naming the action that will fill it. The active tab was checked at 2x: purple, bold, raised white chip on a sunken bar.",
+      "evidenceFile": "reviews/accounting-journal.json",
+      "capturePattern": "docs/design/visual-audit/captures/accounting-journal__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/accounting/payments",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Two collected-total cells — the incoming one tinted green and the outgoing one neutral, which is colour carrying meaning rather than decoration, and both are also labelled in text. Below: a direction filter, a source filter and an empty state explaining that the first receipt or payment appears once an invoice is issued.",
+      "evidenceFile": "reviews/accounting-payments.json",
+      "capturePattern": "docs/design/visual-audit/captures/accounting-payments__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/accounting/periods",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Three rows, all open, all with zero entries. The zeros are real (periods 1404-1406 have no documents yet) and the 'باز' badge is correct because every end date is in the future. Actions column offers «بستن دوره» per open row.",
+      "evidenceFile": "reviews/accounting-periods.json",
+      "capturePattern": "docs/design/visual-audit/captures/accounting-periods__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/accounting/profit-loss",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Empty state with an illustration, a title and a sentence naming the action that will fill it. The selected financial year is visible above the table. Nothing here is a defect.",
+      "evidenceFile": "reviews/accounting-profit-loss.json",
+      "capturePattern": "docs/design/visual-audit/captures/accounting-profit-loss__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/accounting/trial-balance",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Empty state with an illustration, a title and a sentence naming the action that will fill it. The selected financial year is visible above the table. Nothing here is a defect.",
+      "evidenceFile": "reviews/accounting-trial-balance.json",
+      "capturePattern": "docs/design/visual-audit/captures/accounting-trial-balance__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/audit",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-12"
+      ],
+      "defects": [
+        {
+          "id": "V-12",
+          "problem": "The timestamp column called ->format('Y-m-d H:i') directly and printed a Gregorian date (2026-11-22) on a screen where every other page shows a Jalali one (۱۴۰۵/۰۹/۰۱).",
+          "fix": "Fixed in dc4e145: x-fa-date with with-time, so the calendar decision stays in the one component that owns it.",
+          "evidence": "captures/audit__1440.png"
+        }
+      ],
+      "notes": "Event log with actor, action, target and a detail column. The page is long and the topbar stays stuck. Re-verified by measurement after the fix: Persian calendar confirmed: the timestamp column renders ۱۴۰۵/۰۹/۱۲ · ۱۹:۲۶ and no 20xx-yy-zz pattern survives on the page (measured).",
+      "evidenceFile": "reviews/audit.json",
+      "capturePattern": "docs/design/visual-audit/captures/audit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/contracts/1/edit",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        768
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Parties, terms and dates prefilled; the amount field shows its stored value with tabular figures.",
+      "evidenceFile": "reviews/contracts-1-edit.json",
+      "capturePattern": "docs/design/visual-audit/captures/contracts-1-edit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/contracts/1",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Expiry warning banner, contract particulars, parties and renewal all present. The banner measures 1121px wide with 97% text fill (1087px), so the perceived emptiness in a thumbnail was line spacing, not dead space. Banner and particulars both reflow correctly at 390.",
+      "evidenceFile": "reviews/contracts-1.json",
+      "capturePattern": "docs/design/visual-audit/captures/contracts-1__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/contracts/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Parties, subject and terms, dates and description. The date fields show a Jalali placeholder (۱۴۰۴/۱۲/۲۹) with Latin digits, which is deliberate — the user has to type into them. Status is a select with the default option marked.",
+      "evidenceFile": "reviews/contracts-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/contracts-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/contracts/templates/1/edit",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Reviewed on a real row. The template table was empty, so this route 404ed and was recorded NOT_REVIEWED; a template was created through the UI («قالب بازبینی چیدمان») and the edit page then rendered.\n\nAt 390, 768 and 1440: zero document overflow, 6 visible controls all with an accessible name, and the two 16x16 inputs are checkboxes («فعال», «قالب پیش‌فرض این نوع») — the inline-control exemption in WCAG 2.5.8, not a small target.\n\nThe «جاینگهدارهای مجاز» row shows {{contract.number}} and friends in Latin. That is correct and was checked rather than assumed: these are the literal tokens the user types into the template body, so translating or reshaping them would break the substitution. A Persian label and explanation sit above them in a Persian sentence.",
+      "evidenceFile": "reviews/contracts-templates-1-edit.json",
+      "capturePattern": "docs/design/visual-audit/captures/contracts-templates-1-edit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/contracts/templates/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Title, type and a monospace body textarea, with the placeholder reference repeated below the form so it is visible while editing rather than only on the list page.",
+      "evidenceFile": "reviews/contracts-templates-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/contracts-templates-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/contracts/templates",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Empty state with an illustration, a sentence explaining what a template is for, a «قالب جدید» button, and a side card listing the available placeholders with their meaning. The placeholder card is the right idea — it answers the question the empty page raises.",
+      "evidenceFile": "reviews/contracts-templates.json",
+      "capturePattern": "docs/design/visual-audit/captures/contracts-templates__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/contracts",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-10"
+      ],
+      "defects": [
+        {
+          "id": "V-10",
+          "problem": "The date-range cell wrapped the whole range in dir=\"ltr\", so in a right-to-left page the start date landed on the LEFT and the reader met the expiry date first. Measured on contract 3 (start 2026-10-03, end 2027-05-11): visual order was the end date at x=614 then the start date at x=549.",
+          "fix": "Fixed in dc4e145: each date is isolated, the range stays in the reading direction. Proven with an A/B rendered inside the live page at 3x — before: end|start, after: start|—|end, both read from the DOM, not from a screenshot.",
+          "evidence": "/tmp/date-ab.png"
+        }
+      ],
+      "notes": "Six rows, sortable headers, status badges, per-row actions. Empty-state copy present for the zero-row case. Re-verified by measurement after the fix: Each dir=\"ltr\" is now a single isolated date, not a range — 10 isolated spans, none matching a start/end pattern (measured). Reading order of the pair stays in the page direction.",
+      "evidenceFile": "reviews/contracts.json",
+      "capturePattern": "docs/design/visual-audit/captures/contracts__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/customers/1/edit",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        768
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "The create form, prefilled. Two columns hold at 768 with every label and hint intact.",
+      "evidenceFile": "reviews/customers-1-edit.json",
+      "capturePattern": "docs/design/visual-audit/captures/customers-1-edit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/customers/1",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-02"
+      ],
+      "defects": [
+        {
+          "id": "V-02",
+          "problem": "The delete control sat flush against «قرارداد جدید» in the page action row. In RTL the last child is the leftmost control, exactly where the eye lands reaching for the primary action; one mis-aimed click opened a delete confirmation.",
+          "fix": "Fixed in 006bdd2: a rule plus gap separates the destructive control from the working cluster, dropped below 576px where the row wraps.",
+          "evidence": "before: captures/customers-1__1440.png (pre-fix) · after: /tmp/cust-detail-after.png"
+        }
+      ],
+      "notes": "Page header, stats strip, contact card, identity card, website card, dossier card and history card all render at every width. The aside column leaves dead space under تاریخچه on desktop, which is recorded as a UX item for Phase 6 rather than a visual defect. Re-measured after the fixes: the destructive control is separated from the working cluster by a 1px divider and 16px of space (edit 228–324, primary 100–220, delete 35–71 at 1440px), so V-02 is closed and the status moves to REVIEWED.",
+      "evidenceFile": "reviews/customers-1.json",
+      "capturePattern": "docs/design/visual-audit/captures/customers-1__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/customers/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "A two-column field grid. Measured every field's y and width: the rows are exact — 2x409px or 1x834px throughout, no ragged rows. The uneven vertical rhythm comes from hint paragraphs of different lengths pushing the next row down (rows at y=692 and y=879 are separated by 187px because the national-ID hint wraps to three lines). That is a composition question for Phase 6, not a broken grid. Required fields carry a red asterisk; helper text sits under the field it explains.",
+      "evidenceFile": "reviews/customers-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/customers-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/customers",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-01"
+      ],
+      "defects": [
+        {
+          "id": "V-01",
+          "problem": "REFUTED BY MEASUREMENT. The record claimed the عملیات column sat cramped with two icon buttons flush against the table edge at 768 and 1024. Measured at all three widths: the action cell occupies x 32–126 with the two 30×30 buttons at x 78–110 and 55–78, and the table's right edge is at 751 — the cell is 625px from that edge, and the buttons have roughly 46px of clearance from the cell's own border. Nothing is flush. The impression came from the column being last, which in a right-to-left table is the leftmost, and being narrow (94px) beside wide text columns.",
+          "fix": "No fix needed. Recorded as refuted so the Phase 7 table-density work does not start from a false premise.",
+          "evidence": "measured at 768/1024/1440: cellW 94px, buttons 30×30 at x 78–110 and 55–78, tableRight 751, gapToTableEdge 609–1025px"
+        }
+      ],
+      "notes": "Mobile is a card reflow with text-labelled actions, not a squeezed table. Header, filters and pagination all survive at 390. One defect was recorded against this page and has been refuted by measurement — see V-01.",
+      "evidenceFile": "reviews/customers.json",
+      "capturePattern": "docs/design/visual-audit/captures/customers__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/employees/1/edit",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        768
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Personal particulars and collaboration terms prefilled; the national-ID field shows Latin digits, consistent with formatAscii for typed values.",
+      "evidenceFile": "reviews/employees-1-edit.json",
+      "capturePattern": "docs/design/visual-audit/captures/employees-1-edit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/employees/1",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-13"
+      ],
+      "defects": [
+        {
+          "id": "V-13",
+          "problem": "The contract upload form rendered «No file chosen» and «Choose File» in English.",
+          "fix": "Fixed in 006bdd2 by the same x-file-field component used for the invoice file. This capture predates the fix and is kept as the before image rather than re-shot, so the before state stays visible in the record.",
+          "evidence": "before: captures/employees-1__1440.png"
+        }
+      ],
+      "notes": "Employment particulars, the contract upload form, and a salary-history card at the bottom. The two fields that looked empty (end date, agreed amount) do carry placeholders — ۱۴۰۴/۱۲/۲۹ and ۰ — which are too faint to read in a 1x thumbnail; at 3x they are present and correct. Re-verified by measurement after the fix: The page contains neither \"Choose File\" nor \"No file chosen\" (measured).",
+      "evidenceFile": "reviews/employees-1.json",
+      "capturePattern": "docs/design/visual-audit/captures/employees-1__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/employees/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Personal particulars, employment terms and collaboration terms. The national ID field carries a Latin-digit mask example rather than Persian, consistent with formatAscii for typed values.",
+      "evidenceFile": "reviews/employees-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/employees-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/employees",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-05"
+      ],
+      "defects": [
+        {
+          "id": "V-05",
+          "problem": "REFUTED. The record claimed the page ended after one row with ~450px of empty background \"and no guidance\". Measured: the document is 951px tall, the single row ends at y=384, and the page carries a primary «کارمند جدید» action in the page header plus a lead sentence — «۱ پروندهٔ پرسنلی، ۱ نفر شاغل. حقوق از این پرونده نمی‌آید؛ از فیش ماهانهٔ «حقوق و دستمزد» محاسبه می‌شود.» — directly under the title. The next step is present and in the conventional place. The remaining space is a short page, which is not a defect.",
+          "fix": "No fix needed. Recorded as refuted.",
+          "evidence": "measured at 1440: rows 1, docH 951px, lastRowBottom 384px, page action «کارمند جدید» present in .v-pagehead__actions"
+        }
+      ],
+      "notes": "Nine columns, one row. The action cell is an eye icon carrying aria-label «مشاهدهٔ پروندهٔ …», and the national ID sits under the name by design — both were judged defects on a first pass and both are correct. The real issue is vertical: one row followed by ~450px of nothing. One defect was recorded against this page and has been refuted by measurement — see V-05. On a one-row table the page is simply short; it is not an empty state and it does not need one.",
+      "evidenceFile": "reviews/employees.json",
+      "capturePattern": "docs/design/visual-audit/captures/employees__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/invoices/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        360,
+        390,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-08"
+      ],
+      "defects": [
+        {
+          "id": "V-08",
+          "problem": "The three line-item inputs had no accessible name. Column headers are <th>, which an input inside a <td> does not inherit, so a screen reader announced all three as “edit text”.",
+          "fix": "Fixed in 6a9c60f: aria-label on description, quantity and unit price. Verified on the initial row and on a row cloned by app.js, which inherits the attribute.",
+          "evidence": "a11y suite T-ACCESS-NAME now reports all visible controls named"
+        }
+      ],
+      "notes": "Line-item table with a starting row cloned by app.js. Re-verified by measurement after the fix: All 3 line-item inputs carry an accessible name — aria-label, labels or aria-labelledby (measured).",
+      "evidenceFile": "reviews/invoices-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/invoices-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/invoices",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Empty state with an illustration and a sentence pointing at «ثبت فاکتور جدید». Three stat cards above it read zero, which is truthful.",
+      "evidenceFile": "reviews/invoices.json",
+      "capturePattern": "docs/design/visual-audit/captures/invoices__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/notes/1/edit",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Reviewed on a real row. The page could not be looked at before because the notes table was empty and the route 404s on a missing id — so a note was created through the UI («یادداشت بازبینی چیدمان»), which is what makes this a review rather than a 404 record.\n\nAt 390, 768 and 1440: zero document overflow, 9 visible controls all with an accessible name, no control under 32px tall, and one 20px-tall target which is the «یادداشت و وظیفه» breadcrumb link — an inline text link, which WCAG 2.5.8 explicitly exempts.\n\nThe record stays useful as a note about the method: a page that 404s because its table is empty is not the same as a page that has no design problem, and writing NOT_REVIEWED was the honest state until a row existed.",
+      "evidenceFile": "reviews/notes-1-edit.json",
+      "capturePattern": "docs/design/visual-audit/captures/notes-1-edit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/notes/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Title, body, due date, priority, owner, project and customer. Priority defaults to «عادی»; the two related-record selects lead with the empty option so a note can be filed without either.",
+      "evidenceFile": "reviews/notes-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/notes-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/notes",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Empty state for the ledger; the filter row is above it.",
+      "evidenceFile": "reviews/notes.json",
+      "capturePattern": "docs/design/visual-audit/captures/notes__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/organization",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Unit tree and cost centres. Empty states with an illustration and a sentence naming the next action. The explanatory note above the tree explains the consequence of units having no parent, which is the kind of copy that prevents a support call.",
+      "evidenceFile": "reviews/organization.json",
+      "capturePattern": "docs/design/visual-audit/captures/organization__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/payroll/payslips/1",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Earnings and deductions as a two-column worked calculation, a result card in the aside and a breadcrumb trail. An end-of-period notice explains that the itemised statement is attached to the payslip rather than reproduced. Checked for horizontal overflow in every card: none. The dark result footer is a footer, not clipped text.",
+      "evidenceFile": "reviews/payroll-payslips-1.json",
+      "capturePattern": "docs/design/visual-audit/captures/payroll-payslips-1__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/payroll/periods/1",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-07"
+      ],
+      "defects": [
+        {
+          "id": "V-07",
+          "problem": "17px of document-level horizontal overflow at 768px. Below the 1023px shell breakpoint .v-content stopped being the scroll container and the breakpoint set overflow:visible on both axes, so a table that genuinely needs 784px leaked its width to the document.",
+          "fix": "Fixed in dd1756d: only the block axis is relaxed at that breakpoint. Document overflow is now 0 at all eight widths; the table still scrolls horizontally where it should and still becomes cards at 390.",
+          "evidence": "before: captures/payroll-periods-1__768.png · after: /tmp/v7/payroll-periods-1__768.png"
+        }
+      ],
+      "notes": "The only route of 66 that overflowed its viewport, at 768px only. A first reading of the capture suggested a clipped amount; cell measurement disproved it (130px text in a 133px box) and the «missing» amount belonged to a fifth card that had wrapped to a second row outside the crop. Re-verified by measurement after the fix: Document overflow at 768px is 0px (measured).",
+      "evidenceFile": "reviews/payroll-periods-1.json",
+      "capturePattern": "docs/design/visual-audit/captures/payroll-periods-1__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/payroll",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-06"
+      ],
+      "defects": [
+        {
+          "id": "V-06",
+          "problem": "The payroll rule row printed its title and then its method label, and for the only shipped method those are the same sentence with a different parenthetical — «حقوق ثابت + اقلام دستی (تصمیم OD-16)» above «مصوب OD-16». The second line repeated the first instead of saying anything the reader did not already have.",
+          "fix": "Fixed in d990ac0: the second line now states whether the rule is active and what that means on this screen — «فعال — حقوق ماهانه از فیش‌های همین قاعده ساخته می‌شود».",
+          "evidence": "measured on /payroll: rule lines are «قواعد حقوق», «حقوق ثابت + اقلام دستی (تصمیم OD-16)», «فعال — حقوق ماهانه از فیش‌های همین قاعده ساخته می‌شود», «مصوب»; the old تصمیم OD-16 / مصوب OD-16 pair no longer appears (duplicatePair false)"
+        }
+      ],
+      "notes": "Period creation form (year prefilled 1405, month select with 12 options defaulting to آذر), the submitted-periods table, and the rules card. Verified by reading the form's DOM: both fields carry labels and values; the month select is populated, not empty as it appeared in a thumbnail. The duplicated rule wording was fixed in d990ac0. NOTE ON THE RECORD: this page's V-06 defect was deleted from the review file by a later regeneration, which left a gap in the V-numbering (V-05 then V-07) and made a fixed defect look like it had never been found. The record is restored here and the fix re-verified on the running page.",
+      "evidenceFile": "reviews/payroll.json",
+      "capturePattern": "docs/design/visual-audit/captures/payroll__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/projects/1/credentials/create",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Fields verified from the DOM rather than read off the thumbnail: نوع دسترسی (required select), عنوان (required), نام کاربری, نشانی ورود (type=url), رمز عبور (type=password, not required, with a hint explaining it may be left blank and completed later). The label my first reading took for «کد دسترسی» is actually «نوع دسترسی», so a select is the right control for it. No defect.",
+      "evidenceFile": "reviews/projects-1-credentials-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/projects-1-credentials-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/projects/1/credentials",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Empty state naming the next action, a warning banner explaining that secrets are encrypted at rest with AES-256-GCM and that rotation is logged, and a PDF export of the credential sheet for handover.",
+      "evidenceFile": "reviews/projects-1-credentials.json",
+      "capturePattern": "docs/design/visual-audit/captures/projects-1-credentials__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/projects/1/edit",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "The same form as project creation, prefilled. Domain, SEO page count and financial fields carry their current values.",
+      "evidenceFile": "reviews/projects-1-edit.json",
+      "capturePattern": "docs/design/visual-audit/captures/projects-1-edit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/projects/1",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "The SEO notice banner is a 4-line list. Measured 97% text fill inside its box, so the coloured area is filled, not empty. Line length at 1440 exceeds a comfortable reading measure — recorded as a Phase 6 typographic item, not a defect.",
+      "evidenceFile": "reviews/projects-1.json",
+      "capturePattern": "docs/design/visual-audit/captures/projects-1__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/projects/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Project particulars, SEO details and financial details. The SEO domain field carries an inline example (https://example.ir) and a hint explaining the -2/-3 suffix rule for site separation, which is the sort of detail that otherwise gets re-learned per project.",
+      "evidenceFile": "reviews/projects-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/projects-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/projects",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-11"
+      ],
+      "defects": [
+        {
+          "id": "V-11",
+          "problem": "Same reversed date range as the contracts list: dir=\"ltr\" around the whole start/end pair.",
+          "fix": "Fixed in dc4e145 with the same reasoning.",
+          "evidence": "/tmp/date-ab.png"
+        }
+      ],
+      "notes": "Three rows, ordered by status; the deadline column carries a red countdown badge and the dates read start-to-end once fixed below. Re-verified by measurement after the fix: Same as /contracts: 6 isolated date spans, none spanning a range (measured).",
+      "evidenceFile": "reviews/projects.json",
+      "capturePattern": "docs/design/visual-audit/captures/projects__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/reports/contracts",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Five stat cards (terminated, ended, expired, expiring soon, active), then a two-column grid of breakdown tables — by type, by month, by customer, by expert. The page explains itself in a sentence above the cards, which is unusual and welcome for a report. Counts in the cards are Jalali-labelled and the zero values carry an em dash rather than a 0.",
+      "evidenceFile": "reviews/reports-contracts.json",
+      "capturePattern": "docs/design/visual-audit/captures/reports-contracts__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/reports/expert-workload",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "A KPI strip of four figures over a table of per-expert workload, then an empty state. CORRECTION: an earlier version of this note described a grouped bar chart with two series. There is no chart on this page — the view contains no SVG and no chart markup at all, only a <table>. The claim came from counting <rect> elements that belonged to interface icons, not from reading the markup; a reminder that \"I saw a chart\" is not evidence. Recorded as a Phase 6 gap rather than a defect, because a table is a legitimate way to present these figures — it is simply a worse one for comparing workloads across people.",
+      "evidenceFile": "reviews/reports-expert-workload.json",
+      "capturePattern": "docs/design/visual-audit/captures/reports-expert-workload__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/reports/work-items",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Five stat cards, then a filter bar (status, priority, expert, from, to) with an apply button, then a by-type breakdown and a by-customer breakdown, each in a table with a footer total. The two footer totals are printed in a distinct row rather than visually merged with data rows.",
+      "evidenceFile": "reviews/reports-work-items.json",
+      "capturePattern": "docs/design/visual-audit/captures/reports-work-items__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Five KPI cards, two lists. A first reading of the strip suggested two identical cards; the DOM shows five distinct labels (مشتریان، قراردادهای فعال، نزدیک به انقضا، پروژه‌های فعال، کارهای عقب‌افتاده) and two of them merely share the value 3 and sit adjacent in the bento. Not a defect. Empty state present on both lists.",
+      "evidenceFile": "reviews/root.json",
+      "capturePattern": "docs/design/visual-audit/captures/root__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/access-requirements/1/edit",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Reviewed on a real row. The access-requirement table was empty and the route 404ed; a requirement was created through the UI and the edit page then rendered.\n\nAt 390, 768 and 1440: zero document overflow, 5 visible controls all with an accessible name, both 16x16 inputs are labelled checkboxes («الزامی است», «تا ثبت این دسترسی…») exercising the same WCAG 2.5.8 exemption as the template page.\n\nThe title wraps to two lines because it carries the credential name («ویرایش دسترسی الزامی: وردپرس») — measured, it does not clip and the document does not widen.",
+      "evidenceFile": "reviews/settings-access-requirements-1-edit.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-access-requirements-1-edit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/access-requirements/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Project type and access label, with an explanation of what a blocking requirement means for finalisation. Two fields, clearly explained.",
+      "evidenceFile": "reviews/settings-access-requirements-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-access-requirements-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/access-requirements",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Headers verified from the DOM: نوع پروژه | دسترسی | الزامی | مانع نهایی‌سازی. The first row reads سئو | وردپرس | بله | بله, which is correct — a first reading of the thumbnail mistook «دسترسی» for a record-type column and the value for a mismatch. Two adjacent boolean columns sharing one badge style is a legibility weakness recorded for Phase 6, not a data defect.",
+      "evidenceFile": "reviews/settings-access-requirements.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-access-requirements__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/contract-types/1/edit",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "The contract type prefilled: title, code and sort order, with the note that the code is what reports key on.",
+      "evidenceFile": "reviews/settings-contract-types-1-edit.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-contract-types-1-edit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/contract-types/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Three fields: title, code and sort order, plus description. Em dashes in the hints mark the boundaries of the code -2/-3 rule. Sparse card for three fields, recorded as a composition item for Phase 6 rather than a defect.",
+      "evidenceFile": "reviews/settings-contract-types-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-contract-types-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/contract-types",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-14",
+        "V-15",
+        "V-16"
+      ],
+      "defects": [
+        {
+          "id": "V-14",
+          "problem": "The delete button rendered as a solid saturated red block. `.v-btn--danger` comes after `.v-btn--ghost` in the stylesheet, so the `ghost danger` pair lost the ghost treatment and every row ended in the loudest possible element for the least reversible action.",
+          "fix": "Fixed in 81f3986: `.v-btn--ghost.v-btn--danger` restores the transparent background and soft hover, so the two modifiers stay composable. Contrast measured: 6.21:1 on the soft danger tint, 7.14:1 on white.",
+          "evidence": "/tmp/ct-card.png"
+        },
+        {
+          "id": "V-15",
+          "problem": "The action cell carried class `v-table__num` — the number cell's class, which right-aligns and applies tabular figures. Same in all six settings tables.",
+          "fix": "Fixed in 81f3986: all six corrected to `v-table__actions`.",
+          "evidence": "grep -rn 'v-table__actions' resources/views/settings/*/index.blade.php"
+        },
+        {
+          "id": "V-16",
+          "problem": "After the first two fixes, «ویرایش» and «حذف» still stacked onto two lines because a <form> is a block box. The first attempt at this — making the td a flex container — collapsed the two controls on top of each other, because a td with width:1% stops being a table-cell and 1% then resolves against the wrong basis.",
+          "fix": "Fixed in 81f3986 by flattening only the form to display:inline, keeping the cell a table-cell. Verified by computed style (tdDisplay=table-cell) and by looking at the 2x crop.",
+          "evidence": "/tmp/ct-card.png"
+        }
+      ],
+      "notes": "Four contract types with code, per-type contract counts and an active badge. The page copy explains that a type already used on a contract is deactivated rather than deleted. The row actions exposed three separate defects, all fixed and all verified at 2x after each attempt. Re-verified by measurement after the fix: The danger button background is rgba(0,0,0,0) with danger-coloured text — the ghost treatment, measured — and no action cell carries v-table__num any more.",
+      "evidenceFile": "reviews/settings-contract-types.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-contract-types__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/payroll-rules/1/edit",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        768
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "One rule, its code and method, and the note that the method is a decision recorded once. The «تأییدشده» checkbox is checked and its consequence is spelled out below it.",
+      "evidenceFile": "reviews/settings-payroll-rules-1-edit.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-payroll-rules-1-edit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/payroll-rules/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Rule particulars with the method pre-selected and explained inline; the default checkbox for a new period is inside the submitting area, which matches the rule's own semantics.",
+      "evidenceFile": "reviews/settings-payroll-rules-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-payroll-rules-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/payroll-rules",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "One rule row: title, method, period count, an «فعال» badge and per-row edit. A sentence under the heading explains that the rule was decided once and is not editable per period — the kind of copy that stops someone looking for a toggle that does not exist.",
+      "evidenceFile": "reviews/settings-payroll-rules.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-payroll-rules__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/project-types/1/edit",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Project type prefilled. The SEO checkbox is ticked and its consequence is explained underneath, so unticking it is an informed action.",
+      "evidenceFile": "reviews/settings-project-types-1-edit.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-project-types-1-edit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/project-types/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Title, code and the SEO-access checkbox. Compact and complete.",
+      "evidenceFile": "reviews/settings-project-types-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-project-types-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/project-types",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Two types with code, per-type project counts and SEO-page counts. Counts carry an em dash where zero, which is consistent with the rest of the product.",
+      "evidenceFile": "reviews/settings-project-types.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-project-types__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/roles/1/edit",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-04"
+      ],
+      "defects": [
+        {
+          "id": "V-04",
+          "problem": "The permission form nested 16 area groups inside the «مجوزها» fieldset and both levels used the same legend style. Every one of the 18 headings measured 16px/600, so a section and its subsection were visually identical and the form had no hierarchy at all.",
+          "fix": "A nested .v-fsection is now a subsection: 13px/500, secondary colour, a hairline rule above it, and no card padding or border of its own.",
+          "evidence": "measured: distinct legend sizes are now 16px/600 and 13px/500; sameStyleAcrossDepths false; doc height 1251px, overflow 0px"
+        }
+      ],
+      "notes": "Measured on /settings/roles/create: 18 headings, all rendered at exactly 16px/600 before the fix — «مجوزها» (the fieldset) and «حسابداری» (the area group inside it) carried identical weight, so the page read as a flat list of 18 topics with no parent. After: two distinct levels, 16px/600 for the two fieldset legends and 13px/500 with a hairline rule for the 16 area legends. Document height 1251px, horizontal overflow 0px.\n\nThe defect was recorded as \"a permission matrix presented as a field grid\" implying a table with areas as rows and permissions as columns was needed. That was not what was wrong. The two-column checkbox grid is a reasonable shape for 57 permissions and the checkbox sits correctly at the right of its label in RTL (1075 vs 882 — checked, because it looked wrong in a thumbnail). What was missing was the distinction between a section and a subsection.",
+      "evidenceFile": "reviews/settings-roles-1-edit.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-roles-1-edit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/roles/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-04"
+      ],
+      "defects": [
+        {
+          "id": "V-04",
+          "problem": "The permission form nested 16 area groups inside the «مجوزها» fieldset and both levels used the same legend style. Every one of the 18 headings measured 16px/600, so a section and its subsection were visually identical and the form had no hierarchy at all.",
+          "fix": "A nested .v-fsection is now a subsection: 13px/500, secondary colour, a hairline rule above it, and no card padding or border of its own.",
+          "evidence": "measured: distinct legend sizes are now 16px/600 and 13px/500; sameStyleAcrossDepths false; doc height 1251px, overflow 0px"
+        }
+      ],
+      "notes": "Measured on /settings/roles/create: 18 headings, all rendered at exactly 16px/600 before the fix — «مجوزها» (the fieldset) and «حسابداری» (the area group inside it) carried identical weight, so the page read as a flat list of 18 topics with no parent. After: two distinct levels, 16px/600 for the two fieldset legends and 13px/500 with a hairline rule for the 16 area legends. Document height 1251px, horizontal overflow 0px.\n\nThe defect was recorded as \"a permission matrix presented as a field grid\" implying a table with areas as rows and permissions as columns was needed. That was not what was wrong. The two-column checkbox grid is a reasonable shape for 57 permissions and the checkbox sits correctly at the right of its label in RTL (1075 vs 882 — checked, because it looked wrong in a thumbnail). What was missing was the distinction between a section and a subsection.",
+      "evidenceFile": "reviews/settings-roles-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-roles-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/roles",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "System roles now carry a «سیستمی» badge and no delete button, and the two-line cell renders title and description on separate lines. Counted 4 badges and 0 delete buttons in the DOM. Numerals verified as Persian throughout by codepoint (U+06F0–U+06F9), not by eye — an earlier reading of «۰» as Latin was wrong.",
+      "evidenceFile": "reviews/settings-roles.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-roles__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/seo-packages/1/edit",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "SEO package prefilled with code, page budget and description; the zero-means-unlimited hint is present here too.",
+      "evidenceFile": "reviews/settings-seo-packages-1-edit.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-seo-packages-1-edit__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/seo-packages/create",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Package code, title, page budget and description. The page budget hints that zero means unlimited, which removes the one ambiguity that field would otherwise have.",
+      "evidenceFile": "reviews/settings-seo-packages-create.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-seo-packages-create__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings/seo-packages",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Three packages with code, page budget and per-package counts. The page-count column is right-aligned tabular, correct for a number.",
+      "evidenceFile": "reviews/settings-seo-packages.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings-seo-packages__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/settings",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-09"
+      ],
+      "defects": [
+        {
+          "id": "V-09",
+          "problem": "Two settings rows were editable and changed nothing. «فاصلهٔ یادآوری فاکتور» was a number field whose help text and the page introduction both said it controlled when reminders are sent, but nothing in the application read the key — WorkItem::REMINDER_DAYS was the real rule. «general.company_name» had the same shape: editable, saved, read by nothing. An administrator could change either value, see no effect, and have no way to find out why.",
+          "fix": "Fixed in 2a3c09f and 8e1f6f5. The reminder key is no longer presented as editable: the row states the value the system actually uses, so the number on screen is the number in force. general.company_name now has a reader — it drives the brand string on the login page instead of that string being spelled out by hand in two places.",
+          "evidence": "measured: zero .v-badge--muted elements remain and both out-of-scope badges use .v-badge--neutral; the settings screen renders 2 neutral badges and no dead editable field"
+        }
+      ],
+      "notes": "Re-reviewed after the settings fixes. The record previously said only \"See settings\" for its own defect, which recorded nothing; the problem and fix are now written out. Every key in the settings table was audited against its readers, not only the one named in the directive: contracts.expiry_warning_days had 5 reads and worked, the other three had none.",
+      "evidenceFile": "reviews/settings.json",
+      "capturePattern": "docs/design/visual-audit/captures/settings__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/work-items/1",
+      "status": "REVIEWED",
+      "linkReachable": false,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [
+        "V-03"
+      ],
+      "defects": [
+        {
+          "id": "V-03",
+          "problem": "The attach-file form on a کارتابل item rendered the browser's own file control, so a Persian RTL page read «No file chosen» and «Choose File».",
+          "fix": "Fixed in 006bdd2: the shared file-field component replaces the native control, and the input carries aria-label «فایل صورت‌حساب».",
+          "evidence": "measured: neither \"Choose File\" nor \"No file chosen\" appears on /work-items/1, /contracts/1 or /invoices/create; the input renders inside .v-filefield with a Persian accessible name"
+        }
+      ],
+      "notes": "Item detail with the attach-file form. The record previously said only \"See work-items-1\" for this defect — a pointer to itself, which recorded nothing. The defect text and its evidence are now written out, and the fix is verified on the running page rather than by commit reference.",
+      "evidenceFile": "reviews/work-items-1.json",
+      "capturePattern": "docs/design/visual-audit/captures/work-items-1__{width}.png"
+    },
+    {
+      "captureWidths": [
+        360,
+        390,
+        430,
+        576,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "hasCaptures": true,
+      "route": "/work-items",
+      "status": "REVIEWED",
+      "linkReachable": true,
+      "viewports": [
+        1440
+      ],
+      "captures": 8,
+      "maxOverflow": 0,
+      "contrastViolations": 0,
+      "all200": true,
+      "defectIds": [],
+      "defects": [],
+      "notes": "Card-based list of کارتابل items: customer and project on one line, category underneath, Jalali creation date, and a status badge in amber. Rows are cards rather than a table, which is the right call for a phone and still reads at 1440.",
+      "evidenceFile": "reviews/work-items.json",
+      "capturePattern": "docs/design/visual-audit/captures/work-items__{width}.png"
+    }
+  ]
+}

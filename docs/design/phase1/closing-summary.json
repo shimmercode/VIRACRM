@@ -1,0 +1,15 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt — جمع‌بندی (the closing summary, unnumbered)",
+ "requirements": [
+  {
+   "id": "REQ-ج-01",
+   "status": "IMPLEMENTED",
+   "evidence": "One internal system covering customers, contracts, projects, credentials, personnel, payroll, accounting and reporting — 163 routes, 63 reachable pages. The stated value is discipline in contracts and projects and not forgetting time-bound and financial obligations: the work engine (ReminderSchedule, WorkItem, the dashboard strip and کارتابل) is that mechanism, and it is the part of the product with the most supporting tests."
+  },
+  {
+   "id": "REQ-ج-02",
+   "status": "IMPLEMENTED",
+   "evidence": "Invoice and report dates are mandatory fields on SEO projects and are reminded two calendar days before, staying in the manager's کارتابل until actioned. Customer data is recorded once on the customer record and reused in contracts, projects and PDF output through ContractRenderer — it is not re-keyed."
+  }
+ ]
+}

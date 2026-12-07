@@ -1,0 +1,35 @@
+{
+ "source": "docs/requirements/source/Vira_CRM_Requirements_FA.txt §11",
+ "requirements": [
+  {
+   "id": "REQ-۱۱-01",
+   "status": "IMPLEMENTED",
+   "evidence": "Persian, RTL throughout, Vazirmatn self-hosted. Contrast audit over 42 routes found 0 WCAG AA violations; the Phase 5 pass adds per-page visual review at eight widths."
+  },
+  {
+   "id": "REQ-۱۱-02",
+   "status": "IMPLEMENTED",
+   "evidence": "Every page captured at 360, 390, 430, 576, 768, 1024, 1280 and 1440 — 504 screenshots — with one overflow found and fixed (dd1756d). Tables become cards below 900px; the sidebar becomes a drawer."
+  },
+  {
+   "id": "REQ-۱۱-03",
+   "status": "PARTIAL",
+   "evidence": "Forms are sectioned (fieldset + v-fsection) and the customer is recorded once and reused — the contract form reads the customer from the dossier rather than asking again. But forms are not wizard-stepped: a long form is one scrolling page with sections, not several screens. Whether that satisfies \"مرحله‌بندی‌شده\" is a reading question, so it is recorded as partial rather than claimed."
+  },
+  {
+   "id": "REQ-۱۱-04",
+   "status": "IMPLEMENTED",
+   "evidence": "Primary, ghost, icon and danger buttons are distinct; every list has search, every record has edit and a PDF action where one applies."
+  },
+  {
+   "id": "REQ-۱۱-05",
+   "status": "IMPLEMENTED",
+   "evidence": "The dashboard puts overdue work in a danger-toned stat and in its own tab, and the work strip sits above the fold; neither is modal or auto-opening."
+  },
+  {
+   "id": "REQ-۱۱-06",
+   "status": "IMPLEMENTED",
+   "evidence": "Jalali everywhere through x-fa-date, which owns the calendar decision. One screen still called format('Y-m-d') directly and printed a Gregorian date; found and fixed in dc4e145. Storage stays ISO in the database."
+  }
+ ]
+}

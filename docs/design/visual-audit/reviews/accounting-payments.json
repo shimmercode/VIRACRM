@@ -1,0 +1,9 @@
+{
+ "route": "/accounting/payments",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Two collected-total cells — the incoming one tinted green and the outgoing one neutral, which is colour carrying meaning rather than decoration, and both are also labelled in text. Below: a direction filter, a source filter and an empty state explaining that the first receipt or payment appears once an invoice is issued.",
+ "defects": []
+}

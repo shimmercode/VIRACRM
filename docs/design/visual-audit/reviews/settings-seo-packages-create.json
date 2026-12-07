@@ -1,0 +1,9 @@
+{
+ "route": "/settings/seo-packages/create",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Package code, title, page budget and description. The page budget hints that zero means unlimited, which removes the one ambiguity that field would otherwise have.",
+ "defects": []
+}

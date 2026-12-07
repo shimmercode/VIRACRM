@@ -1,0 +1,9 @@
+{
+ "route": "/contracts/create",
+ "status": "REVIEWED",
+ "viewed": [
+  1440
+ ],
+ "notes": "Parties, subject and terms, dates and description. The date fields show a Jalali placeholder (۱۴۰۴/۱۲/۲۹) with Latin digits, which is deliberate — the user has to type into them. Status is a select with the default option marked.",
+ "defects": []
+}

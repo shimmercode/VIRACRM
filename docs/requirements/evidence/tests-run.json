@@ -1,0 +1,505 @@
+{
+  "generated_at": "2026-12-07T11:39:25.788Z",
+  "environment": {
+    "runtime": "php-wasm 8.3",
+    "runner": "tests/run.php",
+    "db": "sqlite (throwaway per class)",
+    "note": "each class runs in its own process. Batching all 54 into one php-wasm process exhausts the heap and traps the runtime, which looks like a crashed test rather than a runner limit. Per-class JSON reports are merged here by class name.",
+    "app_key": "set for every class: the grant ledger refuses to issue unsiged grants without one"
+  },
+  "totals": {
+    "tests": 54,
+    "passed": 54,
+    "failed": 0,
+    "assertions": 2422,
+    "duration_ms": 98084.0
+  },
+  "results": [
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\AccountingLedgerTest",
+      "short": "AccountingLedgerTest",
+      "passed": true,
+      "assertions": 74,
+      "failures": [],
+      "duration_ms": 8938
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\ApacheExposureTest",
+      "short": "ApacheExposureTest",
+      "passed": true,
+      "assertions": 50,
+      "failures": [],
+      "duration_ms": 26
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\AttachmentStorageTest",
+      "short": "AttachmentStorageTest",
+      "passed": true,
+      "assertions": 41,
+      "failures": [],
+      "duration_ms": 3879
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\AuditTrailTest",
+      "short": "AuditTrailTest",
+      "passed": true,
+      "assertions": 40,
+      "failures": [],
+      "duration_ms": 806
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\AuthorizationTest",
+      "short": "AuthorizationTest",
+      "passed": true,
+      "assertions": 160,
+      "failures": [],
+      "duration_ms": 4225
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\BackupDriverMatrixTest",
+      "short": "BackupDriverMatrixTest",
+      "passed": true,
+      "assertions": 38,
+      "failures": [],
+      "duration_ms": 877
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\BackupRestoreTest",
+      "short": "BackupRestoreTest",
+      "passed": true,
+      "assertions": 127,
+      "failures": [],
+      "duration_ms": 2665
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\BladeDirectiveInAttributeTest",
+      "short": "BladeDirectiveInAttributeTest",
+      "passed": true,
+      "assertions": 3,
+      "failures": [],
+      "duration_ms": 191
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4CommandWiringTest",
+      "short": "C4CommandWiringTest",
+      "passed": true,
+      "assertions": 26,
+      "failures": [],
+      "duration_ms": 1055
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4CriticalRemediationTest",
+      "short": "C4CriticalRemediationTest",
+      "passed": true,
+      "assertions": 74,
+      "failures": [],
+      "duration_ms": 532
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4InstallFromZeroTest",
+      "short": "C4InstallFromZeroTest",
+      "passed": true,
+      "assertions": 96,
+      "failures": [],
+      "duration_ms": 4438
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4InstallKeyTrapTest",
+      "short": "C4InstallKeyTrapTest",
+      "passed": true,
+      "assertions": 13,
+      "failures": [],
+      "duration_ms": 354
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4KeyPolicyTest",
+      "short": "C4KeyPolicyTest",
+      "passed": true,
+      "assertions": 59,
+      "failures": [],
+      "duration_ms": 417
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4LedgerSecurityTest",
+      "short": "C4LedgerSecurityTest",
+      "passed": true,
+      "assertions": 68,
+      "failures": [],
+      "duration_ms": 496
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4ManifestScenarioTest",
+      "short": "C4ManifestScenarioTest",
+      "passed": true,
+      "assertions": 43,
+      "failures": [],
+      "duration_ms": 16
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4MigrationCycleTest",
+      "short": "C4MigrationCycleTest",
+      "passed": true,
+      "assertions": 153,
+      "failures": [],
+      "duration_ms": 5665
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4MigrationGuardTest",
+      "short": "C4MigrationGuardTest",
+      "passed": true,
+      "assertions": 60,
+      "failures": [],
+      "duration_ms": 425
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4PreflightTargetsTest",
+      "short": "C4PreflightTargetsTest",
+      "passed": true,
+      "assertions": 20,
+      "failures": [],
+      "duration_ms": 1157
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4RecoveryIntegrityTest",
+      "short": "C4RecoveryIntegrityTest",
+      "passed": true,
+      "assertions": 58,
+      "failures": [],
+      "duration_ms": 390
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4RemediationRound1Test",
+      "short": "C4RemediationRound1Test",
+      "passed": true,
+      "assertions": 37,
+      "failures": [],
+      "duration_ms": 411
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\C4WebSecurityTest",
+      "short": "C4WebSecurityTest",
+      "passed": true,
+      "assertions": 39,
+      "failures": [],
+      "duration_ms": 2825
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\ContractRendererTest",
+      "short": "ContractRendererTest",
+      "passed": true,
+      "assertions": 37,
+      "failures": [],
+      "duration_ms": 4728
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\CredentialVaultTest",
+      "short": "CredentialVaultTest",
+      "passed": true,
+      "assertions": 14,
+      "failures": [],
+      "duration_ms": 711
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\CustomerDedupAndSearchTest",
+      "short": "CustomerDedupAndSearchTest",
+      "passed": true,
+      "assertions": 13,
+      "failures": [],
+      "duration_ms": 776
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\CustomerDeduplicationTest",
+      "short": "CustomerDeduplicationTest",
+      "passed": true,
+      "assertions": 46,
+      "failures": [],
+      "duration_ms": 2590
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\CustomerDossierTest",
+      "short": "CustomerDossierTest",
+      "passed": true,
+      "assertions": 28,
+      "failures": [],
+      "duration_ms": 2823
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\DatabaseSchemaTest",
+      "short": "DatabaseSchemaTest",
+      "passed": true,
+      "assertions": 85,
+      "failures": [],
+      "duration_ms": 704
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\DesignSystemTest",
+      "short": "DesignSystemTest",
+      "passed": true,
+      "assertions": 36,
+      "failures": [],
+      "duration_ms": 512
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\DomainConstraintsTest",
+      "short": "DomainConstraintsTest",
+      "passed": true,
+      "assertions": 20,
+      "failures": [],
+      "duration_ms": 689
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\ExpertWorkloadReportTest",
+      "short": "ExpertWorkloadReportTest",
+      "passed": true,
+      "assertions": 14,
+      "failures": [],
+      "duration_ms": 747
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\FileRetentionTest",
+      "short": "FileRetentionTest",
+      "passed": true,
+      "assertions": 13,
+      "failures": [],
+      "duration_ms": 1832
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\FileUploadRateLimitTest",
+      "short": "FileUploadRateLimitTest",
+      "passed": true,
+      "assertions": 9,
+      "failures": [],
+      "duration_ms": 1602
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\FileWorkspaceTest",
+      "short": "FileWorkspaceTest",
+      "passed": true,
+      "assertions": 59,
+      "failures": [],
+      "duration_ms": 7090
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\FinalizationGateTest",
+      "short": "FinalizationGateTest",
+      "passed": true,
+      "assertions": 20,
+      "failures": [],
+      "duration_ms": 814
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\InstallationIdentityTest",
+      "short": "InstallationIdentityTest",
+      "passed": true,
+      "assertions": 34,
+      "failures": [],
+      "duration_ms": 384
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\InstallerTest",
+      "short": "InstallerTest",
+      "passed": true,
+      "assertions": 86,
+      "failures": [],
+      "duration_ms": 512
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\PayrollTest",
+      "short": "PayrollTest",
+      "passed": true,
+      "assertions": 27,
+      "failures": [],
+      "duration_ms": 5931
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\PdfDocumentTest",
+      "short": "PdfDocumentTest",
+      "passed": true,
+      "assertions": 49,
+      "failures": [],
+      "duration_ms": 3811
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\PdfProtectionTest",
+      "short": "PdfProtectionTest",
+      "passed": true,
+      "assertions": 56,
+      "failures": [],
+      "duration_ms": 3049
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\PhpFloorCompatibilityTest",
+      "short": "PhpFloorCompatibilityTest",
+      "passed": true,
+      "assertions": 29,
+      "failures": [],
+      "duration_ms": 16
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\ProjectDateToReminderChainTest",
+      "short": "ProjectDateToReminderChainTest",
+      "passed": true,
+      "assertions": 19,
+      "failures": [],
+      "duration_ms": 759
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\QaProcessTest",
+      "short": "QaProcessTest",
+      "passed": true,
+      "assertions": 16,
+      "failures": [],
+      "duration_ms": 17
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\ReminderCycleTest",
+      "short": "ReminderCycleTest",
+      "passed": true,
+      "assertions": 22,
+      "failures": [],
+      "duration_ms": 1126
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\ReminderFlowProbeTest",
+      "short": "ReminderFlowProbeTest",
+      "passed": true,
+      "assertions": 32,
+      "failures": [],
+      "duration_ms": 1139
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\ReminderWindowTest",
+      "short": "ReminderWindowTest",
+      "passed": true,
+      "assertions": 24,
+      "failures": [],
+      "duration_ms": 4893
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\SeoWorkItemGenerationTest",
+      "short": "SeoWorkItemGenerationTest",
+      "passed": true,
+      "assertions": 82,
+      "failures": [],
+      "duration_ms": 4281
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\StaticReferenceIntegrityTest",
+      "short": "StaticReferenceIntegrityTest",
+      "passed": true,
+      "assertions": 5,
+      "failures": [],
+      "duration_ms": 92
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\WorkItemAndNoteLifecycleTest",
+      "short": "WorkItemAndNoteLifecycleTest",
+      "passed": true,
+      "assertions": 36,
+      "failures": [],
+      "duration_ms": 3962
+    },
+    {
+      "suite": "Feature",
+      "class": "Tests\\Feature\\WorkItemDetailHttpTest",
+      "short": "WorkItemDetailHttpTest",
+      "passed": true,
+      "assertions": 19,
+      "failures": [],
+      "duration_ms": 2213
+    },
+    {
+      "suite": "Unit",
+      "class": "Tests\\Unit\\AuditRedactionTest",
+      "short": "AuditRedactionTest",
+      "passed": true,
+      "assertions": 36,
+      "failures": [],
+      "duration_ms": 91
+    },
+    {
+      "suite": "Unit",
+      "class": "Tests\\Unit\\EnvelopeEncrypterTest",
+      "short": "EnvelopeEncrypterTest",
+      "passed": true,
+      "assertions": 26,
+      "failures": [],
+      "duration_ms": 29
+    },
+    {
+      "suite": "Unit",
+      "class": "Tests\\Unit\\JalaliDateTest",
+      "short": "JalaliDateTest",
+      "passed": true,
+      "assertions": 56,
+      "failures": [],
+      "duration_ms": 181
+    },
+    {
+      "suite": "Unit",
+      "class": "Tests\\Unit\\MoneyTest",
+      "short": "MoneyTest",
+      "passed": true,
+      "assertions": 52,
+      "failures": [],
+      "duration_ms": 45
+    },
+    {
+      "suite": "Unit",
+      "class": "Tests\\Unit\\ReminderScheduleTest",
+      "short": "ReminderScheduleTest",
+      "passed": true,
+      "assertions": 43,
+      "failures": [],
+      "duration_ms": 147
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-03T10:12:48.415Z",
+  "baseline": {
+    "users": 1,
+    "customers": 6,
+    "contracts": 5,
+    "projects": 3,
+    "employees": 1,
+    "project_assignments": 0,
+    "work_items": 6,
+    "notes": 0
+  },
+  "cleanState": {
+    "users": 1,
+    "customers": 6,
+    "contracts": 5,
+    "projects": 3,
+    "employees": 1,
+    "project_assignments": 0,
+    "work_items": 6,
+    "notes": 0
+  },
+  "beforeReset": {
+    "users": 1,
+    "customers": 6,
+    "contracts": 5,
+    "projects": 3,
+    "employees": 1,
+    "project_assignments": 0,
+    "work_items": 6,
+    "notes": 0
+  },
+  "afterReset": {
+    "users": 1,
+    "customers": 6,
+    "contracts": 5,
+    "projects": 3,
+    "employees": 1,
+    "project_assignments": 0,
+    "work_items": 6,
+    "notes": 0
+  },
+  "restored": true,
+  "idempotent": true,
+  "taggedLeft": {
+    "customers": 0,
+    "contracts": 0,
+    "projects": 0,
+    "employees": 0,
+    "users": 0
+  },
+  "noTaggedLeft": true,
+  "baselineUntouched": true,
+  "baselineHashBefore": "c5d9d45b404d37adde2f139104ec1b3b740c61fd1876e98d6252076cd4d759bd",
+  "baselineHashAfter": "c5d9d45b404d37adde2f139104ec1b3b740c61fd1876e98d6252076cd4d759bd",
+  "finalCounts": {
+    "users": 1,
+    "customers": 6,
+    "contracts": 5,
+    "projects": 3,
+    "employees": 1,
+    "project_assignments": 0,
+    "work_items": 6,
+    "notes": 0
+  }
+}

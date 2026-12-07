@@ -1,0 +1,223 @@
+/* ==========================================================================
+   REQ-16.02 — the file workspace.
+   ==========================================================================
+
+   RTL BY DEFAULT, NOT BY OVERRIDE.
+   `margin-inline-start` and friends are used throughout rather than
+   `margin-left`/`margin-right`, so the layout is correct for Persian without a
+   single `[dir="rtl"]` override. The project learned this the hard way: an
+   earlier sidebar used physical margins and sat on the wrong side of the screen
+   in the only language the product ships in.
+   ========================================================================== */
+
+.v-ws {
+    display: grid;
+    grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+    gap: var(--v-space-4, 1rem);
+    align-items: start;
+}
+
+@media (max-width: 48rem) {
+    .v-ws {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ── breadcrumb ────────────────────────────────────────────────────────── */
+
+.v-ws-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--v-space-1, 0.25rem);
+    margin-block: var(--v-space-3, 0.75rem);
+    font-size: 0.875rem;
+}
+
+.v-ws-crumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: var(--v-radius-sm, 4px);
+    color: var(--v-text-muted, #5b6472);
+    text-decoration: none;
+}
+
+.v-ws-crumbs__item:hover {
+    background: var(--v-surface-2, #f1f3f5);
+    color: var(--v-text, #1c2430);
+}
+
+.v-ws-crumbs__sep {
+    color: var(--v-text-faint, #98a1ad);
+}
+
+/* ── folder tree ───────────────────────────────────────────────────────── */
+
+.v-ws__tree {
+    padding: var(--v-space-3, 0.75rem);
+    background: var(--v-surface, #fff);
+    border: 1px solid var(--v-border, #e2e6ea);
+    border-radius: var(--v-radius-md, 8px);
+}
+
+.v-ws__tree-title {
+    margin: 0 0 var(--v-space-2, 0.5rem);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--v-text-muted, #5b6472);
+}
+
+.v-ws-tree,
+.v-ws-tree .v-ws-tree {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Nested levels indent by a hair, not by a field, so deep trees stay usable. */
+.v-ws-tree .v-ws-tree {
+    padding-inline-start: 0.85rem;
+}
+
+.v-ws-tree__link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.45rem;
+    border-radius: var(--v-radius-sm, 4px);
+    color: var(--v-text, #1c2430);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.v-ws-tree__link:hover {
+    background: var(--v-surface-2, #f1f3f5);
+}
+
+.v-ws-tree__link.is-active {
+    background: var(--v-primary-soft, #e8f0fe);
+    font-weight: 600;
+}
+
+/* ── contents list ─────────────────────────────────────────────────────── */
+
+.v-ws__main {
+    padding: var(--v-space-3, 0.75rem);
+    background: var(--v-surface, #fff);
+    border: 1px solid var(--v-border, #e2e6ea);
+    border-radius: var(--v-radius-md, 8px);
+}
+
+.v-ws__list {
+    list-style: none;
+    margin: var(--v-space-3, 0.75rem) 0 0;
+    padding: 0;
+}
+
+.v-ws__row {
+    display: flex;
+    align-items: center;
+    gap: var(--v-space-2, 0.5rem);
+    padding: 0.5rem 0.4rem;
+    border-block-end: 1px solid var(--v-border-subtle, #eef1f4);
+}
+
+.v-ws__row:last-child {
+    border-block-end: 0;
+}
+
+.v-ws__row--file[draggable='true'] {
+    cursor: grab;
+}
+
+.v-ws__row.is-dragging {
+    opacity: 0.45;
+}
+
+/*
+ * A refused drop flashes the row.
+ *
+ * Without a visible rejection the row simply stays where it was, which is
+ * indistinguishable from a drag that never registered — and the user tries
+ * again, and again. The colour is the message; the status line carries the
+ * reason.
+ */
+.v-ws__row.is-refused {
+    animation: v-ws-refuse 1.2s ease-out;
+}
+
+@keyframes v-ws-refuse {
+    0%, 100% { background: transparent; }
+    20%, 60% { background: var(--v-danger-soft, #fdecec); }
+}
+
+.v-ws__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    flex: 1 1 auto;
+    color: var(--v-text, #1c2430);
+    font-size: 0.9rem;
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.v-ws__meta {
+    color: var(--v-text-faint, #98a1ad);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.v-ws__actions {
+    display: inline-flex;
+    gap: 0.25rem;
+    flex: 0 0 auto;
+}
+
+/* The whole row is a drop zone, and it has to LOOK like one while hovering. */
+[data-drop-target].is-droppable,
+.v-ws-tree__link.is-droppable {
+    outline: 2px dashed var(--v-primary, #2563eb);
+    outline-offset: -2px;
+    background: var(--v-primary-soft, #e8f0fe);
+}
+
+/* ── upload ────────────────────────────────────────────────────────────── */
+
+.v-ws__upload {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--v-space-2, 0.5rem);
+}
+
+.v-ws__upload input[type='file'] {
+    flex: 1 1 14rem;
+    font-size: 0.85rem;
+}
+
+.v-ws__progress {
+    flex: 1 1 100%;
+    height: 0.4rem;
+    border: 0;
+    border-radius: 999px;
+    accent-color: var(--v-primary, #2563eb);
+}
+
+.v-ws__empty {
+    margin: var(--v-space-3, 0.75rem) 0;
+    color: var(--v-text-muted, #5b6472);
+    font-size: 0.875rem;
+}
+
+.v-ws__status {
+    margin: var(--v-space-2, 0.5rem) 0 0;
+    min-height: 1.2em;
+    color: var(--v-text-muted, #5b6472);
+    font-size: 0.85rem;
+}

@@ -1,0 +1,745 @@
+# VIRA CRM — atomic requirement → catalogue record mapping
+#
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║ WARNING — THIS FILE IS NOT A RELIABLE CROSS-REFERENCE. DO NOT USE IT.      ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
+#
+# Audited on 2026-12-05, while connecting requirements to tests. The file claims
+# to record, for each CR code in docs/CLIENT_REQUIREMENTS_MASTER_MATRIX.md, the
+# catalogue record that describes the same requirement. Checked by comparing
+# what each side actually says:
+#
+#   54 of 75 mappings describe DIFFERENT requirements.
+#
+# Examples, quoted:
+#
+#   CR-03-04 "جلوگیری از ثبت تکراری مشتری" -> REQ-03.04 "چرخه عمر مشتری"
+#   CR-04-09 "فهرست یکپارچه با جستجو و فیلتر" -> REQ-04.08 "تاریخچه و نسخه‌های قرارداد"
+#   CR-15-03 "تعریف انواع قرارداد…"          -> REQ-15.04 "مهاجرت و نسخه‌بندی"
+#
+# A positional alignment was assumed (CR-nn-mm ~ REQ-nn.mm) and it does not hold:
+# the two documents number their sections differently. Ten of the pairs are even
+# off by one within the same group, which is the signature of that assumption.
+#
+# WHY THIS MATTERS RATHER THAN BEING A DOCUMENTATION NIT
+# ------------------------------------------------------
+# The ledger builder deliberately does NOT read this file. If it did, an
+# automated traceability pass would have connected five dozen requirements to the
+# wrong evidence and reported a higher completion percentage for requirements
+# nobody had tested. A wrong cross-reference is worse than a missing one, because
+# a missing one shows up as a gap and a wrong one does not.
+#
+# The mappings are kept below unchanged, unread by any tool, as the record of
+# what was claimed. Regenerating them correctly requires pairing the two
+# documents section by section by hand — see docs/requirements/README.md.
+#
+# The original header follows.
+# ---------------------------------------------------------------------------
+
+generated_from: docs/CLIENT_REQUIREMENTS_MASTER_MATRIX.md
+catalogue: docs/requirements/requirements.catalog.yaml
+
+mappings:
+  - cr: CR-01-01
+    section: "§1"
+    catalogue: REQ-01.01
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-01-02
+    section: "§1"
+    catalogue: REQ-01.02
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-01-03
+    section: "§1"
+    catalogue: REQ-01.03
+    status_compatible: false
+    matrix_status: VERIFIED
+    catalogue_status: PARTIAL
+  - cr: CR-01-04
+    section: "§1"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §1 differently
+  - cr: CR-01-05
+    section: "§1"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §1 differently
+  - cr: CR-01-06
+    section: "§1"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §1 differently
+  - cr: CR-02-01
+    section: "§2"
+    catalogue: REQ-02.01
+    status_compatible: false
+    matrix_status: VERIFIED
+    catalogue_status: PARTIAL
+  - cr: CR-02-02
+    section: "§2"
+    catalogue: REQ-02.02
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-02-03
+    section: "§2"
+    catalogue: REQ-02.03
+    status_compatible: false
+    matrix_status: PARTIAL
+    catalogue_status: VERIFIED
+  - cr: CR-02-04
+    section: "§2"
+    catalogue: REQ-02.04
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-02-05
+    section: "§2"
+    catalogue: REQ-02.05
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-02-06
+    section: "§2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §2 differently
+  - cr: CR-02-07
+    section: "§2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §2 differently
+  - cr: CR-02-08
+    section: "§2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §2 differently
+  - cr: CR-03-01
+    section: "§3"
+    catalogue: REQ-03.01
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-03-02
+    section: "§3"
+    catalogue: REQ-03.02
+    status_compatible: false
+    matrix_status: PARTIAL
+    catalogue_status: VERIFIED
+  - cr: CR-03-03
+    section: "§3"
+    catalogue: REQ-03.03
+    status_compatible: false
+    matrix_status: PARTIAL
+    catalogue_status: VERIFIED
+  - cr: CR-03-04
+    section: "§3"
+    catalogue: REQ-03.04
+    status_compatible: false
+    matrix_status: PARTIAL
+    catalogue_status: VERIFIED
+  - cr: CR-03-05
+    section: "§3"
+    catalogue: REQ-03.05
+    status_compatible: true
+    matrix_status: PARTIAL
+    catalogue_status: PARTIAL
+  - cr: CR-04-01
+    section: "§4"
+    catalogue: REQ-04.01
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-04-02
+    section: "§4"
+    catalogue: REQ-04.02
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-04-03
+    section: "§4"
+    catalogue: REQ-04.03
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-04-04
+    section: "§4"
+    catalogue: REQ-04.04
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-04-05
+    section: "§4"
+    catalogue: REQ-04.05
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-04-06
+    section: "§4"
+    catalogue: REQ-04.06
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-04-07
+    section: "§4"
+    catalogue: REQ-04.07
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-04-08
+    section: "§4"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §4 differently
+  - cr: CR-04-09
+    section: "§4"
+    catalogue: REQ-04.08
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-04-10
+    section: "§4"
+    catalogue: REQ-04.09
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-04-11
+    section: "§4"
+    catalogue: REQ-04.10
+    status_compatible: false
+    matrix_status: PARTIAL
+    catalogue_status: VERIFIED
+  - cr: CR-05-01
+    section: "§5"
+    catalogue: REQ-05.01
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-05-02
+    section: "§5-1"
+    catalogue: REQ-05.02
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-05-03
+    section: "§5-1"
+    catalogue: REQ-05.03
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-05-04
+    section: "§5-1"
+    catalogue: REQ-05.04
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-05-05
+    section: "§5-1"
+    catalogue: REQ-05.05
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-05-06
+    section: "§5-1"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-1 differently
+  - cr: CR-05-07
+    section: "§5-1"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-1 differently
+  - cr: CR-05-08
+    section: "§5-1"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-1 differently
+  - cr: CR-05-09
+    section: "§5-1"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-1 differently
+  - cr: CR-05-10
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-05-11
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-05-12
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-05-13
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-05-14
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-05-15
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-05-16
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-05-17
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-05-18
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-05-19
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-05-20
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-05-21
+    section: "§5-3"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-3 differently
+  - cr: CR-05-22
+    section: "§5-3"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-3 differently
+  - cr: CR-05-23
+    section: "§5-3"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-3 differently
+  - cr: CR-05-24
+    section: "§5-3"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-3 differently
+  - cr: CR-05-25
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-05-26
+    section: "§5-2"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §5-2 differently
+  - cr: CR-06-01
+    section: "§6"
+    catalogue: REQ-06.01
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-06-02
+    section: "§6"
+    catalogue: REQ-06.02
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-06-03
+    section: "§6"
+    catalogue: REQ-06.03
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-06-04
+    section: "§6"
+    catalogue: REQ-06.04
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-06-05
+    section: "§6"
+    catalogue: REQ-06.05
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-06-06
+    section: "§6"
+    catalogue: REQ-06.06
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-06-07
+    section: "§6"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §6 differently
+  - cr: CR-06-08
+    section: "§6"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §6 differently
+  - cr: CR-06-09
+    section: "§6"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §6 differently
+  - cr: CR-06-10
+    section: "§6"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §6 differently
+  - cr: CR-06-11
+    section: "§6"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §6 differently
+  - cr: CR-06-12
+    section: "§6"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §6 differently
+  - cr: CR-06-13
+    section: "§6"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §6 differently
+  - cr: CR-06-14
+    section: "§6"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §6 differently
+  - cr: CR-06-15
+    section: "§6"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §6 differently
+  - cr: CR-06-16
+    section: "§6"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §6 differently
+  - cr: CR-07-01
+    section: "§7"
+    catalogue: REQ-07.01
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-07-02
+    section: "§7"
+    catalogue: REQ-07.02
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-07-03
+    section: "§7"
+    catalogue: REQ-07.03
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-07-04
+    section: "§7"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §7 differently
+  - cr: CR-07-05
+    section: "§7"
+    catalogue: REQ-07.04
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-07-06
+    section: "§7"
+    catalogue: REQ-07.05
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-07-07
+    section: "§7"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §7 differently
+  - cr: CR-07-08
+    section: "§7"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §7 differently
+  - cr: CR-07-09
+    section: "§7"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §7 differently
+  - cr: CR-07-10
+    section: "§7"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §7 differently
+  - cr: CR-07-11
+    section: "§7"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §7 differently
+  - cr: CR-08-01
+    section: "§8"
+    catalogue: REQ-08.01
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-08-02
+    section: "§8"
+    catalogue: REQ-08.02
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-08-03
+    section: "§8"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §8 differently
+  - cr: CR-08-04
+    section: "§8"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §8 differently
+  - cr: CR-08-05
+    section: "§8"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §8 differently
+  - cr: CR-09-01
+    section: "§9"
+    catalogue: REQ-09.01
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-09-02
+    section: "§9"
+    catalogue: REQ-09.02
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-09-03
+    section: "§9"
+    catalogue: REQ-09.03
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-09-04
+    section: "§9"
+    catalogue: REQ-09.04
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-09-05
+    section: "§9"
+    catalogue: REQ-09.05
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-09-06
+    section: "§9"
+    catalogue: REQ-09.06
+    status_compatible: false
+    matrix_status: VERIFIED
+    catalogue_status: PARTIAL
+  - cr: CR-09-07
+    section: "§9"
+    catalogue: REQ-09.07
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-10-01
+    section: "§10"
+    catalogue: REQ-10.01
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-10-02
+    section: "§10"
+    catalogue: REQ-10.02
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-10-03
+    section: "§10"
+    catalogue: REQ-10.03
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-10-04
+    section: "§10"
+    catalogue: REQ-10.04
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-10-05
+    section: "§10"
+    catalogue: REQ-10.09
+    status_compatible: true
+    matrix_status: BLOCKED
+    catalogue_status: BLOCKED
+  - cr: CR-10-06
+    section: "§10"
+    catalogue: REQ-10.05
+    status_compatible: true
+    matrix_status: PARTIAL
+    catalogue_status: PARTIAL
+  - cr: CR-10-07
+    section: "§10"
+    catalogue: REQ-10.07
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-10-08
+    section: "§10"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §10 differently
+  - cr: CR-11-01
+    section: "§11"
+    catalogue: REQ-11.01
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-11-02
+    section: "§11"
+    catalogue: REQ-11.02
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-11-03
+    section: "§11"
+    catalogue: REQ-11.03
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-11-04
+    section: "§11"
+    catalogue: REQ-11.04
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-11-05
+    section: "§11"
+    catalogue: REQ-11.05
+    status_compatible: false
+    matrix_status: VERIFIED
+    catalogue_status: PARTIAL
+  - cr: CR-11-06
+    section: "§11"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §11 differently
+  - cr: CR-12-01
+    section: "§12"
+    catalogue: REQ-12.01
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-12-02
+    section: "§12"
+    catalogue: REQ-12.02
+    status_compatible: false
+    matrix_status: PARTIAL
+    catalogue_status: VERIFIED
+  - cr: CR-12-03
+    section: "§12"
+    catalogue: REQ-12.03
+    status_compatible: false
+    matrix_status: PARTIAL
+    catalogue_status: VERIFIED
+  - cr: CR-12-04
+    section: "§12"
+    catalogue: REQ-12.04
+    status_compatible: false
+    matrix_status: PARTIAL
+    catalogue_status: VERIFIED
+  - cr: CR-12-05
+    section: "§12"
+    catalogue: REQ-12.05
+    status_compatible: false
+    matrix_status: VERIFIED
+    catalogue_status: PARTIAL
+  - cr: CR-12-06
+    section: "§12"
+    catalogue: REQ-12.06
+    status_compatible: false
+    matrix_status: VERIFIED
+    catalogue_status: PARTIAL
+  - cr: CR-13-01
+    section: "§13"
+    catalogue: REQ-13.01
+    status_compatible: true
+    matrix_status: VERIFIED
+    catalogue_status: VERIFIED
+  - cr: CR-13-02
+    section: "§13"
+    catalogue: REQ-13.02
+    status_compatible: false
+    matrix_status: PARTIAL
+    catalogue_status: BLOCKED
+  - cr: CR-13-03
+    section: "§13"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §13 differently
+  - cr: CR-13-04
+    section: "§13"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §13 differently
+  - cr: CR-13-05
+    section: "§13"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §13 differently
+  - cr: CR-13-06
+    section: "§13"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §13 differently
+  - cr: CR-14-01
+    section: "§14"
+    catalogue: REQ-14.01
+    status_compatible: false
+    matrix_status: PARTIAL
+    catalogue_status: VERIFIED
+  - cr: CR-14-02
+    section: "§14"
+    catalogue: REQ-14.02
+    status_compatible: false
+    matrix_status: PARTIAL
+    catalogue_status: VERIFIED
+  - cr: CR-14-03
+    section: "§14"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §14 differently
+  - cr: CR-14-04
+    section: "§14"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §14 differently
+  - cr: CR-14-05
+    section: "§14"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §14 differently
+  - cr: CR-14-06
+    section: "§14"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §14 differently
+  - cr: CR-14-07
+    section: "§14"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §14 differently
+  - cr: CR-14-08
+    section: "§14"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §14 differently
+  - cr: CR-14-09
+    section: "§14"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §14 differently
+  - cr: CR-15-01
+    section: "§15"
+    catalogue: REQ-15.01
+    status_compatible: false
+    matrix_status: VERIFIED
+    catalogue_status: PARTIAL
+  - cr: CR-15-02
+    section: "§15"
+    catalogue: REQ-15.02
+    status_compatible: false
+    matrix_status: PARTIAL
+    catalogue_status: VERIFIED
+  - cr: CR-15-03
+    section: "§15"
+    catalogue: REQ-15.04
+    status_compatible: false
+    matrix_status: VERIFIED
+    catalogue_status: PARTIAL
+  - cr: CR-15-04
+    section: "§15"
+    catalogue: REQ-15.05
+    status_compatible: false
+    matrix_status: VERIFIED
+    catalogue_status: PARTIAL
+  - cr: CR-15-05
+    section: "§15"
+    catalogue: REQ-15.06
+    status_compatible: true
+    matrix_status: PARTIAL
+    catalogue_status: PARTIAL
+  - cr: CR-15-06
+    section: "§15"
+    catalogue: null
+    reason: no atomic counterpart — the two documents decompose §15 differently
+  - cr: CR-15-07
+    section: "§15"
+    catalogue: null
+    reason: >-
+      Meta-row, not a requirement. It records the boundary decision that
+      Installer, Excel and the file workspace are outside the 15-section
+      document, so later reports stop presenting them as gaps. There is no
+      implementation to map, by definition.
+    scope: OUT_OF_SCOPE

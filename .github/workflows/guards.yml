@@ -1,0 +1,111 @@
+# Guards that run on every push and every pull request.
+#
+# WHY THIS DID NOT EXIST
+# ----------------------
+# There were 106 check scripts in tools/checks/ and no CI. Every suite was run by
+# hand, when someone remembered, and the acceptance documents recorded which ones
+# had passed on which commit. That works exactly as long as the person running
+# them is careful, and stops working the moment two people push on the same day.
+#
+# WHAT RUNS HERE, AND WHAT DOES NOT
+# --------------------------------
+# These jobs need only Node and a checkout. They are the guards that can be
+# trusted on a clean runner:
+#
+#   design-system      the stylesheet does not contradict itself, references no
+#                      undefined token, and applies no undefined class
+#   guard-selftest     the guards above actually fail when given a planted defect
+#   docs-integrity     every generated document matches its source
+#   reconciliation     no requirement left the matrix without a recorded reason
+#
+# The browser suites (a11y, overflow, regression-matrix, visual) need Chromium and
+# a running application. They are NOT faked here with a skip — a suite that
+# silently skips in CI and reports green is the exact failure mode this file
+# exists to prevent. They are listed in `not-run-here` below so the absence is
+# visible in the workflow rather than in someone's memory.
+#
+# Installing Chromium and booting the app is a one-line change when the runner
+# has the image; until then this file states what it does not do.
+
+name: guards
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  static-guards:
+    name: static guards
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # The design-system guard needs no dependencies; it reads files.
+      - name: design system
+        run: node tools/checks/design-system.mjs
+
+      # Fails if any guard above stops failing on a planted defect. Runs second on
+      # purpose: if design-system is red, this job is already red and the selftest
+      # would only add noise.
+      - name: guard selftest
+        run: node tools/checks/guard-selftest.mjs
+        env:
+          APP_KEY: 'base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
+
+      # Requires no PHP: it spawns the generators with --check and compares.
+      - name: docs integrity
+        run: node tools/checks/docs-integrity.mjs
+        env:
+          APP_KEY: 'base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
+
+      - name: requirement reconciliation
+        run: node tools/reconciliation/matrix-reconcile.mjs --check
+        env:
+          APP_KEY: 'base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
+
+      # Every requirement carries three statuses, and the split must cover all 121.
+      - name: requirement status split
+        run: node tools/reconciliation/status-split.mjs --check
+
+      # Refuses a stale record, and refuses any page marked ACCEPTED.
+      - name: visual record
+        run: node tools/reconciliation/visual-report.mjs --check
+
+      # Refuses a stale gate status, and refuses a gate with no owner.
+      - name: deployment readiness
+        run: node tools/reconciliation/deployment-readiness.mjs --check
+
+      # Every number in the acceptance document must match the artefact that
+      # produced it. This is the guard for the document the owner actually reads.
+      - name: acceptance document claims
+        run: node tools/checks/final-report-claims.mjs
+
+  not-run-here:
+    # A job that exists to say what is missing, so the gap is in the pipeline
+    # output rather than only in a document nobody opens.
+    name: what this workflow does not cover
+    runs-on: ubuntu-latest
+    steps:
+      - name: state the gaps
+        run: |
+          cat <<'EOF'
+          NOT RUN IN THIS WORKFLOW
+            a11y            needs Chromium and a booted app
+            overflow        needs Chromium and a booted app
+            regression-matrix  needs Chromium and a booted app
+            visual-audit    needs Chromium and the seeded review database
+            credential-key-probe  needs PHP (php-wasm or native) and vendor/
+            credential-leak-probe needs PHP and vendor/
+
+          These are run manually and their results are recorded in
+          docs/audits/VIRA_CRM_FINAL_VISUAL_ACCEPTANCE.md and
+          docs/security/REQ-06-10-CREDENTIAL-KEY.md.
+
+          A green run of this workflow does not mean those passed.
+          EOF
