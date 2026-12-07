@@ -12,11 +12,11 @@
 
 | مورد | تعداد |
 |---|---:|
-| فایل‌های انتشار (tracked + غیر‌ignore) | **2163** |
+| فایل‌های انتشار (tracked + غیر‌ignore) | **2164** |
 | فایل PHP | 523 |
 | قالب Blade | 133 |
 | مهاجرت پایگاه داده | 22 |
-| سند Markdown زیر `docs/` | 255 |
+| سند Markdown زیر `docs/` | 256 |
 | بررسی در `tools/checks/` | 186 |
 | فایل آزمون | 69 |
 
@@ -26,7 +26,7 @@
 |---|---:|
 | `.png` | 898 |
 | `.php` | 523 |
-| `.md` | 274 |
+| `.md` | 275 |
 | `.mjs` | 168 |
 | `.json` | 142 |
 | `.csv` | 38 |
@@ -145,7 +145,7 @@ PHP: `^8.2`
 پیش از انتشار باید همه سبز باشند:
 
 ```bash
-node tools/checks/run-all.mjs          # 107 سوئیت
+node tools/checks/run-all.mjs          # 106 سوئیت
 ```
 
 جزئیات آخرین اجرا در [`REGRESSION_TEST_REPORT.md`](REGRESSION_TEST_REPORT.md).
