@@ -71,7 +71,7 @@
 
 **وضعیت پیاده‌سازی:** composer.json declares the requirements. composer.lock pins all 81 packages to a 40-character commit reference with a verified dist.shasum, and its content-hash is computed with Composer's own algorithm so composer treats it as fresh instead of re-resolving. `tools/dev/install-from-lock.py` installs that tree into an empty directory using nothing but composer.lock, and `tools/dev/autoload-from-packages.py` builds an autoloader from the installed packages.
 
-**شاهد آزمون:** A clean install was performed from the lock into /tmp/clean-vendor (81/81 packages, every shasum verified, no vendor/ present). Laravel 12.40.0 loaded FROM that tree, bootstrap ran, 21 migrations applied (67 tables), the seeder created a user and 183 routes registered; 4 test classes passed against it. Recorded with the lock's sha256 in docs/requirements/evidence/pg1-clean-install.json and re-checked against the lock on disk.
+**شاهد آزمون:** A clean install was performed from the lock into /tmp/clean-vendor (81/81 packages, every shasum verified, no vendor/ present). Laravel 12.40.0 loaded FROM that tree, bootstrap ran, 21 migrations applied (66 application tables; an earlier count of 67 included SQLite's internal `sqlite_sequence`), the seeder created a user and 183 routes registered; 4 test classes passed against it. Recorded with the lock's sha256 in docs/requirements/evidence/pg1-clean-install.json and re-checked against the lock on disk.
 
 **شاهد میزبان:** composer.lock (81/81 pinned) was installed into an empty directory and the application booted on that tree. composer itself never ran: the phar redirects to a host this sandbox cannot reach, so the install was performed by the from-lock installer.
 

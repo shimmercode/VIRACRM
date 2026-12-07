@@ -247,14 +247,7 @@ const SUITES = (() => {
    * environment. Verified directly: same command, APP_ENV=testing -> 302,
    * APP_ENV=local -> 419.
    */
-  {
-    id: 'flow-login',
-    label: 'Flow: login',
-    kind: 'node',
-    script: 'tools/checks/login-flow.mjs',
-    required: true,
-    env: { ...SUITE_ENV, APP_ENV: 'local' },
-  },
+  { id: 'flow-login', label: 'Flow: login', kind: 'node', script: 'tools/checks/login-flow.mjs', required: true, env: { ...SUITE_ENV, APP_ENV: 'local' } },
   { id: 'flow-authed', label: 'Flow: authenticated', kind: 'node', script: 'tools/checks/authed-flow.mjs', required: true },
   { id: 'flow-authz', label: 'Flow: authorization', kind: 'node', script: 'tools/checks/authz-flow.mjs', required: true },
   { id: 'flow-crud', label: 'Flow: CRUD', kind: 'node', script: 'tools/checks/crud-flow.mjs', required: true },

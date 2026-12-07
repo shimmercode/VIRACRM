@@ -87,7 +87,17 @@ check('T-ACC-02', 'per-status counts in the document match the matrix', () => {
 
 check('T-ACC-03', 'suite count matches the unique roster ids', () => {
     const roster = fs.readFileSync(path.join(ROOT, 'tools/checks/run-all.mjs'), 'utf8');
-    const ids = [...roster.matchAll(/^\s*\{ id: '([a-z0-9-]+)'/gm)].map((m) => m[1]);
+    /*
+     * Match `id: '…'` anywhere, not only at the start of a `{ id: '…'` line.
+     *
+     * The anchored pattern made the count depend on a suite's LAYOUT: wrapping
+     * one entry across several lines -- an ordinary, well-meaning reformat --
+     * made that suite invisible here, and the check then failed by comparing
+     * the document against a roster it had silently undercounted. That is the
+     * wrong failure: nothing about the product changed. A regular expression
+     * should not be a formatting contract, so this one accepts any layout.
+     */
+    const ids = [...roster.matchAll(/\bid: '([a-z0-9-]+)'/g)].map((m) => m[1]);
     const unique = new Set(ids).size;
     assert(unique === ids.length, `roster has ${ids.length - unique} duplicate id(s)`);
 
