@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T15:44:12.964Z",
+  "generatedAt": "2026-12-07T15:48:39.050Z",
   "note": "One row per requirement. null means no source exists for that column; it is not an omission to be filled by guessing.",
   "counts": {
     "requirements": 97,
