@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T11:56:44.525Z",
+  "generatedAt": "2026-12-07T20:01:02.306Z",
   "sources": {
     "catalogue": "docs/requirements/requirements.catalog.yaml",
     "status": "tools/traceability-status.json",
@@ -2422,7 +2422,8 @@
             "T-DS-08",
             "T-DS-09",
             "T-DS-10",
-            "T-DS-11"
+            "T-DS-11",
+            "T-DS-12"
           ]
         }
       ],

@@ -9,8 +9,8 @@
 | | |
 |---|---|
 | شاخه | `arena/3b43de84-viracrm` |
-| فایل‌های تغییر‌یافته | ۱ — **درخت کثیف است** |
-| کامیت‌های محلی جلوتر از ریموت | ۲۴۶ |
+| فایل‌های تغییر‌یافته | ۴ — **درخت کثیف است** |
+| کامیت‌های محلی جلوتر از ریموت | ۲۵۱ |
 | Push / Merge / Deploy | **انجام نشده** |
 
 **این بلوک عکس لحظهٔ تولید است، نه وضعیت زنده.** سند نمی‌تواند SHA کامیت
@@ -21,12 +21,12 @@
 
 | کامیت | تاریخ | عنوان |
 |---|---|---|
+| `8c45eab` | 2026-12-07 | fix(ui): workspace.css used a token namespace that does not exist |
+| `1f8ebf9` | 2026-12-07 | fix(checks): T-ACC-03 read the roster through a formatting contract |
+| `effce15` | 2026-12-07 | docs(audit): PHASE 4 security review — 5 categories, 3 defects |
+| `8d4be2c` | 2026-12-07 | fix(qa): two harness bugs that made real checks unable to pass |
+| `e8605d8` | 2026-12-07 | chore: regenerate the acceptance package after parking the workflow |
 | `5a83b32` | 2026-12-07 | ci: park the guard workflow outside .github |
-| `3299bc3` | 2026-12-07 | merge: graft the branch history onto this tree after a sandbox reset |
-| `61ba0c5` | 2026-12-07 | QA PHASE 0-4: ext-*, atomic writes, primary flags, orphan FKs, retention |
-| `4f787eb` | 2026-12-03 | merge: rejoin the history the sandbox reset cut off |
-| `c5c9130` | 2026-12-03 | docs(acceptance): append the amendment instead of rewriting the record |
-| `3f0a2f7` | 2026-12-03 | docs(visual-audit): two recorded defects were false, one had been delete |
 <!-- volatile:end -->
 
 ## ۱. چهار گزارش
@@ -56,7 +56,7 @@
 - **مسیر:** `docs/audits/DEPLOYMENT_READINESS.md`
 - **پرسشی که پاسخ می‌دهد:** آیا روی زیرساخت شما اجرا می‌شود؟
 - **پرسشی که پاسخ نمی‌دهد:** آیا کد کامل است — این را گزارش اول می‌گوید.
-- **آخرین به‌روزرسانی:** 2026-12-07 (کامیت `61ba0c5`)
+- **آخرین به‌روزرسانی:** 2026-12-07 (کامیت `1f8ebf9`)
 - **حجم:** ۲۶۸ خط، ۷ بخش
 
 ### ۴. وضعیت ممیزی و آمادگی پذیرش

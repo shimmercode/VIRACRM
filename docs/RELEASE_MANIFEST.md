@@ -76,7 +76,7 @@ gate را الکی قرمز می‌کند. آنچه طرح و دادهٔ نمو�
 
 | فایل | اندازه | SHA-256 (۱۶ رقم) |
 |---|---:|---|
-| `public/build/css/app.css` | 197.8 KB | `35fc07aaf6e02e65` |
+| `public/build/css/app.css` | 199.6 KB | `33bac38618cd9afd` |
 | `public/build/js/app.js` | 46.2 KB | `b9511fca963e8fcc` |
 
 ## وابستگی‌ها
@@ -145,7 +145,7 @@ PHP: `^8.2`
 پیش از انتشار باید همه سبز باشند:
 
 ```bash
-node tools/checks/run-all.mjs          # 106 سوئیت
+node tools/checks/run-all.mjs          # 107 سوئیت
 ```
 
 جزئیات آخرین اجرا در [`REGRESSION_TEST_REPORT.md`](REGRESSION_TEST_REPORT.md).
