@@ -48,7 +48,22 @@
         'arrow'     => '<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>',
     ];
 
-    $svg = $paths[$name] ?? $paths['circle'] ?? '<circle cx="12" cy="12" r="9"/>';
+    /*
+     * NO `?? $paths['circle']` TERM — 'circle' IS NOT IN THE TABLE.
+     *
+     * The chain used to read `$paths[$name] ?? $paths['circle'] ?? '<circle .../>'`.
+     * The table has 41 icons and none of them is called 'circle', so the middle
+     * term could never resolve and the third one always did. Dead code, but a
+     * dangerous shape: the ONLY thing keeping a nameless <x-icon/> rendering
+     * anything is the hardcoded SVG on the right of the last `??`. Someone
+     * tidying that literal away would get a silently empty icon everywhere.
+     *
+     * The default prop is 'circle', which is itself an odd name for "the shape
+     * used when no name was given" — but changing the default would change what
+     * every existing <x-icon/> without a name renders, so the name stays and the
+     * comment explains why the fallback is spelled out.
+     */
+    $svg = $paths[$name] ?? '<circle cx="12" cy="12" r="9"/>';
 @endphp
 
 <svg

@@ -501,16 +501,32 @@ def verify() -> int:
     autoload = os.path.join(VENDOR, "autoload.php")
     if not os.path.exists(autoload):
         problems.append("vendor/autoload.php missing")
+    # Real Composer names, not the mangled directory keys this script writes.
+    # There are two supported layouts in this repository and a package may sit
+    # in either one:
+    #
+    #   vendor/psr/log          the nested layout Composer itself uses, and what
+    #                           tools/dev/reconstruct-vendor.py copies into place
+    #   vendor/psr--log         the flat layout ensure_package() writes when this
+    #                           script builds vendor/ from scratch
+    #
+    # --verify used to accept only the flat one, so a tree built by the
+    # reconstructor — a perfectly good tree — was reported as missing every
+    # package. That is a false alarm about the vendor directory, and it sent the
+    # last investigation looking for absent code that was present all along.
+    # Accept either; report a package only when neither layout has it.
     needed = [
-        "laravel--framework",
-        "symfony--http-kernel",
-        "symfony--routing",
-        "nesbot--carbon",
-        "brick--math",
-        "psr--log",
+        "laravel/framework",
+        "symfony/http-kernel",
+        "symfony/routing",
+        "nesbot/carbon",
+        "brick/math",
+        "psr/log",
     ]
     for pkg in needed:
-        if not os.path.isdir(os.path.join(VENDOR, pkg)):
+        flat = os.path.join(VENDOR, safe_name(pkg))
+        nested = os.path.join(VENDOR, *pkg.split("/"))
+        if not (os.path.isdir(flat) or os.path.isdir(nested)):
             problems.append(f"missing package: {pkg}")
 
     if problems:

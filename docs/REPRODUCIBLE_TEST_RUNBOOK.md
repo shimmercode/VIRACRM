@@ -25,8 +25,21 @@ python3 tools/dev/reconstruct-vendor.py      # چون packagist مسدود اس�
 # ۰-ب) asset‌ها (فونت وزیرمتن، CSS، JS) — DesignSystemTest به آن‌ها وابسته است
 node tools/build-assets.mjs
 
-# ۰-ج) دیتابیس پایهٔ fixture — C4CommandWiringTest و چند check به آن نیاز دارند
-node docs/tools/php-cli.mjs /tmp/seed-db.php   # جزئیات در پیوست ۰
+# ۰-ج) `.env` — بدون APP_KEY هر درخواست HTTP با 500 برمی‌گردد و هر
+#      check امنیتی روی «صفحهٔ خطا» می‌سنجد، نه روی محصول. علامت مشخصش:
+#      نبود X-Content-Type-Options و Cache-Control: no-cache, private.
+cp .env.example .env
+php -r "echo 'APP_KEY=base64:'.base64_encode(random_bytes(32));" >> .env   # یا هر روش دیگری
+#      `.env` در gitignore است و هرگز commit نمی‌شود.
+
+# ۰-د) دیتابیس پایهٔ fixture — دو جای مختلف، هر دو لازم
+node docs/tools/php-cli.mjs /tmp/seed-db.php                 # → /tmp/vira-regression.sqlite
+DB_DATABASE=$PWD/database/database.sqlite \
+  node docs/tools/php-cli.mjs tools/seed.php --demo           # → database/database.sqlite
+#      دومی مهم است: flow-harness از `database/database.sqlite` کپی می‌گیرد،
+#      نه از /tmp. اگر فقط اولی اجرا شود، هر flow روی دیتابیس بدون داده
+#      اجرا می‌شود و تست‌هایی مثل T-AZ-09 با 404 به‌جای 403 «شکست» می‌خورند
+#      — که نقص محصول نیست.
 
 # ۱) دیتابیس مخصوص تست: کپی، نه فایل اصلی
 cp /tmp/vira-regression.sqlite /tmp/vira-suite.sqlite

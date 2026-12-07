@@ -230,7 +230,31 @@ const SUITES = (() => {
   { id: 'ui-evidence', label: 'UI evidence structure + no fabricated review claims (§6)', kind: 'node', script: 'tools/checks/ui-evidence-status.mjs', required: true },
   { id: 'acceptance-consistency', label: 'Acceptance document numbers match the data (§17)', kind: 'node', script: 'tools/checks/acceptance-consistency.mjs', required: true },
   { id: 'docs-integrity', label: 'Docs present + traceability current', kind: 'node', script: 'tools/checks/docs-integrity.mjs', required: true },
-  { id: 'flow-login', label: 'Flow: login', kind: 'node', script: 'tools/checks/login-flow.mjs', required: true },
+  /*
+   * NOT SUITE_ENV: this suite must run with CSRF LIVE.
+   *
+   * VerifyCsrfToken::handle() short-circuits on `runningInConsole() &&
+   * runningUnitTests()`, and `runningUnitTests()` is true whenever APP_ENV is
+   * `testing`. Under SUITE_ENV — which the runner spreads into every suite —
+   * the CSRF middleware is therefore inert, so a POST with no token is
+   * processed and redirected (302) instead of rejected (419).
+   *
+   * T-AUTH-05 asserts exactly 419 and says so in a comment: it is the only
+   * place CSRF enforcement is observable at all, and it must not accept 302.
+   * The two requirements are contradictory, so this suite gets `local` and
+   * keeps a real APP_KEY. Everything else it needs — the isolated database,
+   * the flow root — is supplied per-render by the harness, not by the parent
+   * environment. Verified directly: same command, APP_ENV=testing -> 302,
+   * APP_ENV=local -> 419.
+   */
+  {
+    id: 'flow-login',
+    label: 'Flow: login',
+    kind: 'node',
+    script: 'tools/checks/login-flow.mjs',
+    required: true,
+    env: { ...SUITE_ENV, APP_ENV: 'local' },
+  },
   { id: 'flow-authed', label: 'Flow: authenticated', kind: 'node', script: 'tools/checks/authed-flow.mjs', required: true },
   { id: 'flow-authz', label: 'Flow: authorization', kind: 'node', script: 'tools/checks/authz-flow.mjs', required: true },
   { id: 'flow-crud', label: 'Flow: CRUD', kind: 'node', script: 'tools/checks/crud-flow.mjs', required: true },
