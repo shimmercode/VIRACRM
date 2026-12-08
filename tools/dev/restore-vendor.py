@@ -23,6 +23,7 @@ the release archive.
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -52,8 +53,14 @@ def install(pkg):
     url = pkg.get('dist', {}).get('url', '')
     dest = os.path.join(VENDOR, name)
 
-    if os.path.isdir(dest):
+    # "Present" means a package, not an empty directory. A download that failed
+    # after mkdir left vendor/<name>/ with nothing in it, and the next run then
+    # skipped it forever — the package reported NOT installed while the script
+    # cheerfully said "skip (already present)".
+    if os.path.isfile(os.path.join(dest, 'composer.json')):
         return 'skip (already present)'
+    if os.path.isdir(dest):
+        shutil.rmtree(dest, ignore_errors=True)
 
     if not url:
         return 'NO DIST URL'
@@ -64,8 +71,24 @@ def install(pkg):
         with zipfile.ZipFile(zpath) as z:
             # GitHub zipballs have one wrapper directory; strip it so the package
             # root lands directly in vendor/<name>.
-            names = z.namelist()
-            prefix = names[0].split('/')[0] + '/'
+            # Most zipballs wrap in "<user>-<repo>-<sha>/". Some wrap in the repo
+            # name itself; combined with our vendor/<name> destination that left
+            # vendor/mpdf/mpdf/mpdf, and the check then reported the package as
+            # "NOT installed" while its files sat right there.
+            #
+            # Strip the wrapper, and then strip again if what is left is a single
+            # directory that merely repeats the package's own name.
+            all_names = z.namelist()
+            root = all_names[0].split('/')[0]
+            names = [n for n in all_names if n.startswith(root + '/')]
+            prefix = root + '/'
+            tops = {n[len(prefix):].split('/')[0] for n in names
+                    if len(n) > len(prefix) and n[len(prefix):].split('/')[0]}
+            bare = name.split('/')[-1].lower()
+            if len(tops) == 1:
+                only = next(iter(tops))
+                if only.lower() == bare:
+                    prefix = prefix + only + '/'
             for info in z.infolist():
                 if not info.filename.startswith(prefix):
                     continue
@@ -196,6 +219,38 @@ foreach (array(
     }}
 }}
 '''
+
+    # ── .vendor-cache ───────────────────────────────────────────────────────
+    #
+    # Composer writes vendor/composer/installed.json; this project's checks read
+    # a per-package mirror of it at .vendor-cache/<name with / -> -->.json, which
+    # is what T-CMP-02 consults to answer "is this package installed". Without
+    # these files every direct dependency is reported NOT installed even when its
+    # code is present — the check was measuring the cache, not the tree.
+    #
+    # `version` is absent from many packages' own composer.json (it is normally
+    # supplied by the VCS tag), so the pinned version is taken from composer.lock.
+    cache = os.path.join(ROOT, '.vendor-cache')
+    os.makedirs(cache, exist_ok=True)
+    written = 0
+    for pkg in packages:
+        cj = os.path.join(VENDOR, pkg['name'], 'composer.json')
+        if not os.path.isfile(cj):
+            continue
+        meta = dict(pkg)
+        try:
+            own = json.load(open(cj))
+            meta['name'] = own.get('name', pkg['name'])
+            meta.update({k: v for k, v in own.items()
+                         if k in ('autoload', 'require', 'license', 'provide')})
+        except Exception:
+            pass
+        meta['version'] = pkg.get('version', '?')
+        meta['tag'] = pkg.get('version', '?')
+        target = os.path.join(cache, pkg['name'].replace('/', '--') + '.json')
+        json.dump(meta, open(target, 'w'), ensure_ascii=False, indent=1)
+        written += 1
+    print(f'.vendor-cache: {written} package records')
 
     os.makedirs(os.path.join(VENDOR, 'composer'), exist_ok=True)
     open(os.path.join(VENDOR, 'autoload.php'), 'w').write(

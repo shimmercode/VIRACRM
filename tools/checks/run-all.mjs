@@ -908,7 +908,7 @@ const COMMIT_SHA = (() => {
 
 const runStartedAt = new Date().toISOString();
 const before = await sharedFingerprint(isolatingWorkCopy ? REPO_DB : undefined);
-const fingerprintBase = before.__whole__ ?? null;
+const fingerprintBase = before?.__whole__ ?? null;
 
 const runs = [];
 
@@ -992,6 +992,10 @@ if (passIsolation.length > 0) {
   console.log('\n── isolation per pass ──');
 
   for (const { pass, before: b, after: a } of passIsolation) {
+    if (b === null && a === null) {
+      console.log(`  ok  pass ${pass}: no repository database to protect`);
+      continue;
+    }
     const drifted = Object.keys(b).filter((t) => b[t] !== a[t]);
     if (drifted.length > 0) passIsolationOk = false;
     const detail = drifted.length === 0
@@ -1009,13 +1013,23 @@ if (isolatingWorkCopy) {
 }
 let isolationOk = true;
 
+/* An absent repository database (the normal clean-checkout state) fingerprints as
+ * null on both sides. That is "nothing to protect, nothing changed" — not a drift
+ * and not a crash. Reported explicitly so the log never implies a digest was
+ * taken when none was. */
+const noRepoDb = before === null && after === null;
+
 // Over the union of keys, so a table that appeared or disappeared during the
 // run is reported as drift rather than silently skipped.
 const short = (d) => (d ?? '(absent)').slice(0, 16);
-const drifted = [...new Set([...Object.keys(before), ...Object.keys(after)])]
-  .filter((key) => before[key] !== after[key]);
+const drifted = noRepoDb
+  ? []
+  : [...new Set([...Object.keys(before), ...Object.keys(after)])]
+    .filter((key) => before[key] !== after[key]);
 
-if (drifted.length === 0) {
+if (noRepoDb) {
+  console.log('  ok  no repository database exists to protect — a suite cannot have escaped to a file that is not there');
+} else if (drifted.length === 0) {
   const tableCount = Object.keys(before).length - 1; // minus __whole__
   console.log(`  ok  ${tableCount} tables · every row identical · digest ${short(before.__whole__)}…`);
 } else {
