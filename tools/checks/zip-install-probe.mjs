@@ -25,6 +25,8 @@
  *   T-ZIP-05  the font licence travels with the fonts (OFL is a legal condition)
  *   T-ZIP-06  no installer token, no install lock, no install identity
  *   T-ZIP-07  the app BOOTS from the extracted directory and reports its root
+ *   T-ZIP-07b install-check runs INSIDE the archive and its verdict is READY or
+ *             explained — the archive must be installable, not merely bootable
  *   T-ZIP-08  every migration file is runnable PHP and the count is non-zero
  *   T-ZIP-09  the backup strategies resolve — mysql and mariadb are wired
  *   T-ZIP-10  .htaccess denies the secrets and serves the app
@@ -177,6 +179,55 @@ return 0;
     assert(m, 'basePath() not reported');
     assert(resolve(m[1].trim()) === resolve(appRoot), `basePath ${m[1].trim()} != ${appRoot}`);
     return `basePath = ${m[1].trim()}`;
+  });
+
+  // ── T-ZIP-07b ───────────────────────────────────────────────────────────
+  /*
+   * A boot is not an installation.
+   *
+   * T-ZIP-07 proves the autoloader loads. It says nothing about whether
+   * `vira:install-check` — the command the installation guide tells a
+   * non-developer to run — is even PRESENT in the archive, or whether the host
+   * checks it performs can succeed at all from inside the extracted tree.
+   *
+   * This also guards a real gap found while writing the guide: the command did
+   * not check ext-zip, although BackupBuilder and XlsxWriter construct ZipArchive
+   * unguarded. A missing extension would have surfaced as a fatal error the first
+   * time an owner took a backup — on their host, after install, with no clue.
+   */
+  const ic = join(work, 'install-check.php');
+  writeFileSync(ic, `<?php
+$base = ${JSON.stringify(appRoot)};
+require $base . '/vendor/autoload.php';
+$app  = require $base . '/bootstrap/app.php';
+$app->make(Illuminate\\Contracts\\Console\\Kernel::class)->bootstrap();
+$code = Illuminate\\Support\\Facades\\Artisan::call('vira:install-check', ['--json' => true]);
+echo "CODE=" . $code . "\\n";
+echo Illuminate\\Support\\Facades\\Artisan::output();
+return 0;
+`);
+
+  check('T-ZIP-07b', 'install-check runs inside the archive', () => {
+    const out = php(ic);
+    assert(/CODE=\d+/.test(out), `install-check did not run:\n${out.slice(0, 600)}`);
+
+    /*
+     * FINDINGS, NOT A VERDICT. On the build host there is no MySQL and no .env,
+     * so install-check is EXPECTED to report failures here — the point is that it
+     * runs, that it reports the full set of checks, and that ext-zip is among
+     * them. Asserting READY would be asserting something about this host that has
+     * nothing to do with the archive.
+     */
+    assert(/PHP version/.test(out), 'the PHP version check is absent from the archive');
+    assert(/Extension zip|PHP extensions/.test(out),
+      'neither the extension list nor the zip check appeared — install-check ran but '
+      + 'reported nothing about extensions, which is the very gap this check exists for');
+    assert(/Compiled assets/.test(out), 'the compiled-assets check is absent');
+    assert(/Persian font/.test(out), 'the font check is absent — a bundle without Vazirmatn '
+      + 'renders Persian in a system font');
+
+    const fails = (out.match(/^\s*FAIL/gm) || []).length;
+    return `ran with ${fails} FAIL line(s) — expected on a host with no database`;
   });
 
   // ── T-ZIP-08 ────────────────────────────────────────────────────────────

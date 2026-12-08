@@ -9,8 +9,8 @@
 | | |
 |---|---|
 | شاخه | `arena/3b43de84-viracrm` |
-| فایل‌های تغییر‌یافته | ۹۷ — **درخت کثیف است** |
-| کامیت‌های محلی جلوتر از ریموت | ۲۵۴ |
+| فایل‌های تغییر‌یافته | ۸۰ — **درخت کثیف است** |
+| کامیت‌های محلی جلوتر از ریموت | ۲۵۷ |
 | Push / Merge / Deploy | **انجام نشده** |
 
 **این بلوک عکس لحظهٔ تولید است، نه وضعیت زنده.** سند نمی‌تواند SHA کامیت
@@ -21,12 +21,12 @@
 
 | کامیت | تاریخ | عنوان |
 |---|---|---|
+| `15ba649` | 2026-12-08 | PHASE 4/5: browser+security acceptance, and the cPanel installation set |
+| `1e22cda` | 2026-12-08 | PHASE 2/7: independent roster audit + the 22-step owner walk |
+| `bb7c15a` | 2026-12-08 | docs(readiness): a green roster, and the three lies that hid behind it |
 | `87af5c2` | 2026-12-08 | fix(qa): stop the harness from destroying its own test results |
 | `f7fb6b0` | 2026-12-07 | feat(browser): make Chromium run here, unlocking all 17 browser suites |
 | `032e2f1` | 2026-12-07 | docs(readiness): G12 was PASS on a number from a 42-suite roster |
-| `8c45eab` | 2026-12-07 | fix(ui): workspace.css used a token namespace that does not exist |
-| `1f8ebf9` | 2026-12-07 | fix(checks): T-ACC-03 read the roster through a formatting contract |
-| `effce15` | 2026-12-07 | docs(audit): PHASE 4 security review — 5 categories, 3 defects |
 <!-- volatile:end -->
 
 ## ۱. چهار گزارش
@@ -48,7 +48,7 @@
 - **مسیر:** `docs/audits/REQUIREMENT_TEST_COVERAGE.md`
 - **پرسشی که پاسخ می‌دهد:** آیا این رفتار واقعاً اجرا و مشاهده شده؟
 - **پرسشی که پاسخ نمی‌دهد:** آیا روی سرور شما هم درست کار می‌کند.
-- **آخرین به‌روزرسانی:** 2026-12-07 (کامیت `61ba0c5`)
+- **آخرین به‌روزرسانی:** 2026-12-08 (کامیت `bb7c15a`)
 - **حجم:** ۱۲۷ خط، ۶ بخش
 
 ### ۳. آمادگی استقرار
@@ -64,7 +64,7 @@
 - **مسیر:** `docs/audits/VIRA_CRM_ACCEPTANCE_STATUS.md`
 - **پرسشی که پاسخ می‌دهد:** چهار وضعیت کنار هم، بدون میانگین گرفتن.
 - **پرسشی که پاسخ نمی‌دهد:** هیچ پذیرشی. این فایل هیچ صفحه‌ای را تأیید نمی‌کند.
-- **آخرین به‌روزرسانی:** 2026-12-07 (کامیت `61ba0c5`)
+- **آخرین به‌روزرسانی:** 2026-12-08 (کامیت `bb7c15a`)
 - **حجم:** ۵۶ خط، ۳ بخش
 
 ## ۲. چهار وضعیت، بدون میانگین

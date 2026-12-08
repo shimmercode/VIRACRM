@@ -428,6 +428,11 @@ const SUITES = (() => {
   // PRODUCT AUDIT — the ten end-to-end user journeys, run as connected
   // journeys rather than per-module, to catch what breaks at the seams.
   { id: 'e2e-workflows', label: 'End-to-end user journeys (10 flows)', kind: 'node', script: 'tools/checks/e2e-workflows.mjs', required: true },
+  /* The OWNER's walk: 22 steps in order on ONE session, each consuming the id the
+   * previous step produced, checked against the database and the bytes. The suites
+   * above prove each module independently; this one proves the seams between them,
+   * which is the only way an owner actually uses the product. */
+  { id: 'owner-acceptance', label: 'Owner acceptance walk (22 steps, one session)', kind: 'node', script: 'tools/checks/owner-acceptance.mjs', required: true },
   { id: 'css-audit', label: 'Token discipline', kind: 'node', script: 'tools/checks/css-audit.mjs', required: true },
   /* The bundle the browser loads is generated and gitignored. A source fix that
    * was never built is invisible at runtime, and only this check can see that. */

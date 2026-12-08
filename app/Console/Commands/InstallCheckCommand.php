@@ -126,6 +126,27 @@ final class InstallCheckCommand extends Command
             $missing === [] ? implode(', ', array_keys($required)) . ' all loaded' : 'missing: ' . implode(', ', $missing)
         );
 
+        /*
+         * `zip` IS REQUIRED, AND THIS CHECK WAS MISSING.
+         *
+         * BackupBuilder:114 and XlsxWriter:77 both call `new ZipArchive()` with no
+         * guard. On a host without ext-zip that is a fatal error at the moment a
+         * manager takes a backup or exports Excel — not at install time, which is
+         * exactly the failure mode this command exists to catch early. It stayed
+         * invisible because the development runtime happens to have the extension.
+         *
+         * Checked here as a hard FAIL, separately from the list above, so the
+         * message names the two features that stop working.
+         */
+        $this->record(
+            'Extension zip',
+            extension_loaded('zip') ? 'PASS' : 'FAIL',
+            extension_loaded('zip')
+                ? 'ZipArchive available — backups and Excel export can write containers'
+                : 'missing — `vira:backup` and every Excel export will fatal: '
+                    . 'ZipArchive is constructed unguarded in BackupBuilder and XlsxWriter'
+        );
+
         /* The database driver is a separate question from PDO itself. */
         $driver = (string) config('database.default');
         $needs = match ($driver) {

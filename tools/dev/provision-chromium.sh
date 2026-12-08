@@ -192,6 +192,22 @@ PY
         | grep -vE 'dynsym local' || true
 
     [ -f "$LIBS/libnss3.so" ] || { echo "FAILED: shim not built" >&2; exit 1; }
+    #
+    # THE SYMLINK IS PART OF THE SHIM, NOT A WORKAROUND.
+    #
+    # libnss3.so is a forwarder whose NEEDED entry is "libnssX.so", and
+    # libnss3_real.so carries "libnssX.so" as its SONAME. Those two facts are
+    # consistent, but the dynamic loader resolves NEEDED by finding a FILE named
+    # libnssX.so — a SONAME match on a differently-named file is not enough. So
+    # without this link the browser dies with:
+    #
+    #     error while loading shared libraries: libnssX.so
+    #
+    # It was missing after the workspace was re-cloned: the marker file said the
+    # shim was built, the forwarder was there, and Chromium still refused to
+    # start. The link is created here so a fresh provision cannot omit it.
+    ln -sf libnss3_real.so "$LIBS/libnssX.so"
+
     touch "$LIBS/.shim-built"
     say "built ($(nm -D --undefined-only "$LIBS/libnss3.so" | wc -l) forwarded symbols)"
 fi
