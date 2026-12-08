@@ -9,8 +9,8 @@
 | | |
 |---|---|
 | شاخه | `arena/3b43de84-viracrm` |
-| فایل‌های تغییر‌یافته | ۴ — **درخت کثیف است** |
-| کامیت‌های محلی جلوتر از ریموت | ۲۵۱ |
+| فایل‌های تغییر‌یافته | ۱۰۳ — **درخت کثیف است** |
+| کامیت‌های محلی جلوتر از ریموت | ۲۵۳ |
 | Push / Merge / Deploy | **انجام نشده** |
 
 **این بلوک عکس لحظهٔ تولید است، نه وضعیت زنده.** سند نمی‌تواند SHA کامیت
@@ -21,12 +21,12 @@
 
 | کامیت | تاریخ | عنوان |
 |---|---|---|
+| `f7fb6b0` | 2026-12-07 | feat(browser): make Chromium run here, unlocking all 17 browser suites |
+| `032e2f1` | 2026-12-07 | docs(readiness): G12 was PASS on a number from a 42-suite roster |
 | `8c45eab` | 2026-12-07 | fix(ui): workspace.css used a token namespace that does not exist |
 | `1f8ebf9` | 2026-12-07 | fix(checks): T-ACC-03 read the roster through a formatting contract |
 | `effce15` | 2026-12-07 | docs(audit): PHASE 4 security review — 5 categories, 3 defects |
 | `8d4be2c` | 2026-12-07 | fix(qa): two harness bugs that made real checks unable to pass |
-| `e8605d8` | 2026-12-07 | chore: regenerate the acceptance package after parking the workflow |
-| `5a83b32` | 2026-12-07 | ci: park the guard workflow outside .github |
 <!-- volatile:end -->
 
 ## ۱. چهار گزارش

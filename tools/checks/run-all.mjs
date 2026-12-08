@@ -459,6 +459,17 @@ const SUITES = (() => {
    * inside php-wasm hangs because PHP_BINARY there is a shim.
    */
   { id: 'php-unit', label: 'PHP tests — Unit (real kernel, real database)', kind: 'php', script: 'tools/checks/php-suite.php', env: { VIRA_SUITE: 'Unit' }, required: true },
+  /*
+   * The Feature suite runs all 54 classes now.
+   *
+   * It did not before, and the reason is worth keeping: this suite set
+   * BCRYPT_ROUNDS=4 "for speed", and that value — not any test — aborted the
+   * php-wasm interpreter with `RuntimeError: unreachable` the moment a password
+   * was hashed. stdout and stderr die with the trap, so the run produced no
+   * summary at all and was recorded as a bare FAIL while 47 of 54 classes were
+   * never executed. Measured A/B: rounds=4 -> no output; rounds=12 -> 54/54.
+   * The suite now uses the framework default.
+   */
   { id: 'php-feature', label: 'PHP tests — Feature (real kernel, real database)', kind: 'php', script: 'tools/checks/php-suite.php', env: { VIRA_SUITE: 'Feature' }, required: true },
   { id: 'pure-backup', label: 'Backup encryption and retention (PHP, real execution)', kind: 'php', script: 'tools/checks/pure-backup.php', required: true },
   /*

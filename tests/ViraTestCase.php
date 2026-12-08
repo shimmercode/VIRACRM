@@ -79,9 +79,32 @@ abstract class ViraTestCase
         $this->failures = [];
         $start = microtime(true);
 
+        /*
+         * ── A METHOD-LEVEL JOURNAL, BECAUSE THE INTERPRETER CAN DIE ──────────
+         *
+         * php-wasm can trap with `RuntimeError: unreachable` — not a Throwable,
+         * so no catch and no finally runs, and stdout AND stderr are discarded
+         * with the process. When that happens at class granularity all you know
+         * is "this class killed the run"; the class may have nine methods and
+         * eight of them may be fine.
+         *
+         * Writing the method name to a FILE before calling it survives a trap,
+         * so the last line in the journal names the method that died. This is
+         * the technique the project already trusts: C4WebSecurityTest records
+         * that an earlier "attempt() aborts the runtime" conclusion was an
+         * artefact of tracing to buffered stderr, and that tracing to a file
+         * showed every step completing.
+         *
+         * Off unless VIRA_PROGRESS_FILE is set, so a normal run is unaffected.
+         */
+        $journal = getenv('VIRA_PROGRESS_FILE');
+
         try {
             self::resetGlobalState();
             $this->setUp();
+            if ($journal !== false && $journal !== '') {
+                @file_put_contents($journal, 'METHOD ' . static::class . '::run start' . "\n", FILE_APPEND);
+            }
             $this->run();
         } catch (Throwable $e) {
             $trace = collect($e->getTrace())->take(4)->map(

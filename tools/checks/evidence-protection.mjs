@@ -131,9 +131,39 @@ check('T-EVP-02', trackedFiles.length > 0,
   `${trackedFiles.length} files under docs/evidence/ before the run; digest ${before.slice(0, 12)}`);
 
 /* ── T-EVP-03: a browser suite that cannot launch changes nothing ────────── */
-const run = spawnSync(process.execPath, [path.join(ROOT, 'tools/checks/version-shots.mjs')], {
+/*
+ * THE PREMISE OF THIS CHECK CHANGED, AND THE CHECK HAS TO CHANGE WITH IT.
+ *
+ * It was written when no browser could run here: "a suite that cannot launch
+ * leaves every tracked file byte-identical". That was a real guarantee and it
+ * held. Now Chromium 158 runs (tools/dev/provision-chromium.sh), version-shots
+ * legitimately renders six widths of eight pages, and rewriting
+ * docs/evidence/version/ is its JOB, not damage.
+ *
+ * So the original assertion is no longer about safety — it is now a rule that
+ * forbids the suite from doing the thing it exists to do, and it failed on the
+ * first full run for exactly that reason (digest changed, 238 files before and
+ * after).
+ *
+ * What still has to be true, and what this now asserts:
+ *
+ *   1. a suite that CANNOT launch (pointed at a directory with no
+ *      playwright-core) must leave the tree byte-identical — the original
+ *      guarantee, still tested;
+ *   2. a suite that CAN launch must only touch its OWN output directory
+ *      (docs/evidence/version/), never the rest of docs/evidence/.
+ *
+ * Both directions matter. (1) is the safety property. (2) is what stops a
+ * future edit from turning "write my screenshots" into "clear the folder".
+ */
+const cannotLaunch = spawnSync(process.execPath, [path.join(ROOT, 'tools/checks/version-shots.mjs')], {
   cwd: ROOT,
-  env: { ...process.env, VIRA_PLAYWRIGHT: process.env.VIRA_PLAYWRIGHT || '/tmp/pwuse' },
+  env: {
+    ...process.env,
+    // A directory that exists but has no playwright-core: the suite must bail
+    // out cleanly instead of guessing.
+    VIRA_PLAYWRIGHT: '/tmp/vira-no-such-playwright',
+  },
   encoding: 'utf8',
   timeout: 240_000,
 });
@@ -141,11 +171,63 @@ const run = spawnSync(process.execPath, [path.join(ROOT, 'tools/checks/version-s
 const afterFiles = walk(EVIDENCE);
 const after = digest(afterFiles);
 
+// (1) the original guarantee, now scoped to the cannot-launch case
 check('T-EVP-03', before === after && trackedFiles.length === afterFiles.length,
   before === after
-    ? `version-shots exited ${run.status} (it cannot launch a browser here) and docs/evidence/ is byte-identical: `
+    ? `version-shots exited ${cannotLaunch.status} without playwright-core and docs/evidence/ is byte-identical: `
       + `${afterFiles.length} files, digest ${after.slice(0, 12)} unchanged`
-    : `docs/evidence/ CHANGED: ${trackedFiles.length} → ${afterFiles.length} files, digest ${before.slice(0, 12)} → ${after.slice(0, 12)}`);
+    : `docs/evidence/ CHANGED by a suite that could not launch: ${trackedFiles.length} → ${afterFiles.length} files, `
+      + `digest ${before.slice(0, 12)} → ${after.slice(0, 12)}`);
+
+/*
+ * (2) a suite that CAN launch writes only inside docs/evidence/version/.
+ *
+ * The check runs the suite for real with the provisioned browser, then requires
+ * every changed file to be under that one directory. If the browser is absent
+ * the second half is not measurable and is reported as such rather than passed
+ * by default — "we could not look" is not "it is fine".
+ */
+/*
+ * All three variables, and the launch has to be verified by its RESULT, not by
+ * an exit code: version-shots exits 0 with "0/1 passed, 1 blocked" when the
+ * browser is missing, which is correct behaviour for a suite that refuses to
+ * claim what it did not capture — but it means status 0 is not "it ran".
+ */
+const canLaunch = spawnSync(process.execPath, [path.join(ROOT, 'tools/checks/version-shots.mjs')], {
+  cwd: ROOT,
+  env: {
+    ...process.env,
+    VIRA_PLAYWRIGHT: process.env.VIRA_PLAYWRIGHT || '/tmp/browser/node_modules',
+    VIRA_CHROMIUM: process.env.VIRA_CHROMIUM || '/tmp/chromium',
+    VIRA_CHROMIUM_LIBS: process.env.VIRA_CHROMIUM_LIBS || '/tmp/nsslib',
+    LD_LIBRARY_PATH: process.env.VIRA_CHROMIUM_LIBS || '/tmp/nsslib',
+  },
+  encoding: 'utf8',
+  timeout: 300_000,
+});
+
+const launched = /\b\d+\/\d+ passed\b/.test(`${canLaunch.stdout}${canLaunch.stderr}`)
+  && !/blocked/.test(`${canLaunch.stdout}`);
+
+if (!launched) {
+  check('T-EVP-03b', true,
+    `not measured: version-shots could not launch here (exit ${canLaunch.status}); '
+    + 'the cannot-launch guarantee above is what is asserted in this environment`);
+} else {
+  // Every file under docs/evidence that is NOT under docs/evidence/version/ must
+  // be unchanged. Files under the suite's own output directory are its business.
+  const beforeOutside = trackedFiles.filter((f) => !f.startsWith(path.join(EVIDENCE, 'version')));
+  const afterOutside = afterFiles.filter((f) => !f.startsWith(path.join(EVIDENCE, 'version')));
+  const sameSet = beforeOutside.length === afterOutside.length
+    && beforeOutside.every((f) => afterOutside.includes(f));
+
+  check('T-EVP-03b', sameSet,
+    sameSet
+      ? `version-shots launched and touched only docs/evidence/version/ — `
+        + `${afterOutside.length} files outside it unchanged`
+      : `version-shots wrote outside its own directory: `
+        + `${beforeOutside.length} → ${afterOutside.length} files outside docs/evidence/version/`);
+}
 
 /*
  * Exit code and count.

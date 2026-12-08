@@ -41,21 +41,22 @@ use Tests\ViraTestCase;
  * (`T-INSTALL-04`) and then cleared the way a real administrator clears it — by
  * choosing a password — rather than by loosening the guard.
  *
- * ══ T-INSTALL-05 CANNOT COMPLETE UNDER php-wasm ═══════════════════════════════
+ * ══ T-INSTALL-05 AND THE TRAP THAT WAS NOT THE PRODUCT'S FAULT ════════════════
  *
- * `t05TheOwnerCanSignIn()` posts a WRONG password through the kernel and the wasm
- * runtime aborts the process — `RuntimeError: unreachable`, no PHP exception, so
- * the `finally` that drops the scratch database never runs either. The abort is
- * inside `SessionGuard`, on the same path documented at length in
- * `C4WebSecurityTest`: `retrieveByCredentials` and `validateCredentials` both
- * return normally, and `Auth::guard()->attempt()` kills the interpreter.
+ * This class used to abort php-wasm in t05 — `RuntimeError: unreachable` inside
+ * the password path, no PHP exception, so even the `finally` that drops the
+ * scratch database never ran. It was recorded ENVIRONMENT-BLOCKED for a long
+ * time, and the reason given was "the wasm runtime cannot do Auth::attempt()".
  *
- * Consequence: this class reports ENVIRONMENT-BLOCKED, not PASS, even though
- * T-INSTALL-01..04 completed first. The behaviour T-INSTALL-05 asks about — a
- * wrong password is refused — is covered over real HTTP by
- * `tools/checks/login-flow.mjs`, which passes 8/8 in this same environment because
- * it drives a request through the renderer rather than through an in-process
- * `Auth::attempt()`.
+ * That was wrong, and the real cause was in the harness: tools/checks/
+ * php-suite.php set `BCRYPT_ROUNDS=4` for every class it ran, and that cost
+ * factor — not the guard, not the framework — traps the interpreter the moment
+ * a password is hashed. At the framework default (12) the same class runs to
+ * completion: 96 assertions, including t05's wrong-password refusal.
+ *
+ * The class now RUNS here rather than being reported blocked. See
+ * C4WebSecurityTest for the full A/B and for why two earlier conclusions in
+ * this area were each half right.
  */
 final class C4InstallFromZeroTest extends ViraTestCase
 {

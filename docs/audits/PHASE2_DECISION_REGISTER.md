@@ -5,7 +5,7 @@
 > Nothing here reopens an approved decision; §3 records, per decision, whether this
 > phase touched it. `--check` fails when this file and its two sources disagree.
 
-- Generated at: `2026-12-07`
+- Generated at: `2026-12-08`
 - Source of owner decisions: `docs/FINAL_IMPLEMENTATION_DECISION_REGISTER.md`
 - Decisions parsed: 8
 

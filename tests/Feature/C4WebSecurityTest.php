@@ -44,22 +44,31 @@ use Tests\ViraTestCase;
  *
  * TWO EARLIER CLAIMS IN THIS FILE WERE WRONG, AND ARE CORRECTED HERE
  * ----------------------------------------------------------------
- * 1. T-SEC-09 does NOT abort the runtime.
+ * 1. T-SEC-09 DOES abort the runtime — but only at BCRYPT_ROUNDS=4.
  *
- *    The comment here said `Auth::guard()->attempt($bad)` made php-wasm die with
- *    `RuntimeError: unreachable`, and on that basis the whole class was recorded as
- *    ENVIRONMENT-BLOCKED and the requirement as IMPLEMENTED_UNTESTED. Measured
- *    again: three consecutive attempts with a wrong password all return `false` and
- *    the process finishes normally. The behaviour is not merely survivable, it is
- *    the ordinary failure path.
+ *    This file has now been wrong in BOTH directions, which is why the current
+ *    statement names the variable instead of asserting a property.
  *
- *    The old claim was reached by writing traces to stderr. php-wasm buffers the
- *    process's stderr and drops it when the runtime traps, so a script that died
- *    anywhere at all produced zero trace lines — which looks exactly like "it died
- *    at the first line". Tracing to a FILE instead showed every step completing.
+ *    First version: `attempt()` aborts, so the class was recorded
+ *    ENVIRONMENT-BLOCKED and the requirement IMPLEMENTED_UNTESTED.
  *
- *    So `attempt()` is now asserted directly, in-process: a wrong password returns
- *    false and leaves the guard unauthenticated.
+ *    Second version (the one this replaces): "the old claim was wrong, attempt()
+ *    is fine". That was concluded after a run in which every step appeared to
+ *    complete. It was also wrong. Measured A/B on one tree, one code path, one
+ *    database shape:
+ *
+ *        BCRYPT_ROUNDS=4   -> trap, `RuntimeError: unreachable`, 0 bytes out
+ *        BCRYPT_ROUNDS=12  -> 39 assertions, all pass
+ *
+ *    tools/checks/php-suite.php was setting BCRYPT_ROUNDS=4 "for speed" for the
+ *    whole run, so the abort was caused by the SUITE'S OWN configuration and
+ *    appeared and disappeared depending on how the class was invoked. Neither
+ *    earlier conclusion could see that, because both were reached by observing
+ *    behaviour rather than by reading the variable.
+ *
+ *    What this class asserts is therefore true at the cost factor the product
+ *    ships (12). The suite no longer overrides it. Anyone who sees this class
+ *    abort should check BCRYPT_ROUNDS first.
  *
  * 2. T-SEC-02 CANNOT be observed in-process, and no longer pretends to be.
  *

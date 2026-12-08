@@ -48,6 +48,8 @@
  *   T-DS-10  no design document names a framework the product does not ship
  *   T-DS-11  every product class a view emits has a CSS rule
  *   T-DS-12  every stylesheet in resources/css/ is reachable from app.css
+ *   T-DS-13  unused product rules are listed and within a known bound
+ *   T-DS-14  no product selector carries excessive specificity
  *
  * T-DS-11 is here because .rtl-mirror was applied to every chevron and arrow in
  * the product and defined in no stylesheet. Nothing failed: the class was
@@ -832,6 +834,154 @@ check('T-DS-12', 'every stylesheet is reachable from app.css', () => {
         `present but never imported, so never shipped: ${orphans.join(', ')}`);
 
     return `${present.length} stylesheets, every one reachable from app.css`;
+});
+
+/*
+ * T-DS-13 — an unused rule is REPORTED, not failed.
+ *
+ * The audit asked for "rules with no use" to be checked. Making that a hard
+ * failure would be wrong: a design system legitimately ships variants no view
+ * happens to need yet (v-btn--lg, v-avatar--sm), and forcing their deletion
+ * means the next person re-adds them by hand, half-transcribed — which is how
+ * T-DS-09's 21 drifted tokens happened.
+ *
+ * So this check fails only when the number of orphans is implausible for a
+ * maintained stylesheet, and always prints them. The list is the deliverable;
+ * the threshold catches a stylesheet that has been detached from its views.
+ */
+check('T-DS-13', 'unused product rules are listed and within a known bound', () => {
+    const viewsDir = path.join(ROOT, 'resources/views');
+    const walkViews = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+        const p = path.join(dir, e.name);
+        return e.isDirectory() ? walkViews(p) : p.endsWith('.blade.php') ? [p] : [];
+    });
+
+    const declared = new Set();
+    for (const { css } of SOURCES) {
+        for (const m of css.matchAll(/([^{}]+)\{/g)) {
+            const sel = m[1].trim();
+            if (!sel || sel.startsWith('@') || /^\d/.test(sel)) continue;
+            for (const part of sel.split(',')) {
+                for (const [, c] of part.matchAll(/\.([a-zA-Z][\w-]*)/g)) {
+                    if (/^v-/.test(c)) declared.add(c);
+                }
+            }
+        }
+    }
+
+    /*
+     * CLASSES SET BY JAVASCRIPT COUNT AS USED.
+     *
+     * The first version of this check read only Blade views and reported 133
+     * orphans. Several of them — v-app--collapsed, v-app--drawer-open — are
+     * applied by resources/js/app.js through classList, so the rule behind them
+     * is live and deleting it would collapse the sidebar animation. Reporting
+     * them as unused is the failure mode this whole audit is about: a number
+     * that looks like a finding and is an artefact of where the tool looked.
+     */
+    const used = new Set();
+    const jsDir = path.join(ROOT, 'resources/js');
+    const walkJs = (dir) => fs.existsSync(dir)
+        ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+            const p = path.join(dir, e.name);
+            return e.isDirectory() ? walkJs(p) : p.endsWith('.js') ? [p] : [];
+        })
+        : [];
+    for (const file of walkJs(jsDir)) {
+        const src = fs.readFileSync(file, 'utf8');
+        for (const [, c] of src.matchAll(/['"`]([a-zA-Z][\w-]*)['"`]/g)) used.add(c);
+        for (const [, c] of src.matchAll(/\.([a-zA-Z][\w-]*)/g)) {
+            if (/^v-/.test(c)) used.add(c);
+        }
+    }
+
+    for (const file of walkViews(viewsDir)) {
+        const src = fs.readFileSync(file, 'utf8');
+        for (const m of src.matchAll(/class="([^"]*)"/g)) {
+            for (const t of m[1].replace(/\{\{.*?\}\}/g, ' ').split(/\s+/)) {
+                const c = t.trim();
+                if (/^[a-zA-Z][\w-]*$/.test(c)) used.add(c);
+            }
+        }
+        // modifier names built from constants (v-input--invalid etc.)
+        for (const m of src.matchAll(/['"]v-[a-z0-9-]+--([a-z0-9-]+)['"]/g)) {
+            used.add('__modifier__' + m[1]);
+        }
+        for (const m of src.matchAll(/\$[a-zA-Z_]+\s*\?\s*'([a-z0-9-]+)'/g)) {
+            used.add('__modifier__' + m[1]);
+        }
+    }
+
+    /*
+     * A modifier may be assembled as `v-input--{{ $state }}`, so a declared
+     * class whose suffix appears anywhere as a modifier name is treated as
+     * reachable. This is deliberately generous: a false "unused" is worse than
+     * a missed one, because it invites deleting a rule that is in use.
+     */
+    const modifierNames = new Set(
+        [...used].filter((c) => c.startsWith('__modifier__')).map((c) => c.replace('__modifier__', '')),
+    );
+
+    const orphans = [...declared].filter((c) => {
+        if (used.has(c)) return false;
+        const suffix = c.split('--')[1];
+        if (suffix && modifierNames.has(suffix)) return false;
+        return true;
+    }).sort();
+
+    // Generated `<style>` blocks in views count as use, not as orphans.
+    const inViews = new Set();
+    for (const file of walkViews(viewsDir)) {
+        const src = fs.readFileSync(file, 'utf8');
+        for (const m of src.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) {
+            for (const [, c] of m[1].matchAll(/\.([a-zA-Z][\w-]*)/g)) inViews.add(c);
+        }
+    }
+    const real = orphans.filter((c) => !inViews.has(c));
+
+    /*
+     * 25% is a deliberate ceiling, not a target. A stylesheet where a quarter
+     * of the product classes reach no view is not being maintained against the
+     * product; the exact figure is printed either way.
+     */
+    const ratio = declared.size ? real.length / declared.size : 0;
+    assert(ratio < 0.25,
+        `${real.length}/${declared.size} product rules are unused (${(ratio * 100).toFixed(1)}%) — `
+        + `the stylesheet may have drifted from the views: ${real.slice(0, 12).join(', ')}`);
+
+    return `${real.length} of ${declared.size} product rules unused (${(ratio * 100).toFixed(1)}%), within the ceiling`
+        + (real.length ? ` — e.g. ${real.slice(0, 6).join(', ')}` : '');
+});
+
+/*
+ * T-DS-14 — no selector needs three or more classes to win.
+ *
+ * Specificity is not a style preference here: a rule that needs `.v-table
+ * .v-table__row .v-table__cell` to override something is a rule that will break
+ * the next time markup nests one level differently, and it is unfixable without
+ * !important. Anything at four classes or more is reported.
+ */
+check('T-DS-14', 'no product selector carries excessive specificity', () => {
+    const offenders = [];
+
+    for (const { file, css } of SOURCES) {
+        for (const m of css.matchAll(/([^{}@]+)\{/g)) {
+            const selectorText = m[1].trim();
+            if (!selectorText || selectorText.startsWith(':') || /^\d/.test(selectorText)) continue;
+
+            for (const part of selectorText.split(',')) {
+                const sel = part.trim();
+                if (!/^[.v]/.test(sel)) continue;      // product selectors only
+                const classes = (sel.match(/\.[a-zA-Z]/g) || []).length;
+                if (classes >= 4) offenders.push(`${file}: ${sel} (${classes} classes)`);
+            }
+        }
+    }
+
+    assert(offenders.length === 0,
+        `excessive specificity: ${offenders.slice(0, 5).join(' | ')}`);
+
+    return 'no product selector nests four or more classes';
 });
 
 /* ── report ──────────────────────────────────────────────────────────────── */

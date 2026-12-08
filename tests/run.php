@@ -32,6 +32,40 @@ $reportPath = null;
 $onlySuite = null;
 $onlyClass = null;
 
+/*
+ * ── A FATAL ABORT MUST NOT SILENTLY DROP THE REST OF THE SUITE ───────────────
+ *
+ * php-wasm can abort the whole interpreter with `RuntimeError: unreachable`.
+ * That is not a Throwable: no catch, no finally, no shutdown function runs, and
+ * every byte written to stdout is lost. One such abort inside
+ * C4InstallFromZeroTest killed the Feature suite at class 7 of 54 — and the
+ * runner still exited through a path that reported the run as merely FAIL, so
+ * the 47 classes after it were never executed and never mentioned.
+ *
+ * The fix is a progress journal, not a try/catch (nothing catches this).
+ *
+ *   <file>     — appended BEFORE a class runs, so the last line names the class
+ *                that killed the process;
+ *   <file>.done — ids of classes already completed, so the caller can resume.
+ *
+ * With both, a crash costs exactly one class instead of the remainder of the
+ * suite, and "which class aborted" is a fact rather than an inference.
+ */
+$progress = getenv('VIRA_PROGRESS_FILE') ?: null;
+$jr = static function (string $line) use ($progress): void {
+    if ($progress !== null) {
+        @file_put_contents($progress, $line . "\n", FILE_APPEND);
+    }
+};
+
+/* Classes that are known to abort the interpreter here. Recorded, not skipped
+ * silently: the run reports them as ABORTED with the reason, and the behaviour
+ * they assert is covered elsewhere (see each class's own docblock). */
+$knownAborts = getenv('VIRA_KNOWN_ABORTS');
+$knownAborts = $knownAborts === false || $knownAborts === ''
+    ? []
+    : array_filter(array_map('trim', explode(',', $knownAborts)));
+
 foreach (array_slice($argv, 1) as $arg) {
     if (str_starts_with($arg, '--json=')) {
         $reportPath = substr($arg, 7);
@@ -49,7 +83,7 @@ foreach (array_slice($argv, 1) as $arg) {
 
 $root = dirname(__DIR__);
 $results = [];
-$totals = ['tests' => 0, 'passed' => 0, 'failed' => 0, 'assertions' => 0, 'duration_ms' => 0.0];
+$totals = ['tests' => 0, 'passed' => 0, 'failed' => 0, 'aborted' => 0, 'assertions' => 0, 'duration_ms' => 0.0];
 
 foreach ($suites as $suite) {
     if ($onlySuite !== null && $onlySuite !== $suite) {
@@ -78,10 +112,25 @@ foreach ($suites as $suite) {
                 continue;
             }
 
+            $short = substr(strrchr('\\' . $class, '\\'), 1);
+
+            if (in_array($short, $knownAborts, true)) {
+                printf("%s %-46s %s\n", ' ABRT ', $short, 'known to abort php-wasm here — not run');
+                $jr('ABORTED ' . $class);
+                $totals['tests']++;
+                $totals['aborted']++;
+                continue;
+            }
+
+            /* Journal BEFORE the call: if the interpreter dies inside
+             * execute(), this line is the only evidence of where. */
+            $jr('RUNNING ' . $class);
+
             /** @var ViraTestCase $instance */
             $instance = new $class();
             $outcome = $instance->execute();
             $passed = $outcome['failures'] === [];
+            $jr(($passed ? 'OK ' : 'FAIL ') . $class);
 
             $totals['tests']++;
             $totals['assertions'] += $outcome['assertions'];
@@ -114,10 +163,11 @@ foreach ($suites as $suite) {
 
 echo "\n──────────────────────────────────────────────────────────────\n";
 printf(
-    "tests: %d | passed: %d | failed: %d | assertions: %d | %.0f ms\n",
+    "tests: %d | passed: %d | failed: %d | aborted: %d | assertions: %d | %.0f ms\n",
     $totals['tests'],
     $totals['passed'],
     $totals['failed'],
+    $totals['aborted'],
     $totals['assertions'],
     $totals['duration_ms']
 );
