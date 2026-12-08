@@ -324,6 +324,38 @@
   "name": "contracts.files.download",
   "param": true
  },
+ "workspace": {
+  "uri": "/workspace",
+  "perms": [
+   "files.download"
+  ],
+  "name": "workspace.landing",
+  "param": false
+ },
+ "workspace/{workspace}": {
+  "uri": "/workspace/{workspace}",
+  "perms": [
+   "files.download"
+  ],
+  "name": "workspace.index",
+  "param": true
+ },
+ "workspace/{workspace}/files/{file}/download": {
+  "uri": "/workspace/{workspace}/files/{file}/download",
+  "perms": [
+   "files.download"
+  ],
+  "name": "workspace.files.download",
+  "param": true
+ },
+ "workspace/{workspace}/files/{file}/versions/{versionNo}/download": {
+  "uri": "/workspace/{workspace}/files/{file}/versions/{versionNo}/download",
+  "perms": [
+   "files.download"
+  ],
+  "name": "workspace.files.version.download",
+  "param": true
+ },
  "projects": {
   "uri": "/projects",
   "perms": [

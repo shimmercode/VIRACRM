@@ -51,8 +51,9 @@ assertionهای PHPUnit را تقلید می‌کند. وقتی اجرا شد، 
 
 | Test | تعداد |
 |---|---:|
-| `NO_TEST` | 93 |
+| `NO_TEST_DECIDED` | 55 |
 | `TEST_EXECUTED` | 28 |
+| `NO_TEST` | 38 |
 
 | Evidence | تعداد |
 |---|---:|

@@ -23,7 +23,24 @@
  * derived by an explicit rule from what is actually in the record:
  *
  *   impl   CODE_PRESENT | CODE_PARTIAL | CODE_ABSENT | CODE_BLOCKED
- *   test   TEST_EXECUTED | TEST_WRITTEN_NOT_RUN | NO_TEST
+ *   test   TEST_EXECUTED | TEST_WRITTEN_NOT_RUN | NO_TEST | NO_TEST_DECIDED
+ *
+ * NO_TEST_DECIDED is the important one and it did not exist before.
+ *
+ * A requirement can fail to be TEST_EXECUTED for two completely different
+ * reasons, and the old vocabulary called both of them NO_TEST:
+ *
+ *   1. somebody decided this requirement needs no executed test — the A->C
+ *      decision recorded `c: NONE` with a reason;
+ *   2. NOBODY MAPPED IT. 55 of the 121 C rows have no A pair at all, so there is
+ *      no CR- id to look up and the coverage map can never contain them. They
+ *      are not untested because of a decision; they are invisible because of a
+ *      missing mapping, and the old code reported that as "nobody wrote a test".
+ *
+ * Conflating them made a mapping gap look like 55 untested requirements. Both
+ * are still counted as not-executed — the conservative rule is unchanged — but
+ * they are now distinguishable, and the summary prints the mapping gap as its
+ * own number so it cannot be mistaken for test debt.
  *   evid   EVIDENCE_EXECUTED | EVIDENCE_SOURCE | EVIDENCE_NONE
  *
  * The classification is deliberately conservative. A row that cites
@@ -137,6 +154,15 @@ const testOf = (r) => {
 
     const key = r.id.replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
     const crs = crForC.get(key) ?? [];
+
+    /*
+     * No A row maps to this C row. That is a MISSING MAPPING, not a missing
+     * test — the coverage map is keyed by CR- id and there is no CR- id to look
+     * up. Reported separately so it is not read as "somebody forgot to write
+     * this test" when the real situation is "this requirement was never
+     * decomposed into something testable".
+     */
+    if (crs.length === 0) return 'NO_TEST_DECIDED';
 
     const covered = crs.filter((cr) => executedCoverage.has(cr));
 

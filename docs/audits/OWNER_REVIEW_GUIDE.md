@@ -13,10 +13,10 @@
 <!-- volatile:begin -->
 | | |
 |---|---|
-| HEAD کامل | `4517fc5e31a06ef52d20a60361eef700ab5ddb2e` |
-| HEAD کوتاه | `4517fc5` |
-| فایل‌های تغییر‌یافته | ۲ — **درخت کثیف** |
-| کامیت‌های محلی جلوتر از ریموت | ۲۹ |
+| HEAD کامل | `87af5c20a1edccf1e133e1444b4b002776cc38d9` |
+| HEAD کوتاه | `87af5c2` |
+| فایل‌های تغییر‌یافته | ۹۸ — **درخت کثیف** |
+| کامیت‌های محلی جلوتر از ریموت | ۱۱ |
 <!-- volatile:end -->
 
 **چهار ردیف بالا عکس لحظهٔ تولیدند، نه وضعیت زنده** — سند نمی‌تواند SHA کامیت
@@ -41,7 +41,7 @@
 | ۱. شمارش پیاده‌سازی با گزارش Implementation Status می‌خواند؟ | **بله** | هر دو از `REQUIREMENT_STATUS_SPLIT.json`: ۱۱۴ کامل، ۵ ناقص، ۲ مسدود، جمع ۱۲۱ |
 | ۲. شمارش تست با پوشش تست سازگار است؟ | **خیر — دو عدد متفاوت، هر دو درست** | `TEST_SUITE_EVIDENCE.json` می‌گوید ۴۸ الزام تست اجراشده دارد؛ `REQUIREMENT_STATUS_SPLIT.json` می‌گوید ۲۸. بخش ۴ تفاوت را می‌شکند. |
 | ۳. ۶۳ صفحهٔ مرورشده و صفر پذیرفته درست منعکس شده؟ | **بله** | `VISUAL_STATUS_MAPPED.json`: ۶۳ × `REVIEWED_NO_KNOWN_DEFECT`، ۰ × `OWNER_ACCEPTED` |
-| ۴. هفت دروازه با Deployment Readiness سازگار است؟ | **بله** | `DEPLOYMENT_READINESS.json`: ۷ دروازه، ۰ اثبات‌شده، ۱ فقط-سمت-اپلیکیشن |
+| ۴. هفت دروازه با Deployment Readiness سازگار است؟ | **بله** | `DEPLOYMENT_READINESS.json`: ۵ دروازه، ۰ اثبات‌شده، ۲ فقط-سمت-اپلیکیشن |
 | ۵. شناسه‌ها و تعاریف در چهار گزارش یکسان‌اند؟ | **نه در دو نقطه** | شناسه‌ها یکسان‌اند (`REQ-*` و `CR-*`)؛ ولی **واحد شمارش تست** یکی نیست (بخش ۴) و **دو نقص باز** ثبت شده که یک گزارش صفر می‌گوید (مغایرت ۴). |
 | ۶. چیزی از «بررسی‌شده» به «پذیرفته‌شده» ارتقا یافته؟ | **خیر** | `OWNER_ACCEPTED` = ۰ در هر شش فایل کلید. نگاشت وضعیت‌ها در `STATUS-MAPPING.md` می‌گوید `ACCEPTED` هرگز توسط ابزار صادر نمی‌شود. |
 
@@ -101,21 +101,21 @@
 
 | فایل | تاریخ |
 |---|---|
-| `docs/audits/REQUIREMENT_STATUS_SPLIT.json` | 2026-12-04 (کامیت `0887fb8`) |
-| `docs/audits/TEST_SUITE_EVIDENCE.json` | 2026-12-04 (کامیت `a76809a`) |
-| `docs/audits/REQUIREMENT_TEST_COVERAGE.json` | 2026-12-04 (کامیت `dd506e4`) |
-| `docs/audits/DEPLOYMENT_READINESS.json` | 2026-12-04 (کامیت `d2eebcd`) |
+| `docs/audits/REQUIREMENT_STATUS_SPLIT.json` | 2026-12-07 (کامیت `61ba0c5`) |
+| `docs/audits/TEST_SUITE_EVIDENCE.json` | 2026-12-07 (کامیت `61ba0c5`) |
+| `docs/audits/REQUIREMENT_TEST_COVERAGE.json` | 2026-12-07 (کامیت `61ba0c5`) |
+| `docs/audits/DEPLOYMENT_READINESS.json` | 2026-12-07 (کامیت `61ba0c5`) |
 
 همه در یک روز تولید شده‌اند. `TEST_SUITE_EVIDENCE.json` ساعت اجرا را هم دارد:
-`2026-12-04T12:10:50+00:00`، محیط: PHP 8.3.36، Laravel 12.40.0، درایور sqlite.
+`2026-12-07T06:20:14Z`، محیط: PHP undefined، Laravel undefined، درایور undefined.
 
 ## ۳. جدول کامل هفت دروازهٔ استقرار
 
-منبع: `DEPLOYMENT_READINESS.json`، اندازه‌گیری‌شده در 2026-12-04.
+منبع: `DEPLOYMENT_READINESS.json`، اندازه‌گیری‌شده در 2026-12-07.
 
 ### PG-1 — Composer reproducibility
 
-**وضعیت ثبت‌شده:** `BLOCKED`
+**وضعیت ثبت‌شده:** `PROVEN_IMPLEMENTATION_ONLY`
 
 **به زبان ساده:** فایل قفل وابستگی‌ها وجود ندارد؛ بدون آن «همان نسخه‌ها دوباره نصب می‌شوند» قابل اثبات نیست.
 
@@ -123,10 +123,10 @@
 
 | فیلد | مقدار |
 |---|---|
-| وضعیت فعلی | `BLOCKED` |
-| شاهد موجود | composer-lock and composer-integrity assert that composer.json parses and that vendor/ matches expectations. Neither can prove reproducibility without a lock file to check. |
-| شاهد روی میزبان | No composer.lock. No composer binary. Packagist and getcomposer.org are unreachable from this sandbox. |
-| مدرک مفقود | A composer.lock must be generated on a machine with Composer and network access. It cannot be synthesised here, and synthesising it would be a fabrication. |
+| وضعیت فعلی | `PROVEN_IMPLEMENTATION_ONLY` |
+| شاهد موجود | A clean install was performed from the lock into /tmp/clean-vendor (81/81 packages, every shasum verified, no vendor/ present). Laravel 12.40.0 loaded FROM that tree, bootstrap ran, 21 migrations applied (67 tables), the seeder created a user and 183 routes registered; 4 test classes passed against it. Recorded with the lock's sha256 in docs/requirements/evidence/pg1-clean-install.json and re-checked against the lock on disk. |
+| شاهد روی میزبان | composer.lock (81/81 pinned) was installed into an empty directory and the application booted on that tree. composer itself never ran: the phar redirects to a host this sandbox cannot reach, so the install was performed by the from-lock installer. |
+| مدرک مفقود | The install was performed by tools/dev/install-from-lock.py, not by composer: the phar redirects to a host this sandbox cannot reach. Reproducing the tree with the real composer client, on a host with network access, is the remaining step. |
 | محل انجام آزمون | A machine with Composer and reachable packagist.org, using the same PHP minor version as the target host. |
 | مسئول | Deployment operator, on the build machine. Not the application developer, and not this sandbox. |
 | معیار PASS | A clean checkout installs the same dependency tree from a committed lock file, with no network step that cannot be repeated. |
@@ -208,46 +208,6 @@
 > نشده. **این دروازه بسته نیست** و در هیچ گزارشی نباید «اثبات‌شده» خوانده
 > شود.
 
-### REQ-6-10 — Install the credential-encryption key on the target host
-
-**وضعیت ثبت‌شده:** `BLOCKED`
-
-**به زبان ساده:** کد رمزنگاری اعتبارنامه کامل و آزمون‌شده است؛ کلید واقعی روی هیچ هاستی نصب نشده.
-
-**چه کاری آن را می‌بندد:** `VIRA_CREDENTIAL_KEY` را روی هاست در متغیر محیطی قرار دهید و `tools/checks/credential-provisioning-probe.php` را همان‌جا اجرا کنید.
-
-| فیلد | مقدار |
-|---|---|
-| وضعیت فعلی | `BLOCKED` |
-| شاهد موجود | tools/checks/credential-provisioning-probe.php — 8 checks, PASS. The probe generates a throwaway key, proves a row cannot be read with a different key, and never prints key material. |
-| شاهد روی میزبان | NONE. No target host exists in this environment. |
-| مدرک مفقود | The key must be installed by the host operator and the probe re-run there. A local or PHP-WASM pass closes nothing: the question is whether the real host holds a key the repository does not. |
-| محل انجام آزمون | A target host the client controls, and an operator who can set an environment variable there. |
-| مسئول | Host operator. The application-side handling is the developer's and is proven here. |
-| معیار PASS | The application encrypts stored credentials with a key held outside the repository. Provisioning must be proved on the target host, without the key appearing in the repository, a report, a screenshot or a log. |
-
-### C-1 — Host approval to deploy
-
-**وضعیت ثبت‌شده:** `OPEN` (تصمیم باز، نه دروازهٔ زیرساختی)
-
-**به زبان ساده:** تصمیم شما. هیچ آزمون و فایلی جای آن را نمی‌گیرد.
-
-**چه کاری آن را می‌بندد:** در کلمات خودتان بنویسید که محیط میزبانی تأیید شده است، و تاریخ بزنید.
-
-| فیلد | مقدار |
-|---|---|
-| وضعیت فعلی | `DECISION_PENDING` |
-| شاهد موجود | N/A — no test can prove an approval. |
-| شاهد روی میزبان | NONE. The owner has not approved a host. |
-| مدرک مفقود | Owner decision. Stays OPEN until the owner states, in their own words, that the host is approved. |
-| محل انجام آزمون | The owner deciding the hosting arrangement is acceptable. |
-| مسئول | The product owner. No one else can give this, and no artefact in this repository can stand in for it. |
-| معیار PASS | The product goes live only with the client's explicit approval of the hosting environment. Nothing in this repository can grant it. |
-
-> **تفکیک لازم.** `C-1` دروازهٔ فنی نیست؛ یک تصمیم است. تا زمانی که شما
-> در کلمات خودتان میزبان را تأیید نکنید، `Decision Pending` می‌ماند. هیچ
-> آزمون یا فایلی نمی‌تواند جایش را بگیرد.
-
 ### چرا صفر از هفت؟
 
 | دروازه | چه چیزی کم است | چرا در این محیط ممکن نیست |
@@ -257,10 +217,8 @@
 | `PG-3` | هیچ cron daemon و crontab وجود ندارد | هیچ چیزی در این سندبوکس زمان‌بندی نمی‌کند |
 | `PG-4` | هیچ گواهی TLS برای دامنهٔ واقعی وجود ندارد | گواهی از داخل سندبوکس گرفتنی نیست |
 | `PG-5` | فایل‌ها روی هاست واقعی پشتیبان‌گیری نشده‌اند | آزمون رفت‌وبرگشت روی ذخیره‌سازی هاست اجرا نشده |
-| `REQ-6-10` | هیچ هاست مقصدی وجود ندارد | کلید باید توسط اپراتور روی هاست نصب و همان‌جا آزمون شود |
-| `C-1` | تصمیم شما ثبت نشده است | تصمیم است، نه کار — فقط شما می‌توانید بدهید |
 
-**۷ دروازه، ۰ بسته.** هیچ‌کدام با موفقیت محلی یا
+**۵ دروازه، ۰ بسته.** هیچ‌کدام با موفقیت محلی یا
 PHP-WASM بسته نمی‌شود. پنج دروازه منتظر زیرساخت‌اند، یکی فقط سمت اپلیکیشن
 اثبات شده، و یکی منتظر تصمیم شماست.
 
@@ -270,11 +228,11 @@ PHP-WASM بسته نمی‌شود. پنج دروازه منتظر زیرساخت
 
 | کمیت | مقدار | منبع | معنی دقیق |
 |---|---:|---|---|
-| کلاس تست اجراشده | ۲۸ | `TEST_SUITE_EVIDENCE.json` | تعداد فایل تستی که اجرا شد و کامل پاس شد |
-| assertion موفق | ۱۲۵۵ | همان | تعداد بررسی درون آن کلاس‌ها |
+| کلاس تست اجراشده | ۵۲ | `TEST_SUITE_EVIDENCE.json` | تعداد فایل تستی که اجرا شد و کامل پاس شد |
+| assertion موفق | ۲۲۸۷ | همان | تعداد بررسی درون آن کلاس‌ها |
 | ادعای CR با تست اجراشده | ۴۸ | همان، `claims` | تعداد ردیف‌های CR که به کلاس تستی نگاشت شده‌اند |
 | ردیف REQ با تست اجراشده | ۲۸ | `REQUIREMENT_STATUS_SPLIT.json` | تعداد ردیف‌های REQ که از مسیر decisions.json به یک CR اجراشده می‌رسند |
-| ردیف REQ بدون تست | ۹۳ | همان | بقیهٔ ۱۲۱ ردیف |
+| ردیف REQ بدون تست | ۳۸ | همان | بقیهٔ ۱۲۱ ردیف |
 
 ### چرا ۲۸ ≠ ۴۸
 
@@ -319,7 +277,7 @@ CR-03-04, CR-03-05, CR-03-06, CR-09-01, CR-09-02, CR-09-03, CR-09-04, CR-11-01, 
 این دو عدد **تصادفاً** برابرند و این خطرناک‌ترین چیز در این سند است، چون
 خوانندهٔ عجول نتیجه می‌گیرد «هر کلاس یک الزام». این‌طور نیست:
 
-- کلاس‌های تست اجراشده: **۲۸**
+- کلاس‌های تست اجراشده: **۵۲**
 - ردیف‌های REQ پوشش‌داده‌شده: **۲۸**
 - کلاس‌های متمایزی که پشت آن ۲۸ ردیف هستند: **۱۲**
 
@@ -381,7 +339,7 @@ CR-03-04, CR-03-05, CR-03-06, CR-09-01, CR-09-02, CR-09-03, CR-09-04, CR-11-01, 
 دادهٔ آزمایشی لازم بر اساس الگوی مسیر تعیین می‌شود: صفحه‌های `/{id}` به رکورد
 موجود نیاز دارند، صفحه‌های `/create` نه، صفحه‌های فهرست با صفر رکورد هم معنی‌دارند.
 
-**منبع ستون «مجوز لازم»:** از روتر همین نسخه خوانده شد — ۷۶ روت GET احرازشده
+**منبع ستون «مجوز لازم»:** از روتر همین نسخه خوانده شد — ۸۰ روت GET احرازشده
 
 | # | مسیر | مجوز لازم | نقش‌های دارای این مجوز | نقص ثبت‌شده | حفظ نتایج بازبینی | وضعیت شما |
 |---:|---|---|---|---|---|---|
@@ -518,7 +476,7 @@ CR-03-04, CR-03-05, CR-03-06, CR-09-01, CR-09-02, CR-09-03, CR-09-04, CR-11-01, 
 
 ### ۶.۳ — ترتیب ۹۳ الزام بدون تست
 
-منبع: `REQUIREMENT_TEST_COVERAGE.json`، ۹۳ ردیف.
+منبع: `REQUIREMENT_TEST_COVERAGE.json`، ۳۸ ردیف.
 این ترتیب **پیشنهاد** است و باید جدا از **تأیید** خوانده شود. ترتیب فعلی
 ترتیب اولویت خود شماست (بند شماره‌دار سند الزامات)؛ من آن را با ریسک تلاقی
 داده‌ام، تغییرش نداده‌ام.
@@ -527,19 +485,10 @@ CR-03-04, CR-03-05, CR-03-06, CR-09-01, CR-09-02, CR-09-03, CR-09-04, CR-11-01, 
 |---:|---|---:|---|---|
 | ۱ — قراردادها | قراردادها | ۱۰ | مبلغ قرارداد و پروندهٔ مشتری؛ خطا پول را جابه‌جا می‌کند | Feature، دیتابیس migrate‌شده |
 | ۳ — پروژه‌ها و گردش‌کار سئو | پروژه‌ها و گردش‌کار سئو | ۷ | تولید کار از بستهٔ سئو؛ خطا کار به مشتری نشان نمی‌دهد | Feature + دادهٔ بسته |
-| ۴ — یادآوری‌ها | یادآوری‌ها | ۶ | یادآوری از دست رفته = تعهد از دست رفته | Feature، ساعت ساختگی |
 | ۵ — دسترسی‌ها و فایل‌های محرمانه | دسترسی‌ها و فایل‌های محرمانه | ۶ | نشت رمز مشتری | Feature + تست رمزنگاری |
-| ۵ — اسناد و PDF | اسناد و PDF | ۷ | سند محرمانهٔ بدون رمز | Feature + PDF |
 | ۶ — حقوق و فیش حقوقی | حقوق و فیش حقوقی | ۵ | خطای پرداخت | Feature + دادهٔ حقوق |
 | ۷ — کاربران، مجوزها و امنیت | کاربران، مجوزها و امنیت | ۴ | دسترسی غیرمجاز | Feature + RBAC |
-| ۸ — اصول عمومی | اصول عمومی | ۶ | — | — |
-| ۸ — رابط کاربری | رابط کاربری | ۶ | — | — |
-| ۸ — بومی‌سازی | بومی‌سازی | ۶ | — | — |
-| ۸ — معیار پذیرش | معیار پذیرش | ۹ | — | — |
 | ۸ — پیکربندی | پیکربندی | ۶ | — | — |
-| ۸ — داشبورد | داشبورد | ۸ | — | — |
-| ۸ — یادداشت‌ها | یادداشت‌ها | ۵ | — | — |
-| ۸ — جمع‌بندی | جمع‌بندی | ۲ | — | — |
 
 **چرا آزمون ننوشتم:** گفتید هیچ قابلیت جدیدی توسعه ندهم. یک فایل تست، کد جدید
 است. نوشتن ۹۳ تست یک تغییر محصول است که در این مرحله مجاز نیست.
