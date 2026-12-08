@@ -768,10 +768,28 @@ function run(suite) {
  * no special case; it just prints alongside the tables.
  */
 async function sharedFingerprint(file) {
-  const result = await php('tools/checks/db-fingerprint.php', [
-    file ?? (process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite')),
-    '--json',
-  ]);
+  const target = file ?? (process.env.VIRA_BASE_DB || path.join(ROOT, 'database/database.sqlite'));
+
+  /*
+   * A MISSING FILE IS A VALID ANSWER, NOT A CRASH.
+   *
+   * The file this fingerprints in isolating mode is database/database.sqlite,
+   * which is gitignored and therefore ABSENT in a clean checkout — the normal
+   * state of a fresh clone. db-fingerprint.php exits 2 for "not a file", and the
+   * parse below turned that into a thrown error that killed the whole run before
+   * a single suite started.
+   *
+   * Worse, the failure was self-contradictory: the isolation guard exists to
+   * notice a suite ESCAPING to that path, and the guard itself refused to run
+   * when the path was empty. Returning null says "there is no repo database to
+   * protect", which is true and is exactly what the comparison loops already
+   * handle — they treat an unchanged pair of nulls as untouched.
+   */
+  if (! fs.existsSync(target)) {
+    return null;
+  }
+
+  const result = await php('tools/checks/db-fingerprint.php', [target, '--json']);
 
   let parsed;
   try {
