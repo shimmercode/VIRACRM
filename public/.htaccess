@@ -1,3 +1,22 @@
+# VIRA CRM — public document root rules.
+#
+# Three groups, in this order:
+#   1. rewrite        — everything goes to the front controller
+#   2. compression    — text responses leave deflated
+#   3. caching        — fingerprinted assets are cacheable; everything else is not
+#
+# WHY COMPRESSION IS HERE AND NOT ONLY IN THE APPLICATION
+# -------------------------------------------------------
+# Nothing in this repository compressed HTTP responses. Measured on the shipped
+# bundle: app.css is 204,399 B and app.js is 47,262 B, and gzip takes them to
+# 41,971 B and 13,649 B — 79% and 71% smaller. That is 251 KB of CSS+JS sent on
+# every first visit that did not need to be. PHP output compression (zlib.output_
+# compression) cannot be relied on here: it is off by default, cPanel builds vary,
+# and it does not touch static files at all — which is where the 251 KB is.
+#
+# Every block is inside IfModule, so a host without the module serves the
+# uncompressed file exactly as before instead of returning 500.
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
@@ -22,4 +41,69 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# ── 2. Compression ────────────────────────────────────────────────────────
+#
+# Text formats only. Images and woff2 are already compressed; deflating them
+# again spends CPU to make them marginally larger.
+
+# Fonts must be declared before ExpiresByType can match them: on a stock Apache
+# `font/woff2` is not a known type, so an ExpiresByType rule for it would be
+# silently ignored. Guarded because Apache 2.2 does not know either mime name.
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+    AddType font/woff .woff
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE text/javascript application/javascript
+    AddOutputFilterByType DEFLATE application/json application/xml
+    AddOutputFilterByType DEFLATE image/svg+xml application/xhtml+xml
+
+    # A proxy in front of the host must key its cache on the encoding, or a
+    # gzip response can be handed to a client that did not ask for one.
+    <IfModule mod_headers.c>
+        Header append Vary Accept-Encoding
+    </IfModule>
+</IfModule>
+
+# ── 3. Caching ────────────────────────────────────────────────────────────
+#
+# TWO DIFFERENT LIFETIMES, ON PURPOSE.
+#
+# Fingerprinted asset URLs (build/css/app.css?v=<filemtime>) can be cached
+# aggressively: when the file changes the query string changes with it, so a
+# stale copy can never be served for a URL the page asks for.
+#
+# HTML must NOT be cached by a shared cache. Every page is a permission-filtered
+# view of customer, contract and payroll data behind a session cookie; a cached
+# page handed to the next user is a data leak. SecurityHeaders already sends
+# `no-store, private` for responses the framework controls — these rules must not
+# contradict it, so no ExpiresByType is declared for text/html.
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 0 seconds"
+
+    ExpiresByType text/css                  "access plus 1 year"
+    ExpiresByType text/javascript           "access plus 1 year"
+    ExpiresByType application/javascript    "access plus 1 year"
+    ExpiresByType font/woff2                "access plus 1 year"
+    ExpiresByType font/woff                 "access plus 1 year"
+    ExpiresByType image/svg+xml             "access plus 30 days"
+    ExpiresByType image/png                 "access plus 30 days"
+    ExpiresByType image/jpeg                "access plus 30 days"
+    ExpiresByType image/webp                "access plus 30 days"
+    ExpiresByType image/x-icon              "access plus 30 days"
+</IfModule>
+
+# mod_expires alone does not emit `immutable`, and it cannot scope a rule to one
+# directory. build/ is the only tree whose filenames carry a version, so the
+# long-lived header is pinned there and nowhere else.
+<IfModule mod_headers.c>
+    <If "%{REQUEST_URI} =~ m#^.*/build/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
 </IfModule>

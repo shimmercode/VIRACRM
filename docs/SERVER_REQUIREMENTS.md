@@ -123,12 +123,42 @@ SHOW VARIABLES LIKE 'character_set_server';
 
 | مورد | وضعیت لازم |
 |---|---|
-| `mod_rewrite` | **فعال** |
-| `AllowOverride All` | **برای `.htaccess`** |
+| `mod_rewrite` | **فعال** (الزامی) |
+| `AllowOverride All` | **برای `.htaccess`** (الزامی) |
 | `mod_headers` | برای هدرهای امنیتی |
+| `mod_deflate` | **برای فشرده‌سازی** — بدون آن ۱۹۶KB بیشتر در هر بازدید اول |
+| `mod_expires` | برای کش دارایی‌های نسخه‌دار |
+| `mod_mime` | برای ثبت `font/woff2` (Apache قدیمی نمی‌شناسد) |
 | Document Root | `<project>/public` |
 
 `public/.htaccess` در پروژه هست و بدون `AllowOverride All` نادیده گرفته می‌شود — نتیجه: **۴۰۴ روی همهٔ مسیرها جز `/`**.
+
+#### فشرده‌سازی و کش (از نسخهٔ ۱٫۰٫۰)
+
+`public/.htaccess` سه گروه قاعده دارد: rewrite، فشرده‌سازی، کش. همه داخل
+`<IfModule>` هستند، پس روی هاست بدون ماژول صفحه ۵۰۰ نمی‌شود — فقط فشرده‌سازی
+غیرفعال می‌ماند.
+
+| منبع | خام | با gzip |
+|---|---:|---:|
+| `build/css/app.css` | ۲۰۴٬۳۹۹ B | ۴۱٬۹۷۱ B (۷۹٪−) |
+| `build/js/app.js` | ۴۷٬۲۶۲ B | ۱۳٬۶۴۹ B (۷۱٪−) |
+
+**کش HTML عمداً تعریف نشده است.** هر صفحه نمای فیلترشده با مجوز از داده مشتری
+است؛ کش اشتراکی آن یعنی نشت داده به کاربر بعدی. `SecurityHeaders` روی پاسخ‌های
+فریم‌ورک `no-store, private` می‌فرستد و هیچ قاعده‌ای در `.htaccess` با آن
+تناقض ندارد. فقط درخت `build/` که نام فایلش نسخه‌دار است،
+`max-age=31536000, immutable` می‌گیرد.
+
+#### بررسی
+
+```bash
+curl -I -H 'Accept-Encoding: gzip' https://domain/build/css/app.css
+# انتظار: Content-Encoding: gzip  و  Cache-Control: ... max-age=31536000, immutable
+
+curl -I https://domain/login
+# انتظار: Cache-Control: no-store, private   (و NOT max-age)
+```
 
 ### بررسی
 

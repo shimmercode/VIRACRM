@@ -298,6 +298,40 @@ const sha = crypto.createHash('sha256').update(fs.readFileSync(zipPath)).digest(
 const sizeMb = (fs.statSync(zipPath).size / 1048576).toFixed(2);
 
 fs.writeFileSync(zipPath + '.sha256', `${sha}  ${path.basename(zipPath)}\n`);
+
+/*
+ * THE DELIVERY NAME.
+ *
+ * The internal name is `viracrm-<version>-<head>.zip`, which is what the tests,
+ * the probe and the docs reference. The client, however, receives a file whose
+ * name follows the release convention `ViraCRM-vX.Y.Z-Release.zip` so that two
+ * downloads cannot be confused and the version is readable without opening the
+ * archive.
+ *
+ * Both are written from the SAME buffer: a copy would be a second artefact that
+ * can drift, and a delivery file whose hash differs from the tested one is not
+ * the tested file. `--release-name` therefore copies byte-for-byte and writes a
+ * sidecar next to it, so the receiver can verify what they got.
+ */
+const releaseIdx = argv.indexOf('--release-name');
+if (releaseIdx !== -1) {
+  const releaseName = argv[releaseIdx + 1];
+  if (!releaseName || !releaseName.endsWith('.zip')) {
+    console.error('--release-name needs a value ending in .zip');
+    process.exit(2);
+  }
+  const releasePath = path.join(OUT_DIR, releaseName);
+  fs.copyFileSync(zipPath, releasePath);
+  fs.writeFileSync(releasePath + '.sha256', `${sha}  ${releaseName}\n`);
+
+  const again = crypto.createHash('sha256').update(fs.readFileSync(releasePath)).digest('hex');
+  if (again !== sha) {
+    console.error('REFUSING TO SHIP — the delivery copy does not hash to the tested archive');
+    fs.unlinkSync(releasePath);
+    process.exit(1);
+  }
+  console.log(`release     : ${releasePath} (byte-identical, sha256 verified)`);
+}
 fs.writeFileSync(
   path.join(OUT_DIR, `${base}.manifest.json`),
   JSON.stringify({ ...meta, zip: path.basename(zipPath), sha256: sha, size_mb: Number(sizeMb),
