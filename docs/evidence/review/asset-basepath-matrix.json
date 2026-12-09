@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T23:06:28.414Z",
+  "generatedAt": "2026-12-09T00:32:46.977Z",
   "caveat": "Node reverse proxy + PHP-WASM. Characterises URL resolution, not Apache/cPanel/mod_rewrite behaviour. Production compatibility remains unverified.",
   "results": [
     {

@@ -188,14 +188,32 @@ Checklist: ☐ دیتابیس ساخته شد ☐ کاربر ساخته شد ☐
 ├── routes/  storage/  vendor/  artisan  composer.json  .env.example
 ```
 
+### ⚠️ قبل از Extract: آیا `vendor/` در آرشیو هست؟
+
+آرشیو پیش‌فرض **`vendor/` ندارد** — عمداً. `tools/release/build-package.mjs` آن را «ورودی ساخت، نه محصول» می‌داند و فقط با `--vendor` می‌گنجاند.
+
+```bash
+unzip -l vira-crm-1.0.0-*.zip | grep -c "^.*vendor/" || echo "vendor NOT bundled"
+```
+
+**اگر صفر بود، دو راه دارید — یکی را انتخاب کنید، نه هیچ‌کدام:**
+
+| راه | چه کسی | چطور |
+|---|---|---|
+| **الف: Composer روی هاست** | هاست با SSH و حافظهٔ کافی | در §7 |
+| **ب: آرشیو با vendor** | هاست اشتراکی بدون SSH | سازنده: `node tools/release/build-package.mjs --vendor` |
+
+> **این نکته را از دست ندهید:** بیشتر هاست‌های cPanel مشترک، `composer install` را وسط کار با «memory exhausted» می‌کشند. اگر SSH و حافظهٔ کافی ندارید، **راه ب** را انتخاب کنید و آرشیو با `--vendor` بگیرید. حدس نزنید؛ `php -i | grep memory_limit` را چک کنید.
+
 ### بررسی — «توقف» دوم
 
 ```bash
 cd ~/vira-crm
-ls artisan vendor/autoload.php composer.lock
+ls artisan composer.lock
+ls vendor/autoload.php 2>/dev/null && echo "vendor OK" || echo "vendor ABSENT — see above"
 ```
 
-**باید** هر سه را ببینید. اگر `vendor/` نیست، ZIP ناقص است — دوباره آپلود کنید. **`composer install` را روی هاست اجرا نکنید**؛ وابستگی‌ها از قبل در ZIP هستند و نصب دستی روی هاست مشترک معمولاً به سقف حافظه می‌خورد.
+**باید** `artisan` و `composer.lock` را ببینید. `vendor/` ممکن است نباشد — در این صورت یکی از دو راه بالا.
 
 Checklist: ☐ ZIP آپلود شد ☐ Extract شد ☐ `artisan` هست ☐ `vendor/autoload.php` هست ☐ `composer.lock` هست
 
@@ -319,7 +337,28 @@ php artisan storage:link
 
 ---
 
-## ۷. مهاجرت دیتابیس
+## ۷. وابستگی‌ها، سپس مهاجرت دیتابیس
+
+### ۷-الف. اگر `vendor/` در آرشیو نبود
+
+```bash
+cd ~/vira-crm
+
+# راه الف — Composer روی هاست (نیازمند SSH و حافظهٔ کافی):
+php -i | grep memory_limit          # باید حداقل 512M باشد، وگرنه راه ب
+composer install --no-dev --no-scripts --optimize-autoloader --no-interaction
+
+# در پایان باید ببینید:
+ls vendor/autoload.php && echo "vendor present"
+```
+
+> **`--no-scripts` عمدی است.** اسکریپت‌های Composer در این پروژه کاری جز پیام چاپ‌کردن نمی‌کنند، و اجرای اسکریپت دلخواه در محیطی که تازه نصب می‌شود، سطح حملهٔ بی‌دلیلی است.
+>
+> **`composer.lock` را حذف یا بازتولید نکنید.** نسخه‌ها همان‌هایی هستند که ۱۰۸ سوئیت روی آن‌ها اجرا شده‌اند.
+
+**اگر Composer شکست خورد** (حافظه، افزونهٔ gd، یا شبکه)، به سازنده بگویید آرشیو را با `--vendor` بسازد. **`composer update` را امتحان نکنید** — نسخه‌ها را جابه‌جا می‌کند و آن‌وقت هیچ‌کدام از آزمون‌های ثبت‌شده در `RELEASE_NOTES_1.0.0.md` دیگر معنا ندارند.
+
+### ۷-ب. مهاجرت
 
 ```bash
 cd ~/vira-crm

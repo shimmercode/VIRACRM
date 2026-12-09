@@ -184,8 +184,17 @@ def main():
  * probes, suites) loads this file first. Generating it into the file is what
  * makes it survive a rebuild of vendor/.
  */
+/*
+ * is_file(), not a bare require: this autoloader is generated into vendor/, and a
+ * --vendor release archive ships vendor/ while tools/ may be absent. An
+ * unconditional require would then be a fatal error on the host — a test-only
+ * convenience taking down a production install.
+ */
 if (! class_exists('Normalizer', false)) {{
-    require_once __DIR__ . '/../../tools/dev/intl-stub.php';
+    $__viraIntlStub = __DIR__ . '/../../tools/dev/intl-stub.php';
+    if (is_file($__viraIntlStub)) {{
+        require_once $__viraIntlStub;
+    }}
 }}
 
 foreach (array(
