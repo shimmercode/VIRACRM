@@ -125,11 +125,20 @@ php artisan schedule:run
 | cron وجود ندارد | cron را اضافه کنید (← `INSTALLATION_GUIDE_FA.md` §۳) |
 | cron هست ولی اجرا نمی‌شود | مسیر PHP مطلق غلط است. `which php` |
 | `schedule:run` دستی چیزی اجرا نمی‌کند | `php artisan schedule:list` ببینید کارها ثبت شده‌اند |
-| کارها اجرا می‌شوند ولی یادآور ساخته نمی‌شود | `QUEUE_CONNECTION` و worker را ببینید |
+| کارها اجرا می‌شوند ولی یادآور ساخته نمی‌شود | لاگ `vira:sync-reminders` را ببینید (صف نقشی ندارد؛ پیش‌فرض `sync` است) |
 
 ---
 
 ## ۵. صف عقب افتاده
+
+> **پیش‌شرط:** این بخش فقط وقتی معنا دارد که `QUEUE_CONNECTION` روی چیزی جز
+> `sync` باشد. پیش‌فرض تحویل **`sync`** است، چون هیچ جایی از اپلیکیشن کاری
+> صف نمی‌کند (`ShouldQueue`/`dispatch(` در `app/` وجود ندارد) و سه کار زمان‌بندی
+> مستقیم در `bootstrap/app.php` اجرا می‌شوند.
+>
+> اگر `php artisan queue:monitor` یا `select count(*) from jobs` نشان داد جدول
+> `jobs` پر می‌شود، یعنی یک تغییر کد صف را لازم کرده و **worker هنوز تنظیم نشده**
+> — این یک نقص استقرار است، نه فقط کار عقب‌افتاده.
 
 ```bash
 php artisan queue:work --stop-when-empty --max-time=55
