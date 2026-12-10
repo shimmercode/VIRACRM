@@ -99,6 +99,23 @@ const DENY = [
   /^\.npm\//,
   /^\.cache\//,
 
+  /*
+   * .vendor-cache/ — 81 JSON files of Packagist metadata (name, version, source
+   * reference, dist URL) used by tools/dev/restore-vendor.py and
+   * reconstruct-vendor.py to rebuild vendor/ from composer.lock.
+   *
+   * It is gitignored, nothing at runtime reads it, and the shipped
+   * vendor/composer/autoload_real.php does not reference it. Proven rather than
+   * assumed: an extracted archive with the directory deleted still boots with 183
+   * routes.
+   *
+   * It shipped anyway because the other builder (tools/build-release-zip.mjs) uses
+   * `git ls-files --exclude-standard`, which drops it for free, while this one
+   * walks the working tree and needs the entry explicitly. Two builders, two
+   * different allow mechanisms, one of them silently carrying build metadata.
+   */
+  /^\.vendor-cache\//,
+
   /* Any database anywhere, under any directory — not just at the root. */
   /(^|\/)[^/]*\.(sqlite|sqlite3|db)(-(wal|shm|journal))?$/,
   /(^|\/)target\.sqlite.*$/,
