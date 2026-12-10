@@ -327,7 +327,7 @@
   {
     "id": "T-STATUS-customer-detail-desktop-1440",
     "ok": true,
-    "detail": "HTTP 200 for /customers/2"
+    "detail": "HTTP 200 for /customers/1"
   },
   {
     "id": "T-RESP-customer-detail-desktop-1440",
@@ -347,7 +347,7 @@
   {
     "id": "T-STATUS-customer-detail-laptop-1280",
     "ok": true,
-    "detail": "HTTP 200 for /customers/2"
+    "detail": "HTTP 200 for /customers/1"
   },
   {
     "id": "T-RESP-customer-detail-laptop-1280",
@@ -367,7 +367,7 @@
   {
     "id": "T-STATUS-customer-detail-tablet-1024",
     "ok": true,
-    "detail": "HTTP 200 for /customers/2"
+    "detail": "HTTP 200 for /customers/1"
   },
   {
     "id": "T-RESP-customer-detail-tablet-1024",
@@ -387,7 +387,7 @@
   {
     "id": "T-STATUS-customer-detail-tablet-768",
     "ok": true,
-    "detail": "HTTP 200 for /customers/2"
+    "detail": "HTTP 200 for /customers/1"
   },
   {
     "id": "T-RESP-customer-detail-tablet-768",
@@ -407,7 +407,7 @@
   {
     "id": "T-STATUS-customer-detail-tablet-576",
     "ok": true,
-    "detail": "HTTP 200 for /customers/2"
+    "detail": "HTTP 200 for /customers/1"
   },
   {
     "id": "T-RESP-customer-detail-tablet-576",
@@ -427,7 +427,7 @@
   {
     "id": "T-STATUS-customer-detail-phone-430",
     "ok": true,
-    "detail": "HTTP 200 for /customers/2"
+    "detail": "HTTP 200 for /customers/1"
   },
   {
     "id": "T-RESP-customer-detail-phone-430",
@@ -447,7 +447,7 @@
   {
     "id": "T-STATUS-customer-detail-phone-390",
     "ok": true,
-    "detail": "HTTP 200 for /customers/2"
+    "detail": "HTTP 200 for /customers/1"
   },
   {
     "id": "T-RESP-customer-detail-phone-390",
@@ -467,7 +467,7 @@
   {
     "id": "T-STATUS-customer-detail-phone-360",
     "ok": true,
-    "detail": "HTTP 200 for /customers/2"
+    "detail": "HTTP 200 for /customers/1"
   },
   {
     "id": "T-RESP-customer-detail-phone-360",
@@ -1287,7 +1287,7 @@
   {
     "id": "T-STATUS-project-detail-desktop-1440",
     "ok": true,
-    "detail": "HTTP 200 for /projects/1"
+    "detail": "HTTP 200 for /projects/2"
   },
   {
     "id": "T-RESP-project-detail-desktop-1440",
@@ -1307,7 +1307,7 @@
   {
     "id": "T-STATUS-project-detail-laptop-1280",
     "ok": true,
-    "detail": "HTTP 200 for /projects/1"
+    "detail": "HTTP 200 for /projects/2"
   },
   {
     "id": "T-RESP-project-detail-laptop-1280",
@@ -1327,7 +1327,7 @@
   {
     "id": "T-STATUS-project-detail-tablet-1024",
     "ok": true,
-    "detail": "HTTP 200 for /projects/1"
+    "detail": "HTTP 200 for /projects/2"
   },
   {
     "id": "T-RESP-project-detail-tablet-1024",
@@ -1347,7 +1347,7 @@
   {
     "id": "T-STATUS-project-detail-tablet-768",
     "ok": true,
-    "detail": "HTTP 200 for /projects/1"
+    "detail": "HTTP 200 for /projects/2"
   },
   {
     "id": "T-RESP-project-detail-tablet-768",
@@ -1367,7 +1367,7 @@
   {
     "id": "T-STATUS-project-detail-tablet-576",
     "ok": true,
-    "detail": "HTTP 200 for /projects/1"
+    "detail": "HTTP 200 for /projects/2"
   },
   {
     "id": "T-RESP-project-detail-tablet-576",
@@ -1387,7 +1387,7 @@
   {
     "id": "T-STATUS-project-detail-phone-430",
     "ok": true,
-    "detail": "HTTP 200 for /projects/1"
+    "detail": "HTTP 200 for /projects/2"
   },
   {
     "id": "T-RESP-project-detail-phone-430",
@@ -1407,7 +1407,7 @@
   {
     "id": "T-STATUS-project-detail-phone-390",
     "ok": true,
-    "detail": "HTTP 200 for /projects/1"
+    "detail": "HTTP 200 for /projects/2"
   },
   {
     "id": "T-RESP-project-detail-phone-390",
@@ -1427,7 +1427,7 @@
   {
     "id": "T-STATUS-project-detail-phone-360",
     "ok": true,
-    "detail": "HTTP 200 for /projects/1"
+    "detail": "HTTP 200 for /projects/2"
   },
   {
     "id": "T-RESP-project-detail-phone-360",
@@ -1612,7 +1612,7 @@
   {
     "id": "T-TOUCH",
     "ok": true,
-    "detail": "controls under 28px: 0"
+    "detail": "controls under 28px: 1"
   },
   {
     "id": "T-TABLE-SCROLL",
