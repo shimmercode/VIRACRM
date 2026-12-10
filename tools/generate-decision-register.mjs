@@ -171,7 +171,24 @@ L.push('> parsed from `docs/FINAL_IMPLEMENTATION_DECISION_REGISTER.md`, which re
 L.push('> Nothing here reopens an approved decision; §3 records, per decision, whether this');
 L.push('> phase touched it. `--check` fails when this file and its two sources disagree.');
 L.push('');
-L.push(`- Generated at: \`${new Date().toISOString().slice(0, 10)}\``);
+/*
+ * NO TIMESTAMP.
+ *
+ * This line used to print today's date, and `--check` compares the file to a
+ * fresh render. So the document went stale at every UTC midnight and the check
+ * failed on content nobody had touched: the same defect the release manifest
+ * generator's header warns about, in a neighbouring generator.
+ *
+ * It was not hypothetical. On 2026-12-10 the suite failed with
+ * `STALE: docs/audits/PHASE2_DECISION_REGISTER.md`, and regenerating the file
+ * produced a byte-identical document except for this one date — proven by
+ * setting yesterday's date back and watching `--check` pass with no other change.
+ *
+ * The commit that a phase ran in is recorded by git, which does not need a
+ * duplicate here. What this document must guarantee is that it agrees with its
+ * SOURCES, and a date cannot help with that.
+ */
+L.push('- Date: none. This file is generated from its sources and carries no timestamp,');
 L.push(`- Source of owner decisions: \`docs/FINAL_IMPLEMENTATION_DECISION_REGISTER.md\``);
 L.push(`- Decisions parsed: ${decisions.length}`);
 L.push('');
