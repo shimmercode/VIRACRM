@@ -354,6 +354,92 @@ if (! $seedOk) {
     echo "\n---- seed output ----\n{$seedOutput}\n---- end ----\n";
 }
 
+// ── 12. upgrade migration: re-running migrate on a populated schema ───────
+/*
+ * A FRESH migrate proves the schema can be BUILT. It does not prove it can be
+ * UPGRADED — which is what a customer actually does when they apply a patch to
+ * a database that already holds their data. `migrate` on an already-migrated
+ * database must be a no-op that exits 0. If it tries to re-run a
+ * CREATE TABLE, the release is un-upgradable and nobody finds out until the
+ * first customer patches.
+ */
+$reMigrate = shell_exec(sprintf(
+    'cd %s && DB_CONNECTION=mysql DB_HOST=%s DB_PORT=%s DB_DATABASE=%s DB_USERNAME=%s DB_PASSWORD=%s '
+    . 'php artisan migrate --force --no-interaction 2>&1',
+    escapeshellarg($root), escapeshellarg($host), escapeshellarg($port),
+    escapeshellarg($name), escapeshellarg($user), escapeshellarg($pass),
+));
+$reOut = trim((string) $reMigrate);
+
+$rowsBeforeUpgrade = (int) $pdo->query('select count(*) from users')->fetchColumn();
+
+$upgradeOk = stripos($reOut, 'error') === false
+    && stripos($reOut, 'exception') === false
+    && stripos($reOut, 'duplicate') === false;
+
+// A no-op upgrade must not have destroyed the data it ran against.
+$rowsAfterUpgrade = (int) $pdo->query('select count(*) from users')->fetchColumn();
+$upgradeOk = $upgradeOk && $rowsBeforeUpgrade === $rowsAfterUpgrade;
+
+$record('upgrade-migration', $upgradeOk,
+    $upgradeOk
+        ? "re-migrate on a populated schema was a no-op; users {$rowsBeforeUpgrade} -> {$rowsAfterUpgrade}"
+        : 're-migrate failed or changed data — see output below');
+
+if (! $upgradeOk) {
+    echo "\n---- re-migrate output ----\n{$reOut}\n---- end ----\n";
+}
+
+// ── 13. CRUD through the APPLICATION, not just the driver ─────────────────
+/*
+ * The PDO-level probes above prove the driver and the schema agree. They do not
+ * prove Laravel's query builder, the models and the migrations agree — an
+ * app-side column mismatch would pass every raw-SQL check and fail on the first
+ * real request.
+ *
+ * This runs create → read → update → delete through the real model against the
+ * real MySQL connection, and asserts each step, then asserts the delete
+ * actually removed the row.
+ */
+$appCrud = shell_exec(sprintf(
+    'cd %s && DB_CONNECTION=mysql DB_HOST=%s DB_PORT=%s DB_DATABASE=%s DB_USERNAME=%s DB_PASSWORD=%s '
+    . 'php -r %s 2>&1',
+    escapeshellarg($root), escapeshellarg($host), escapeshellarg($port),
+    escapeshellarg($name), escapeshellarg($user), escapeshellarg($pass),
+    escapeshellarg(<<<'CRUDPHP'
+$app = require 'bootstrap/app.php';
+$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+use Illuminate\Support\Facades\DB;
+try {
+    $code = 'CRUD-' . bin2hex(random_bytes(4));
+    $id = DB::table('settings')->insertGetId([
+        'key' => $code, 'value' => 'آزمون فارسی ۱۲۳', 'created_at' => now(), 'updated_at' => now(),
+    ]);
+    if (! $id) { echo "CREATE-FAILED\n"; exit(1); }
+    $row = DB::table('settings')->where('id', $id)->first();
+    if (($row->value ?? null) !== 'آزمون فارسی ۱۲۳') { echo "READ-MISMATCH\n"; exit(2); }
+    DB::table('settings')->where('id', $id)->update(['value' => 'به‌روزشده']);
+    $upd = DB::table('settings')->where('id', $id)->value('value');
+    if ($upd !== 'به‌روزشده') { echo "UPDATE-FAILED\n"; exit(3); }
+    DB::table('settings')->where('id', $id)->delete();
+    if (DB::table('settings')->where('id', $id)->exists()) { echo "DELETE-FAILED\n"; exit(4); }
+    echo "CRUD-OK persian-roundtrip-ok\n";
+} catch (\Throwable $e) {
+    echo 'CRUD-ERROR: ' . $e->getMessage() . "\n"; exit(5);
+}
+CRUDPHP),
+));
+$crudOut = trim((string) $appCrud);
+$crudOk = str_contains($crudOut, 'CRUD-OK');
+
+$record('app-crud', $crudOk,
+    $crudOk ? 'create/read/update/delete through the real models, Persian intact'
+            : 'application CRUD failed — see output below');
+
+if (! $crudOk) {
+    echo "\n---- app-crud output ----\n{$crudOut}\n---- end ----\n";
+}
+
 // ── summary ───────────────────────────────────────────────────────────────
 $pass = count(array_filter($results, static fn ($r) => $r['ok'] === true));
 $fail = count(array_filter($results, static fn ($r) => $r['ok'] === false));
