@@ -123,6 +123,25 @@ const DENY = [
   /^phpunit\.xml/,
   /^\.phpunit/,
 
+  /*
+   * THE WHOLE tools/ TREE, NOT JUST tools/checks/.
+   *
+   * Denying only tools/checks/ left 63 files of build machinery in the archive,
+   * and one of them is actively harmful: tools/dev/intl-stub.php manufactures a
+   * fake \Normalizer for builds without ext-intl. The guide tells the operator
+   * that ext-intl is REQUIRED, and install-check reports its absence — but the
+   * autoloader requires the stub whenever it is present, so a host missing intl
+   * would boot anyway, on a stand-in implementation, and the missing extension
+   * would never surface. That is a false PASS manufactured by a file that should
+   * never have been in the release.
+   *
+   * It was found the way most of this list was found: the install probe reported
+   * "install-check ran with 0 FAIL line(s)" on a php-wasm build that has no intl,
+   * which is impossible for an archive that honestly lacks the extension. The
+   * probe was reading a stub, not the extension.
+   */
+  /^tools\//,
+
   /* Internal security and remediation reports — an attacker's map. */
   /^docs\/C4_/,
   /* Internal audit reports. KNOWN_LIMITATIONS is DELIBERATELY NOT here: it is a

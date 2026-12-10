@@ -295,6 +295,57 @@ return 0;
     return `ran with ${fails} FAIL line(s) — expected on a host with no database`;
   });
 
+  /*
+   * T-ZIP-07c — THE TEST-ONLY INTL STUB MUST NOT BE IN THE ARCHIVE.
+   *
+   * tools/dev/intl-stub.php supplies a fake \Normalizer so the suites can run on a
+   * php-wasm build with no ext-intl. It is correct for that job and catastrophic in
+   * a release: the autoloader requires it WHENEVER it is present, so a host missing
+   * ext-intl would boot on the stub, install-check would never report the missing
+   * extension, and the operator would get Jalali dates computed by a different
+   * implementation than the one the guide told them to install.
+   *
+   * This is a separate check from T-ZIP-07b on purpose. Without it, 07b cannot tell
+   * "intl is genuinely absent on this host" from "a stub is standing in for intl":
+   * both look like a successful install-check run. The archive that revealed this
+   * scored 11/11 while carrying the stub, and reported 0 FAIL lines on a host with
+   * no intl at all.
+   */
+  check('T-ZIP-07c', 'the test-only intl stub is not shipped', () => {
+    const stub = rel('tools/dev/intl-stub.php');
+    assert(!existsSync(stub),
+      'tools/dev/intl-stub.php is in the archive — it would disguise a missing ext-intl '
+      + 'on the host and let install-check pass without the extension the guide requires');
+
+    /*
+     * And the autoloader must merely *guard* on it, never require it blindly.
+     *
+     * COMMENTS MUST BE STRIPPED FIRST. The autoloader's own docblock explains why
+     * it uses is_file() before requiring — "an unconditional require would be a
+     * fatal error on the host" — and a regex over the raw text matches that
+     * explanation, not the code. The first version of this check failed its own
+     * archive for a comment. Strip /* *\/ and // before looking.
+     */
+    const autoload = rel('vendor/composer/autoload_real.php');
+    if (existsSync(autoload)) {
+      const code = readFileSync(autoload, 'utf8')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/(^|[^:])\/\/.*$/gm, '$1');
+
+      const requires = code.match(/require(_once)?\s*\(?[^;]*intl-stub\.php[^;]*;/g) || [];
+
+      assert(requires.length === 0,
+        `the autoloader requires intl-stub.php directly: ${requires.join(' | ')}`);
+
+      /* The guard itself must be present, so a host without intl fails loudly. */
+      assert(/is_file\s*\(/.test(code) && /class_exists\s*\(\s*'Normalizer'/.test(code),
+        'the autoloader lost its Normalizer guard — a host without ext-intl would not '
+        + 'report the missing extension');
+    }
+
+    return 'absent, and the autoloader only guards on it';
+  });
+
   // ── T-ZIP-08 ────────────────────────────────────────────────────────────
   check('T-ZIP-08', 'every migration is runnable PHP', () => {
     const dir = rel('database/migrations');
