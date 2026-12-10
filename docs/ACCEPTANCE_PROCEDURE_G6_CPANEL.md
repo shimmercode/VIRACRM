@@ -15,7 +15,7 @@
 
 ## ۰. یک تصحیح مهم در نام‌گذاری
 
-بریف شما `install.lock` را ذکر کرد. نام واقعی فایل در کد این است:
+بریف شما `install.lock` را ذکر کرد. نام واقعی فایل در کد این است: <!-- installer-lock-note -->
 
 ```
 storage/installer.lock          ←  Installer::LOCK
@@ -235,7 +235,7 @@ unzip ViraCRM-v1.0.0-Release.zip
 
 ---
 
-### G-6-11 · install.lock (نام واقعی: `installer.lock`)
+### G-6-11 · قفل نصب (نام واقعی: `storage/installer.lock`) <!-- installer-lock-note -->
 
 ```bash
 ls -l storage/installer.lock

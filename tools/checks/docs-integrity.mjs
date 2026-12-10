@@ -454,6 +454,78 @@ if (fs.existsSync(PLAN)) {
   check('T-DOC-artefacts-exist', false, `${path.relative(ROOT, PLAN)} is missing`);
 }
 
+
+/* ── installer lock path ────────────────────────────────────────────────────
+ * The lock file is `storage/installer.lock` (Installer::LOCK). Documentation
+ * and checklists drifted three times to `install.lock`, which names a file
+ * that does not exist — a checklist item that can never be ticked, and worse,
+ * an operator looking for the wrong file will conclude the installer is
+ * already locked when it is not.
+ *
+ * The truth is read from the source constant, not hard-coded here, so a rename
+ * in code updates this check instead of silently invalidating it.
+ */
+{
+  const src = fs.readFileSync(path.join(ROOT, 'app/Services/Install/Installer.php'), 'utf8');
+  const m = src.match(/public const LOCK = '([^']+)'/);
+  const realName = m ? m[1] : null;
+
+  if (realName === null) {
+    check('T-DOC-installer-lock-path', false, "could not read Installer::LOCK from source");
+  } else {
+    /* `install.locked` is a Blade VIEW name and is legitimate; so is the
+     * discussion of the rename in the two acceptance documents that explain it.
+     * Everything else that writes `install.lock` without the `er` is a
+     * reference to a file that does not exist. */
+    const offenders = [];
+    const walk = (dir) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) {
+          if (['node_modules', 'vendor', '.git', 'storage', 'dist'].includes(e.name)) continue;
+          walk(p);
+        } else if (/\.(md|php|sh|mjs|js|txt|yml|yaml)$/.test(e.name)) {
+          let body = fs.readFileSync(p, 'utf8');
+          body.split('\n').forEach((line, i) => {
+            if (/install\.locked/.test(line)) return;
+            /* `installer-lock-note` is the explicit opt-out for a line that is
+             * DISCUSSING the wrong path: the two acceptance documents that
+             * record the correction, and this check's own comment. Without an
+             * opt-out the check would forbid documenting its own existence. */
+            if (/installer-lock-note/.test(line)) return;
+            if (/(^|[^er])install\.lock(?!ed)/.test(line)) {
+              offenders.push(`${path.relative(ROOT, p)}:${i + 1}`);
+            }
+          });
+        }
+      }
+    };
+    walk(path.join(ROOT, 'docs'));
+    walk(path.join(ROOT, 'app'));
+    /* tools/ is walked except this file: its own comments have to name the
+     * wrong path in order to explain what it is guarding against, and a check
+     * that cannot describe its own subject is useless. */
+    for (const e of fs.readdirSync(path.join(ROOT, 'tools/checks'))) {
+      if (e === 'docs-integrity.mjs') continue;
+      if (/\\.(md|php|sh|mjs|js|txt|yml|yaml)$/.test(e)) {
+        let body = fs.readFileSync(path.join(ROOT, 'tools/checks', e), 'utf8');
+        body.split('\n').forEach((line, i) => {
+          if (/install\\.locked/.test(line)) return;
+          if (/installer-lock-note/.test(line)) return;
+          if (/(^|[^er])install\\.lock(?!ed)/.test(line)) {
+            offenders.push(`tools/checks/${e}:${i + 1}`);
+          }
+        });
+      }
+    }
+
+    check('T-DOC-installer-lock-path', offenders.length === 0,
+      offenders.length === 0
+        ? `every reference names ${realName}, the value in Installer::LOCK`
+        : `${offenders.length} reference(s) to a non-existent lock path: ${offenders.slice(0, 5).join(', ')}`);
+  }
+}
+
 const passed = results.filter((r) => r.ok).length;
 console.log(`\n--- summary ---\n${passed}/${results.length} passed`);
 process.exit(passed === results.length ? 0 : 1);

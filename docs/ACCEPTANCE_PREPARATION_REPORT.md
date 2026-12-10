@@ -162,7 +162,7 @@ trusted proxy، بدون HSTS از app). **زیرساخت** اثبات نشده.
 
 **وضعیت: ⛔ BLOCKED** — هیچ دسترسی cPanel نیست.
 
-**تصحیح نام‌گذاری:** بریف `install.lock` گفت؛ نام واقعی در کد
+**تصحیح نام‌گذاری:** بریف `install.lock` گفت؛ نام واقعی در کد <!-- installer-lock-note -->
 **`storage/installer.lock`** است (`Installer::LOCK = 'installer.lock'`).
 
 **مهم‌ترین بند امنیتی:** `/.env` و `composer.json` و `storage/` نباید از وب

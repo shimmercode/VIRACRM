@@ -165,7 +165,7 @@ VIRA_DIAG_TOKEN=
 - [ ] `SESSION_SECURE_COOKIE=true` و HTTPS فعال
 - [ ] `SESSION_COOKIE` با نام اختصاصی VIRA
 - [ ] `VIRA_DIAG_TOKEN` پاک شده و `host-compatibility-check.php` از سرور حذف شده
-- [ ] Installer قفل شده (`install.lock` موجود)
+- [ ] Installer قفل شده (`storage/installer.lock` موجود)
 - [ ] مجوز `.env` = `600`، مجوز `storage/` قابل نوشتن برای کاربر وب
 - [ ] cron برای scheduler تنظیم شده (بدون آن یادآور D-2 کار نمی‌کند)
 - [ ] یک بکاپ دستی گرفته و **بازیابی آن روی staging تست شده**
@@ -173,3 +173,4 @@ VIRA_DIAG_TOKEN=
 
 > تا وقتی همه این موارد در یک گزارش اجرای واقعی تیک نخورند، «آماده انتشار» اعلام
 > نمی‌شود. این چک‌لیست در فاز ۲/۳ اجرا می‌شود، نه حالا.
+

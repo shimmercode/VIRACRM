@@ -1,0 +1,28 @@
+{
+  "_comment": "Frozen Release Candidate record. Every field was measured from the artifact itself, not copied from an earlier report. A later change to any value means the archive is no longer RC1.",
+  "candidate": "RC1",
+  "status": "FROZEN",
+  "frozen_at": "2026-11-22T00:00:00Z",
+  "artifact": "dist/ViraCRM-v1.0.0-Release.zip",
+  "version": "1.0.0",
+  "sha256": "40e1355257e54326795431d4d53b9fb1d35f091189fec9d06b643e93b5326b01",
+  "bytes": 107341640,
+  "entries_total": 8858,
+  "entries_files": 7858,
+  "entries_dirs": 1000,
+  "uncompressed_bytes": 181228313,
+  "mtime_utc": "2026-12-10T18:14:06.909Z",
+  "built_at_utc": "2026-12-10T18:13:59.225Z",
+  "built_from_commit": "68633f8",
+  "sidecar": "dist/ViraCRM-v1.0.0-Release.zip.sha256",
+  "duplicate_of": "dist/viracrm-1.0.0-8075ec266191.zip",
+  "byte_identical_to_duplicate": true,
+  "known_defect": {
+    "present": true,
+    "what": "contains .vendor-cache/ (81 files of Packagist metadata)",
+    "fixed_in_commit": "2063f89",
+    "rebuild_required": false,
+    "why_tolerated": "boot proven without it; owner directed that the artifact not be rebuilt without necessity"
+  },
+  "rule": "The archive must not change. Any change to code, docs or build inputs requires a NEW candidate (RC2) with a NEW hash. The bytes of RC1 are never edited in place."
+}
