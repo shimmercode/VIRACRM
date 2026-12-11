@@ -215,8 +215,37 @@ if (!WITH_VENDOR) {
    * archive, not inferred. deep-copy is a runtime package that happens to live
    * in the phpunit ecosystem; the list is packages, not namespaces.
    */
-  for (const dev of ['phpunit', 'fakerphp', 'mockery', 'nunomaduro', 'phar-io', 'theseer',
+  /*
+   * `nunomaduro` was on this list too, and it was the same mistake twice:
+   * nunomaduro/termwind is in laravel/framework's `require`, and
+   * Illuminate\Console calls Termwind\renderUsing() on every artisan
+   * command that writes styled output. With it pruned, `artisan migrate`
+   * died with "Call to undefined function Termwind\renderUsing()" — measured
+   * on the archive.
+   *
+   * The list is now checked against composer.lock instead of trusted: a name
+   * is only pruned if EVERY package it matches is in packages-dev. Anything
+   * reachable from `require` is kept, and the build says so.
+   */
+  const LOCK = (() => {
+    const f = path.join(ROOT, 'composer.lock');
+    if (!fs.existsSync(f)) return null;
+    try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); } catch { return null; }
+  })();
+
+  const runtimeNames = new Set(
+    LOCK ? (LOCK.packages || []).map((x) => x.name) : [],
+  );
+
+  for (const dev of ['phpunit', 'fakerphp', 'mockery', 'phar-io', 'theseer',
                      'sebastian', 'doctrine--instantiator']) {
+    const overlaps = LOCK
+      ? [...runtimeNames].filter((n) => n === dev || n.startsWith(`${dev}/`))
+      : [];
+    if (overlaps.length) {
+      console.warn(`  NOT pruning vendor/${dev}: runtime package(s) ${overlaps.join(', ')}`);
+      continue;
+    }
     DENY.push(new RegExp(`^vendor/${dev}(--|/)`));
   }
 }
