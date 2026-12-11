@@ -116,34 +116,115 @@ if (composer) {
   record('T-CMP-01-declares', required.length >= 3,
     `require declares: ${required.join(', ')}`);
 
-  // ── Resolve what is actually installed ─────────────────────────────────
-  const cacheDir = path.join(ROOT, '.vendor-cache');
+  /*
+   * ── Resolve what is actually installed ─────────────────────────────────
+   *
+   * THIS USED TO READ `.vendor-cache/`, AND THAT WAS WRONG.
+   *
+   * The cache is a build-time work area: it holds the archive metadata the
+   * vendor tree was assembled from. It is deliberately NOT shipped (both release
+   * builders deny `^/.vendor-cache/`). So the check could only ever pass in the
+   * one place the cache exists — the build machine — and against the archive it
+   * was supposed to validate it reported "NOT installed" while T-CMP-03 and
+   * T-CMP-04 passed VACUOUSLY over an empty set. A release check that cannot be
+   * pointed at a release is not a release check.
+   *
+   * What matters for a release is whether the bytes in `vendor/` are the
+   * declared packages at the declared versions. That is answered from three
+   * things, in order of authority:
+   *
+   *   1. `vendor/composer/installed.json` — Composer's own record, when present.
+   *   2. each package's `vendor/<vendor>/<name>/composer.json` — always present,
+   *      has `name`, and (because these are release archives of tagged
+   *      releases, not VCS checkouts) a concrete `version`.
+   *   3. the directory itself — proves the bytes exist, proves nothing about
+   *      identity.
+   *
+   * A package whose directory exists but whose identity cannot be established is
+   * reported as UNVERIFIABLE and fails. "It is there, so it is fine" is how a
+   * wrong version ships.
+   */
   const vendorDir = path.join(ROOT, 'vendor');
-  const mangle = (name) => name.replace('/', '--');
 
+  const readJson = (f) => {
+    try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); }
+    catch { return null; }
+  };
+
+  /** name -> { name, version, source } for every package dir under vendor/. */
   const installed = new Map();
-  if (fs.existsSync(cacheDir)) {
-    for (const f of fs.readdirSync(cacheDir).filter((x) => x.endsWith('.json'))) {
-      try {
-        const meta = JSON.parse(fs.readFileSync(path.join(cacheDir, f), 'utf8'));
-        if (meta.name) installed.set(meta.name, meta);
-      } catch { /* a corrupt cache entry is reported by the stray check */ }
+
+  const installedJson = readJson(path.join(vendorDir, 'composer', 'installed.json'));
+  if (installedJson) {
+    const list = Array.isArray(installedJson)
+      ? installedJson
+      : (installedJson.packages || []);
+    for (const p of list) {
+      if (p && p.name) {
+        installed.set(p.name, { name: p.name, version: p.version, source: 'installed.json' });
+      }
+    }
+  }
+
+  /*
+   * `composer.lock` is the authority the archive actually carries.
+   *
+   * Measured on a real RC2 archive: all 81 packages are present, but NONE of
+   * their composer.json files has a `version` field — these are tagged release
+   * archives, and Composer strips `version` because it is not part of a
+   * package's own manifest. So per-package manifests can prove *presence* and
+   * *identity of name*, but never *version*. The lock does, and the lock ships
+   * inside the archive precisely so a host can reproduce the tree.
+   *
+   * Order: installed.json (Composer's own install record) -> composer.lock ->
+   * per-package composer.json (presence only, version unknown).
+   */
+  if (installed.size === 0) {
+    const lock = readJson(path.join(ROOT, 'composer.lock'));
+    if (lock) {
+      const list = [...(lock.packages || []), ...(lock['packages-dev'] || [])];
+      for (const p of list) {
+        if (p && p.name) {
+          installed.set(p.name, { name: p.name, version: p.version, source: 'composer.lock' });
+        }
+      }
+    }
+  }
+
+  if (installed.size === 0 && fs.existsSync(vendorDir)) {
+    for (const ns of fs.readdirSync(vendorDir)) {
+      const nsDir = path.join(vendorDir, ns);
+      if (!fs.statSync(nsDir).isDirectory()) continue;
+      if (ns === 'composer' || ns === 'bin') continue;
+      for (const pkg of fs.readdirSync(nsDir)) {
+        const man = readJson(path.join(nsDir, pkg, 'composer.json'));
+        if (!man || !man.name) continue;
+        installed.set(man.name, { name: man.name, version: man.version || null, source: 'composer.json' });
+      }
     }
   }
 
   const isPlatform = (name) => name === 'php' || name.startsWith('ext-')
-    || name.startsWith('composer-');
+    || name.startsWith('composer-') || name === 'composer-runtime-api'
+    || name === 'composer-plugin-api';
 
   const direct = required.filter((n) => !isPlatform(n));
 
-  // ── K2 / K3: installed and constraint-satisfying ───────────────────────
-  let missing = [];
-  let violating = [];
-  let unverifiable = [];
+  // ── K2 / K3: present, identifiable, and constraint-satisfying ──────────
+  const missing = [];
+  const unidentifiable = [];
+  const violating = [];
+  const unverifiable = [];
 
   for (const name of direct) {
     const meta = installed.get(name);
     if (!meta) { missing.push(name); continue; }
+
+    /* Resolved-but-absent is still not installed. The lock naming a package
+     * proves it was resolved once; the directory proves it shipped. */
+    if (!fs.existsSync(path.join(vendorDir, name))) { missing.push(`${name} (in lock, no directory)`); continue; }
+
+    if (!meta.version) { unidentifiable.push(name); continue; }
 
     const constraint = composer.require[name];
     const r = satisfies(meta.version, constraint);
@@ -152,9 +233,12 @@ if (composer) {
     else if (!r) violating.push(`${name} ${meta.version} does not satisfy "${constraint}"`);
   }
 
-  record('T-CMP-02-installed', missing.length === 0,
-    missing.length ? `NOT installed: ${missing.join(', ')}`
-      : `all ${direct.length} direct dependencies installed`);
+  record('T-CMP-02-installed', missing.length === 0 && unidentifiable.length === 0,
+    missing.length
+      ? `NOT installed (no vendor/ directory): ${missing.join(', ')}`
+      : unidentifiable.length
+        ? `installed but version unidentifiable: ${unidentifiable.join(', ')}`
+        : `all ${direct.length} direct dependencies installed in vendor/`);
 
   record('T-CMP-03-constraints', violating.length === 0 && unverifiable.length === 0,
     [...violating, ...unverifiable].join(' | ')
@@ -162,19 +246,28 @@ if (composer) {
 
   for (const name of direct) {
     const meta = installed.get(name);
-    if (meta) console.log(`        ${name.padEnd(22)} ${meta.version.padEnd(10)} (tag ${meta.tag})`);
+    if (meta) console.log(`        ${name.padEnd(22)} ${String(meta.version || '?').padEnd(10)} (${meta.source})`);
   }
 
   // ── K4: no strays in vendor/ ───────────────────────────────────────────
-  const vendorDirs = fs.existsSync(vendorDir)
-    ? fs.readdirSync(vendorDir).filter((d) => d.includes('--'))
-    : [];
-  const resolvedNames = new Set([...installed.values()].map((m) => mangle(m.name)));
-  const strays = vendorDirs.filter((d) => !resolvedNames.has(d));
+  const vendorPkgDirs = [];
+  if (fs.existsSync(vendorDir)) {
+    for (const ns of fs.readdirSync(vendorDir)) {
+      const nsDir = path.join(vendorDir, ns);
+      if (!fs.statSync(nsDir).isDirectory()) continue;
+      if (ns === 'composer' || ns === 'bin') continue;
+      for (const pkg of fs.readdirSync(nsDir)) {
+        if (fs.statSync(path.join(nsDir, pkg)).isDirectory()) vendorPkgDirs.push(`${ns}/${pkg}`);
+      }
+    }
+  }
+
+  const resolvedNames = new Set(installed.keys());
+  const strays = vendorPkgDirs.filter((d) => !resolvedNames.has(d));
 
   record('T-CMP-04-no-strays', strays.length === 0,
-    strays.length ? `unresolved directories in vendor/: ${strays.slice(0, 5).join(', ')}`
-      : `all ${vendorDirs.length} vendor directories come from the resolved graph`);
+    strays.length ? `directories in vendor/ that no manifest resolves: ${strays.slice(0, 5).join(', ')}`
+      : `all ${vendorPkgDirs.length} packages in vendor/ are resolved by a manifest`);
 
   // ── K5: vendor/ must not be tracked ────────────────────────────────────
   const tracked = spawnSync('git', ['ls-files', 'vendor/'], { cwd: ROOT, encoding: 'utf8' });
