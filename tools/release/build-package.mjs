@@ -195,8 +195,17 @@ if (!WITH_VENDOR) {
    * code that exists and should not: it has no route, but it has files, and every
    * file is reachable by whatever bug the future brings.
    */
+  /*
+   * `myclabs` WAS on this list and had to be removed: myclabs/deep-copy is a
+   * RUNTIME dependency of mpdf/mpdf (TableOfContents::insertTOC does
+   * `new DeepCopy(true)`, mpdf/src/TableOfContents.php:313). Pruning it produced
+   * an archive whose PDF renderer fatals with "Class \"DeepCopy\\DeepCopy\" not
+   * found" the moment a document contains a table of contents — measured on the
+   * archive, not inferred. deep-copy is a runtime package that happens to live
+   * in the phpunit ecosystem; the list is packages, not namespaces.
+   */
   for (const dev of ['phpunit', 'fakerphp', 'mockery', 'nunomaduro', 'phar-io', 'theseer',
-                     'myclabs', 'sebastian', 'doctrine--instantiator']) {
+                     'sebastian', 'doctrine--instantiator']) {
     DENY.push(new RegExp(`^vendor/${dev}(--|/)`));
   }
 }

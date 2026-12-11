@@ -344,10 +344,39 @@ function rewriteAutoloader() {
    * all 106 PSR-4 roots, which is exactly backwards: the framework would have
    * loaded and the application's own classes would not.
    */
-  let rewritten = before.split(buildRoot).join(`${releaseRoot} . '/`);
-  const count = before.split(buildRoot).length - 1;
+  /*
+   * A path can appear in two shapes and only ONE of them survives a naive
+   * substitution:
+   *
+   *   a) inside an already-quoted literal:  '/home/u/VIRACRM/vendor/x'
+   *      -> '(__DIR__ . "/../..") . "/vendor/x"'   correct
+   *   b) as a fully quoted single argument: array('/home/u/VIRACRM/vendor/x')
+   *      -> array('__DIR__ . "/../.." . "/vendor/x"')   a STRING, not an
+   *      expression: silently wrong, and the autoloader then parses but loads
+   *      nothing from the application.
+   *
+   * The generator currently emits shape (b). A plain global replace therefore
+   * produced `'__DIR__ . "/../.." . "/vendor/…"'` and the archive failed to
+   * parse at all ("unexpected identifier"), measured on a built archive.
+   *
+   * Handle (b) first, with quotes included, then fall back to the bare
+   * replace for any quoting style left over.
+   */
+  const beforeB = before.split(`'${buildRoot}`).join(`('${releaseRoot}') . '/`);
+  const countB = before.split(`'${buildRoot}`).length - 1;
 
-  if (count === 0) {
+  const before2 = beforeB;
+  let rewritten = before2.split(buildRoot).join(`(${releaseRoot}) . '/`);
+  const count = before2.split(buildRoot).length - 1;
+
+  /* Total rewritten = every build root occurrence, whichever shape it was in. */
+  const totalRewritten = countB + count;
+
+  /* The guard must look at the TOTAL. Checking only the second pass made this
+   * return 0 and skip the write entirely whenever every path was in quoted
+   * form — which is every path the current generator emits. The build then
+   * reported "0 rewritten" and shipped the absolute paths. */
+  if (totalRewritten === 0) {
     console.warn('  WARNING — autoload_real.php carries no build absolute paths; check the generator');
     return 0;
   }
@@ -371,7 +400,7 @@ function rewriteAutoloader() {
     );
   }
 
-  return count;
+  return totalRewritten;
 }
 
 function escapeRe(s) {
