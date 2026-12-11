@@ -164,10 +164,30 @@ final class InstallCheckCommand extends Command
             );
         }
 
-        /* Recommended, not required. */
-        foreach (['intl' => 'Jalali date formatting falls back to PHP arithmetic', 'gd' => 'PDF rendering falls back'] as $ext => $why) {
+        /*
+         * `intl` is a hard requirement, not a recommendation.
+         *
+         * symfony/string declares `public const NFC = \Normalizer::NFC;`, and PHP
+         * evaluates a class constant the moment the class loads. On a PHP build
+         * without ext-intl that is a fatal the first time Symfony Console formats
+         * anything — which every artisan command does. Measured: without intl,
+         * `artisan key:generate`, `vira:install-check` and `artisan migrate` all
+         * die with 'Class "Normalizer" not found'.
+         *
+         * Reporting it as WARN let a host satisfy every PASS in this command's
+         * own output and still be unable to run the install commands that follow.
+         * It is declared in composer.json `require` for the same reason.
+         *
+         * NOTE: this command cannot report a missing intl itself, because Symfony
+         * Console has already failed before the command body runs. The FAIL below
+         * is therefore only reachable when the check is driven from PHPUnit or
+         * from a direct call — the operator-facing signal is composer install
+         * refusing to complete.
+         */
+        foreach (['intl' => 'required: every artisan command fatals without it', 'gd' => 'PDF rendering falls back'] as $ext => $why) {
             if (! extension_loaded($ext)) {
-                $this->record("Extension {$ext}", 'WARN', $why);
+                $status = $ext === 'intl' ? 'FAIL' : 'WARN';
+                $this->record("Extension {$ext}", $status, $why);
             }
         }
     }

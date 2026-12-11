@@ -64,9 +64,37 @@
 |---|---|---|---|
 | PHP | ۸٫۲ | ۸٫۳ | کد با `declare(strict_types=1)` و امضای `readonly` نوشته شده |
 | MySQL / MariaDB | ۵٫۷ / ۱۰٫۲٫۷ | ۸٫۰ / ۱۰٫۶ | `utf8mb4` و محدودیت طول ایندکس |
-| افزونه‌ها | `pdo_mysql`، `mbstring`، `openssl`، `json`، `ctype`، `fileinfo`، `tokenizer` | + `intl`، `gd` | `intl` برای تاریخ شمسی، `gd` برای PDF |
+| افزونه‌ها | `pdo_mysql`، `mbstring`، `openssl`، `json`، `ctype`، `fileinfo`، `tokenizer`، **`intl`** | + `gd` | **`intl` اجباری است** (نه اختیاری) — توضیح در بخش زیر. `gd` برای PDF |
 | فضای دیسک | ۲۵۰ مگابایت | ۱ گیگابایت | بستهٔ با vendor ≈ ۱۰۹ مگابایت + پیوست‌ها |
 | HTTPS | لازم در محیط عملیاتی | — | کوکی نشست با `Secure` تنظیم می‌شود |
+
+> **`intl` اختیاری نیست — اجباری است.**
+>
+> نسخه‌های پیشین این راهنما `intl` را اختیاری می‌دانستند و می‌گفتند در نبودش
+> «تاریخ شمسی به حساب PHP برمی‌گردد». این ادعا **غلط** بود و اندازه‌گیری شد:
+> `symfony/string` مقدار `public const NFC = \Normalizer::NFC;` را به‌صورت
+> ثابتِ کلاس اعلام می‌کند، و PHP آن را همان لحظهٔ بارگذاری کلاس ارزیابی می‌کند.
+> پس روی PHP بدون `intl` هر خروجی Symfony Console با فریاد می‌میرد:
+>
+> ```
+> PHP Fatal error:  Uncaught Error: Class "Normalizer" not found
+> ```
+>
+> و این یعنی **هر دستور `artisan`** از کار می‌افتد — از جمله همان دستورهایی که
+> همین راهنما تجویز می‌کند:
+>
+> | دستور | روی PHP بدون `intl` |
+> |---|---|
+> | `php artisan key:generate` | FATAL |
+> | `php artisan vira:install-check` | FATAL |
+> | `php artisan migrate --force` | FATAL |
+>
+> درخواست‌های وب و تولید PDF سالم کار می‌کنند؛ خرابی فقط در مسیر CLI است. ولی
+> نصب بدون `key:generate` و `migrate` ممکن نیست، پس عملاً **نصب‌ناپذیر** می‌شود.
+>
+> `ext-intl` اکنون در `composer.json` به‌صورت `require` اعلام شده است. اگر
+> `composer install` را اجرا می‌کنید و `intl` نیست، Composer همان اول جلوی شما را
+> می‌گیرد — که دقیقاً همان چیزی است که باید اتفاق بیفتد.
 
 ### بررسی خودکار
 
@@ -94,7 +122,7 @@ php artisan vira:install-check
   PASS  PHP extensions                     pdo, mbstring, openssl, json, ctype, fileinfo, tokenizer all loaded
   PASS  Writable: storage/framework/cache  /home/site/storage/framework/cache
   PASS  APP_DEBUG                          off
-  WARN  Extension intl                     Jalali date formatting falls back to PHP arithmetic
+  PASS  Extension intl                     intl loaded
   PASS  Installation state                 NOT INSTALLED — the migrations table is empty
   PASS  Compiled assets                    build/css/app.css and build/js/app.js present
   PASS  Persian font                       Vazirmatn present
