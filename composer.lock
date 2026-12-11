@@ -7,7 +7,7 @@
     "solving. It is verified by tools/checks/composer-lock-installable.mjs,",
     "which re-downloads every archive and compares the hash."
   ],
-  "content-hash": "84d94cf70615fb88488180e98d89b2cc",
+  "content-hash": "a61e9bcd5723bbd89f902c4825d8954f",
   "packages": [
     {
       "name": "brick/math",
