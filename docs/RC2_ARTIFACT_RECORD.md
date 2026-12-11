@@ -1,5 +1,22 @@
 # RC2 — Artifact Record
 
+> **⚠ SUPERSEDED — THIS FILE DESCRIBES A BUILDER A ARCHIVE, NOT RC2.**
+>
+> The archive below was built by `tools/build-release-zip.mjs` (Builder A) at
+> commit `430a017`. The owner's designated builder is
+> `tools/release/build-package.mjs` (**Builder B**), and the official RC2 is the
+> Builder B archive recorded in `docs/ACCEPTANCE_REPORT_RC2_BUILDER_B.md`.
+>
+> The Builder A artifact is retained deliberately as an independent
+> experimental artifact for comparison. **It is not RC2.** Its files in Drive are
+> content-restricted read-only, so they cannot be renamed to say so; this banner
+> is the authoritative label.
+>
+> Official RC2: SHA-256
+> `4d191cf17ba00d256ea06e915cbf3e4c6b6f7250f784a8b9940b6caf527a3611`,
+> 107,415,069 bytes, 8,885 entries, base commit `99e3939bfdd6`.
+
+
 **STATUS: RELEASE CANDIDATE — NOT PRODUCTION APPROVED**
 
 This file records *where RC2 lives* and *what it hashes to*. It is not the
