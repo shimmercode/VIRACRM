@@ -75,6 +75,17 @@ const DENY = [
   /^storage\/app\/\.vira-install-secret$/,
   /^storage\/app\/\.vira-install/,
 
+  /*
+   * The migration lock is per-host runtime state: MigrationLock::path() defaults
+   * to storage/framework/migration.lock and the file is created the first time
+   * a guarded migration runs. It is gitignored for that reason, and shipping it
+   * means the archive carries a lock file for a host that never took one.
+   *
+   * Caught by listing what the built archive contained and asking git which of
+   * those paths are ignored; this was the only offender that was not either
+   * intentional (vendor/, public/build/) or a policy decision already made.
+   */
+  /^storage\/framework\/migration\.lock$/,
   /* The install token/lock are per-host state created on first page load. A
    * release that carries one would share a single token across every install. */
   /^storage\/installer\.token$/,
