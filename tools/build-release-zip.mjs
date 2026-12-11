@@ -362,7 +362,12 @@ function rewriteAutoloader() {
    * Handle (b) first, with quotes included, then fall back to the bare
    * replace for any quoting style left over.
    */
-  const beforeB = before.split(`'${buildRoot}`).join(`('${releaseRoot}') . '/`);
+  /* The replacement must OPEN a real expression, not a quoted string:
+   *   ('__DIR__ . "/../.."') . '/vendor/x'   <- still a string, loads nothing
+   *   (__DIR__ . "/../..") . '/vendor/x'     <- expression, correct
+   * The opening quote is part of the match, so it must be dropped here and
+   * the closing quote is already the one that follows the rooted path. */
+  const beforeB = before.split(`'${buildRoot}`).join(`(${releaseRoot}) . '/`);
   const countB = before.split(`'${buildRoot}`).length - 1;
 
   const before2 = beforeB;
