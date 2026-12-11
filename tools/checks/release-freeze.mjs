@@ -39,7 +39,21 @@ const rec = JSON.parse(fs.readFileSync(recordPath, 'utf8'));
 const artifact = path.join(ROOT, rec.artifact);
 
 if (!fs.existsSync(artifact)) {
-  check('T-FREEZE-artifact-present', false, `${rec.artifact} is absent — the freeze record describes a file that does not exist`);
+  /* An absent artifact is reported as LOST, not as a generic failure, and the
+   * record is expected to say so. dist/ is gitignored: a workspace reset deletes
+   * the archive while leaving every document that describes it, which is exactly
+   * the state that makes a "frozen" claim misleading. Failing loudly here is the
+   * point — the record must be updated by hand, not silently ignored. */
+  const declaredLost = rec.status === 'LOST_ON_DISK';
+  check('T-FREEZE-artifact-present', false,
+    `${rec.artifact} is absent` +
+    (declaredLost
+      ? ' — record already marks this candidate LOST_ON_DISK; it cannot be re-verified, only re-documented'
+      : ' — the freeze record describes a file that does not exist. Mark status LOST_ON_DISK or restore the artifact.'));
+  console.log('\nThe record still carries the frozen identity, which remains the only description of RC1:');
+  console.log(`  sha256 : ${rec.sha256}`);
+  console.log(`  bytes  : ${rec.bytes}`);
+  console.log(`  entries: ${rec.entries_total}`);
   process.exit(1);
 }
 check('T-FREEZE-artifact-present', true, rec.artifact);
