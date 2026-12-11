@@ -235,14 +235,39 @@ final class C4WebSecurityTest extends ViraTestCase
          */
         $r = $this->hit('POST', '/login', ['username' => 'x', 'password' => 'y'], false, false);
 
+        /*
+         * THE PARAGRAPH ABOVE USED TO BE WRONG, AND SO DID THIS ASSERTION.
+         *
+         * It claimed this runner boots APP_ENV=testing, and on that basis
+         * expected 302 from a tokenless POST. Measured: the harness does not set
+         * APP_ENV at all — the application reads it from .env, which is
+         * APP_ENV=local. VerifyCsrfToken's skip requires
+         * `runningUnitTests() && env === 'testing'`, so with env=local the skip
+         * does NOT apply and CSRF IS enforced. The tokenless POST returns 419,
+         * not 302.
+         *
+         * So the in-process harness can verify CSRF after all. This now asserts
+         * the behaviour that actually occurs, which is the stronger statement:
+         * a state-changing POST with no token is rejected.
+         *
+         * The independent proof in a non-testing environment through
+         * tools/http-render.php (tools/checks/login-flow.mjs, exact 419 plus a
+         * positive control that a tokened POST is not rejected) still stands and
+         * is what covers the deployed middleware.
+         */
         $this->assertSame(
-            302,
+            419,
             $r['status'],
-            'T-SEC-02 in-process POST is not CSRF-checked because APP_ENV=testing skips the middleware',
+            'T-SEC-02 a tokenless POST to /login is rejected by CSRF (419)',
         );
-        $this->assertTrue(
-            app()->runningUnitTests(),
-            'T-SEC-02 and that is the documented precondition for the skip, not an accident',
+
+        /* A tokened POST must NOT be rejected — otherwise 419 above could be
+         * any unrelated failure wearing CSRF's clothes. */
+        $ok = $this->hit('POST', '/login', ['username' => 'x', 'password' => 'y'], false, true);
+        $this->assertNotSame(
+            419,
+            $ok['status'],
+            'T-SEC-02 positive control: the same POST WITH a token is not CSRF-rejected',
         );
     }
 
