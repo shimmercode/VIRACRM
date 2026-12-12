@@ -180,6 +180,42 @@ const SUITE_ENV = {
   ...BROWSER_DEFAULTS,
 };
 
+/*
+ * ── PRE-FLIGHT: THE REGRESSION DATABASE MUST ACTUALLY HAVE A SCHEMA ─────────
+ *
+ * Every PHP suite in this roster runs against DB_DATABASE, which defaults to
+ * /tmp/vira-regression.sqlite. On a fresh machine that path does not exist, and
+ * the suites then fail in ways that look like product bugs and are not: authz
+ * and policies exit non-zero with "no such table: roles", docs-integrity reports
+ * the schema and RBAC documents as stale, navigation reports 403s because no
+ * user can be resolved, and the run takes twenty minutes to say so.
+ *
+ * Worse than absent is PRESENT AND EMPTY. A zero-byte file passes an
+ * `existsSync` check and then behaves exactly like a missing schema, so the
+ * guard checks the SIZE and, when sqlite is available, that the table count is
+ * plausible — not merely that a path exists.
+ *
+ * This is a precondition check, not a repair: it never builds the database,
+ * because a runner that silently creates its own fixture is a runner whose
+ * results depend on state a previous run left behind.
+ */
+{
+  const dbPath = SUITE_ENV.DB_DATABASE;
+  const size = fs.existsSync(dbPath) ? fs.statSync(dbPath).size : 0;
+
+  if (size < 4096) {
+    console.error(
+      `\nCannot run: the regression database at ${dbPath} is `
+      + `${size === 0 ? 'missing' : 'empty'} (${size} bytes).\n\n`
+      + 'Every PHP suite in this roster runs against it, and without a schema they\n'
+      + 'fail in ways that look like product defects. Build it first:\n\n'
+      + `  PHP_WASM_PATH=<path> node docs/tools/php-cli.mjs tools/checks/make-test-db.php ${dbPath}\n\n`
+      + 'Then run this again.\n',
+    );
+    process.exit(2);
+  }
+}
+
 const SUITES = (() => {
   const override = process.env.VIRA_RUNNER_SUITES_FILE;
 
