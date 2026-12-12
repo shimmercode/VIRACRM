@@ -181,7 +181,28 @@ fs.writeFileSync(termScript, TERMINATOR);
 /** Start the app with a given TRUSTED_PROXIES value. */
 async function startApp(trustedProxies, extraEnv = {}) {
   const port = await freePort();
-  const env = { ...process.env, DB_DATABASE: db, APP_ENV: 'production' };
+  /*
+   * APP_NAME IS PART OF THE CONTRACT, NOT DECORATION.
+   *
+   * Laravel derives the session cookie name from Str::slug(APP_NAME) when
+   * SESSION_COOKIE is unset -- 'VIRA CRM' becomes `vira_crm_session`. run-all
+   * exports APP_NAME, so under the runner the assertions below found their
+   * cookie; run on its own, this suite got `laravel_session`, `plainSession`
+   * came back as '', and three checks failed by looking for a cookie that was
+   * never supposed to exist here.
+   *
+   * That is a test that depends on how it was started. Pinning APP_NAME makes
+   * the suite mean the same thing under both, and SESSION_COOKIE makes the name
+   * explicit so a rename cannot quietly move the target again. A suite that
+   * vanishes into a false green when run alone is worse than no suite.
+   */
+  const env = {
+    ...process.env,
+    DB_DATABASE: db,
+    APP_ENV: 'production',
+    APP_NAME: process.env.APP_NAME || 'VIRA CRM',
+    SESSION_COOKIE: process.env.SESSION_COOKIE || 'vira_crm_session',
+  };
   /*
    * `extraEnv` lets a case override a single setting without mutating the
    * parent process environment — which is what a previous version of this
@@ -434,6 +455,10 @@ const h = plain.headers;
 const required = ['content-security-policy', 'x-frame-options', 'x-content-type-options',
   'referrer-policy', 'permissions-policy'];
 
+/* The plain-HTTP response is the CONTROL case for HSTS: this is the request the
+ * header must NOT touch. */
+const plainHsts = Boolean(h.get('strict-transport-security'));
+
 const missing = required.filter((n) => !h.get(n));
 
 check('TLS-D-HEADERS', missing.length === 0,
@@ -441,9 +466,34 @@ check('TLS-D-HEADERS', missing.length === 0,
     ? `all ${required.length} application security headers present on a real response`
     : `missing: ${missing.join(', ')}`);
 
-check('TLS-E-NO-HSTS-FROM-APP', !h.get('strict-transport-security'),
-  'the application does NOT emit HSTS — it belongs at the TLS terminator, which is the only '
-  + 'place that knows the request arrived over TLS. The runbook states this and this proves it.');
+/*
+ * HSTS IS NOW THE APPLICATION'S JOB TOO, AND THE CHECK FOLLOWS (REQ-10.05).
+ *
+ * This used to assert the opposite — that the application emits NO HSTS — and
+ * that was true when it was written. The application now sends it on secure
+ * requests, so an assertion of absence would either fail forever or be quietly
+ * deleted to make the suite green. What still matters is the PAIR of conditions
+ * below, and neither is cosmetic:
+ *
+ *   over TLS    the header MUST be present, or the browser never pins;
+ *   over plain  the header MUST be absent, or a LAN install on http:// is
+ *               pinned to https for a year with no way back.
+ *
+ * The header is read from the TLS-TERMINATED response. The first version of
+ * this check inspected the PLAIN response for both halves, so it reported
+ * "absent over TLS" no matter what the application did — it was measuring the
+ * wrong response, which is the same mistake as asserting absence.
+ *
+ * The nginx half of the story cannot be checked here: there is no nginx in this
+ * harness. That is Gate 3 and needs a real deployment.
+ */
+const tlsHsts = (tlsHeaders.split('\n').find((l) => /^strict-transport-security:/i.test(l)) || '')
+  .split(':').slice(1).join(':').trim();
+
+check('TLS-E-HSTS-GATED-ON-TLS',
+  Boolean(tlsHsts) && !plainHsts,
+  `HSTS over a real TLS handshake: ${tlsHsts || 'ABSENT'}; over plain HTTP: `
+  + `${plainHsts ? 'PRESENT — would pin a plain-HTTP install' : 'absent (correct)'}`);
 
 /* ── case F: the session cookie is HttpOnly and SameSite ──────────────── */
 
