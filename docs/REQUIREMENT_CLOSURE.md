@@ -25,8 +25,8 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 77 |
-| `PARTIAL` | 2 |
+| `VERIFIED` | 79 |
+| `PARTIAL` | 0 |
 | `NOT_VERIFIED` | 1 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **314/397** =
-**79.1%** of contractual weight
+Weighted completion (catalog weights): **321/397** =
+**80.9%** of contractual weight
 is VERIFIED.
 
 ---
@@ -46,27 +46,6 @@ is VERIFIED.
 
 These are the ones that matter for acceptance. Each entry states what exists,
 what is missing, and what to do next.
-
-### REQ-01.03 — فایل‌های حساس خارج از Document Root
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P0 · weight 4 · type `` |
-| **Source** | §۱ |
-| **Contractual importance** | delivery-blocking |
-
-**What the document asks:**
-
-> فایل‌های برنامه و داده‌های حساس خارج از مسیر عمومی وب؛ فقط public قابل دسترس. در صورت محدودیت هاست، امن‌ترین معماری سازگار.
-
-**Where it stands:** storage/ outside root
-
-**Evidence:** public/ uploads not yet used
-
-**Remaining gap:** storage/ and .arena/ sit outside public/, and vira:backup now refuses any --path under the document root (backup-hardening BK-03/05).
-
-**Remedy:** Nothing code-side. Confirm on the real host that the web server's Document Root is public/ and not the repository root; that is a host setting, not a Laravel one.
 
 ### REQ-01.04 — تاب‌آوری CRM در قطعی سایت اصلی
 
@@ -88,27 +67,6 @@ what is missing, and what to do next.
 **Remaining gap:** No code path calls the WordPress site: grep finds no outbound HTTP to the main domain, and the CRM has its own database and session.
 
 **Remedy:** Add a check that fails if any config value or route points at the WordPress host, then simulate a WordPress outage. Until a test exists this stays NOT_VERIFIED rather than being claimed.
-
-### REQ-06.07 — هشدار محرمانگی روی فایل حاوی رمز
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P1 · weight 3 · type `` |
-| **Source** | §۶ |
-| **Contractual importance** | required for version 1 |
-
-**What the document asks:**
-
-> فایل حاوی رمزها باید با هشدار محرمانگی و ترجیحاً رمز PDF یا روش امن تحویل ارائه شود.
-
-**Where it stands:** app/Services/Pdf/CredentialPdf.php + ProtectsConfidentialOutput: هشدار روی هر صفحه، رمز از PdfPassword، خروجی فقط POST، رکورد audit، no-store. pdf-flow 44/44 سبز: /R 3 (۱۲۸ بیت) از بایت‌های واقعی خروجی، /P طوری که چاپ مجاز و تغییر/کپی ممنوع، و رمز نمایش‌داده‌شده دقیقاً همان است که PDF می‌پذیرد.
-
-**Evidence:** tools/checks/pdf-flow.mjs — ۴۴/۴۴ اجرا شد. محدودیت باقی‌مانده: اثبات انسانی با خوانندهٔ دسکتاپ/Acrobat در این سندباکس ممکن نیست؛ این محدودیت محیطی است، نه نقص کد.
-
-**Remaining gap:** No file download exists, so there is no file to warn about.
-
-**Remedy:** Depends on REQ-10.06 (uploads). When downloads land, add a confidentiality banner on any credential-bearing document and refuse direct URL access without a permission check.
 
 ### REQ-10.09 — نسخه پشتیبان منظم از پایگاه داده و فایل‌های بارگذاری‌شده
 
@@ -227,6 +185,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 |---|---|---|---|---|
 | `REQ-01.01` | استقلال کامل نرم‌افزار از وردپرس | ۱ | P0 | composer.json; tools/checks/composer-integrity.mjs |
 | `REQ-01.02` | دیتابیس مستقل و ساب‌دامین مستقل | ۱ | P0 | routes/web.php; config/database.php |
+| `REQ-01.03` | فایل‌های حساس خارج از Document Root | ۱ | P0 | tools/checks/htaccess-rules.mjs evaluates the real .htaccess and now also asserts the layout: public/ contains only the front controller and build out… |
 | `REQ-02.01` | شاخص‌های داشبورد | ۲ | P1 | tests/Feature/DashboardIndicatorsTest.php: 7 scenarios, 10 assertions. T-KPI-01 asserts all ten are present; T-KPI-02..06 assert each NUMBER equals an… |
 | `REQ-02.02` | کارتابل تفکیک‌شده | ۲ | P1 | tools/checks/work-item-flow.mjs; tools/checks/run-all.mjs |
 | `REQ-02.03` | ناوبری مستقیم از اعلان به رکورد | ۲ | P1 | tools/checks/phase4-integration.mjs P4-G3: every alert on the dashboard is a link to the record it warns about, not a count — کارتابل tasks → /work-it… |
@@ -256,6 +215,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-06.04` | Audit مشاهده و دریافت خروجی محرمانه | ۶ | P0 | resources/views/audit/index.blade.php; tools/checks/audit-log-page.mjs — the missing audit view was built in the security stage |
 | `REQ-06.05` | PDF محرمانه دسترسی‌ها | ۶ | P0 | app/Services/Pdf; tools/checks/credential-export-audit.mjs — residual is REQ-06.07 (warning band on a stored file), tracked separately |
 | `REQ-06.06` | جداسازی اطلاعات عمومی و محرمانه پروژه | ۶ | P1 | app/Services/Pdf; tests/Feature/PdfDocumentTest.php |
+| `REQ-06.07` | هشدار محرمانگی روی فایل حاوی رمز | ۶ | P1 | A REAL GAP WAS FOUND AND FIXED, not merely re-labelled. The document class said since it was written that the warning is "on every page (SetHTMLHeader… |
 | `REQ-07.01` | پرونده پرسنل | ۷ | P1 | app/Http/Controllers/Hr/EmployeeController.php; tools/checks/payroll-flow.mjs |
 | `REQ-07.02` | قواعد قابل تنظیم حقوق (بدون فرمول خودساخته) | ۷ | P0 | app/Services/Payroll/PayrollCalculator.php; tests/Feature/PayrollTest.php |
 | `REQ-07.03` | فیش حقوقی ماهانه (PDF فارسی RTL) | ۷ | P1 | app/Services/Pdf; tests/Feature/PdfDocumentTest.php |

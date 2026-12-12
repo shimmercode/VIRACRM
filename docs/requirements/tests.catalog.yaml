@@ -137,6 +137,13 @@ tests:
    pre: "یادآوری باز", steps: "ثبت شماره فاکتور/مبلغ/تاریخ/فایل و علامت انجام", expect: "رکورد انجام ثبت، از لیست باز خارج و در سوابق باقی", status: NOT_RUN}
 - {id: T-INV-05, suite: INV, title: "استقلال یادآوری فاکتور و گزارش",
    pre: "پروژه با دو یادآوری باز", steps: "انجام فاکتور", expect: "یادآوری گزارش باز بماند", status: NOT_RUN}
+- {id: T-PDF-30, suite: PDF, title: "هشدار محرمانگی روی هر صفحه، نه فقط صفحهٔ اول",
+   pre: "سند محرمانهٔ چندصفحه‌ای با و بدون نوار هشدار",
+   steps: "چهار صفحه محتوا رندر می‌شود؛ طول استریم محتوای هر صفحه در دو حالت مقایسه می‌شود",
+   expect: "هر صفحه به‌اندازهٔ هم‌اندازه رشد کند؛ اگر فقط صفحهٔ اول رشد کرد، نوار در body بوده نه در header",
+   status: PASS,
+   actual: "pdf-flow T-PDF-30 — رشد ۱۹۶/۲۰۶/۲۰۳/۱۹۳ روی ۴ صفحه؛ با برداشتن SetHTMLHeader رشد ۰/۰/۰/۰ و تست fail شد",
+   evidence: "tools/checks/pdf-flow.mjs, app/Services/Pdf/PdfEngine.php"}
 - {id: T-XLSX-9b, suite: RPT, title: "ستون‌های مبلغ در خروجی Excel به مجوز گره خورده‌اند",
    pre: "دو کاربر: یکی با reports.view فقط، یکی با reports.view + projects.view_financials؛ یک صورتحساب با مبلغ ۴٬۲۰۰٬۰۰۰",
    steps: "هر دو کاربر همان خروجی /reports/work-items/export را می‌گیرند",

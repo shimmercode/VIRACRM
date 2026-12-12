@@ -143,7 +143,22 @@ const rows = requirements.map((r) => {
     };
 });
 
-const tally = {};
+/*
+ * EVERY STATUS GETS A ROW, INCLUDING THE ONES AT ZERO.
+ *
+ * This used to be a plain tally over the rows, so a status that no requirement
+ * currently holds was simply ABSENT from `byStatus` rather than present as 0.
+ * The consumer that checks the acceptance document then read `undefined`, built
+ * a regex with an empty numeral, and that regex matched anything — a check that
+ * passes by matching nothing in particular. It went unnoticed while PARTIAL was
+ * non-zero and surfaced the moment the last PARTIAL closed.
+ *
+ * A count of zero is information. Omitting it turns "the document must say 0"
+ * into "the document may say anything", which is the opposite of a check.
+ */
+const STATUS_VOCAB = ['VERIFIED', 'PARTIAL', 'BLOCKED', 'NOT_VERIFIED', 'OUT_OF_SCOPE'];
+
+const tally = Object.fromEntries(STATUS_VOCAB.map((k) => [k, 0]));
 for (const r of rows) {
     const k = r.status ?? 'UNKNOWN';
     tally[k] = (tally[k] ?? 0) + 1;

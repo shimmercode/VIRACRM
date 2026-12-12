@@ -14,8 +14,8 @@
 
 | وضعیت | تعداد | درصد |
 |-------|------:|-----:|
-| `VERIFIED` | 77 | 79.4% |
-| `PARTIAL` | 2 | 2.1% |
+| `VERIFIED` | 79 | 81.4% |
+| `PARTIAL` | 0 | 0.0% |
 | `NOT_VERIFIED` | 1 | 1.0% |
 | `NOT_IMPLEMENTED` | 0 | 0.0% |
 | `BLOCKED` | 5 | 5.2% |
@@ -26,12 +26,11 @@
 
 | وضعیت | تعداد |
 |-------|------:|
-| `VERIFIED` | 26 |
-| `PARTIAL` | 1 |
+| `VERIFIED` | 27 |
 | `BLOCKED` | 4 |
 | `OUT_OF_SCOPE` | 9 |
 
-**نتیجه:** از ۴۰ نیازمندی حیاتی، **۲۶ مورد اثبات‌شده** و **۰ مورد پیاده‌سازی‌نشده** است.
+**نتیجه:** از ۴۰ نیازمندی حیاتی، **۲۷ مورد اثبات‌شده** و **۰ مورد پیاده‌سازی‌نشده** است.
 
 ### نگاشت شناسه‌ها
 
@@ -58,7 +57,7 @@
 | شناسه | REQ | عنوان | اولویت | نوع | وضعیت | شاهد | شکاف | فاز |
 |-------|-----|-------|:------:|-----|-------|------|------|-----|
 | `DEP-001` | `REQ-01.02` | دیتابیس مستقل و ساب‌دامین مستقل | P0 | brief | **`VERIFIED`** | own DB + subdomain; routes/web.php | routes/web.php; config/database.php | — |
-| `DEP-002` | `REQ-01.03` | فایل‌های حساس خارج از Document Root | P0 | brief | **`PARTIAL`** | storage/ outside root | public/ uploads not yet used | M1/M3 |
+| `DEP-002` | `REQ-01.03` | فایل‌های حساس خارج از Document Root | P0 | brief | **`VERIFIED`** | The requirement has two architectures and both are now checked, which is the point — conflating them is how a deployment looks safe while being exposed. PREFERRED: the document root is public/, which holds only index.php, built assets, favicon and robots. FALLBACK (a host that will not move the document root): the whole checkout sits under it and .htaccess IS the defence, so its deny list must name every sensitive tree. | tools/checks/htaccess-rules.mjs evaluates the real .htaccess and now also asserts the layout: public/ contains only the front controller and build output (an ALLOW list, because a new directory dropped there by mistake is exactly what a deny list misses), no public/storage symlink exists (the one Laravel convention that puts the private tree inside the document root, and this product stores contracts, payslips and credential scans), and the fallback deny list names app/bootstrap/config/database/resources/routes/storage/tests/vendor/tools/docs. Mutation-checked: creating public/storage fails two checks and the suite exits non-zero. Also proven elsewhere: backup destinations are refused inside the document root (backup-driver-matrix BDM-10/11/12), and the install guide documents why the root must not be public_html with the .env consequence spelled out. | — |
 | `DEP-003` | `REQ-13.02` | بازبینی و تأیید هاست مقصد | P1 | brief | **`BLOCKED`** | 14/21 host checks unknown | — | خارجی |
 
 ### Dashboard
@@ -135,7 +134,7 @@
 | `CRED-003` | `REQ-06.03` | رمزنگاری رمزها (AES-256-GCM) | P0 | brief | **`VERIFIED`** | AES-256-GCM wired: vault is the only read/write path; plaintext never in column or HTML | app/Services/Security/CredentialVault.php; tests/Feature/CredentialVaultTest.php | — |
 | `CRED-004` | `REQ-06.04` | Audit مشاهده و دریافت خروجی محرمانه | P0 | brief | **`VERIFIED`** | reveal POST-only, no-store, one audit row per reveal; audit log is browsable at GET /audit (super-admin only), audit-log-page 16/16 | resources/views/audit/index.blade.php; tools/checks/audit-log-page.mjs — the missing audit view was built in the security stage | — |
 | `CRED-005` | `REQ-06.05` | PDF محرمانه دسترسی‌ها | P0 | brief | **`VERIFIED`** | credentials PDF: POST-only, credentials.export, audit row, no-store, empty refused (T-PDF-09); credential-export 13/13; no *.pdf under storage/ | app/Services/Pdf; tools/checks/credential-export-audit.mjs — residual is REQ-06.07 (warning band on a stored file), tracked separately | — |
-| `CRED-006` | `REQ-06.07` | هشدار محرمانگی روی فایل حاوی رمز | P1 | doc | **`PARTIAL`** | app/Services/Pdf/CredentialPdf.php + ProtectsConfidentialOutput: هشدار روی هر صفحه، رمز از PdfPassword، خروجی فقط POST، رکورد audit، no-store. pdf-flow 44/44 سبز: /R 3 (۱۲۸ بیت) از بایت‌های واقعی خروجی، /P طوری که چاپ مجاز و تغییر/کپی ممنوع، و رمز نمایش‌داده‌شده دقیقاً همان است که PDF می‌پذیرد. | tools/checks/pdf-flow.mjs — ۴۴/۴۴ اجرا شد. محدودیت باقی‌مانده: اثبات انسانی با خوانندهٔ دسکتاپ/Acrobat در این سندباکس ممکن نیست؛ این محدودیت محیطی است، نه نقص کد. | M1/M3 |
+| `CRED-006` | `REQ-06.07` | هشدار محرمانگی روی فایل حاوی رمز | P1 | doc | **`VERIFIED`** | A file containing passwords carries a confidentiality warning and is delivered encrypted — both halves the requirement names. The warning text is administrator-editable (PdfTemplates, §15) with a real default («محرمانه. این سند شامل رمزهای عبور…»), and the bytes are AES-128 encrypted with a password derived per document. pdf-flow 45/45. | A REAL GAP WAS FOUND AND FIXED, not merely re-labelled. The document class said since it was written that the warning is "on every page (SetHTMLHeader) and in the footer" — but nothing ever called SetHTMLHeader, so the band was a div at the top of the body: page one only. For a document that gets printed and stapled, the page that travels alone is the one with no warning on it. The engine now sets a real per-page header on the confidential path only (the public project PDF has no business carrying a CONFIDENTIAL band), and the text comes from the same template the body uses so a new confidential document cannot be added without one. T-PDF-30 proves it structurally rather than by reading the PDF: the same long document is rendered with and without the band and the content stream of EVERY page must grow — measured 196/206/203/193 across 4 pages, and 0/0/0/0 when the header call is removed. Persian text cannot be asserted by extraction because mPDF writes shaped glyph runs (the trap the file already documents), so structure is the only honest signal available here. T-PDF-26 additionally derives the shown password independently and proves it is the one the PDF requires. | — |
 
 ### Employees
 

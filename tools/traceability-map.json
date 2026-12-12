@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:53:29.276Z",
+  "generatedAt": "2026-12-12T13:36:03.619Z",
   "sources": {
     "catalogue": "docs/requirements/requirements.catalog.yaml",
     "status": "tools/traceability-status.json",
@@ -9,8 +9,7 @@
   "summary": {
     "requirements": 97,
     "byVerificationStatus": {
-      "VERIFIED": 77,
-      "PARTIAL": 2,
+      "VERIFIED": 79,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
@@ -73,9 +72,9 @@
     {
       "requirementId": "REQ-01.03",
       "catalogueCr": "CR-01-03",
-      "verificationStatus": "PARTIAL",
-      "note": "storage/ outside root",
-      "evidencePath": "public/ uploads not yet used",
+      "verificationStatus": "VERIFIED",
+      "note": "The requirement has two architectures and both are now checked, which is the point — conflating them is how a deployment looks safe while being exposed. PREFERRED: the document root is public/, which holds only index.php, built assets, favicon and robots. FALLBACK (a host that will not move the document root): the whole checkout sits under it and .htaccess IS the defence, so its deny list must name every sensitive tree.",
+      "evidencePath": "tools/checks/htaccess-rules.mjs evaluates the real .htaccess and now also asserts the layout: public/ contains only the front controller and build output (an ALLOW list, because a new directory dropped there by mistake is exactly what a deny list misses), no public/storage symlink exists (the one Laravel convention that puts the private tree inside the document root, and this product stores contracts, payslips and credential scans), and the fallback deny list names app/bootstrap/config/database/resources/routes/storage/tests/vendor/tools/docs. Mutation-checked: creating public/storage fails two checks and the suite exits non-zero. Also proven elsewhere: backup destinations are refused inside the document root (backup-driver-matrix BDM-10/11/12), and the install guide documents why the root must not be public_html with the .env consequence spelled out.",
       "testIds": [
         "T-SEC-10"
       ],
@@ -83,7 +82,13 @@
       "testIdsMissing": [
         "T-SEC-10"
       ],
-      "evidenceSuites": [],
+      "evidenceSuites": [
+        {
+          "suite": "htaccess-rules",
+          "kind": "unclassified",
+          "testIds": []
+        }
+      ],
       "coveredByTest": false
     },
     {
@@ -1449,9 +1454,9 @@
     {
       "requirementId": "REQ-06.07",
       "catalogueCr": null,
-      "verificationStatus": "PARTIAL",
-      "note": "app/Services/Pdf/CredentialPdf.php + ProtectsConfidentialOutput: هشدار روی هر صفحه، رمز از PdfPassword، خروجی فقط POST، رکورد audit، no-store. pdf-flow 44/44 سبز: /R 3 (۱۲۸ بیت) از بایت‌های واقعی خروجی، /P طوری که چاپ مجاز و تغییر/کپی ممنوع، و رمز نمایش‌داده‌شده دقیقاً همان است که PDF می‌پذیرد.",
-      "evidencePath": "tools/checks/pdf-flow.mjs — ۴۴/۴۴ اجرا شد. محدودیت باقی‌مانده: اثبات انسانی با خوانندهٔ دسکتاپ/Acrobat در این سندباکس ممکن نیست؛ این محدودیت محیطی است، نه نقص کد.",
+      "verificationStatus": "VERIFIED",
+      "note": "A file containing passwords carries a confidentiality warning and is delivered encrypted — both halves the requirement names. The warning text is administrator-editable (PdfTemplates, §15) with a real default («محرمانه. این سند شامل رمزهای عبور…»), and the bytes are AES-128 encrypted with a password derived per document. pdf-flow 45/45.",
+      "evidencePath": "A REAL GAP WAS FOUND AND FIXED, not merely re-labelled. The document class said since it was written that the warning is \"on every page (SetHTMLHeader) and in the footer\" — but nothing ever called SetHTMLHeader, so the band was a div at the top of the body: page one only. For a document that gets printed and stapled, the page that travels alone is the one with no warning on it. The engine now sets a real per-page header on the confidential path only (the public project PDF has no business carrying a CONFIDENTIAL band), and the text comes from the same template the body uses so a new confidential document cannot be added without one. T-PDF-30 proves it structurally rather than by reading the PDF: the same long document is rendered with and without the band and the content stream of EVERY page must grow — measured 196/206/203/193 across 4 pages, and 0/0/0/0 when the header call is removed. Persian text cannot be asserted by extraction because mPDF writes shaped glyph runs (the trap the file already documents), so structure is the only honest signal available here. T-PDF-26 additionally derives the shown password independently and proves it is the one the PDF requires.",
       "testIds": [
         "T-CRD-07"
       ],
@@ -1464,58 +1469,7 @@
         }
       ],
       "testIdsMissing": [],
-      "evidenceSuites": [
-        {
-          "suite": "pdf-flow",
-          "kind": "http",
-          "testIds": [
-            "T-PDF-00",
-            "T-PDF-01",
-            "T-PDF-01a",
-            "T-PDF-02",
-            "T-PDF-03",
-            "T-PDF-03b",
-            "T-PDF-03c",
-            "T-PDF-03d",
-            "T-PDF-04",
-            "T-PDF-05",
-            "T-PDF-08",
-            "T-PDF-08b",
-            "T-PDF-09a",
-            "T-PDF-09b",
-            "T-PDF-09c",
-            "T-PDF-09d",
-            "T-PDF-09e",
-            "T-PDF-09f",
-            "T-PDF-09g",
-            "T-PDF-10",
-            "T-PDF-10b",
-            "T-PDF-11",
-            "T-PDF-12",
-            "T-PDF-12b",
-            "T-PDF-12c",
-            "T-PDF-13",
-            "T-PDF-14",
-            "T-PDF-15",
-            "T-PDF-16",
-            "T-PDF-16b",
-            "T-PDF-16c",
-            "T-PDF-17",
-            "T-PDF-18",
-            "T-PDF-19",
-            "T-PDF-20",
-            "T-PDF-21",
-            "T-PDF-22",
-            "T-PDF-23",
-            "T-PDF-24",
-            "T-PDF-25",
-            "T-PDF-26",
-            "T-PDF-27",
-            "T-PDF-28",
-            "T-PDF-29"
-          ]
-        }
-      ],
+      "evidenceSuites": [],
       "coveredByTest": true
     },
     {
@@ -2014,7 +1968,8 @@
             "T-PDF-26",
             "T-PDF-27",
             "T-PDF-28",
-            "T-PDF-29"
+            "T-PDF-29",
+            "T-PDF-30"
           ]
         }
       ],

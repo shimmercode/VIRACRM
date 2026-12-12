@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:53:29.924Z",
+  "generatedAt": "2026-12-12T13:38:53.692Z",
   "note": "One row per requirement. null means no source exists for that column; it is not an omission to be filled by guessing.",
   "counts": {
     "requirements": 97,
@@ -8,10 +8,10 @@
     "withTests": 93,
     "withEvidence": 97,
     "byStatus": {
-      "VERIFIED": 77,
-      "PARTIAL": 2,
-      "NOT_VERIFIED": 1,
+      "VERIFIED": 79,
+      "PARTIAL": 0,
       "BLOCKED": 5,
+      "NOT_VERIFIED": 1,
       "OUT_OF_SCOPE": 12
     }
   },
@@ -57,8 +57,8 @@
       "tests": [
         "T-SEC-10"
       ],
-      "evidence": "storage/ outside root",
-      "status": "PARTIAL",
+      "evidence": "The requirement has two architectures and both are now checked, which is the point — conflating them is how a deployment looks safe while being exposed. PREFERRED: the document root is public/, which holds only index.php, built assets, favicon and robots. FALLBACK (a host that will not move the document root): the whole checkout sits under it and .htaccess IS the defence, so its deny list must name every sensitive tree.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {
@@ -748,8 +748,8 @@
       "tests": [
         "T-CRD-07"
       ],
-      "evidence": "app/Services/Pdf/CredentialPdf.php + ProtectsConfidentialOutput: هشدار روی هر صفحه، رمز از PdfPassword، خروجی فقط POST، رکورد audit، no-store. pdf-flow 44/44 سبز: /R 3 (۱۲۸ بیت) از بایت‌های واقعی خروجی، /P طوری که چاپ مجاز و تغییر/کپی ممنوع، و رمز نمایش‌داده‌شده دقیقاً همان است که PDF می‌پذیرد.",
-      "status": "PARTIAL",
+      "evidence": "A file containing passwords carries a confidentiality warning and is delivered encrypted — both halves the requirement names. The warning text is administrator-editable (PdfTemplates, §15) with a real default («محرمانه. این سند شامل رمزهای عبور…»), and the bytes are AES-128 encrypted with a password derived per document. pdf-flow 45/45.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {

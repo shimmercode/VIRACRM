@@ -89,15 +89,16 @@ final class PdfEngine
         string $password,
         array $meta = [],
         string $css = '',
+        string $pageNotice = '',
     ): string {
         if (trim($password) === '') {
             throw new PdfProtectedException('رمز سند محرمانه خالی است؛ خروجی محافظت‌نشده مجاز نیست.');
         }
 
-        return $this->renderDocument($html, $meta, $css, $password);
+        return $this->renderDocument($html, $meta, $css, $password, $pageNotice);
     }
 
-    private function renderDocument(string $html, array $meta, string $css, ?string $password): string
+    private function renderDocument(string $html, array $meta, string $css, ?string $password, string $pageNotice = ''): string
     {
         $tempDir = $this->tempDir();
 
@@ -137,9 +138,33 @@ final class PdfEngine
             }
 
             /*
-             * The document title as PDF metadata, and nothing else: mPDF writes
-             * the *page* header/footer from here. Each document sets its own.
+             * THE CONFIDENTIALITY BAND GOES ON EVERY PAGE, NOT ONCE AT THE TOP.
+             *
+             * A `notice` div inside the body is printed on page one and lost the
+             * moment the document runs to a second page — and these are exactly
+             * the documents people print, staple and forward: the page that
+             * travels alone is the one with no warning on it. On paper, an
+             * unlabelled sheet of project passwords looks like any other sheet.
+             *
+             * REQ-06.07 asks for a warning on the file, and the document class
+             * docblock has said since it was written that the warning is "on
+             * every page (SetHTMLHeader) and in the footer" — but nothing ever
+             * called SetHTMLHeader, so that sentence was describing an intention
+             * rather than the behaviour. This is the call that makes it true.
+             *
+             * Set per document rather than globally: the public project PDF has
+             * no business carrying a "CONFIDENTIAL" band, and a header that every
+             * document inherits would soon be ignored by the people reading it.
              */
+            if ($pageNotice !== '') {
+                $mpdf->SetHTMLHeader(
+                    '<div style="border-bottom:1px solid #b02020;color:#8a1c1c;'
+                    . 'font-size:9px;padding-bottom:3px;">'
+                    . htmlspecialchars($pageNotice, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+                    . '</div>',
+                );
+            }
+
             $mpdf->WriteHTML($this->stylesheet() . $css . $html);
             $mpdf->SetDisplayMode('fullwidth');
 

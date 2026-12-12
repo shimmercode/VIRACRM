@@ -39,6 +39,21 @@ trait ProtectsConfidentialOutput
     ): string {
         $password = $this->pdfPassword->raw($docType, $subjectId);
 
-        return $engine->renderProtected($html, $password, $meta, $css);
+        /*
+         * The notice is pulled here rather than passed by each document, so a
+         * new confidential document cannot be added without one. It is the same
+         * template the body uses (admin-editable, §15), and the same reason:
+         * three copies would drift and the one that drifted would be the one
+         * nobody read on paper.
+         */
+        $notice = PdfTemplates::render($docType, 'notice', []);
+
+        return $engine->renderProtected(
+            $html,
+            $password,
+            $meta,
+            $css,
+            $notice,
+        );
     }
 }

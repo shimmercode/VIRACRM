@@ -29,13 +29,34 @@
  * reshaped). Byte-level checks and page counts are trustworthy; text extraction
  * is used only for ASCII markers like the contract number.
  */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
-import { Flow, Checks } from './lib/flow-harness.mjs';
+import { Flow, Checks, php as runPhp } from './lib/flow-harness.mjs';
 
 const flow = new Flow('pdf');
 await flow.setup();
 
 const c = new Checks('pdf-flow');
+/* The PHP that T-PDF-30 runs; embedded so the probe travels with the check. */
+const NOTICE_PROBE_PHP = `<?php
+// Render one long confidential document twice: with and without the
+// confidentiality band. Written to disk by pdf-flow's T-PDF-30.
+require '/home/user/VIRACRM/vendor/autoload.php';
+$app = require '/home/user/VIRACRM/bootstrap/app.php';
+$app->make(\\Illuminate\\Contracts\\Console\\Kernel::class)->bootstrap();
+$engine = app(\\App\\Services\\Pdf\\PdfEngine::class);
+$rows = '';
+for ($i = 1; $i <= 120; $i++) { $rows .= "<tr><td>row {$i}</td><td>x</td></tr>"; }
+$html = "<html dir=\\"rtl\\"><body><table><tbody>{$rows}</tbody></table></body></html>";
+$out = [];
+foreach ([['with', 'CONFIDENTIAL BAND'], ['without', '']] as [$k, $n]) {
+    $out[$k] = base64_encode($engine->renderProtected($html, 'pw-123456', ['title' => 'T'], '', $n));
+}
+echo json_encode($out);
+`;
+
 const check = (id, ok, detail) => c.check(id, ok, detail);
 
 const PASSWORD = `Pdf-${Date.now().toString(36)}-P7`;
@@ -733,6 +754,79 @@ if (payslipId !== '') {
     smuggled === '',
     'a contract password cannot be extracted from the project-scoped routes '
       + `(smuggled: ${smuggled || 'none'})`,
+  );
+}
+
+/* ══ T-PDF-30 — THE WARNING IS ON EVERY PAGE, NOT ONCE AT THE TOP ═══════
+ *
+ * REQ-06.07 asks for a confidentiality warning on a file that contains
+ * passwords. The document class claimed since it was written that the warning
+ * is "on every page (SetHTMLHeader) and in the footer" — but nothing ever
+ * called SetHTMLHeader, so the band was a div at the top of the BODY: page one
+ * only. These documents get printed and stapled, and the page that travels
+ * alone is the one with no warning on it.
+ *
+ * HOW THIS IS PROVEN WITHOUT A PDF READER
+ * ---------------------------------------
+ * The band cannot be found by searching for its Persian text: mPDF writes
+ * shaped glyph runs, so the bytes are not the bytes that were typed (see THE
+ * TEXT-EXTRACTION TRAP above). What CAN be measured is structure: render the
+ * same long document twice, once with a band and once without, and compare the
+ * CONTENT STREAM OF EACH PAGE. On every page, or page one only, the two cases
+ * differ in a way no font handling can fake.
+ */
+{
+  const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+  const probePath = path.join(ROOT, 'tools/checks/.pdf-notice-probe.php');
+
+  fs.writeFileSync(probePath, NOTICE_PROBE_PHP);
+
+  const run = await runPhp(probePath, []);
+  const payload = JSON.parse(run.out.trim() || '{}');
+
+  fs.unlinkSync(probePath);
+
+  /* Page object numbers -> the byte length of each page's content stream.
+   * Length is enough: the band adds a header block with a border, colour and a
+   * text run, so it is never a handful of bytes. */
+  const pageStreamSizes = (b64) => {
+    const text = Buffer.from(b64 || '', 'base64').toString('latin1');
+
+    return [...text.matchAll(/\/Type\s*\/Page[^s]/g)]
+      .map((m) => {
+        const chunk = text.slice(text.lastIndexOf('<<', m.index), m.index + 400);
+        const c = chunk.match(/\/Contents\s+(\d+)\s+0\s+R/);
+
+        return c ? c[1] : null;
+      })
+      .filter(Boolean)
+      .map((num) => {
+        const at = text.indexOf(num + ' 0 obj');
+        const s = text.indexOf('stream', at);
+        const e = text.indexOf('endstream', s);
+
+        return e - s;
+      });
+  };
+
+  const withBand = pageStreamSizes(payload.with);
+  const withoutBand = pageStreamSizes(payload.without);
+
+  const multiPage = withBand.length > 1 && withBand.length === withoutBand.length;
+
+  /* EVERY page must grow. A band on page one only reads as growth on the first
+   * entry and zero on all the others — which is exactly the regression. */
+  const grewEverywhere = multiPage
+    && withBand.every((n, i) => n - withoutBand[i] > 20);
+
+  check(
+    'T-PDF-30',
+    grewEverywhere,
+    multiPage
+      ? `${withBand.length} pages; per-page stream growth with the band: `
+        + withBand.map((n, i) => n - withoutBand[i]).join(', ')
+        + ' — every page must grow, or the band is printed on page one only'
+      : `the probe document must run to more than one page (got ${withBand.length})`,
   );
 }
 
