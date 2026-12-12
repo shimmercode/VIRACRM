@@ -125,11 +125,32 @@ const appHeaders = [...headerSrc.matchAll(/headers->set\(\s*'([A-Za-z-]+)'/g)].m
 check('RB-APP-HEADERS', appHeaders.length >= 6,
   `the application sets ${appHeaders.length} headers: ${appHeaders.join(', ')}`);
 
+/*
+ * HSTS IS SET BY BOTH LAYERS, AND THE CHECK NOW SAYS SO.
+ *
+ * It used to assert that the application does NOT set HSTS — that was true until
+ * REQ-10.05 closed, and it pinned the attribution so a doc could not claim the
+ * wrong layer was responsible. The application now sends it on secure requests,
+ * which is a different situation that needs a different assertion, not no
+ * assertion: the danger has moved from "the app claims credit for nginx's job"
+ * to "someone reads 'the app sends HSTS' and skips the nginx redirect".
+ *
+ * So both halves are still required, for their own reasons:
+ *   - the runbook must still tell the operator to add the nginx header, because
+ *     max-age starts at the first response that carries it and any http path
+ *     still open is unprotected until then;
+ *   - the application must set it CONDITIONALLY, so a LAN install on plain HTTP
+ *     is not pinned to https for a year with no way back.
+ */
+const appSetsHsts = appHeaders.includes('Strict-Transport-Security');
+const appGatesOnSecure = /isSecure\(\)/.test(headerSrc);
+
 check('RB-HSTS-CORRECTLY-ATTRIBUTED',
-  !appHeaders.includes('Strict-Transport-Security')
-  && /add_header Strict-Transport-Security/.test(doc),
-  'HSTS is attributed to nginx (which the runbook instructs the operator to add) and NOT '
-  + 'claimed as an application header — the application genuinely does not set it');
+  appSetsHsts && appGatesOnSecure && /add_header Strict-Transport-Security/.test(doc),
+  `HSTS is set by the application on secure requests only (isSecure gate: ${appGatesOnSecure}) `
+  + `AND the runbook still instructs nginx to add it (${/add_header Strict-Transport-Security/.test(doc)}) `
+  + '— the header alone does not replace the http→https redirect, and an unconditional '
+  + 'app header would pin a plain-HTTP LAN install');
 
 /* ── 4. the runbook must not claim things it cannot ───────────────────── */
 
