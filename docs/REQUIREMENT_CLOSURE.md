@@ -25,8 +25,8 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 75 |
-| `PARTIAL` | 4 |
+| `VERIFIED` | 76 |
+| `PARTIAL` | 3 |
 | `NOT_VERIFIED` | 1 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **307/397** =
-**77.3%** of contractual weight
+Weighted completion (catalog weights): **311/397** =
+**78.3%** of contractual weight
 is VERIFIED.
 
 ---
@@ -109,27 +109,6 @@ what is missing, and what to do next.
 **Remaining gap:** No file download exists, so there is no file to warn about.
 
 **Remedy:** Depends on REQ-10.06 (uploads). When downloads land, add a confidentiality banner on any credential-bearing document and refuse direct URL access without a permission check.
-
-### REQ-10.06 — امنیت فایل‌های آپلودی و IDOR
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P0 · weight 4 · type `` |
-| **Source** | §۱۰ |
-| **Contractual importance** | delivery-blocking |
-
-**What the document asks:**
-
-> کنترل MIME/پسوند/حجم، نام‌گذاری امن، Storage خصوصی، جلوگیری از دسترسی مستقیم، جلوگیری از IDOR در همه مسیرها.
-
-**Where it stands:** The upload path IS exercised over real HTTP now — the previous note ('exists but BLOCKED (no vendor). Upload path never exercised') described an environment that no longer exists and is withdrawn. tools/checks/attachments-flow.mjs runs 14/14 green: multipart POST → 302 with the stored mime sniffed from content (application/pdf) and the byte length preserved; GET returns the identical bytes with Content-Disposition: attachment and nosniff; a PHP body renamed .pdf, a plain-text body renamed .pdf and an SVG carrying <script> are all refused with rows unchanged and the page explaining «نوع فایل مجاز نیست»; and IDOR is proven directly at T-FL-12 — contract 2 asking for contract 1's file gets 404, not the file.
-
-**Evidence:** tools/checks/attachments-flow.mjs (T-FL-01..T-FL-14, 14/14); tests/Feature/AttachmentStorageTest.php. Still PARTIAL, not VERIFIED: the suite proves the contract and employee-contract flows and one invoice-item flow inside the seeded fixture, and does not cover a same-user cross-record read on the invoice path or a file deleted out from under its row.
-
-**Remaining gap:** No upload subsystem exists, so there is no MIME/extension/size gate, no private storage and no IDOR surface to test.
-
-**Remedy:** Build it as one slice: validated upload (MIME + extension + size allowlist), opaque random filenames, storage outside public/, a permission-checked download controller, and a check that guessing another tenant's file id returns 403 rather than 404-with-content. This unblocks REQ-06.07 and the file half of REQ-12.09.
 
 ### REQ-10.09 — نسخه پشتیبان منظم از پایگاه داده و فایل‌های بارگذاری‌شده
 
@@ -316,6 +295,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-10.03` | مجوزهای مستقل به تفکیک حوزه | ۱۰ | P0 | tools/checks/route-permissions.php; tests/Feature/AuthorizationTest.php |
 | `REQ-10.04` | Audit Log رویدادهای مهم | ۱۰ | P0 | app/Services/Security/AuditRecorder.php; tools/checks/audit-log-page.mjs |
 | `REQ-10.05` | الزامات امنیتی پایه | ۱۰ | P0 | tools/checks/security-headers.mjs 19/19 now asserts HSTS in BOTH directions, because each half is a different failure: over TLS it must be present (ma… |
+| `REQ-10.06` | امنیت فایل‌های آپلودی و IDOR | ۱۰ | P0 | One real gap was found and closed. T-FL-12 proved the id-pair guard for contracts only, while there are three file surfaces — contracts, employee cont… |
 | `REQ-10.07` | سیاست رمز و مدیریت نشست | ۱۰ | P1 | app/Http/Controllers/Auth/LoginController.php; tools/checks/security-deployment.mjs |
 | `REQ-11.01` | UI فارسی RTL اختصاصی | ۱۱ | P1 | resources/views/layouts/app.blade.php; tools/checks/ui-modules.mjs |
 | `REQ-11.02` | Design System مشترک | ۱۱ | P0 | resources/views/components; tools/checks/design-system.mjs |

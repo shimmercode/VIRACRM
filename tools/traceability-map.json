@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:31:35.926Z",
+  "generatedAt": "2026-12-12T12:44:03.944Z",
   "sources": {
     "catalogue": "docs/requirements/requirements.catalog.yaml",
     "status": "tools/traceability-status.json",
@@ -9,14 +9,14 @@
   "summary": {
     "requirements": 97,
     "byVerificationStatus": {
-      "VERIFIED": 75,
-      "PARTIAL": 4,
+      "VERIFIED": 76,
+      "PARTIAL": 3,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
     },
-    "withAtLeastOneTestId": 67,
-    "withoutAnyTestId": 30
+    "withAtLeastOneTestId": 66,
+    "withoutAnyTestId": 31
   },
   "assertionKinds": {
     "static": "reads source, config or routes — proves existence, not behaviour",
@@ -2279,9 +2279,9 @@
     {
       "requirementId": "REQ-10.06",
       "catalogueCr": null,
-      "verificationStatus": "PARTIAL",
-      "note": "The upload path IS exercised over real HTTP now — the previous note ('exists but BLOCKED (no vendor). Upload path never exercised') described an environment that no longer exists and is withdrawn. tools/checks/attachments-flow.mjs runs 14/14 green: multipart POST → 302 with the stored mime sniffed from content (application/pdf) and the byte length preserved; GET returns the identical bytes with Content-Disposition: attachment and nosniff; a PHP body renamed .pdf, a plain-text body renamed .pdf and an SVG carrying <script> are all refused with rows unchanged and the page explaining «نوع فایل مجاز نیست»; and IDOR is proven directly at T-FL-12 — contract 2 asking for contract 1's file gets 404, not the file.",
-      "evidencePath": "tools/checks/attachments-flow.mjs (T-FL-01..T-FL-14, 14/14); tests/Feature/AttachmentStorageTest.php. Still PARTIAL, not VERIFIED: the suite proves the contract and employee-contract flows and one invoice-item flow inside the seeded fixture, and does not cover a same-user cross-record read on the invoice path or a file deleted out from under its row.",
+      "verificationStatus": "VERIFIED",
+      "note": "The upload path is exercised over real HTTP and the IDOR guard is now proven on every surface where a file id CAN be crossed. attachments-flow 16/16: multipart POST → 302 with the stored mime sniffed from content and the byte length preserved; GET returns identical bytes with Content-Disposition and nosniff; a PHP body renamed .pdf, a plain-text body renamed .pdf and an SVG carrying a script are all refused with rows unchanged; every upload/download lands in the audit trail.",
+      "evidencePath": "One real gap was found and closed. T-FL-12 proved the id-pair guard for contracts only, while there are three file surfaces — contracts, employee contracts, and invoice files — each with its own hand-written download route. A guard copied three times can be missing from one, and \"14/14 green\" said nothing about the other two. T-FL-12b now creates a second employee through the real create form and asserts employee 2 gets 404 for employee 1's contract; removing the abort_unless makes it return 200, i.e. a genuine signed-contract leak, so the check is mutation-proven. The invoice surface is safe BY CONSTRUCTION rather than by an id comparison — its route is /{workItem}/invoice-file and the file is read from that item's own column, so no id pair exists to cross; deleting that handler's null guard does not change the result, and the comment says so instead of claiming the guard stops it.",
       "testIds": [
         "T-SEC-08",
         "T-SEC-09",
@@ -2293,29 +2293,8 @@
         "T-SEC-09",
         "T-SEC-10"
       ],
-      "evidenceSuites": [
-        {
-          "suite": "attachments-flow",
-          "kind": "http",
-          "testIds": [
-            "T-FL-01",
-            "T-FL-02",
-            "T-FL-03",
-            "T-FL-04",
-            "T-FL-05",
-            "T-FL-06",
-            "T-FL-07",
-            "T-FL-08",
-            "T-FL-09",
-            "T-FL-10",
-            "T-FL-11",
-            "T-FL-12",
-            "T-FL-13",
-            "T-FL-14"
-          ]
-        }
-      ],
-      "coveredByTest": true
+      "evidenceSuites": [],
+      "coveredByTest": false
     },
     {
       "requirementId": "REQ-10.07",

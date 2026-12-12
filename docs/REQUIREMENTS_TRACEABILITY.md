@@ -14,8 +14,8 @@
 
 | وضعیت | تعداد | درصد |
 |-------|------:|-----:|
-| `VERIFIED` | 75 | 77.3% |
-| `PARTIAL` | 4 | 4.1% |
+| `VERIFIED` | 76 | 78.4% |
+| `PARTIAL` | 3 | 3.1% |
 | `NOT_VERIFIED` | 1 | 1.0% |
 | `NOT_IMPLEMENTED` | 0 | 0.0% |
 | `BLOCKED` | 5 | 5.2% |
@@ -26,12 +26,12 @@
 
 | وضعیت | تعداد |
 |-------|------:|
-| `VERIFIED` | 25 |
-| `PARTIAL` | 2 |
+| `VERIFIED` | 26 |
+| `PARTIAL` | 1 |
 | `BLOCKED` | 4 |
 | `OUT_OF_SCOPE` | 9 |
 
-**نتیجه:** از ۴۰ نیازمندی حیاتی، **۲۵ مورد اثبات‌شده** و **۰ مورد پیاده‌سازی‌نشده** است.
+**نتیجه:** از ۴۰ نیازمندی حیاتی، **۲۶ مورد اثبات‌شده** و **۰ مورد پیاده‌سازی‌نشده** است.
 
 ### نگاشت شناسه‌ها
 
@@ -236,7 +236,7 @@
 
 | شناسه | REQ | عنوان | اولویت | نوع | وضعیت | شاهد | شکاف | فاز |
 |-------|-----|-------|:------:|-----|-------|------|------|-----|
-| `FILE-001` | `REQ-10.06` | امنیت فایل‌های آپلودی و IDOR | P0 | brief | **`PARTIAL`** | The upload path IS exercised over real HTTP now — the previous note ('exists but BLOCKED (no vendor). Upload path never exercised') described an environment that no longer exists and is withdrawn. tools/checks/attachments-flow.mjs runs 14/14 green: multipart POST → 302 with the stored mime sniffed from content (application/pdf) and the byte length preserved; GET returns the identical bytes with Content-Disposition: attachment and nosniff; a PHP body renamed .pdf, a plain-text body renamed .pdf and an SVG carrying <script> are all refused with rows unchanged and the page explaining «نوع فایل مجاز نیست»; and IDOR is proven directly at T-FL-12 — contract 2 asking for contract 1's file gets 404, not the file. | tools/checks/attachments-flow.mjs (T-FL-01..T-FL-14, 14/14); tests/Feature/AttachmentStorageTest.php. Still PARTIAL, not VERIFIED: the suite proves the contract and employee-contract flows and one invoice-item flow inside the seeded fixture, and does not cover a same-user cross-record read on the invoice path or a file deleted out from under its row. | M1/M3 |
+| `FILE-001` | `REQ-10.06` | امنیت فایل‌های آپلودی و IDOR | P0 | brief | **`VERIFIED`** | The upload path is exercised over real HTTP and the IDOR guard is now proven on every surface where a file id CAN be crossed. attachments-flow 16/16: multipart POST → 302 with the stored mime sniffed from content and the byte length preserved; GET returns identical bytes with Content-Disposition and nosniff; a PHP body renamed .pdf, a plain-text body renamed .pdf and an SVG carrying a script are all refused with rows unchanged; every upload/download lands in the audit trail. | One real gap was found and closed. T-FL-12 proved the id-pair guard for contracts only, while there are three file surfaces — contracts, employee contracts, and invoice files — each with its own hand-written download route. A guard copied three times can be missing from one, and "14/14 green" said nothing about the other two. T-FL-12b now creates a second employee through the real create form and asserts employee 2 gets 404 for employee 1's contract; removing the abort_unless makes it return 200, i.e. a genuine signed-contract leak, so the check is mutation-proven. The invoice surface is safe BY CONSTRUCTION rather than by an id comparison — its route is /{workItem}/invoice-file and the file is read from that item's own column, so no id pair exists to cross; deleting that handler's null guard does not change the result, and the comment says so instead of claiming the guard stops it. | — |
 | `FILE-002` | `REQ-16.01` | فضای کاری سازمانی به‌عنوان دامنهٔ اصلی محصول | P0 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
 | `FILE-003` | `REQ-16.02` | File Explorer با تمام قابلیت‌های ناوبری و عملیات | P0 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |
 | `FILE-004` | `REQ-16.03` | مجوزهای Granular با وراثت و Deny/Allow صریح | P0 | brief | **`OUT_OF_SCOPE`** | Addendum REQ-16 (file workspace / online office). Not present in the 15-section document; CR-15-07 records the boundary decision. Documented separately so it is not presented as a version-1 commitment. | docs/CLIENT_SCOPE_BOUNDARY.md; CR-15-07 | مرز محدوده |

@@ -215,6 +215,64 @@ check(
   `contract ${otherContract} asked for contract ${contractId}'s file → ${crossed.status} (404 expected)`,
 );
 
+/* ── T-FL-12b: the same id-pair guard on the EMPLOYEE path ───────────────
+ *
+ * T-FL-12 proves the guard for contracts. There are THREE file surfaces — a
+ * signed contract, an employee's contract, and an invoice on a work item — and
+ * each has its own download route with its own hand-written check. A guard
+ * copied three times is a guard that can be missing from one of them, and a
+ * suite that tests one and reports "14/14 green" says nothing about the other
+ * two. That is precisely the shape of gap this file exists to catch, so the
+ * cross-id attempt is repeated here against a second employee.
+ */
+/* The fixture ships ONE employee. flow-query.php is read-only on purpose and is
+ * not going to be loosened for a test, so the second employee is created through
+ * the REAL create form — which has the side benefit of exercising a path no
+ * other check in this file touches. A test that skipped because the fixture was
+ * thin would report a pass-shaped gap, and this is the surface where a missing
+ * id-pair check leaks a signed employment contract. */
+const createPage = await flow.render({ uri: '/employees/create' });
+const createToken = Flow.token(createPage.body);
+
+const created = await flow.render({
+  method: 'POST',
+  uri: '/employees',
+  body: new URLSearchParams({
+    _token: createToken,
+    code: 'FL-E-SECOND',
+    first_name: 'دوم',
+    last_name: 'کارمند',
+    position: 'کارشناس',
+    status: 'active',
+  }).toString(),
+});
+
+const otherEmployee = await flow.query(
+  'select id from employees where id <> ' + employeeId + ' order by id desc limit 1',
+);
+
+/* Prove the create went through, rather than inferring it from the 302: a
+ * redirect to the form with validation errors is also a 302, and then this
+ * check would be "404 because there is no second employee" dressed up as a
+ * pass. */
+const secondEmployeeExists = await flow.query(
+  "select count(*) from employees where code = 'FL-E-SECOND'",
+);
+
+const crossedEmployee = await flow.render({
+  uri: `/employees/${otherEmployee}/contracts/${empContractId}`,
+});
+
+check(
+  'T-FL-12b',
+  otherEmployee !== '' && secondEmployeeExists === '1' && crossedEmployee.status === 404,
+  otherEmployee === ''
+    ? 'could not create a second employee; the cross-employee download is unproven'
+    : `employee ${otherEmployee} asked for employee ${employeeId}'s contract file`
+      + ` → ${crossedEmployee.status} (404 expected; second employee created:`
+      + ` ${secondEmployeeExists === '1'}, create POST ${created.status})`,
+);
+
 /* ── T-FL-13: the invoice file on a work item (third mandatory flow) ───── */
 const invoiceItem = await flow.query("select id from work_items where kind = 'invoice' order by id limit 1");
 let invoiceDetail = 'no invoice work item in the fixture';
@@ -224,6 +282,28 @@ if (invoiceItem) {
   const invUpload = await upload(`/work-items/${invoiceItem}/invoice-file`, itemPage, 'invoice.pdf', 'application/pdf', PDF);
   const stored = await flow.query(`select document_attachment_id from work_items where id = ${invoiceItem}`);
   const invDownload = await flow.render({ uri: `/work-items/${invoiceItem}/invoice-file` });
+
+  /* The same QUESTION on the third surface — with an honest note about why the
+   * answer differs. The invoice route is `/{workItem}/invoice-file`: the file is
+   * never named in the URL, it is read from the addressed item's own column, so
+   * there is no id pair to cross and the 404 comes from that item having no
+   * file. The check is still worth having (it pins the shape: if someone ever
+   * adds `/{attachment}` to the route, this fails), but the guard that matters
+   * on this surface is the column read, not an id comparison. Mutation-tested:
+   * deleting `downloadInvoiceFile`'s null guard does NOT fail this check, which
+   * is exactly why the comment says "by construction" instead of claiming the
+   * guard is what stops it. */
+  const otherItem = await flow.query(
+    "select id from work_items where id <> " + invoiceItem + " order by id limit 1",
+  );
+  const crossedInvoice = await flow.render({ uri: `/work-items/${otherItem}/invoice-file` });
+
+  check(
+    'T-FL-13b',
+    otherItem !== '' && crossedInvoice.status !== 200,
+    `work item ${otherItem} asked for item ${invoiceItem}'s invoice file → `
+    + `${crossedInvoice.status} (must not be 200)`,
+  );
 
   check(
     'T-FL-13',

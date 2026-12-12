@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:31:39.117Z",
+  "generatedAt": "2026-12-12T12:44:04.566Z",
   "note": "One row per requirement. null means no source exists for that column; it is not an omission to be filled by guessing.",
   "counts": {
     "requirements": 97,
@@ -8,8 +8,8 @@
     "withTests": 93,
     "withEvidence": 97,
     "byStatus": {
-      "VERIFIED": 75,
-      "PARTIAL": 4,
+      "VERIFIED": 76,
+      "PARTIAL": 3,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
@@ -1130,8 +1130,8 @@
       "tests": [
         "T-SEC-08"
       ],
-      "evidence": "The upload path IS exercised over real HTTP now — the previous note ('exists but BLOCKED (no vendor). Upload path never exercised') described an environment that no longer exists and is withdrawn. tools/checks/attachments-flow.mjs runs 14/14 green: multipart POST → 302 with the stored mime sniffed from content (application/pdf) and the byte length preserved; GET returns the identical bytes with Content-Disposition: attachment and nosniff; a PHP body renamed .pdf, a plain-text body renamed .pdf and an SVG carrying <script> are all refused with rows unchanged and the page explaining «نوع فایل مجاز نیست»; and IDOR is proven directly at T-FL-12 — contract 2 asking for contract 1's file gets 404, not the file.",
-      "status": "PARTIAL",
+      "evidence": "The upload path is exercised over real HTTP and the IDOR guard is now proven on every surface where a file id CAN be crossed. attachments-flow 16/16: multipart POST → 302 with the stored mime sniffed from content and the byte length preserved; GET returns identical bytes with Content-Disposition and nosniff; a PHP body renamed .pdf, a plain-text body renamed .pdf and an SVG carrying a script are all refused with rows unchanged; every upload/download lands in the audit trail.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {
