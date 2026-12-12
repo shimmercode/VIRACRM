@@ -25,8 +25,8 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 71 |
-| `PARTIAL` | 8 |
+| `VERIFIED` | 72 |
+| `PARTIAL` | 7 |
 | `NOT_VERIFIED` | 1 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **289/397** =
-**72.8%** of contractual weight
+Weighted completion (catalog weights): **293/397** =
+**73.8%** of contractual weight
 is VERIFIED.
 
 ---
@@ -88,27 +88,6 @@ what is missing, and what to do next.
 **Remaining gap:** No code path calls the WordPress site: grep finds no outbound HTTP to the main domain, and the CRM has its own database and session.
 
 **Remedy:** Add a check that fails if any config value or route points at the WordPress host, then simulate a WordPress outage. Until a test exists this stays NOT_VERIFIED rather than being claimed.
-
-### REQ-03.05 — جلوگیری از ثبت مشتری تکراری
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P0 · weight 4 · type `` |
-| **Source** | §۳ |
-| **Contractual importance** | delivery-blocking |
-
-**What the document asks:**
-
-> تشخیص تکراری بر پایه کد ملی/شناسه ملی، شماره تماس، دامنه وب‌سایت با هشدار پیش از ثبت.
-
-**Where it stands:** duplicate detection partial
-
-**Evidence:** no domain-level uniqueness proof
-
-**Remaining gap:** StoreCustomerRequest validates national_id for length (10) and checksum digit, and rejects an invalid one.
-
-**Remedy:** There is no uniqueness rule, so two customers can share a national_id. Add `unique:customers,national_id` (ignoring soft-deleted rows) plus the Persian error message, and a check that a second create with the same national_id is refused with a 302 + flashed error.
 
 ### REQ-03.07 — پرونده مرکزی مشتری 360°
 
@@ -362,6 +341,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-03.02` | پرونده مشتری حقوقی | ۳ | P1 | app/Models/Customer.php; tests/Feature/CustomerDeduplicationTest.php |
 | `REQ-03.03` | فرم پویا بر اساس نوع شخص | ۳ | P1 | resources/views/customers/_form.blade.php; tools/checks/customer-create.mjs |
 | `REQ-03.04` | چرخه عمر مشتری | ۳ | P1 | app/Models/Customer.php; tools/checks/customer-create.mjs |
+| `REQ-03.05` | جلوگیری از ثبت مشتری تکراری | ۳ | P0 | tests/Feature/CustomerDeduplicationTest.php 46 assertions (findsDuplicateByMobile, findsDuplicateByNameVariant, findsDuplicateByDomain, findsDuplicate… |
 | `REQ-03.06` | جستجوی مشتری بر اساس نام/تماس/شناسه/دامنه | ۳ | P1 | app/Models/Customer.php; tools/checks/global-search.mjs |
 | `REQ-03.08` | یک‌بار ثبت اطلاعات مشتری | ۳ | P0 | tests/Feature/CustomerSingleSourceTest.php, 11 assertions: T-SSOT-01 reads PRAGMA table_info on all three tables and requires an empty intersection wi… |
 | `REQ-04.01` | مدل داده قرارداد | ۴ | P1 | app/Models/Contract.php; database/migrations/2026_01_01_000300_create_contract_tables.php |

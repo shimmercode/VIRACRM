@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:10:53.363Z",
+  "generatedAt": "2026-12-12T12:09:15.764Z",
   "sources": {
     "catalogue": "docs/requirements/requirements.catalog.yaml",
     "status": "tools/traceability-status.json",
@@ -9,8 +9,8 @@
   "summary": {
     "requirements": 97,
     "byVerificationStatus": {
-      "VERIFIED": 71,
-      "PARTIAL": 8,
+      "VERIFIED": 72,
+      "PARTIAL": 7,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
@@ -394,9 +394,9 @@
     {
       "requirementId": "REQ-03.05",
       "catalogueCr": "CR-03-05",
-      "verificationStatus": "PARTIAL",
-      "note": "duplicate detection partial",
-      "evidencePath": "no domain-level uniqueness proof",
+      "verificationStatus": "VERIFIED",
+      "note": "Duplicate detection covers all three axes the requirement names and warns BEFORE saving: national/registration ID (normalised), contact number (normalised, plus extra phone rows and the numbers being typed right now), and website domain. It also flags name similarity as an extra signal. The row and its note (\"duplicate detection partial\", \"no domain-level uniqueness proof\") were both stale.",
+      "evidencePath": "tests/Feature/CustomerDeduplicationTest.php 46 assertions (findsDuplicateByMobile, findsDuplicateByNameVariant, findsDuplicateByDomain, findsDuplicateByNationalId, doesNotFlagDistinctCustomers, searchFindsByEveryDocumentedField, registrationNumbersThatDifferByLettersAreNotTheSameCompany) and CustomerDedupAndSearchTest 13 — all passing. The negative cases matter as much as the positive ones: a guard that flags every new customer as a duplicate teaches operators to click through the warning, which is how the warning stops working.",
       "testIds": [
         "T-CUS-03"
       ],

@@ -14,8 +14,8 @@
 
 | وضعیت | تعداد | درصد |
 |-------|------:|-----:|
-| `VERIFIED` | 71 | 73.2% |
-| `PARTIAL` | 8 | 8.2% |
+| `VERIFIED` | 72 | 74.2% |
+| `PARTIAL` | 7 | 7.2% |
 | `NOT_VERIFIED` | 1 | 1.0% |
 | `NOT_IMPLEMENTED` | 0 | 0.0% |
 | `BLOCKED` | 5 | 5.2% |
@@ -26,12 +26,12 @@
 
 | وضعیت | تعداد |
 |-------|------:|
-| `VERIFIED` | 23 |
-| `PARTIAL` | 4 |
+| `VERIFIED` | 24 |
+| `PARTIAL` | 3 |
 | `BLOCKED` | 4 |
 | `OUT_OF_SCOPE` | 9 |
 
-**نتیجه:** از ۴۰ نیازمندی حیاتی، **۲۳ مورد اثبات‌شده** و **۰ مورد پیاده‌سازی‌نشده** است.
+**نتیجه:** از ۴۰ نیازمندی حیاتی، **۲۴ مورد اثبات‌شده** و **۰ مورد پیاده‌سازی‌نشده** است.
 
 ### نگاشت شناسه‌ها
 
@@ -79,7 +79,7 @@
 | `CUST-002` | `REQ-03.02` | پرونده مشتری حقوقی | P1 | doc | **`VERIFIED`** | legal-person fields | app/Models/Customer.php; tests/Feature/CustomerDeduplicationTest.php | — |
 | `CUST-003` | `REQ-03.03` | فرم پویا بر اساس نوع شخص | P1 | doc | **`VERIFIED`** | customers/_form dynamic by type | resources/views/customers/_form.blade.php; tools/checks/customer-create.mjs | — |
 | `CUST-004` | `REQ-03.04` | چرخه عمر مشتری | P1 | doc | **`VERIFIED`** | status lifecycle column | app/Models/Customer.php; tools/checks/customer-create.mjs | — |
-| `CUST-005` | `REQ-03.05` | جلوگیری از ثبت مشتری تکراری | P0 | doc | **`PARTIAL`** | duplicate detection partial | no domain-level uniqueness proof | M1/M3 |
+| `CUST-005` | `REQ-03.05` | جلوگیری از ثبت مشتری تکراری | P0 | doc | **`VERIFIED`** | Duplicate detection covers all three axes the requirement names and warns BEFORE saving: national/registration ID (normalised), contact number (normalised, plus extra phone rows and the numbers being typed right now), and website domain. It also flags name similarity as an extra signal. The row and its note ("duplicate detection partial", "no domain-level uniqueness proof") were both stale. | tests/Feature/CustomerDeduplicationTest.php 46 assertions (findsDuplicateByMobile, findsDuplicateByNameVariant, findsDuplicateByDomain, findsDuplicateByNationalId, doesNotFlagDistinctCustomers, searchFindsByEveryDocumentedField, registrationNumbersThatDifferByLettersAreNotTheSameCompany) and CustomerDedupAndSearchTest 13 — all passing. The negative cases matter as much as the positive ones: a guard that flags every new customer as a duplicate teaches operators to click through the warning, which is how the warning stops working. | — |
 | `CUST-006` | `REQ-03.06` | جستجوی مشتری بر اساس نام/تماس/شناسه/دامنه | P1 | doc | **`VERIFIED`** | Customer::scopeSearch + indexes | app/Models/Customer.php; tools/checks/global-search.mjs | — |
 | `CUST-007` | `REQ-03.07` | پرونده مرکزی مشتری 360° | P1 | doc | **`PARTIAL`** | Implementation COMPLETE and inspectable — resources/views/customers/show.blade.php renders contracts (14 refs), invoices (10), notes (4) and projects (9), i.e. four of the five record kinds §3 asks for on one page. What is NOT complete is the proof: no executing suite asserts this page. T-CUS-06 is NOT_RUN in tests.catalog.yaml, and the previous entry named tools/checks/tools/checks/crud-flow.mjs as evidence, which grep disproves — that file does not mention customers/show at all. Down-graded from VERIFIED because §3 forbids marking a requirement verified by inspection alone. | resources/views/customers/show.blade.php (implementation only — no suite asserts it). docs/requirements/tests.catalog.yaml T-CUS-06 = NOT_RUN. A previously claimed suite pointer (tools/checks/crud-flow.mjs) does not mention this page; it was wrong and is withdrawn. | M1/M3 |
 | `CUST-008` | `REQ-03.08` | یک‌بار ثبت اطلاعات مشتری | P0 | doc | **`VERIFIED`** | Customer data is entered once and referenced everywhere. contracts, projects and invoices each carry customer_id and NO copy of any customer field — no customer_name, mobile, phone, email or national_id column exists on any of them, so a rename cannot go stale. work_items reaches its customer through project_id, which is a stricter single path, not a second one. | tests/Feature/CustomerSingleSourceTest.php, 11 assertions: T-SSOT-01 reads PRAGMA table_info on all three tables and requires an empty intersection with the copy-column list; T-SSOT-02 renames the customer ONCE and requires contract, project and invoice to all project the new name while contracts.updated_at is unchanged, which proves the name is not stored there; T-SSOT-03 shows the FK refuses an INSERT against a non-existent customer. Mutation-checked: adding a customer_name column to contracts produced "expected [], got [customer_name]". The previous row said "single customer record / credentials not joined", which tested neither. | — |

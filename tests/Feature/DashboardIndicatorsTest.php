@@ -10,6 +10,7 @@ use App\Models\Project;
 use App\Models\User;
 use App\Models\WorkItem;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Tests\support\DatabaseHarness;
 use Tests\ViraTestCase;
@@ -96,8 +97,7 @@ final class DashboardIndicatorsTest extends ViraTestCase
             return;
         }
 
-        [$app, $db] = DatabaseHarness::bootApplication('kpi');
-        $this->db = $db;
+        [$app, $db] = $this->bootOwnDatabase();
 
         $files = glob(base_path('database/migrations/*.php'));
         sort($files);
@@ -114,6 +114,42 @@ final class DashboardIndicatorsTest extends ViraTestCase
         }
 
         $this->booted = true;
+    }
+
+    /**
+     * Boot an application whose database is EMPTY and belongs to this class.
+     *
+     * DatabaseHarness::bootApplication() returns the EXISTING application when
+     * one is already bound. That is right for most classes, but not for this
+     * one: the migration loop below runs every UNRESTRICTED migration from
+     * scratch, which is only valid on an empty database. In a full Feature run
+     * another class has already booted, so bootApplication handed back that
+     * app *and its migrated database*, the loop re-ran CREATE TABLE, and the
+     * class failed with "table cache already exists" — while passing when run
+     * alone. A test that only passes in isolation is not a result.
+     *
+     * So the app may be reused (booting a second one is expensive and the
+     * repository already does it elsewhere), but the database never is: this
+     * points the live sqlite connection at a fresh file after purging the old
+     * connection, then migrates into it.
+     */
+    private function bootOwnDatabase(): array
+    {
+        $current = function_exists('app') && app()->bound('router')
+            ? app()
+            : DatabaseHarness::bootApplication('kpi')[0];
+
+        $db = sys_get_temp_dir() . '/vira-kpi-' . getmypid() . '-'
+            . bin2hex(random_bytes(4)) . '.sqlite';
+
+        touch($db);
+
+        config(['database.connections.sqlite.database' => $db]);
+        DB::purge('sqlite');
+
+        $this->db = $db;
+
+        return [$current, $db];
     }
 
     /** Run one scenario against a transaction that is always rolled back. */

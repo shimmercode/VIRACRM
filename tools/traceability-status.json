@@ -65,9 +65,9 @@
     "app/Models/Customer.php; tools/checks/customer-create.mjs"
   ],
   "REQ-03.05": [
-    "PARTIAL",
-    "duplicate detection partial",
-    "no domain-level uniqueness proof"
+    "VERIFIED",
+    "Duplicate detection covers all three axes the requirement names and warns BEFORE saving: national/registration ID (normalised), contact number (normalised, plus extra phone rows and the numbers being typed right now), and website domain. It also flags name similarity as an extra signal. The row and its note (\"duplicate detection partial\", \"no domain-level uniqueness proof\") were both stale.",
+    "tests/Feature/CustomerDeduplicationTest.php 46 assertions (findsDuplicateByMobile, findsDuplicateByNameVariant, findsDuplicateByDomain, findsDuplicateByNationalId, doesNotFlagDistinctCustomers, searchFindsByEveryDocumentedField, registrationNumbersThatDifferByLettersAreNotTheSameCompany) and CustomerDedupAndSearchTest 13 — all passing. The negative cases matter as much as the positive ones: a guard that flags every new customer as a duplicate teaches operators to click through the warning, which is how the warning stops working."
   ],
   "REQ-03.06": [
     "VERIFIED",
