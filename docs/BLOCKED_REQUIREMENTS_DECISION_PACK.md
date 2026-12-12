@@ -313,3 +313,47 @@ DB، Composer، Artisan، Cron، Memory، Document Root، SSL، Queue، Storage)
 
 **هیچ‌کدام از این شش مورد در این محیط قابل انجام نیست** — و هیچ‌کدام با
 تست ماک یا Stub هم «PASS» اعلام نخواهد شد.
+
+---
+
+## پیوست: شواهد Gateهای زیرساخت
+
+سه Gate مسدود (PG-2/G-2، PG-4/G-3، PG-3) و دو Gate «پیاده‌سازی اثبات‌شده»
+(PG-1/G-5، PG-5) به اسناد شاهد مستقل وصل می‌شوند:
+
+| Gate | وضعیت | سند شاهد |
+|---|---|---|
+| **G-2** MySQL 8 — backup/restore | `BLOCKED` | [`gates/G2_MYSQL_EVIDENCE.md`](gates/G2_MYSQL_EVIDENCE.md) |
+| **G-5** Composer — reproduce | `PROVEN_IMPLEMENTATION_ONLY` | [`gates/G5_COMPOSER_EVIDENCE.md`](gates/G5_COMPOSER_EVIDENCE.md) |
+| **G-3** TLS + trusted proxies | `BLOCKED` | نیازمند گواهی دامنهٔ واقعی — هیچ سند شاهدی وجود ندارد |
+| **G-6** cPanel | `BLOCKED` | نیازمند Staging cPanel — هیچ سند شاهدی وجود ندارد |
+
+### چرا G-2 و G-5 «PASS» نیستند
+
+هر دو Gate در محیط این تحویل **تا آستانهٔ اجرا شدند** و همان‌جا متوقف شدند:
+
+- **G-2:** یک `mysqld` واقعی (5.7.29) اجرا شد، PHP با `PDO` وصل شد و
+  `VERSION() = 5.7.29` خواند، `CREATE DATABASE` موفق بود. اما `SCHEMA()` و
+  `DATABASE()` در این build از `mysqlnd` مقدار `NULL` برمی‌گردانند و
+  `Schema::hasTable()` هرگز به نتیجه نمی‌رسد. **مشکل MySQL نبود؛ runtime بود.**
+- **G-5:** `composer.phar` واقعی (۳٫۸ مگابایت، نسخهٔ 2.7.7) استخراج و اجرا شد.
+  حتی `--version` با `SPAWN_UNSUPPORTED` مرد، چون Composer برای هر عملیاتی
+  زیرفرآیند می‌خواهد و PHP-WASM فرآیند نمی‌سازد.
+
+هیچ‌کدام از این دو با mock یا stub پر نشد. آستانه‌ای که هر دو در آن متوقف شدند
+**دقیقاً همان چیزی است که یک هاست واقعی دارد و این محیط ندارد.**
+
+### زیرساخت واحدی که ۴ Gate را می‌بندد
+
+یک Staging با **PHP نیتیو 8.3 + `ext-intl` + `ext-pdo_mysql`** و
+**MySQL 8** و **دامنه + گواهی** و **دسترسی cPanel**:
+
+| Gate | نیازمندی |
+|---|---|
+| G-2 | PHP نیتیو (رفع `SCHEMA()`=`NULL`) + MySQL 8 |
+| G-3 | دامنه + گواهی واقعی + nginx/Apache |
+| G-5 | PHP نیتیو (رفع `SPAWN_UNSUPPORTED`) |
+| G-6 | همان Staging cPanel |
+
+پس **درخواست واحد از مالک: یک Staging cPanel.** این تنها درخواستی است که
+۴ Gate و ۳ الزام BLOCKED را همزمان باز می‌کند.
