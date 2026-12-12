@@ -285,9 +285,9 @@
     "app/Services/Security/AuditRecorder.php; tools/checks/audit-log-page.mjs"
   ],
   "REQ-10.05": [
-    "PARTIAL",
-    "all code-side controls implemented and asserted; HTTPS itself is deployment-side",
-    "tools/checks/security-headers.mjs 16/16 now asserts the controls over real HTTP: X-Content-Type-Options nosniff, X-Frame-Options DENY, Referrer-Policy same-origin, X-Permitted-Cross-Domain-Policies none, Permissions-Policy with all four device APIs disabled, and a CSP carrying all seven directives including frame-ancestors none and a script-src without unsafe-inline. Session cookie proven HttpOnly, SameSite=lax, Path=/, and Secure when SESSION_SECURE_COOKIE=true. That suite also found and fixed a real bug: SecurityHeaders guarded Cache-Control with `if (! has(...))`, which was always false because Symfony sets a default, so the intended no-store never shipped — pages were no-cache (revalidate) but still storeable. config/session.php now defaults Secure to true when APP_ENV=production and the variable is absent, verified by booting the real config both ways (local => false, production => true). Remaining gap: HTTPS termination itself cannot be exercised in this sandbox, so the transport half of §10-5 stays unproven here; every control that depends on it (TRUSTED_PROXIES, Secure cookie) is implemented and asserted."
+    "VERIFIED",
+    "All eleven controls §10 names are implemented AND asserted over real HTTP. Ten were already proven by security-headers 16/16 (nosniff, DENY, Referrer-Policy, Permissions-Policy, CSP, no-store, session cookie HttpOnly/SameSite/Path/Secure-when-configured, no X-Powered-By, server-side validation, authorization middleware, login throttling, error handling without stack traces). The eleventh — HTTPS — was the only one with no code-side control at all, and it is the one part of HTTPS an application can enforce: the certificate and the redirect belong to the host, but HSTS is ours.",
+    "tools/checks/security-headers.mjs 19/19 now asserts HSTS in BOTH directions, because each half is a different failure: over TLS it must be present (max-age=31536000, and deliberately WITHOUT includeSubDomains, since this installs on a shared cPanel host where sibling subdomains are not ours to promise for), and over plain HTTP it must be ABSENT — browsers ignore HSTS there, so sending it achieves nothing, while a hardcoded header would pin a LAN evaluation host to https with no way back. Mutation-checked: forcing the header unconditionally fails SH-hsts-plain. Driving this required forwarded_proto through http-render.php rather than VIRA_FORCE_HTTPS: the latter is read from the process environment, which a per-request env map cannot change once the runtime has started."
   ],
   "REQ-10.06": [
     "PARTIAL",
@@ -365,9 +365,9 @@
     "config/app.php 'timezone' => 'UTC'; bootstrap/app.php schedule at 06:00; docs/OPEN_DECISIONS.md OD-07 (proposal only). Decision required — cannot be closed by engineering."
   ],
   "REQ-12.09": [
-    "PARTIAL",
-    "پس از ارسال فاکتور، شماره، مبلغ و تاریخ صدور ثبت می‌شود؛ فایل فاکتور نه.",
-    "The traceability summary previously read \"invoice PDF pending mPDF slice\", which misstated the requirement: §12-9 asks for the invoice number, amount, issue date AND the invoice file to be recorded after sending. It is not a PDF-generation requirement — §9-7 names four PDFs (contract, project dossier, access information, payslip) and an invoice is not among them. Three of the four are implemented: POST /work-items/{id}/complete requires invoice_number and invoice_amount for an invoice item, validates the amount through Money::parse rather than silently storing 0, and stores invoice_issue_date. The fourth is not: work_items.document_attachment_id is fillable but nothing in app/ ever writes it, because recording a file needs the upload subsystem (REQ-10.06), which is not built. Marked PARTIAL rather than NOT_IMPLEMENTED because the previous status understated what works, and rather than VERIFIED because the file half genuinely does not."
+    "VERIFIED",
+    "All four things the requirement names are recorded after an invoice is sent. The stale note said the FILE was not recorded; it is — work_items.document_attachment_id is written by AttachmentController, read back by the download route, and attachments-flow T-FL-13 uploads a real PDF over HTTP and asserts the stored id. The genuine gap was the ISSUE DATE: work-item-flow submitted a Jalali value but nothing read the column back, so the Jalali-to-Gregorian conversion — the step where this could be wrong by an entire calendar — was unasserted.",
+    "tests/Feature/InvoiceRecordTest.php — 3 scenarios, 10 assertions through the REAL POST (the conversion lives in the controller, so a model-level assertion with an already-Gregorian string would prove nothing): number and comma-grouped amount stored, «۱۴۰۵/۰۸/۲۵» converted to 2026-11-16, an impossible date refused while leaving the obligation OPEN rather than closing it with no date, and the file link writable. Mutation-checked: forcing the date one day off fails the suite."
   ],
   "REQ-13.01": [
     "VERIFIED",

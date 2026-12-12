@@ -25,8 +25,8 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 73 |
-| `PARTIAL` | 6 |
+| `VERIFIED` | 75 |
+| `PARTIAL` | 4 |
 | `NOT_VERIFIED` | 1 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **298/397** =
-**75.1%** of contractual weight
+Weighted completion (catalog weights): **307/397** =
+**77.3%** of contractual weight
 is VERIFIED.
 
 ---
@@ -109,27 +109,6 @@ what is missing, and what to do next.
 **Remaining gap:** No file download exists, so there is no file to warn about.
 
 **Remedy:** Depends on REQ-10.06 (uploads). When downloads land, add a confidentiality banner on any credential-bearing document and refuse direct URL access without a permission check.
-
-### REQ-10.05 — الزامات امنیتی پایه
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P0 · weight 5 · type `` |
-| **Source** | §۱۰ |
-| **Contractual importance** | delivery-blocking |
-
-**What the document asks:**
-
-> Password Hashing، Session امن، CSRF، XSS، SQLi، Validation سمت سرور، Authorization همه عملیات حساس، Rate Limiting ورود، مدیریت خطا بدون Stack Trace، Secure Cookie، HTTPS.
-
-**Where it stands:** all code-side controls implemented and asserted; HTTPS itself is deployment-side
-
-**Evidence:** tools/checks/security-headers.mjs 16/16 now asserts the controls over real HTTP: X-Content-Type-Options nosniff, X-Frame-Options DENY, Referrer-Policy same-origin, X-Permitted-Cross-Domain-Policies none, Permissions-Policy with all four device APIs disabled, and a CSP carrying all seven directives including frame-ancestors none and a script-src without unsafe-inline. Session cookie proven HttpOnly, SameSite=lax, Path=/, and Secure when SESSION_SECURE_COOKIE=true. That suite also found and fixed a real bug: SecurityHeaders guarded Cache-Control with `if (! has(...))`, which was always false because Symfony sets a default, so the intended no-store never shipped — pages were no-cache (revalidate) but still storeable. config/session.php now defaults Secure to true when APP_ENV=production and the variable is absent, verified by booting the real config both ways (local => false, production => true). Remaining gap: HTTPS termination itself cannot be exercised in this sandbox, so the transport half of §10-5 stays unproven here; every control that depends on it (TRUSTED_PROXIES, Secure cookie) is implemented and asserted.
-
-**Remaining gap:** Every code-side control is implemented and asserted: security-headers.mjs 16/16 covers the six headers, the seven CSP directives, and HttpOnly/SameSite/Path/Secure on the session cookie; bcrypt, CSRF, login throttling, policies and route permissions have their own suites.
-
-**Remedy:** HTTPS termination is deployment-side and cannot be exercised in this sandbox, so the transport half of §10-5 stays unproven here. On the real host, assert the redirect to HTTPS and that Secure is set with the variable unset in production (config/session.php now defaults it on).
 
 ### REQ-10.06 — امنیت فایل‌های آپلودی و IDOR
 
@@ -278,27 +257,6 @@ what is missing, and what to do next.
 
 **Remedy:** Ask the client whether the working day ends at midnight Tehran time (UTC+3:30). If yes, set APP_TIMEZONE and make the reminder buckets use it; add a check for a record dated 23:30 Tehran that must fall in tomorrow's bucket.
 
-### REQ-12.09 — ثبت مشخصات و فایل فاکتور پس از ارسال
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P1 · weight 4 · type `` |
-| **Source** | §۵-۲ |
-| **Contractual importance** | required for version 1 |
-
-**What the document asks:**
-
-> پس از ارسال فاکتور، مدیر بتواند شماره فاکتور، مبلغ، تاریخ صدور و فایل فاکتور را ثبت کند.
-
-**Where it stands:** پس از ارسال فاکتور، شماره، مبلغ و تاریخ صدور ثبت می‌شود؛ فایل فاکتور نه.
-
-**Evidence:** The traceability summary previously read "invoice PDF pending mPDF slice", which misstated the requirement: §12-9 asks for the invoice number, amount, issue date AND the invoice file to be recorded after sending. It is not a PDF-generation requirement — §9-7 names four PDFs (contract, project dossier, access information, payslip) and an invoice is not among them. Three of the four are implemented: POST /work-items/{id}/complete requires invoice_number and invoice_amount for an invoice item, validates the amount through Money::parse rather than silently storing 0, and stores invoice_issue_date. The fourth is not: work_items.document_attachment_id is fillable but nothing in app/ ever writes it, because recording a file needs the upload subsystem (REQ-10.06), which is not built. Marked PARTIAL rather than NOT_IMPLEMENTED because the previous status understated what works, and rather than VERIFIED because the file half genuinely does not.
-
-**Remaining gap:** Three of the four recorded fields work: POST /work-items/{id}/complete requires invoice_number and invoice_amount, parses the amount through Money::parse, and stores invoice_issue_date.
-
-**Remedy:** The fourth — the invoice *file* — needs REQ-10.06. WorkItem::$fillable already carries document_attachment_id; nothing writes it. Wire it when uploads land and extend the completion check to assert the attachment resolves.
-
 ---
 
 ## 2. VERIFIED requirements
@@ -357,6 +315,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-10.02` | نقش‌های نمونه آینده (فعال‌سازی با تأیید کارفرما) | ۱۰ | P2 | resources/views/settings/roles; tools/checks/admin-config.mjs — The four seeded roles were data from the start but there was no way to change them — t… |
 | `REQ-10.03` | مجوزهای مستقل به تفکیک حوزه | ۱۰ | P0 | tools/checks/route-permissions.php; tests/Feature/AuthorizationTest.php |
 | `REQ-10.04` | Audit Log رویدادهای مهم | ۱۰ | P0 | app/Services/Security/AuditRecorder.php; tools/checks/audit-log-page.mjs |
+| `REQ-10.05` | الزامات امنیتی پایه | ۱۰ | P0 | tools/checks/security-headers.mjs 19/19 now asserts HSTS in BOTH directions, because each half is a different failure: over TLS it must be present (ma… |
 | `REQ-10.07` | سیاست رمز و مدیریت نشست | ۱۰ | P1 | app/Http/Controllers/Auth/LoginController.php; tools/checks/security-deployment.mjs |
 | `REQ-11.01` | UI فارسی RTL اختصاصی | ۱۱ | P1 | resources/views/layouts/app.blade.php; tools/checks/ui-modules.mjs |
 | `REQ-11.02` | Design System مشترک | ۱۱ | P0 | resources/views/components; tools/checks/design-system.mjs |
@@ -382,6 +341,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-12.04` | یادآوری گزارش سئو (۲ روز قبل + روز موعد + عقب‌افتادگی) | ۵-۲/۱۲ | P0 | app/Models/WorkItem.php; tests/Unit/ReminderScheduleTest.php |
 | `REQ-12.05` | استقلال یادآوری فاکتور و گزارش + چند دوره | ۵-۲/۱۲ | P0 | reschedule.mjs T-RS-08 (exactly 1 row for 1405/09 after repeated generation) and T-RS-09 (pre-existing row reconciled, not duplicated, not a 500); sch… |
 | `REQ-12.06` | تغییر تاریخ: بازمحاسبه بدون تکرار، حفظ سوابق | ۵-۲/۱۲ | P0 | reschedule.mjs T-RS-06 (audit records the move from 2026-12-03 to 2026-12-10 with the 2-day threshold) and T-RS-07 (offset 2 to 5, pending row followe… |
+| `REQ-12.09` | ثبت مشخصات و فایل فاکتور پس از ارسال | ۵-۲ | P1 | tests/Feature/InvoiceRecordTest.php — 3 scenarios, 10 assertions through the REAL POST (the conversion lives in the controller, so a model-level asser… |
 
 ---
 

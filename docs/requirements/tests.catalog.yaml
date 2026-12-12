@@ -137,6 +137,13 @@ tests:
    pre: "یادآوری باز", steps: "ثبت شماره فاکتور/مبلغ/تاریخ/فایل و علامت انجام", expect: "رکورد انجام ثبت، از لیست باز خارج و در سوابق باقی", status: NOT_RUN}
 - {id: T-INV-05, suite: INV, title: "استقلال یادآوری فاکتور و گزارش",
    pre: "پروژه با دو یادآوری باز", steps: "انجام فاکتور", expect: "یادآوری گزارش باز بماند", status: NOT_RUN}
+- {id: T-INV-09, suite: INV, title: "ثبت شماره، مبلغ، تاریخ صدور و فایل پس از ارسال",
+   pre: "صورتحساب باز (kind=invoice, state=pending)",
+   steps: "تکمیل صورتحساب با شماره، مبلغ گروه‌بندی‌شده، تاریخ صدور جلالی «۱۴۰۵/۰۸/۲۵» و یادداشت",
+   expect: "شماره/مبلغ/تاریخ ثبت شوند؛ تاریخ به معادل میلادی ۲۰۲۶-۱۱-۱۶ تبدیل شود؛ تاریخ ناممکن رد شود و صورتحساب باز بماند",
+   status: PASS,
+   actual: "InvoiceRecordTest — ۳ سناریو، ۱۰ assert. mutation با یک روز خطا در تبدیل تاریخ تست را fail کرد",
+   evidence: "tests/Feature/InvoiceRecordTest.php, tools/checks/attachments-flow.mjs"}
 - {id: T-INV-06, suite: INV, title: "گزارش فاکتورهای موعددار/انجام‌شده/عقب‌افتاده",
    pre: "داده‌های چندوضعیتی", steps: "باز کردن گزارش", expect: "تقسیم‌بندی صحیح", status: NOT_RUN}
 - {id: T-INV-07, suite: INV, title: "تغییر تاریخ فاکتور: بازمحاسبه یادآوری",

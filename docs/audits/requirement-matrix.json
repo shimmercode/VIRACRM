@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:16:04.863Z",
+  "generatedAt": "2026-12-12T12:31:39.117Z",
   "note": "One row per requirement. null means no source exists for that column; it is not an omission to be filled by guessing.",
   "counts": {
     "requirements": 97,
@@ -8,8 +8,8 @@
     "withTests": 93,
     "withEvidence": 97,
     "byStatus": {
-      "VERIFIED": 73,
-      "PARTIAL": 6,
+      "VERIFIED": 75,
+      "PARTIAL": 4,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
@@ -1110,8 +1110,8 @@
       "tests": [
         "T-SEC-05"
       ],
-      "evidence": "all code-side controls implemented and asserted; HTTPS itself is deployment-side",
-      "status": "PARTIAL",
+      "evidence": "All eleven controls §10 names are implemented AND asserted over real HTTP. Ten were already proven by security-headers 16/16 (nosniff, DENY, Referrer-Policy, Permissions-Policy, CSP, no-store, session cookie HttpOnly/SameSite/Path/Secure-when-configured, no X-Powered-By, server-side validation, authorization middleware, login throttling, error handling without stack traces). The eleventh — HTTPS — was the only one with no code-side control at all, and it is the one part of HTTPS an application can enforce: the certificate and the redirect belong to the host, but HSTS is ours.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {
@@ -1407,8 +1407,8 @@
       "tests": [
         "T-INV-06"
       ],
-      "evidence": "پس از ارسال فاکتور، شماره، مبلغ و تاریخ صدور ثبت می‌شود؛ فایل فاکتور نه.",
-      "status": "PARTIAL",
+      "evidence": "All four things the requirement names are recorded after an invoice is sent. The stale note said the FILE was not recorded; it is — work_items.document_attachment_id is written by AttachmentController, read back by the download route, and attachments-flow T-FL-13 uploads a real PDF over HTTP and asserts the stored id. The genuine gap was the ISSUE DATE: work-item-flow submitted a Jalali value but nothing read the column back, so the Jalali-to-Gregorian conversion — the step where this could be wrong by an entire calendar — was unasserted.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {

@@ -19,6 +19,7 @@
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -145,6 +146,73 @@ check('SH-ck-secure-doc', !/;\s*Secure/i.test(ckOf(insecure)),
   `with the variable unset the cookie does NOT carry Secure — this is why an`
   + ` HTTPS deployment must set SESSION_SECURE_COOKIE=true, or the session`
   + ` crosses the network in plaintext`);
+
+/* ═══ HSTS: §10's HTTPS clause, both directions ══════════════════════════
+ *
+ * HSTS is the only part of "HTTPS" an application can enforce — the
+ * certificate and the redirect belong to the host. It is asserted BOTH ways,
+ * because each half is a different failure:
+ *
+ *   • over TLS it must be present, or the browser learns nothing;
+ *   • over plain HTTP it must be ABSENT. Browsers ignore it there, so sending
+ *     it achieves nothing — and a hardcoded header would pin a LAN-installed
+ *     evaluation host to https for a year with no way to back out. The
+ *     middleware gates on `isSecure()`; this pair proves the gate exists.
+ *
+ * Driven through http-render.php with `forwarded_proto: https`, which is how a
+ * TLS-terminating proxy is simulated here: it sets $_SERVER['HTTPS'] before the
+ * Request is built, so `isSecure()` is genuinely true. Setting VIRA_FORCE_HTTPS
+ * instead does NOT work for this — it is read from the process environment,
+ * which a per-request env map cannot change after the runtime has started.
+ */
+const { spawn } = await import('node:child_process');
+
+async function headerOver(proto) {
+  const spec = path.join(os.tmpdir(), `sec-hsts-${proto}-${process.pid}.json`);
+
+  fs.writeFileSync(spec, JSON.stringify({
+    method: 'GET',
+    uri: '/login',
+    host: 'localhost:8080',
+    cookie: '',
+    post_body: '',
+    content_type: '',
+    accept: 'text/html',
+    forwarded_proto: proto,
+    env: { DB_DATABASE: flow.db },
+  }));
+
+  const out = await new Promise((resolve) => {
+    const child = spawn(process.execPath, [
+      path.join(ROOT, 'docs/tools/php-cli.mjs'),
+      path.join(ROOT, 'tools/http-render.php'),
+      spec,
+    ], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, PHP_WASM_PATH: process.env.PHP_WASM_PATH || '/tmp/phpwasm/node_modules' } });
+
+    let buf = '';
+    child.stdout.on('data', (d) => { buf += d; });
+    child.on('close', () => resolve(buf));
+  });
+
+  return (out.split('\n')
+    .filter((l) => l.toLowerCase().startsWith('vira_header strict-transport-security:'))[0] ?? '')
+    .replace(/^VIRA_HEADER strict-transport-security:\s*/i, '')
+    .trim();
+}
+
+const hstsTls = await headerOver('https');
+const hstsPlain = await headerOver('http');
+
+check('SH-hsts-tls', /max-age=\d+/.test(hstsTls),
+  `over TLS the response carries Strict-Transport-Security${
+    hstsTls ? ` (${hstsTls})` : ' — got nothing'}`);
+
+check('SH-hsts-no-subdomains', hstsTls !== '' && !/includeSubDomains/i.test(hstsTls),
+  `HSTS carries no includeSubDomains: this installs on a shared cPanel host `
+  + `where sibling subdomains are not ours to promise for`);
+
+check('SH-hsts-plain', hstsPlain === '',
+  `over plain HTTP no HSTS is sent, so a LAN install cannot be pinned to HTTPS`);
 
 /* ═══ Isolation ═════════════════════════════════════════════════════════ */
 

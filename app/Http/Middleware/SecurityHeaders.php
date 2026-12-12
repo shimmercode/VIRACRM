@@ -28,6 +28,31 @@ class SecurityHeaders
         $response->headers->set('Referrer-Policy', 'same-origin');
         $response->headers->set('X-Permitted-Cross-Domain-Policies', 'none');
 
+        /*
+         * §10 names HTTPS among the baseline security requirements, and HSTS is
+         * the only part of HTTPS an application can enforce — the certificate and
+         * the redirect are the host's job.
+         *
+         * SENT ONLY OVER TLS, and that condition is not decoration. Browsers
+         * ignore HSTS on a plaintext response, so sending it there achieves
+         * nothing; worse, a hardcoded max-age on a host that is later moved to
+         * TLS would pin every client's browser to https for a year with no way
+         * for the operator to back out — and the owner-acceptance phase runs on
+         * a LAN address over plain HTTP. `secure` is true only when the request
+         * arrived over TLS (or a trusted proxy asserted it), so a plain-HTTP
+         * install is unaffected and cannot be bricked by this header.
+         *
+         * No `includeSubDomains` and no `preload`: this product is installed on a
+         * shared cPanel host where other subdomains exist and are not ours to
+         * make promises about. `preload` is effectively irreversible.
+         */
+        if ($request->isSecure()) {
+            $response->headers->set(
+                'Strict-Transport-Security',
+                'max-age=31536000',
+            );
+        }
+
         // The review environment must never be indexed or archived. The layout
         // already carries a robots meta tag; this is the header-level twin, so
         // the rule survives even for pages rendered without that layout.
