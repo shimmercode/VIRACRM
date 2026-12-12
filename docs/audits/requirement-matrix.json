@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:03:23.677Z",
+  "generatedAt": "2026-12-12T11:07:39.452Z",
   "note": "One row per requirement. null means no source exists for that column; it is not an omission to be filled by guessing.",
   "counts": {
     "requirements": 97,
@@ -8,8 +8,8 @@
     "withTests": 93,
     "withEvidence": 97,
     "byStatus": {
-      "VERIFIED": 69,
-      "PARTIAL": 10,
+      "VERIFIED": 70,
+      "PARTIAL": 9,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
@@ -1502,8 +1502,8 @@
       "tests": [
         "T-SET-01"
       ],
-      "evidence": "Six of the seven §15 configuration areas now have a screen, and each is proven by an effect somewhere other than the screen that made the change: contract types (/settings/contract-types), project types (/settings/project-types), SEO packages (/settings/seo-packages), mandatory accesses (/settings/access-requirements), payroll rules (/settings/payroll-rules) and roles with their permission matrix (/settings/roles). The tables already existed and most were already read by real code; what was missing was any way to change them, so each list was frozen at whatever the seeder wrote. No new configuration structure was created for any of them. \"Project amounts\" is not a separate area — §15 puts it in the same bullet as payroll calculation («نحوه محاسبه حقوق و مبالغ مرتبط با تعداد پروژه‌ها»), and those amounts already exist as payroll_items rows carrying a project_id plus payslips.projects_total. The one open §15 bullet is the PDF template: contract templates are editable, but the project, access and payslip PDFs still have fixed layouts.",
-      "status": "PARTIAL",
+      "evidence": "All TEN §15 configuration areas are now editable. Nine were already screens (contract types, project types, SEO packages, mandatory accesses, payroll rules, roles/permissions, contract expiry warning, reminder interval, project amounts). The tenth was PDF templates: PdfTemplates already existed and was already wired into all three document classes, and the settings screen already rendered it with per-document token help — but NOTHING PROVED AN EDIT REACHED A DOCUMENT, which is the definition of a configuration screen that configures nothing.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {

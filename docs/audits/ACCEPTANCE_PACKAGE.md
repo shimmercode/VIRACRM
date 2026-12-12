@@ -9,8 +9,8 @@
 | | |
 |---|---|
 | شاخه | `arena/3b43de84-viracrm` |
-| فایل‌های تغییر‌یافته | ۵۸ — **درخت کثیف است** |
-| کامیت‌های محلی جلوتر از ریموت | ۲۹۴ |
+| فایل‌های تغییر‌یافته | ۷ — **درخت کثیف است** |
+| کامیت‌های محلی جلوتر از ریموت | ۲۹۵ |
 | Push / Merge / Deploy | **انجام نشده** |
 
 **این بلوک عکس لحظهٔ تولید است، نه وضعیت زنده.** سند نمی‌تواند SHA کامیت
@@ -21,12 +21,12 @@
 
 | کامیت | تاریخ | عنوان |
 |---|---|---|
+| `a28e443` | 2026-12-12 | feat(11.05): confirm every delete, add breadcrumbs everywhere, and audit |
 | `c866ca7` | 2026-12-12 | feat(02.01): build all ten dashboard indicators, and test the numbers |
 | `c9f44b3` | 2026-12-12 | test(15.04): prove an upgrade keeps the data, instead of saying it canno |
 | `4fe8415` | 2026-12-12 | docs(15.06), audit(15.05): write the missing manuals, and test the claim |
 | `83234f2` | 2026-12-12 | fix(verify): make G-5 real, repair PG-1's stale evidence, and close T-SE |
 | `674464c` | 2026-12-12 | feat(g5): run the real Composer 2.7.7 client here, and find what it prov |
-| `00f0adb` | 2026-12-11 | docs(rc3): record the RC3 artifact, its delta from RC2, and the recovery |
 <!-- volatile:end -->
 
 ## ۱. چهار گزارش

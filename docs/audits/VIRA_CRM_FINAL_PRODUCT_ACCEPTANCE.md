@@ -116,8 +116,8 @@
 
 | وضعیت | تعداد | درصد |
 |---|---|---|
-| VERIFIED | **۶۹** | ۷۱.۱٪ |
-| PARTIAL | ۱۰ | ۱۰.۳٪ |
+| VERIFIED | **۷۰** | ۷۲.۲٪ |
+| PARTIAL | ۹ | ۹.۳٪ |
 | BLOCKED | ۵ | ۵.۲٪ |
 | NOT_VERIFIED | ۱ | ۱.۰٪ |
 | OUT_OF_SCOPE | ۱۲ | ۱۲.۴٪ |

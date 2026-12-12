@@ -25,8 +25,8 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 69 |
-| `PARTIAL` | 10 |
+| `VERIFIED` | 70 |
+| `PARTIAL` | 9 |
 | `NOT_VERIFIED` | 1 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **281/397** =
-**70.8%** of contractual weight
+Weighted completion (catalog weights): **285/397** =
+**71.8%** of contractual weight
 is VERIFIED.
 
 ---
@@ -257,27 +257,6 @@ what is missing, and what to do next.
 
 **Remedy:** Pick a gateway, put its credentials in .env, and add a check that a failed send is logged and retried rather than silently dropped. Until then the code path cannot be exercised at all.
 
-### REQ-15.01 — تنظیمات مدیریتی سامانه
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P1 · weight 4 · type `` |
-| **Source** | §۱۵ |
-| **Contractual importance** | required for version 1 |
-
-**What the document asks:**
-
-> هشدار قرارداد، فاصله یادآوری‌ها، انواع قرارداد/پروژه، پکیج سئو، دسترسی‌های الزامی، روش حقوق، مبالغ پروژه، قالب‌های PDF، نقش‌ها و مجوزها، تنظیمات عمومی.
-
-**Where it stands:** Six of the seven §15 configuration areas now have a screen, and each is proven by an effect somewhere other than the screen that made the change: contract types (/settings/contract-types), project types (/settings/project-types), SEO packages (/settings/seo-packages), mandatory accesses (/settings/access-requirements), payroll rules (/settings/payroll-rules) and roles with their permission matrix (/settings/roles). The tables already existed and most were already read by real code; what was missing was any way to change them, so each list was frozen at whatever the seeder wrote. No new configuration structure was created for any of them. "Project amounts" is not a separate area — §15 puts it in the same bullet as payroll calculation («نحوه محاسبه حقوق و مبالغ مرتبط با تعداد پروژه‌ها»), and those amounts already exist as payroll_items rows carrying a project_id plus payslips.projects_total. The one open §15 bullet is the PDF template: contract templates are editable, but the project, access and payslip PDFs still have fixed layouts.
-
-**Evidence:** tools/checks/admin-config.mjs 24/24. Contract types: a type created here is offered by the contract form, a duplicate code is a field error, retiring it removes it from the form. Project types: a new type is selectable AND a project is really created with it (the validator and the model-level HasDomainConstraints guard both read project_types now, so they cannot disagree); retiring a type stops new projects of that kind; the code of a type projects use cannot change. Mandatory accesses: adding a blocking requirement for DESIGN immediately blocks activating a design project — proven on a type other than seo, because all three seeded requirements are for seo and a hard-coded list would have passed for the wrong reason; removing it lifts the block; "blocks" without "required" is refused since blockingFor() needs both. Payroll: a new period is stamped with the approved rule, an unapproved rule is never used even when it is the only one left (storePeriod previously filtered on is_active alone), a method outside PayrollRule::METHODS is refused so no formula can be introduced against OD-16, and approving needs payroll.approve rather than settings.manage. Roles: a granted permission really reaches a user and a missing one really returns 403; a user cannot hand out a permission they do not hold — removing that guard lets an editor grant themselves payroll.approve and the suite drops to 23/24; a role people are attached to cannot be deleted; the screen is closed to anyone without users.manage, which no seeded role holds. route-smoke covers all 30 new routes (152 routes, 0 skipped). FinalizationGate::message() no longer says «پروژه سئو», because which types are gated is data.
-
-**Remaining gap:** Five configuration screens exist and are proven to change behaviour (admin-config 24/24): users/roles, contracts, financial, SEO and tax.
-
-**Remedy:** §15 lists more knobs than those five screens expose. Enumerate the remaining ones from the catalog and add a screen each, with a check per knob that changing it moves the behaviour it controls.
-
 ### REQ-15.03 — Installer امن
 
 | | |
@@ -447,6 +426,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-13.01` | مرحله‌بندی و گیت تأیید | ۱۳ | P1 | docs/CRM_REVIEW_CLIENT_DECISIONS.md |
 | `REQ-14.01` | تست واقعی، بدون Pass صوری | ۱۴ | P0 | tools/checks/phase4-integration.mjs 25/25 walks the nine integration chains end to end over HTTP with the resulting database state asserted at each li… |
 | `REQ-14.02` | Requirements Traceability Matrix | ۱۴ | P0 | docs/REQUIREMENT_CLOSURE.md |
+| `REQ-15.01` | تنظیمات مدیریتی سامانه | ۱۵ | P1 | tests/Feature/PdfTemplatesTest.php, 25 assertions: T-PDF-02 writes a marker into pdf.payslip.footer and requires render() to return it AND requires Pa… |
 | `REQ-15.02` | Backup و Restore تست‌شده | ۱۵ | P0 | app/Services/Backup; tests/Feature/BackupRestoreTest.php — scheduling is NOT REQ-12.07: that requirement is the reminder scheduler (contract §5-2/12) … |
 | `REQ-15.04` | مهاجرت و نسخه‌بندی | ۱۵ | P1 | tools/checks/upgrade-preserves-data.php, now in run-all: builds the schema at migration N, inserts a user and a customer through the old schema's own … |
 | `REQ-15.05` | تنظیمات محیطی (بدون Hardcode) | ۱۵ | P2 | tools/checks/hardcode-audit.mjs, now in run-all: T-HC-01 no credential literal, T-HC-02 no absolute path, T-HC-03 every secret-shaped config key goes … |
