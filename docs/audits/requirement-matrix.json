@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:34:48.132Z",
+  "generatedAt": "2026-12-12T10:54:13.565Z",
   "note": "One row per requirement. null means no source exists for that column; it is not an omission to be filled by guessing.",
   "counts": {
     "requirements": 97,
@@ -8,8 +8,8 @@
     "withTests": 93,
     "withEvidence": 97,
     "byStatus": {
-      "VERIFIED": 67,
-      "PARTIAL": 12,
+      "VERIFIED": 68,
+      "PARTIAL": 11,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
@@ -87,8 +87,8 @@
       "tests": [
         "T-DB-01"
       ],
-      "evidence": "DashboardController + dashboard.blade",
-      "status": "PARTIAL",
+      "evidence": "All TEN indicators the catalog names now render on the dashboard, each a real COUNT gated by the same permission as the list it summarises. The controller docblock said \"§2 asks for exactly five counts\", and that sentence is why five were never built; the traceability row said \"4 of 6\", which was also wrong in both numbers.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {

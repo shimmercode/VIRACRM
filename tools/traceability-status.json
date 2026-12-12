@@ -20,9 +20,9 @@
     "not exercised"
   ],
   "REQ-02.01": [
-    "PARTIAL",
-    "DashboardController + dashboard.blade",
-    "4 of 6 KPI groups"
+    "VERIFIED",
+    "All TEN indicators the catalog names now render on the dashboard, each a real COUNT gated by the same permission as the list it summarises. The controller docblock said \"§2 asks for exactly five counts\", and that sentence is why five were never built; the traceability row said \"4 of 6\", which was also wrong in both numbers.",
+    "tests/Feature/DashboardIndicatorsTest.php: 7 scenarios, 10 assertions. T-KPI-01 asserts all ten are present; T-KPI-02..06 assert each NUMBER equals an independently computed SQL count, so a wrong WHERE clause fails; T-KPI-07 asserts a user without the permission sees NO card rather than a false ۰. Mutation-checked: making open_notes count every note instead of open ones produced \"expected 2, got 4\". Full Feature suite 55/55, 2,306 assertions."
   ],
   "REQ-02.02": [
     "VERIFIED",

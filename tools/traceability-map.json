@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:34:45.246Z",
+  "generatedAt": "2026-12-12T10:54:10.554Z",
   "sources": {
     "catalogue": "docs/requirements/requirements.catalog.yaml",
     "status": "tools/traceability-status.json",
@@ -9,8 +9,8 @@
   "summary": {
     "requirements": 97,
     "byVerificationStatus": {
-      "VERIFIED": 67,
-      "PARTIAL": 12,
+      "VERIFIED": 68,
+      "PARTIAL": 11,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
@@ -101,9 +101,9 @@
     {
       "requirementId": "REQ-02.01",
       "catalogueCr": "CR-02-01",
-      "verificationStatus": "PARTIAL",
-      "note": "DashboardController + dashboard.blade",
-      "evidencePath": "4 of 6 KPI groups",
+      "verificationStatus": "VERIFIED",
+      "note": "All TEN indicators the catalog names now render on the dashboard, each a real COUNT gated by the same permission as the list it summarises. The controller docblock said \"§2 asks for exactly five counts\", and that sentence is why five were never built; the traceability row said \"4 of 6\", which was also wrong in both numbers.",
+      "evidencePath": "tests/Feature/DashboardIndicatorsTest.php: 7 scenarios, 10 assertions. T-KPI-01 asserts all ten are present; T-KPI-02..06 assert each NUMBER equals an independently computed SQL count, so a wrong WHERE clause fails; T-KPI-07 asserts a user without the permission sees NO card rather than a false ۰. Mutation-checked: making open_notes count every note instead of open ones produced \"expected 2, got 4\". Full Feature suite 55/55, 2,306 assertions.",
       "testIds": [
         "T-DB-01",
         "T-DB-02",

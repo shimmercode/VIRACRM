@@ -14,8 +14,8 @@
 
 | وضعیت | تعداد | درصد |
 |-------|------:|-----:|
-| `VERIFIED` | 67 | 69.1% |
-| `PARTIAL` | 12 | 12.4% |
+| `VERIFIED` | 68 | 70.1% |
+| `PARTIAL` | 11 | 11.3% |
 | `NOT_VERIFIED` | 1 | 1.0% |
 | `NOT_IMPLEMENTED` | 0 | 0.0% |
 | `BLOCKED` | 5 | 5.2% |
@@ -65,7 +65,7 @@
 
 | شناسه | REQ | عنوان | اولویت | نوع | وضعیت | شاهد | شکاف | فاز |
 |-------|-----|-------|:------:|-----|-------|------|------|-----|
-| `DSH-001` | `REQ-02.01` | شاخص‌های داشبورد | P1 | doc | **`PARTIAL`** | DashboardController + dashboard.blade | 4 of 6 KPI groups | M1/M3 |
+| `DSH-001` | `REQ-02.01` | شاخص‌های داشبورد | P1 | doc | **`VERIFIED`** | All TEN indicators the catalog names now render on the dashboard, each a real COUNT gated by the same permission as the list it summarises. The controller docblock said "§2 asks for exactly five counts", and that sentence is why five were never built; the traceability row said "4 of 6", which was also wrong in both numbers. | tests/Feature/DashboardIndicatorsTest.php: 7 scenarios, 10 assertions. T-KPI-01 asserts all ten are present; T-KPI-02..06 assert each NUMBER equals an independently computed SQL count, so a wrong WHERE clause fails; T-KPI-07 asserts a user without the permission sees NO card rather than a false ۰. Mutation-checked: making open_notes count every note instead of open ones produced "expected 2, got 4". Full Feature suite 55/55, 2,306 assertions. | — |
 | `DSH-002` | `REQ-02.02` | کارتابل تفکیک‌شده | P1 | doc | **`VERIFIED`** | کارتابل page + completion: tools/checks/work-item-flow.mjs 13/13 (run in the roster) | tools/checks/work-item-flow.mjs; tools/checks/run-all.mjs | — |
 | `DSH-003` | `REQ-02.03` | ناوبری مستقیم از اعلان به رکورد | P1 | doc | **`VERIFIED`** | کلیک روی هر اعلان داشبورد کاربر را به پروندهٔ مرتبط می‌برد. | tools/checks/phase4-integration.mjs P4-G3: every alert on the dashboard is a link to the record it warns about, not a count — کارتابل tasks → /work-items/{id} (9 in the test run), contract expiry warnings → /contracts/{id}, open notes → /notes/{id}/edit, and the five count tiles → the filtered index behind them. This was a real gap: the کارتابل rows were plain <li> text, so the one thing the task list could not do was take the user to the work it was describing. The anchor carries a new .v-task__link rule in resources/css/pages.css that takes over .v-task's inner flex layout, because wrapping the row without it collapsed the dot, meta and date into one underlined string. | — |
 | `DSH-004` | `REQ-02.04` | هشدار انقضای قرارداد با آستانه قابل تنظیم | P1 | doc | **`VERIFIED`** | settings-driven expiringWithin() | app/Models/Contract.php; tests/Feature/FinalizationGateTest.php | — |

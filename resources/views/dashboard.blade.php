@@ -54,11 +54,57 @@
             </div>
         @endif
 
+        @if ($counts['due_today_work'] !== null)
+            <div class="v-stat v-stat--static">
+                <span class="v-stat__label">سررسید امروز</span>
+                <span class="v-stat__value">{{ $persian($counts['due_today_work']) }}</span>
+                <span class="v-stat__hint">مهلت امروز، هنوز دیر نشده</span>
+            </div>
+        @endif
+
         @if ($counts['overdue_tasks'] !== null)
             <div class="v-stat {{ $counts['overdue_tasks'] > 0 ? 'v-stat--danger' : '' }} v-stat--static">
                 <span class="v-stat__label">کارهای عقب‌افتاده</span>
                 <span class="v-stat__value">{{ $persian($counts['overdue_tasks']) }}</span>
                 <span class="v-stat__hint">مهلت گذشته</span>
+            </div>
+        @endif
+
+        {{--
+            The five cards below complete §2's list. Each is @if-guarded on null,
+            because null means "you may not see this", not "zero". Printing ۰ for
+            a permission the user lacks would be a false statement about the data.
+        --}}
+
+        @if ($counts['overdue_invoices'] !== null)
+            <div class="v-stat {{ $counts['overdue_invoices'] > 0 ? 'v-stat--danger' : '' }} v-stat--static">
+                <span class="v-stat__label">فاکتورهای موعددار</span>
+                <span class="v-stat__value">{{ $persian($counts['overdue_invoices']) }}</span>
+                <span class="v-stat__hint">صادرشده، پرداخت‌نشده، گذشته از مهلت</span>
+            </div>
+        @endif
+
+        @if ($counts['overdue_reports'] !== null)
+            <div class="v-stat {{ $counts['overdue_reports'] > 0 ? 'v-stat--danger' : '' }} v-stat--static">
+                <span class="v-stat__label">گزارش‌های موعددار</span>
+                <span class="v-stat__value">{{ $persian($counts['overdue_reports']) }}</span>
+                <span class="v-stat__hint">گزارش ماهانهٔ ارسال‌نشده</span>
+            </div>
+        @endif
+
+        @if ($counts['open_notes'] !== null)
+            <div class="v-stat v-stat--static">
+                <span class="v-stat__label">یادداشت‌های باز</span>
+                <span class="v-stat__value">{{ $persian($counts['open_notes']) }}</span>
+                <span class="v-stat__hint">هنوز بسته نشده</span>
+            </div>
+        @endif
+
+        @if ($counts['completed_actions'] !== null)
+            <div class="v-stat v-stat--static">
+                <span class="v-stat__label">اقدامات انجام‌شده</span>
+                <span class="v-stat__value">{{ $persian($counts['completed_actions']) }}</span>
+                <span class="v-stat__hint">کل کارهای تمام‌شده</span>
             </div>
         @endif
     </section>

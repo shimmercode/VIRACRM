@@ -25,8 +25,8 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 67 |
-| `PARTIAL` | 12 |
+| `VERIFIED` | 68 |
+| `PARTIAL` | 11 |
 | `NOT_VERIFIED` | 1 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **274/397** =
-**69.0%** of contractual weight
+Weighted completion (catalog weights): **278/397** =
+**70.0%** of contractual weight
 is VERIFIED.
 
 ---
@@ -88,27 +88,6 @@ what is missing, and what to do next.
 **Remaining gap:** No code path calls the WordPress site: grep finds no outbound HTTP to the main domain, and the CRM has its own database and session.
 
 **Remedy:** Add a check that fails if any config value or route points at the WordPress host, then simulate a WordPress outage. Until a test exists this stays NOT_VERIFIED rather than being claimed.
-
-### REQ-02.01 — شاخص‌های داشبورد
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P1 · weight 4 · type `` |
-| **Source** | §۲ |
-| **Contractual importance** | required for version 1 |
-
-**What the document asks:**
-
-> تعداد مشتریان، قراردادهای فعال، قراردادهای نزدیک انقضا، پروژه‌های فعال، کارهای سررسیدشده، فاکتورهای موعددار، گزارش‌های موعددار، یادداشت‌های باز، موارد عقب‌افتاده، اقدامات انجام‌شده.
-
-**Where it stands:** DashboardController + dashboard.blade
-
-**Evidence:** 4 of 6 KPI groups
-
-**Remaining gap:** The dashboard renders count tiles for customers, active contracts and expiring contracts, each linking to its list, plus the کارتابل groups.
-
-**Remedy:** §2-1 names ten indicators. Add the missing ones (invoiced items, due reports, open notes, overdue items, completed actions) as tiles or as کارتابل sections, each reconciled against SQL the way work-item-report.mjs does.
 
 ### REQ-03.05 — جلوگیری از ثبت مشتری تکراری
 
@@ -437,6 +416,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 |---|---|---|---|---|
 | `REQ-01.01` | استقلال کامل نرم‌افزار از وردپرس | ۱ | P0 | composer.json; tools/checks/composer-integrity.mjs |
 | `REQ-01.02` | دیتابیس مستقل و ساب‌دامین مستقل | ۱ | P0 | routes/web.php; config/database.php |
+| `REQ-02.01` | شاخص‌های داشبورد | ۲ | P1 | tests/Feature/DashboardIndicatorsTest.php: 7 scenarios, 10 assertions. T-KPI-01 asserts all ten are present; T-KPI-02..06 assert each NUMBER equals an… |
 | `REQ-02.02` | کارتابل تفکیک‌شده | ۲ | P1 | tools/checks/work-item-flow.mjs; tools/checks/run-all.mjs |
 | `REQ-02.03` | ناوبری مستقیم از اعلان به رکورد | ۲ | P1 | tools/checks/phase4-integration.mjs P4-G3: every alert on the dashboard is a link to the record it warns about, not a count — کارتابل tasks → /work-it… |
 | `REQ-02.04` | هشدار انقضای قرارداد با آستانه قابل تنظیم | ۲ | P1 | app/Models/Contract.php; tests/Feature/FinalizationGateTest.php |

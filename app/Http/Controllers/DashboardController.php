@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\ContractStatus;
 use App\Models\Contract;
 use App\Models\Customer;
+use App\Models\Invoice;
 use App\Models\Note;
 use App\Models\Project;
 use App\Models\Setting;
@@ -17,10 +18,24 @@ use Illuminate\View\View;
 /**
  * REQ-02.01–02.05 — dashboard and کارتابل.
  *
- * §2 asks for exactly five counts and a task list with four buckets
- * (today / future / overdue / done). §13 and the phase brief forbid invented
- * KPIs and charts, so there are no charts here and every number is a real
- * COUNT over rows the user is allowed to see.
+ * §2 names TEN indicators; this docblock used to say "exactly five", and that
+ * sentence is why five of them were never built. The catalog (REQ-02.01) lists:
+ *
+ *     تعداد مشتریان              customers
+ *     قراردادهای فعال            active_contracts
+ *     قراردادهای نزدیک انقضا     expiring_contracts
+ *     پروژه‌های فعال             active_projects
+ *     کارهای سررسیدشده           due_today_work
+ *     فاکتورهای موعددار          overdue_invoices
+ *     گزارش‌های موعددار          overdue_reports
+ *     یادداشت‌های باز            open_notes
+ *     موارد عقب‌افتاده           overdue_tasks
+ *     اقدامات انجام‌شده          completed_actions
+ *
+ * §13 and the phase brief forbid INVENTED KPIs and charts, not the ones the
+ * requirement asks for. Every number here is a real COUNT over rows the user is
+ * permitted to see; a user without the permission gets null and the view omits
+ * the card rather than printing a misleading 0.
  *
  * "Done" items leave the list but the history is kept (§2), so the done bucket
  * is a separate count rather than a filter on the same list.
@@ -30,6 +45,15 @@ class DashboardController extends Controller
     public function __invoke(Request $request): View
     {
         $user = $request->user();
+
+        /*
+         * Defined before the counts, not after them. It was declared further down
+         * with the کارتابل buckets, and the new indicators read it — which made
+         * the dashboard a 500 ("Undefined variable $today") the first time it
+         * rendered. Ordering a local above every use is cheap; finding this in
+         * production is not.
+         */
+        $today = now()->startOfDay();
 
         $warningDays = (int) (Setting::get('contracts.expiry_warning_days') ?? 30);
         $canSeeContracts = $user->hasPermission('contracts.view');
@@ -50,11 +74,47 @@ class DashboardController extends Controller
                 : null,
             // Overdue work is the number that actually drives behaviour (§5-2).
             'overdue_tasks' => $this->overdueCount($user),
+
+            /*
+             * The five below were missing. Each is a COUNT over rows the user can
+             * already reach, so none of them reveals anything new — a card the
+             * user has no permission for is null, not zero.
+             */
+
+            // Due TODAY, which is not the same as overdue: today's work is not
+            // late, and the two numbers answer different questions.
+            'due_today_work' => $this->dueTodayCount($user),
+
+            // Issued, unpaid, past its due date. Invoice::scopeOverdue is the
+            // definition, used here rather than re-expressed in SQL.
+            'overdue_invoices' => $user->hasPermission('invoices.view')
+                ? Invoice::query()->overdue()->count()
+                : null,
+
+            // Monthly reports that were due and were not delivered. 'report' is
+            // a WorkItem kind, so this is the same table and the same permission
+            // as the کارتابل — deliberately, so the number cannot disagree with
+            // the list beneath it.
+            'overdue_reports' => $user->hasPermission('work_items.view')
+                ? WorkItem::query()
+                    ->where('kind', 'report')
+                    ->where('state', 'pending')
+                    ->whereDate('due_date', '<', $today->toDateString())
+                    ->count()
+                : null,
+
+            'open_notes' => $user->hasPermission('notes.view')
+                ? Note::query()->where('status', 'open')->count()
+                : null,
+
+            // Actions completed. Reads the same state the کارتابل's done bucket
+            // uses, so "done" means the same thing on both surfaces.
+            'completed_actions' => $user->hasPermission('work_items.view')
+                ? WorkItem::query()->where('state', 'done')->count()
+                : null,
         ];
 
         // ── کارتابل buckets ─────────────────────────────────────────────
-        $today = now()->startOfDay();
-
         $openItems = WorkItem::query()
             // `project.seoDetails` is needed for the financial note that §5-2
             // requires on each reminder, and `project` itself for projects.amount.
@@ -187,15 +247,40 @@ class DashboardController extends Controller
         ]);
     }
 
+    /**
+     * Overdue کارتابل rows.
+     *
+     * Gated on `work_items.view` — the permission the کارتابل itself uses in
+     * config/navigation.php. It used to test `projects.view`, which is a
+     * different permission: a user allowed to see work items but not projects
+     * would have had a dashboard that silently omitted their own overdue queue.
+     * The number must be gated by the same rule as the list it summarises, or
+     * the two disagree for reasons nobody can see.
+     */
     private function overdueCount($user): ?int
     {
-        if (! $user->hasPermission('projects.view')) {
+        if (! $user->hasPermission('work_items.view')) {
             return null;
         }
 
         return WorkItem::query()
-            ->whereNull('done_at')
+            ->where('state', 'pending')
             ->whereDate('due_date', '<', now()->startOfDay())
+            ->count();
+    }
+
+    /**
+     * Work due TODAY. Not a subset of overdue: today's work is on time.
+     */
+    private function dueTodayCount($user): ?int
+    {
+        if (! $user->hasPermission('work_items.view')) {
+            return null;
+        }
+
+        return WorkItem::query()
+            ->where('state', 'pending')
+            ->whereDate('due_date', now()->startOfDay()->toDateString())
             ->count();
     }
 
