@@ -51,7 +51,20 @@ set -euo pipefail
 
 WORK="${VIRA_BROWSER_WORK:-/tmp/vira-browser}"
 CHROMIUM_VERSION="${VIRA_CHROMIUM_PKG_VERSION:-158.0.1}"
-PW_VERSION="${VIRA_PLAYWRIGHT_VERSION:-1.65.2}"
+# TWO THINGS MUST AGREE: THE BROWSER BUILD AND THE PLAYWRIGHT VERSION.
+#
+# The browser here is @sparticuz/chromium -- Chrome 158. Its one unmet need is
+# the NSS_3.30 symbol node, which the forwarding libnss3.so built in step 3
+# supplies; with that shim in LD_LIBRARY_PATH the binary starts and reports
+# "Chromium 158.0.8127.0".
+#
+# Pinning Playwright to 1.44 was tried and is WRONG: the pairing that matters is
+# not "old Playwright for old browser" but "Playwright that speaks this
+# browser's protocol". Against Chrome 158, 1.44 fails inside page.fill() with
+# "Cannot read property 'call' of undefined" — a mismatch inside the injected
+# automation script, not a missing DOM API. 1.58, 1.62 and 1.66 all drive it
+# correctly, so the newest of those is used.
+PW_VERSION="${VIRA_PLAYWRIGHT_VERSION:-1.66.0}"
 
 say() { printf '  %s\n' "$*"; }
 step() { printf '\n── %s\n' "$*"; }
@@ -222,19 +235,46 @@ if [ "$MISSING" != "0" ]; then
 fi
 say "0 missing libraries"
 
-VERSION=$(LD_LIBRARY_PATH="$LIBS" timeout 120 /tmp/chromium --version 2>&1 | head -1)
-say "$VERSION"
+#
+# SIGPIPE, NOT A MISSING BROWSER.
+#
+# `set -o pipefail` plus `| head -1` makes the PIPELINE fail whenever chromium
+# writes more than one line: head exits after the first, chromium's next write
+# gets EPIPE, and the shell reports the whole assignment as failed. Under
+# `set -e` that aborts the script -- here, right before the step that installs
+# playwright-core, so the one component the suites actually import was the one
+# that never got installed, and the failure looked like a browser problem.
+#
+# Capturing the whole output and taking the first line afterwards removes the
+# pipe, so there is nothing to SIGPIPE.
+VERSION=$(LD_LIBRARY_PATH="$LIBS" timeout 120 /tmp/chromium --version 2>&1 || true)
+VERSION=${VERSION%%$'\n'*}
+say "${VERSION:-chromium --version produced no output}"
 
 # ── 5. playwright-core ────────────────────────────────────────────────────
 step "playwright-core@$PW_VERSION"
 PW_DIR="${VIRA_PLAYWRIGHT:-/tmp/browser/node_modules}"
-if [ -d "$PW_DIR/playwright-core" ]; then
-    say "already installed at $PW_DIR"
+
+# ASK WHAT IS INSTALLED, NOT WHETHER THE DIRECTORY EXISTS.
+#
+# This used to test `[ -d "$PW_DIR/playwright-core" ]`, so any previous
+# install -- including one at an INCOMPATIBLE version that would fail every
+# page.fill() -- satisfied the check and the script reported success. The
+# version is the thing that matters here, so the version is the thing read.
+INSTALLED=""
+if [ -f "$PW_DIR/playwright-core/package.json" ]; then
+    INSTALLED=$(node -e 'process.stdout.write(require(process.argv[1]).version)' \
+        "$PW_DIR/playwright-core/package.json" 2>/dev/null || true)
+fi
+
+if [ "$INSTALLED" = "$PW_VERSION" ]; then
+    say "playwright-core@$PW_VERSION already installed at $PW_DIR"
 else
+    [ -n "$INSTALLED" ] && say "replacing playwright-core@$INSTALLED with $PW_VERSION"
     mkdir -p "$(dirname "$PW_DIR")"
     ( cd "$(dirname "$PW_DIR")" &&
       npm i --no-audit --no-fund "playwright-core@$PW_VERSION" >/dev/null 2>&1 )
-    say "installed at $PW_DIR"
+    say "installed playwright-core@$PW_VERSION at $PW_DIR"
 fi
 
 printf '\nChromium is runnable. Use tools/dev/browser-env.sh to run a suite.\n'

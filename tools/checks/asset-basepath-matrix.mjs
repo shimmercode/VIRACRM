@@ -174,14 +174,15 @@ const requireFrom = createRequire(path.resolve(process.env.VIRA_PLAYWRIGHT || '/
 const { chromium } = requireFrom('playwright-core');
 
 const browser = await chromium.launch({
-  executablePath: process.env.VIRA_CHROMIUM || '/tmp/chromium/package/chromium-bin',
+  executablePath: process.env.VIRA_CHROMIUM || '/tmp/chromium',
   args: [
     '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu',
     '--host-resolver-rules=MAP crm.local 127.0.0.1',
   ],
   env: {
     ...process.env,
-    LD_LIBRARY_PATH: process.env.VIRA_CHROMIUM_LIBS || '/tmp/chromium/libs/lib:/tmp/chromium/libs/lib64',
+    LD_LIBRARY_PATH: [process.env.VIRA_CHROMIUM_LIBS, process.env.LD_LIBRARY_PATH,
+      '/tmp/chromium/libs/lib:/tmp/chromium/libs/lib64'].filter(Boolean).join(':'),
   },
 });
 

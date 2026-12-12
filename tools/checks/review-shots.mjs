@@ -51,7 +51,7 @@ for (const block of configSrc.split("[\n")) {
 }
 
 const browser = await chromium.launch({
-  executablePath: process.env.VIRA_CHROMIUM || '/tmp/chromium/package/chromium-bin',
+  executablePath: process.env.VIRA_CHROMIUM || '/tmp/chromium',
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--font-render-hinting=none'],
   env: {
     ...process.env,

@@ -93,7 +93,7 @@ const requireFrom = createRequire(path.resolve(process.env.VIRA_PLAYWRIGHT || '/
 const { chromium } = requireFrom('playwright-core');
 
 const browser = await chromium.launch({
-  executablePath: process.env.VIRA_CHROMIUM || '/tmp/chromium/package/chromium-bin',
+  executablePath: process.env.VIRA_CHROMIUM || '/tmp/chromium',
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'],
   env: {
     ...process.env,

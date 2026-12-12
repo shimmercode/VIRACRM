@@ -107,6 +107,20 @@ export async function startBrowserFlow(
       PHP_WASM_PATH: process.env.PHP_WASM_PATH || '/tmp/phpwasm/node_modules',
       // The renderer forwards this to every request it handles.
       DB_DATABASE: db,
+      /*
+       * APP_ENV, BECAUSE A MISSING ONE IS NOT A NEUTRAL ONE.
+       *
+       * Laravel without APP_ENV behaves as `production`, and config/review.php
+       * only allows its surface in local/review/testing. So the review suites
+       * got a 404 on /review, while simultaneously signalling 403 semantics
+       * about authorization — a 404 that looks like an access-control bypass
+       * and is actually the environment guard doing its job.
+       *
+       * The suites are test runs, so they say so. This is a default, not an
+       * override: a suite that sets APP_ENV (tls-proxy deliberately starts
+       * `production` to prove the fail-safe) keeps its own value.
+       */
+      APP_ENV: process.env.APP_ENV || 'testing',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -153,7 +167,20 @@ export async function startBrowserFlow(
   }
 
   const browser = await chromium.launch({
-    executablePath: process.env.VIRA_CHROMIUM || '/tmp/chromium/package/chromium-bin',
+    /*
+     * THE DEFAULT HAS TO MATCH WHAT THE PROVISIONER WRITES.
+     *
+     * This said '/tmp/chromium/package/chromium-bin', a path that
+     * tools/dev/provision-chromium.sh has never produced — it extracts the
+     * binary to /tmp/chromium. So provisioning succeeded, the launcher then
+     * looked somewhere else, and the suites reported "executable doesn't
+     * exist", which reads as a missing browser rather than a wrong path.
+     *
+     * run-all.mjs documents VIRA_CHROMIUM=/tmp/chromium as the default it
+     * exports; when the variable is absent the honest fallback is the same
+     * path, not a second opinion about it.
+     */
+    executablePath: process.env.VIRA_CHROMIUM || '/tmp/chromium',
     args: [
       '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--font-render-hinting=none',
       // Suites that need a named origin (a same-origin iframe wrapper) map it
@@ -162,8 +189,26 @@ export async function startBrowserFlow(
     ],
     env: {
       ...process.env,
-      LD_LIBRARY_PATH: process.env.VIRA_CHROMIUM_LIBS
-        || '/tmp/chromium/libs/lib:/tmp/chromium/libs/lib64',
+      /*
+       * LD_LIBRARY_PATH: THE VARIABLE THAT WAS BEING THROWN AWAY.
+       *
+       * run-all.mjs prepends VIRA_CHROMIUM_LIBS to LD_LIBRARY_PATH precisely so
+       * that it reaches the child processes it spawns. This block then replaced
+       * the whole variable with a different, hardcoded pair of directories --
+       * so the browser was launched against a library path nobody had populated,
+       * failed to load libnss3, and died before Playwright could speak to it.
+       * The error was "Target page, context or browser has been closed", which
+       * points at the page rather than at the missing libraries.
+       *
+       * Now the explicit variable wins, then the inherited path, and only then
+       * the historical fallback -- appended, not substituted, so a machine that
+       * genuinely uses the old layout still works.
+       */
+      LD_LIBRARY_PATH: [
+        process.env.VIRA_CHROMIUM_LIBS,
+        process.env.LD_LIBRARY_PATH,
+        '/tmp/chromium/libs/lib:/tmp/chromium/libs/lib64',
+      ].filter(Boolean).join(':'),
     },
   });
 

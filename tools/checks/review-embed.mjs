@@ -36,6 +36,21 @@ import { startBrowserFlow } from './lib/browser-flow.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
+/*
+ * MOUNT THE SURFACE THIS SUITE IS ABOUT.
+ *
+ * bootstrap/app.php only registers routes/review.php when config('review.enabled')
+ * is true, and that reads VIRA_REVIEW_ENABLED. Without this line every /review
+ * URL is a 404, so the suite reported "catalogue renders: صفحه پیدا نشد" -- five
+ * failures that read as a broken review environment and were really a suite
+ * asking about a surface it had not switched on.
+ *
+ * review-authz.mjs sets this before starting its server for the same reason. The
+ * two suites check different things about the same surface, so they have to ask
+ * for the same surface.
+ */
+process.env.VIRA_REVIEW_ENABLED = 'true';
+
 const results = [];
 const record = (name, ok, detail) => {
   results.push({ name, ok, detail });

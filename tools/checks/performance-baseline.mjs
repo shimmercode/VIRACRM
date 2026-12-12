@@ -220,7 +220,7 @@ try {
     tool: 'tools/checks/performance-baseline.mjs',
     browser: `Chromium ${browser.version()}`,
     playwright: 'playwright-core',
-    chromiumPath: process.env.VIRA_CHROMIUM || '/tmp/chromium/package/chromium-bin',
+    chromiumPath: process.env.VIRA_CHROMIUM || '/tmp/chromium',
     node: process.version,
     runtime: 'PHP-WASM interpreter via tools/dev-server.mjs',
     network: 'loopback (127.0.0.1), no throttling, no CDN',
