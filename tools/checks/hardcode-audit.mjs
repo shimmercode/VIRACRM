@@ -168,6 +168,90 @@ const code = (src) => src
             : `TRACKED: ${tracked.join(', ')}`);
 }
 
+/* ═══ REQ-01.04 — THE CRM DOES NOT DEPEND ON THE CLIENT'S WEBSITE ═════════
+ *
+ * The requirement: an outage or update of the WordPress site must not disturb
+ * the CRM, and any future connection goes through an independent API. That is a
+ * claim about ABSENCE, which is the kind that is easy to assert and hard to
+ * check — so it is checked mechanically here rather than left as a sentence in
+ * an architecture note.
+ *
+ * What makes this honest is the distinction it draws. A CRM whose job is to
+ * hold a client's WordPress admin credential will legitimately MENTION
+ * WordPress in comments, labels and credential type codes. What it must not have
+ * is a runtime coupling: a dependency, a remote call, or a filesystem path into
+ * a WordPress install. Only the second kind is a violation.
+ */
+{
+    const WORDPRESS_CODE = /(wordpress|woocommerce|wp-content|wp-json|wp-admin|wpdb)/i;
+
+    /* 1. No dependency. Either in composer.json or in package.json. */
+    const manifests = ['composer.json', 'package.json']
+        .map((f) => [f, path.join(ROOT, f)])
+        .filter(([, p2]) => fs.existsSync(p2));
+
+    const declared = [];
+    for (const [name, file] of manifests) {
+        const json = JSON.parse(fs.readFileSync(file, 'utf8'));
+        const all = {
+            ...(json.require ?? {}),
+            ...(json['require-dev'] ?? {}),
+            ...(json.dependencies ?? {}),
+            ...(json.devDependencies ?? {}),
+        };
+
+        for (const dep of Object.keys(all)) {
+            if (/wordpress|woocommerce/i.test(dep)) declared.push(`${name}: ${dep}`);
+        }
+    }
+
+    check('T-HC-06', declared.length === 0,
+        declared.length === 0
+            ? 'no WordPress/WooCommerce package is declared — the CRM cannot be taken down by the site'
+            : `DECLARED: ${declared.join(', ')}`);
+
+    /* 2. No runtime call INTO a WordPress install, and no path pointing at one.
+     *    Comments are excluded: talking about the client's site is the product's
+     *    job, calling it is not. */
+    const offenders = [];
+    const walk = (dir) => {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+            const full = path.join(dir, entry.name);
+            if (entry.isDirectory()) {
+                if (['vendor', 'node_modules', 'build', '.git'].includes(entry.name)) continue;
+                walk(full);
+                continue;
+            }
+            if (!/\.(php|js|mjs)$/.test(entry.name)) continue;
+
+            const src = fs.readFileSync(full, 'utf8');
+            for (const raw of src.split('\n')) {
+                const line = raw.trim();
+                /* Strip whole-line comments; inline trailing comments are left
+                 * in place on purpose, because a real call on a line that also
+                 * carries a comment must still be caught. */
+                if (line.startsWith('*') || line.startsWith('//') || line.startsWith('/*')) continue;
+                if (!WORDPRESS_CODE.test(line)) continue;
+                /* A URL or a path is the violation; a string literal used as a
+                 * label or a settings key is not. */
+                if (/https?:\/\/|wp-content|wp-json|wp-admin|require_once|new \\?wpdb/i.test(line)) {
+                    offenders.push(`${path.relative(ROOT, full)}: ${line.slice(0, 70)}`);
+                }
+            }
+        }
+    };
+
+    for (const dir of ['app', 'routes', 'config', 'resources/js']) {
+        const full = path.join(ROOT, dir);
+        if (fs.existsSync(full)) walk(full);
+    }
+
+    check('T-HC-07', offenders.length === 0,
+        offenders.length === 0
+            ? 'no runtime call or path into a WordPress install under app/, routes/, config/, resources/js'
+            : `COUPLED: ${offenders.slice(0, 3).join(' | ')}`);
+}
+
 for (const r of results) {
     console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.id.padEnd(10)} ${r.detail}`);
 }

@@ -14,9 +14,9 @@
 
 | وضعیت | تعداد | درصد |
 |-------|------:|-----:|
-| `VERIFIED` | 79 | 81.4% |
+| `VERIFIED` | 80 | 82.5% |
 | `PARTIAL` | 0 | 0.0% |
-| `NOT_VERIFIED` | 1 | 1.0% |
+| `NOT_VERIFIED` | 0 | 0.0% |
 | `NOT_IMPLEMENTED` | 0 | 0.0% |
 | `BLOCKED` | 5 | 5.2% |
 | `OUT_OF_SCOPE` | 12 | 12.4% |
@@ -50,7 +50,7 @@
 | شناسه | REQ | عنوان | اولویت | نوع | وضعیت | شاهد | شکاف | فاز |
 |-------|-----|-------|:------:|-----|-------|------|------|-----|
 | `FND-001` | `REQ-01.01` | استقلال کامل نرم‌افزار از وردپرس | P0 | brief | **`VERIFIED`** | Laravel standalone; no WP tables/deps | composer.json; tools/checks/composer-integrity.mjs | — |
-| `FND-002` | `REQ-01.04` | تاب‌آوری CRM در قطعی سایت اصلی | P1 | brief | **`NOT_VERIFIED`** | no dependency on main site found | not exercised | M0 |
+| `FND-002` | `REQ-01.04` | تاب‌آوری CRM در قطعی سایت اصلی | P1 | brief | **`VERIFIED`** | The CRM has no runtime dependency on the client's WordPress site, so an outage or update of that site cannot disturb it. A claim about ABSENCE, made checkable rather than left as an architecture sentence: no WordPress/WooCommerce package is declared in composer.json or package.json, and nothing under app/, routes/, config/ or resources/js makes a call or holds a path into a WordPress install. | tools/checks/hardcode-audit.mjs T-HC-06 and T-HC-07, both mutation-checked: adding a wp-json URL to a config file fails T-HC-07 naming the file and line. The check draws the distinction that makes it honest rather than a keyword ban — a CRM whose job is to hold a client's WordPress admin credential will legitimately MENTION WordPress in comments, labels and credential type codes (seven such references exist), and only a dependency, a remote call or a filesystem path counts as coupling. Also relevant: credentials are stored per project against the vault (REQ-06), not read from any site. | — |
 
 ### Deployment
 

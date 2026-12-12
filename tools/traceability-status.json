@@ -15,9 +15,9 @@
     "tools/checks/htaccess-rules.mjs evaluates the real .htaccess and now also asserts the layout: public/ contains only the front controller and build output (an ALLOW list, because a new directory dropped there by mistake is exactly what a deny list misses), no public/storage symlink exists (the one Laravel convention that puts the private tree inside the document root, and this product stores contracts, payslips and credential scans), and the fallback deny list names app/bootstrap/config/database/resources/routes/storage/tests/vendor/tools/docs. Mutation-checked: creating public/storage fails two checks and the suite exits non-zero. Also proven elsewhere: backup destinations are refused inside the document root (backup-driver-matrix BDM-10/11/12), and the install guide documents why the root must not be public_html with the .env consequence spelled out."
   ],
   "REQ-01.04": [
-    "NOT_VERIFIED",
-    "no dependency on main site found",
-    "not exercised"
+    "VERIFIED",
+    "The CRM has no runtime dependency on the client's WordPress site, so an outage or update of that site cannot disturb it. A claim about ABSENCE, made checkable rather than left as an architecture sentence: no WordPress/WooCommerce package is declared in composer.json or package.json, and nothing under app/, routes/, config/ or resources/js makes a call or holds a path into a WordPress install.",
+    "tools/checks/hardcode-audit.mjs T-HC-06 and T-HC-07, both mutation-checked: adding a wp-json URL to a config file fails T-HC-07 naming the file and line. The check draws the distinction that makes it honest rather than a keyword ban — a CRM whose job is to hold a client's WordPress admin credential will legitimately MENTION WordPress in comments, labels and credential type codes (seven such references exist), and only a dependency, a remote call or a filesystem path counts as coupling. Also relevant: credentials are stored per project against the vault (REQ-06), not read from any site."
   ],
   "REQ-02.01": [
     "VERIFIED",

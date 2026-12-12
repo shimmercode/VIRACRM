@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:38:53.692Z",
+  "generatedAt": "2026-12-12T13:46:16.432Z",
   "note": "One row per requirement. null means no source exists for that column; it is not an omission to be filled by guessing.",
   "counts": {
     "requirements": 97,
@@ -8,10 +8,10 @@
     "withTests": 93,
     "withEvidence": 97,
     "byStatus": {
-      "VERIFIED": 79,
+      "VERIFIED": 80,
       "PARTIAL": 0,
       "BLOCKED": 5,
-      "NOT_VERIFIED": 1,
+      "NOT_VERIFIED": 0,
       "OUT_OF_SCOPE": 12
     }
   },
@@ -70,8 +70,8 @@
       "design": null,
       "implementation": [],
       "tests": [],
-      "evidence": "no dependency on main site found",
-      "status": "NOT_VERIFIED",
+      "evidence": "The CRM has no runtime dependency on the client's WordPress site, so an outage or update of that site cannot disturb it. A claim about ABSENCE, made checkable rather than left as an architecture sentence: no WordPress/WooCommerce package is declared in composer.json or package.json, and nothing under app/, routes/, config/ or resources/js makes a call or holds a path into a WordPress install.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {

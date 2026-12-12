@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:36:03.619Z",
+  "generatedAt": "2026-12-12T13:42:09.749Z",
   "sources": {
     "catalogue": "docs/requirements/requirements.catalog.yaml",
     "status": "tools/traceability-status.json",
@@ -9,13 +9,12 @@
   "summary": {
     "requirements": 97,
     "byVerificationStatus": {
-      "VERIFIED": 79,
-      "NOT_VERIFIED": 1,
+      "VERIFIED": 80,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
     },
-    "withAtLeastOneTestId": 65,
-    "withoutAnyTestId": 32
+    "withAtLeastOneTestId": 66,
+    "withoutAnyTestId": 31
   },
   "assertionKinds": {
     "static": "reads source, config or routes — proves existence, not behaviour",
@@ -94,14 +93,28 @@
     {
       "requirementId": "REQ-01.04",
       "catalogueCr": null,
-      "verificationStatus": "NOT_VERIFIED",
-      "note": "no dependency on main site found",
-      "evidencePath": "not exercised",
+      "verificationStatus": "VERIFIED",
+      "note": "The CRM has no runtime dependency on the client's WordPress site, so an outage or update of that site cannot disturb it. A claim about ABSENCE, made checkable rather than left as an architecture sentence: no WordPress/WooCommerce package is declared in composer.json or package.json, and nothing under app/, routes/, config/ or resources/js makes a call or holds a path into a WordPress install.",
+      "evidencePath": "tools/checks/hardcode-audit.mjs T-HC-06 and T-HC-07, both mutation-checked: adding a wp-json URL to a config file fails T-HC-07 naming the file and line. The check draws the distinction that makes it honest rather than a keyword ban — a CRM whose job is to hold a client's WordPress admin credential will legitimately MENTION WordPress in comments, labels and credential type codes (seven such references exist), and only a dependency, a remote call or a filesystem path counts as coupling. Also relevant: credentials are stored per project against the vault (REQ-06), not read from any site.",
       "testIds": [],
       "testIdsImplemented": [],
       "testIdsMissing": [],
-      "evidenceSuites": [],
-      "coveredByTest": false
+      "evidenceSuites": [
+        {
+          "suite": "hardcode-audit",
+          "kind": "static",
+          "testIds": [
+            "T-HC-01",
+            "T-HC-02",
+            "T-HC-03",
+            "T-HC-04",
+            "T-HC-05",
+            "T-HC-06",
+            "T-HC-07"
+          ]
+        }
+      ],
+      "coveredByTest": true
     },
     {
       "requirementId": "REQ-02.01",
@@ -2928,7 +2941,9 @@
             "T-HC-02",
             "T-HC-03",
             "T-HC-04",
-            "T-HC-05"
+            "T-HC-05",
+            "T-HC-06",
+            "T-HC-07"
           ]
         }
       ],

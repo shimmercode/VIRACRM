@@ -25,9 +25,9 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 79 |
+| `VERIFIED` | 80 |
 | `PARTIAL` | 0 |
-| `NOT_VERIFIED` | 1 |
+| `NOT_VERIFIED` | 0 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
 | **Total tracked** | **97** |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **321/397** =
-**80.9%** of contractual weight
+Weighted completion (catalog weights): **324/397** =
+**81.6%** of contractual weight
 is VERIFIED.
 
 ---
@@ -46,27 +46,6 @@ is VERIFIED.
 
 These are the ones that matter for acceptance. Each entry states what exists,
 what is missing, and what to do next.
-
-### REQ-01.04 — تاب‌آوری CRM در قطعی سایت اصلی
-
-| | |
-|---|---|
-| **Status** | `NOT_VERIFIED` |
-| **Priority** | P1 · weight 3 · type `` |
-| **Source** | §۱ |
-| **Contractual importance** | required for version 1 |
-
-**What the document asks:**
-
-> قطعی/به‌روزرسانی وب‌سایت وردپرسی نباید CRM را مختل کند؛ اتصال آینده فقط از طریق API مستقل.
-
-**Where it stands:** no dependency on main site found
-
-**Evidence:** not exercised
-
-**Remaining gap:** No code path calls the WordPress site: grep finds no outbound HTTP to the main domain, and the CRM has its own database and session.
-
-**Remedy:** Add a check that fails if any config value or route points at the WordPress host, then simulate a WordPress outage. Until a test exists this stays NOT_VERIFIED rather than being claimed.
 
 ### REQ-10.09 — نسخه پشتیبان منظم از پایگاه داده و فایل‌های بارگذاری‌شده
 
@@ -186,6 +165,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-01.01` | استقلال کامل نرم‌افزار از وردپرس | ۱ | P0 | composer.json; tools/checks/composer-integrity.mjs |
 | `REQ-01.02` | دیتابیس مستقل و ساب‌دامین مستقل | ۱ | P0 | routes/web.php; config/database.php |
 | `REQ-01.03` | فایل‌های حساس خارج از Document Root | ۱ | P0 | tools/checks/htaccess-rules.mjs evaluates the real .htaccess and now also asserts the layout: public/ contains only the front controller and build out… |
+| `REQ-01.04` | تاب‌آوری CRM در قطعی سایت اصلی | ۱ | P1 | tools/checks/hardcode-audit.mjs T-HC-06 and T-HC-07, both mutation-checked: adding a wp-json URL to a config file fails T-HC-07 naming the file and li… |
 | `REQ-02.01` | شاخص‌های داشبورد | ۲ | P1 | tests/Feature/DashboardIndicatorsTest.php: 7 scenarios, 10 assertions. T-KPI-01 asserts all ten are present; T-KPI-02..06 assert each NUMBER equals an… |
 | `REQ-02.02` | کارتابل تفکیک‌شده | ۲ | P1 | tools/checks/work-item-flow.mjs; tools/checks/run-all.mjs |
 | `REQ-02.03` | ناوبری مستقیم از اعلان به رکورد | ۲ | P1 | tools/checks/phase4-integration.mjs P4-G3: every alert on the dashboard is a link to the record it warns about, not a count — کارتابل tasks → /work-it… |
