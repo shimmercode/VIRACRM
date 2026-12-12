@@ -137,6 +137,13 @@ tests:
    pre: "یادآوری باز", steps: "ثبت شماره فاکتور/مبلغ/تاریخ/فایل و علامت انجام", expect: "رکورد انجام ثبت، از لیست باز خارج و در سوابق باقی", status: NOT_RUN}
 - {id: T-INV-05, suite: INV, title: "استقلال یادآوری فاکتور و گزارش",
    pre: "پروژه با دو یادآوری باز", steps: "انجام فاکتور", expect: "یادآوری گزارش باز بماند", status: NOT_RUN}
+- {id: T-PDF-31, suite: PDF, title: "مدیر نمی‌تواند هشدار محرمانگی را حذف کند",
+   pre: "سند محرمانه، ردیف pdf.credential.notice در settings",
+   steps: "خواندن با مقدار seed، سپس value='' و Setting::forget()، سپس حذف کامل ردیف",
+   expect: "در هر سه حالت نوار هشدار غیرخالی — fallback کامپایل‌شده جای مقدار خالی را می‌گیرد",
+   status: PASS,
+   actual: "۱۵۵/۱۵۵/۱۵۵ کاراکتر در سه حالت؛ mutation روی fallback ⇒ emptied=0 و 45/46. نیازمند Setting::forget() وگرنه کش process-static چک را false-green می‌کند",
+   evidence: "tools/checks/pdf-flow.mjs"}
 - {id: T-HC-06, suite: HC, title: "هیچ وابستگی به وردپرس سایت اصلی",
    pre: "composer.json و package.json",
    steps: "بررسی بستهٔ اعلام‌شده و جستجوی فراخوانی/مسیر به وردپرس در app/routes/config/resources",

@@ -57,6 +57,39 @@ foreach ([['with', 'CONFIDENTIAL BAND'], ['without', '']] as [$k, $n]) {
 echo json_encode($out);
 `;
 
+/* The PHP that T-PDF-31 runs. */
+const NOTICE_EDITABLE_PHP = `<?php
+require '/home/user/VIRACRM/vendor/autoload.php';
+$app = require '/home/user/VIRACRM/bootstrap/app.php';
+$app->make(\\Illuminate\\Contracts\\Console\\Kernel::class)->bootstrap();
+use Illuminate\\Support\\Facades\\DB;
+use App\\Services\\Pdf\\PdfTemplates;
+$key = PdfTemplates::key('credential', 'notice');
+$row = DB::table('settings')->where('key', $key)->first();
+$out = ['key' => $key];
+$out['seeded'] = mb_strlen(PdfTemplates::render('credential', 'notice', []));
+DB::table('settings')->where('key', $key)->update(['value' => '']);
+/*
+ * Setting keeps a PROCESS-STATIC copy of the whole table (Setting::$cache).
+ * Without forget() the read below returns the value from before the update and
+ * the check passes without ever exercising the fallback — a false green that
+ * survived one mutation before this line existed.
+ */
+\\App\\Models\\Setting::forget();
+\\Illuminate\\Support\\Facades\\Cache::flush();
+$out['raw_after_empty'] = (string) DB::table('settings')->where('key', $key)->value('value');
+$out['emptied'] = mb_strlen(PdfTemplates::render('credential', 'notice', []));
+DB::table('settings')->where('key', $key)->delete();
+\\App\\Models\\Setting::forget();
+\\Illuminate\\Support\\Facades\\Cache::flush();
+$out['rows_after_delete'] = DB::table('settings')->where('key', $key)->count();
+$out['deleted'] = mb_strlen(PdfTemplates::render('credential', 'notice', []));
+if ($row !== null) {
+    DB::table('settings')->updateOrInsert(['key' => $key], ['value' => $row->value]);
+}
+echo json_encode($out);
+`;
+
 const check = (id, ok, detail) => c.check(id, ok, detail);
 
 const PASSWORD = `Pdf-${Date.now().toString(36)}-P7`;
@@ -827,6 +860,46 @@ if (payslipId !== '') {
         + withBand.map((n, i) => n - withoutBand[i]).join(', ')
         + ' — every page must grow, or the band is printed on page one only'
       : `the probe document must run to more than one page (got ${withBand.length})`,
+  );
+}
+
+/* ── T-PDF-31 · can an administrator delete the confidentiality warning? ──
+ *
+ * The notice is a §15 setting, editable from the settings screen without a code
+ * change. So "the warning is on every page" is only true if emptying that
+ * setting cannot remove it. PdfTemplates::get() falls back to a compiled-in
+ * default when the stored value is null OR blank — but that is a claim in a
+ * comment until something tries to break it.
+ *
+ * Three states, and the band must survive all three. The last is the one a
+ * "fall back only when null" check would miss: a DELETED row looks exactly like
+ * "never configured", which is what every fresh deployment is.
+ */
+{
+  const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+  const probePath = path.join(ROOT, 'tools/checks/.pdf-notice-editable-probe.php');
+
+  fs.writeFileSync(probePath, NOTICE_EDITABLE_PHP);
+
+  const run = await runPhp(probePath, []);
+  const out = JSON.parse((run.out || '{}').trim() || '{}');
+
+  fs.unlinkSync(probePath);
+
+  const lens = [out.seeded, out.emptied, out.deleted];
+  /* The states must be REAL: a check that never managed to blank the setting
+   * would pass for the wrong reason. These two guard against that. */
+  const statesReached = out.raw_after_empty === '' && out.rows_after_delete === 0;
+  const survived = statesReached && lens.every((n) => typeof n === 'number' && n > 40);
+
+  check(
+    'T-PDF-31',
+    survived,
+    survived
+      ? `the band survives an emptied (${out.emptied} chars) and a deleted (${out.deleted} chars) `
+        + 'template — an administrator cannot silence the confidentiality warning'
+      : `emptied/deleted state reachable=${statesReached} (raw='${out.raw_after_empty}' `
+        + `rows=${out.rows_after_delete}); lengths seeded=${out.seeded} emptied=${out.emptied} deleted=${out.deleted}`,
   );
 }
 
