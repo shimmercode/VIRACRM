@@ -164,7 +164,13 @@ final class FileUploadRateLimitTest extends ViraTestCase
     /** Boot the application once, migrate+seed a private database. Idempotent. */
     private function bootApplication(): void
     {
-        if (app()->bound('router')) {
+        /*
+         * A bound application does not imply a SEEDED database. A class that
+         * boots its own private empty database earlier in the same process
+         * leaves the container populated and the rows absent, and the permission
+         * lookups below then find no user. Check the data, not just the binding.
+         */
+        if (app()->bound('router') && $this->seededAdminExists()) {
             return;
         }
 
@@ -209,5 +215,15 @@ final class FileUploadRateLimitTest extends ViraTestCase
         }
 
         return $user->fresh();
+    }
+
+    /** Is the seeded admin reachable through the live connection? */
+    private function seededAdminExists(): bool
+    {
+        try {
+            return \App\Models\User::query()->where('username', 'admin')->exists();
+        } catch (\Throwable) {
+            return false;
+        }
     }
 }

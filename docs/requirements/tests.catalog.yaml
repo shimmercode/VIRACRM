@@ -137,6 +137,13 @@ tests:
    pre: "یادآوری باز", steps: "ثبت شماره فاکتور/مبلغ/تاریخ/فایل و علامت انجام", expect: "رکورد انجام ثبت، از لیست باز خارج و در سوابق باقی", status: NOT_RUN}
 - {id: T-INV-05, suite: INV, title: "استقلال یادآوری فاکتور و گزارش",
    pre: "پروژه با دو یادآوری باز", steps: "انجام فاکتور", expect: "یادآوری گزارش باز بماند", status: NOT_RUN}
+- {id: T-XLSX-9b, suite: RPT, title: "ستون‌های مبلغ در خروجی Excel به مجوز گره خورده‌اند",
+   pre: "دو کاربر: یکی با reports.view فقط، یکی با reports.view + projects.view_financials؛ یک صورتحساب با مبلغ ۴٬۲۰۰٬۰۰۰",
+   steps: "هر دو کاربر همان خروجی /reports/work-items/export را می‌گیرند",
+   expect: "برای کاربر بدون مجوز، ستون‌های «شماره فاکتور» و «مبلغ (ریال)» و خودِ عدد ۴۲۰۰۰۰۰ در فایل نباشند؛ برای کاربر با مجوز هر سه باشند",
+   status: PASS,
+   actual: "ExportFinancialGateTest — ۱۴ assert؛ ستون «تاریخ سررسید» به‌عنوان شاهدِ اینکه فایل واقعاً ساخته شده. mutation با برداشتن گیت، هر سه assert را fail کرد",
+   evidence: "tests/Feature/ExportFinancialGateTest.php, tools/checks/xlsx-format-validation.mjs"}
 - {id: T-INV-09, suite: INV, title: "ثبت شماره، مبلغ، تاریخ صدور و فایل پس از ارسال",
    pre: "صورتحساب باز (kind=invoice, state=pending)",
    steps: "تکمیل صورتحساب با شماره، مبلغ گروه‌بندی‌شده، تاریخ صدور جلالی «۱۴۰۵/۰۸/۲۵» و یادداشت",

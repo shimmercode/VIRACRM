@@ -282,7 +282,22 @@ final class FileRetentionTest extends ViraTestCase
      */
     private function bootApplication(): void
     {
-        if (app()->bound('router')) {
+        /*
+         * "An application is already bound" is NOT the same as "its database is
+         * the seeded one this class needs".
+         *
+         * This used to return on the first condition alone. That held until a
+         * class that boots its own private database ran earlier in the same
+         * process — then the app was bound, the database was a fresh migrated
+         * one with no rows, and `User::firstOrFail()` threw ModelNotFound. The
+         * failure looked like a bug in retention and was really an ordering
+         * dependency in the test suite, which is exactly the class of failure
+         * the ordering note in run.php exists to prevent.
+         *
+         * So the check is the DATA, not just the binding: if the seeded admin is
+         * there, adopt the live app; otherwise build this class's own.
+         */
+        if (app()->bound('router') && $this->seededAdminExists()) {
             return;
         }
 
@@ -311,5 +326,15 @@ final class FileRetentionTest extends ViraTestCase
         $kernel->bootstrap();
         $kernel->call('migrate', ['--force' => true]);
         $kernel->call('db:seed', ['--force' => true]);
+    }
+
+    /** Is the seeded admin reachable through the live connection? */
+    private function seededAdminExists(): bool
+    {
+        try {
+            return \App\Models\User::query()->where('username', 'admin')->exists();
+        } catch (\Throwable) {
+            return false;
+        }
     }
 }

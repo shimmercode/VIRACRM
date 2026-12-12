@@ -25,8 +25,8 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 76 |
-| `PARTIAL` | 3 |
+| `VERIFIED` | 77 |
+| `PARTIAL` | 2 |
 | `NOT_VERIFIED` | 1 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **311/397** =
-**78.3%** of contractual weight
+Weighted completion (catalog weights): **314/397** =
+**79.1%** of contractual weight
 is VERIFIED.
 
 ---
@@ -173,27 +173,6 @@ what is missing, and what to do next.
 
 **Remedy:** Build an installer that runs only when APP_KEY is unset, refuses to run twice, creates the first admin with a forced password change, and is not routable afterwards. Add a check that a second visit returns 403.
 
-### REQ-09.06 — خروجی Excel تکمیلی
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P2 · weight 3 · type `` |
-| **Source** | §— |
-| **Contractual importance** | high value, not blocking |
-
-**What the document asks:**
-
-> گزارش‌های منتخب در XLSX واقعی: اعداد مالی Numeric، شناسه‌ها Text، حفظ صفر ابتدایی، عنوان فارسی، رعایت دسترسی و Audit؛ نه جایگزین خروجی‌های الزامی.
-
-**Where it stands:** «خروجی Excel تکمیلی» — the format requirements are met and independently proven; the application path is written but has never executed. DELIVERED: a real XLSX writer (319 lines, no dependency — Packagist is unreachable and there is no composer.lock, so declaring phpspreadsheet would add something nobody can install), a controller exporting work items, contracts and projects with the same queries their screens use, and three routes behind reports.view. Money is written t="n" so SUM works; identifiers are inlineStr with the text format so a leading zero survives; titles are Persian; the sheet is RTL with a frozen header. Audit: every download writes a report.exported row before the bytes leave. PROVEN: xlsx-format-validation, 24 checks, judged by openpyxl — an independent implementation — covering a leading zero across 500 rows, the Z→AA reference transition at 30 columns, XML escaping, an empty report, and the bad-number-to-zero policy; sabotage-tested by writing every cell as text (failed with "'4200000' data_type=s"). NOT PROVEN: T-XLSX-9b, which strips projects.view_financials from the role and re-requests the export to show the amount-column gate is evaluated per request. It needs a seeded database and a Laravel install; neither exists in this environment. It has never passed anywhere, so the permission gate on that path is UNPROVEN and the export has never been fetched over HTTP by a real request. The requirement also asks for «نه جایگزین خروجی‌های الزامی» — satisfied by construction, since no screen was changed or removed.
-
-**Evidence:** app/Services/Export/XlsxWriter.php + app/Http/Controllers/Reports/ReportExportController.php + 3 routes; xlsx-format-validation 24/24 with openpyxl (sabotage-verified); tools/checks/xlsx-flow.mjs written but never run — T-XLSX-9b UNPROVEN; REQ stays PARTIAL until a seeded environment runs the flow
-
-**Remaining gap:** No Excel export exists.
-
-**Remedy:** Install an Excel writer (maatwebsite/excel or phpoffice/phpspreadsheet) and add the same export endpoints that already produce CSV/PDF, with a check that the response Content-Type and extension are correct. Marked §9-6 "تکمیلی" in the catalog, so it is P2.
-
 ### REQ-12.07 — زمان‌بندی واقعی، Idempotent و قابل مشاهده
 
 | | |
@@ -315,6 +294,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-05.03` | مدیریت ساختارمند کلمات کلیدی | ۵-۱/۵-۳ | P1 | app/Http/Controllers/Projects/ProjectController.php; tools/checks/project-keyword.mjs |
 | `REQ-05.04` | فیلدهای پروژه طراحی سایت | ۵-۱/۵-۳ | P1 | database/migrations/2026_01_01_000400_create_project_tables.php; tools/checks/project-flow.mjs |
 | `REQ-05.05` | تخصیص مسئول/کارشناس به پروژه | ۵-۱/۵-۳ | P1 | tools/checks/project-assignment.mjs; tools/checks/expert-workload.mjs |
+| `REQ-09.06` | خروجی Excel تکمیلی | — | P2 | The one unproven piece was T-XLSX-9b — the amount columns gated per request on projects.view_financials — because the harness that produced those 24 c… |
 | `REQ-12.01` | یادآوری فاکتور دو روز تقویمی قبل | ۵-۲/۱۲ | P0 | app/Http/Controllers/Invoices/InvoiceController.php; tools/checks/accounting-flow.mjs |
 | `REQ-12.02` | یادآوری روز سررسید فاکتور و عقب‌افتادگی | ۵-۲/۱۲ | P0 | app/Models/Invoice.php; tools/checks/accounting-flow.mjs |
 | `REQ-12.03` | ثبت انجام فاکتور | ۵-۲/۱۲ | P1 | app/Models/Invoice.php; tests/Feature/AccountingLedgerTest.php |
