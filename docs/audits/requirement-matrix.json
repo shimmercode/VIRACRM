@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:07:39.452Z",
+  "generatedAt": "2026-12-12T11:10:56.332Z",
   "note": "One row per requirement. null means no source exists for that column; it is not an omission to be filled by guessing.",
   "counts": {
     "requirements": 97,
@@ -8,8 +8,8 @@
     "withTests": 93,
     "withEvidence": 97,
     "byStatus": {
-      "VERIFIED": 70,
-      "PARTIAL": 9,
+      "VERIFIED": 71,
+      "PARTIAL": 8,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
@@ -315,8 +315,8 @@
       "tests": [
         "T-CTR-02"
       ],
-      "evidence": "single customer record",
-      "status": "PARTIAL",
+      "evidence": "Customer data is entered once and referenced everywhere. contracts, projects and invoices each carry customer_id and NO copy of any customer field — no customer_name, mobile, phone, email or national_id column exists on any of them, so a rename cannot go stale. work_items reaches its customer through project_id, which is a stricter single path, not a second one.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {

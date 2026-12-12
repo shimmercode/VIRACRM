@@ -25,8 +25,8 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 70 |
-| `PARTIAL` | 9 |
+| `VERIFIED` | 71 |
+| `PARTIAL` | 8 |
 | `NOT_VERIFIED` | 1 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **285/397** =
-**71.8%** of contractual weight
+Weighted completion (catalog weights): **289/397** =
+**72.8%** of contractual weight
 is VERIFIED.
 
 ---
@@ -130,27 +130,6 @@ what is missing, and what to do next.
 **Remaining gap:** (no authored gap — the status entry is the record)
 
 **Remedy:** (no remedy authored)
-
-### REQ-03.08 — یک‌بار ثبت اطلاعات مشتری
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P0 · weight 4 · type `` |
-| **Source** | §۳ |
-| **Contractual importance** | delivery-blocking |
-
-**What the document asks:**
-
-> اطلاعات مشتری فقط یک بار ثبت و در قرارداد/پروژه/فاکتور ارجاع داده شود (Single Source of Truth).
-
-**Where it stands:** single customer record
-
-**Evidence:** credentials not joined
-
-**Remaining gap:** One customers row per customer; the detail page joins contracts, projects, notes and credentials.
-
-**Remedy:** Prove it end to end: create a customer once, attach a contract, a project, a note and a credential, then assert all five surfaces show the same customer_id and that no second row was created.
 
 ### REQ-06.07 — هشدار محرمانگی روی فایل حاوی رمز
 
@@ -384,6 +363,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-03.03` | فرم پویا بر اساس نوع شخص | ۳ | P1 | resources/views/customers/_form.blade.php; tools/checks/customer-create.mjs |
 | `REQ-03.04` | چرخه عمر مشتری | ۳ | P1 | app/Models/Customer.php; tools/checks/customer-create.mjs |
 | `REQ-03.06` | جستجوی مشتری بر اساس نام/تماس/شناسه/دامنه | ۳ | P1 | app/Models/Customer.php; tools/checks/global-search.mjs |
+| `REQ-03.08` | یک‌بار ثبت اطلاعات مشتری | ۳ | P0 | tests/Feature/CustomerSingleSourceTest.php, 11 assertions: T-SSOT-01 reads PRAGMA table_info on all three tables and requires an empty intersection wi… |
 | `REQ-04.01` | مدل داده قرارداد | ۴ | P1 | app/Models/Contract.php; database/migrations/2026_01_01_000300_create_contract_tables.php |
 | `REQ-04.02` | وضعیت‌های قرارداد | ۴ | P1 | app/Models/Contract.php; tools/checks/contract-report.mjs |
 | `REQ-04.03` | چند قرارداد برای یک مشتری + اتصال به پرونده | ۴ | P1 | app/Models/Customer.php; tests/Feature/DatabaseSchemaTest.php |

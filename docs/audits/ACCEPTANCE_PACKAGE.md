@@ -10,7 +10,7 @@
 |---|---|
 | شاخه | `arena/3b43de84-viracrm` |
 | فایل‌های تغییر‌یافته | ۷ — **درخت کثیف است** |
-| کامیت‌های محلی جلوتر از ریموت | ۲۹۵ |
+| کامیت‌های محلی جلوتر از ریموت | ۲۹۶ |
 | Push / Merge / Deploy | **انجام نشده** |
 
 **این بلوک عکس لحظهٔ تولید است، نه وضعیت زنده.** سند نمی‌تواند SHA کامیت
@@ -21,12 +21,12 @@
 
 | کامیت | تاریخ | عنوان |
 |---|---|---|
+| `2e64d61` | 2026-12-12 | test(15.01): prove a PDF template edit actually reaches the document |
 | `a28e443` | 2026-12-12 | feat(11.05): confirm every delete, add breadcrumbs everywhere, and audit |
 | `c866ca7` | 2026-12-12 | feat(02.01): build all ten dashboard indicators, and test the numbers |
 | `c9f44b3` | 2026-12-12 | test(15.04): prove an upgrade keeps the data, instead of saying it canno |
 | `4fe8415` | 2026-12-12 | docs(15.06), audit(15.05): write the missing manuals, and test the claim |
 | `83234f2` | 2026-12-12 | fix(verify): make G-5 real, repair PG-1's stale evidence, and close T-SE |
-| `674464c` | 2026-12-12 | feat(g5): run the real Composer 2.7.7 client here, and find what it prov |
 <!-- volatile:end -->
 
 ## ۱. چهار گزارش
