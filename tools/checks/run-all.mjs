@@ -198,6 +198,13 @@ const SUITE_ENV = {
  * This is a precondition check, not a repair: it never builds the database,
  * because a runner that silently creates its own fixture is a runner whose
  * results depend on state a previous run left behind.
+ *
+ * A schema is necessary and not sufficient. Suites address literal ids --
+ * T-AZ-09 deletes customer 1 to prove it is refused -- and a database built
+ * without VIRA_TEST_DEMO=1 has the tables and no rows, so those checks assert
+ * about a missing record and report 404 rather than 403. The guard therefore
+ * also requires the customers table to be populated, and says which flag was
+ * missing rather than leaving it to be rediscovered.
  */
 {
   const dbPath = SUITE_ENV.DB_DATABASE;
@@ -209,10 +216,34 @@ const SUITE_ENV = {
       + `${size === 0 ? 'missing' : 'empty'} (${size} bytes).\n\n`
       + 'Every PHP suite in this roster runs against it, and without a schema they\n'
       + 'fail in ways that look like product defects. Build it first:\n\n'
-      + `  PHP_WASM_PATH=<path> node docs/tools/php-cli.mjs tools/checks/make-test-db.php ${dbPath}\n\n`
+      + `  VIRA_TEST_DB=${dbPath} PHP_WASM_PATH=<path> node docs/tools/php-cli.mjs tools/checks/make-test-db.php\n\n`
       + 'Then run this again.\n',
     );
     process.exit(2);
+  }
+
+  /* The schema is there; is there anything in it? Counted with python3 because
+   * it is already a hard dependency of the suites that this guard protects, and
+   * sqlite3(1) is not guaranteed on a cPanel box. A failure to interrogate is
+   * not treated as an empty database -- that would fail the run for the wrong
+   * reason on a machine that simply lacks the interpreter. */
+  const probe = spawnSync('python3', ['-c',
+    `import sqlite3; c = sqlite3.connect(${JSON.stringify(dbPath)}); `
+    + `print(c.execute('select count(*) from customers').fetchone()[0])`,
+  ], { encoding: 'utf8' });
+
+  if (probe.status === 0) {
+    const n = Number((probe.stdout || '').trim());
+    if (Number.isFinite(n) && n === 0) {
+      console.error(
+        `\nCannot run: ${dbPath} has a schema but no customers.\n\n`
+        + 'Suites address literal ids — T-AZ-09 deletes customer 1 to prove the\n'
+        + 'deletion is refused — and with an empty table they assert about a row\n'
+        + 'that is not there, reporting 404 instead of 403.\n\n'
+        + `  VIRA_TEST_DB=${dbPath} VIRA_TEST_DEMO=1 PHP_WASM_PATH=<path> \\\n    node docs/tools/php-cli.mjs tools/checks/make-test-db.php\n`,
+      );
+      process.exit(2);
+    }
   }
 }
 
