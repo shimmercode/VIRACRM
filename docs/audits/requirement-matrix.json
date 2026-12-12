@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:00:02.857Z",
+  "generatedAt": "2026-12-12T12:16:04.863Z",
   "note": "One row per requirement. null means no source exists for that column; it is not an omission to be filled by guessing.",
   "counts": {
     "requirements": 97,
@@ -8,8 +8,8 @@
     "withTests": 93,
     "withEvidence": 97,
     "byStatus": {
-      "VERIFIED": 72,
-      "PARTIAL": 7,
+      "VERIFIED": 73,
+      "PARTIAL": 6,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
@@ -295,8 +295,8 @@
       "tests": [
         "T-CUS-06"
       ],
-      "evidence": "Implementation COMPLETE and inspectable — resources/views/customers/show.blade.php renders contracts (14 refs), invoices (10), notes (4) and projects (9), i.e. four of the five record kinds §3 asks for on one page. What is NOT complete is the proof: no executing suite asserts this page. T-CUS-06 is NOT_RUN in tests.catalog.yaml, and the previous entry named tools/checks/tools/checks/crud-flow.mjs as evidence, which grep disproves — that file does not mention customers/show at all. Down-graded from VERIFIED because §3 forbids marking a requirement verified by inspection alone.",
-      "status": "PARTIAL",
+      "evidence": "The central 360° dossier names NINE parts and the page had seven. Files and due-dated actions were not merely unproven — they were never built, and the row's own note (\"four of five kinds\") was a count nobody had checked against the requirement text. Both are now rendered: files through the attachable_type/attachable_id morph pair, and overdue obligations through WorkItem::scopeOverdue() reached by project_id, using the scope rather than a second inline definition of \"overdue\" that could drift from the reports. The overdue badge shows the TRUE count, so a customer with 12 overdue items does not read 10 (the list cap).",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {

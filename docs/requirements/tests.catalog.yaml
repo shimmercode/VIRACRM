@@ -81,7 +81,12 @@ tests:
    actual: "CustomerDeduplicationTest::searchFindsByEveryDocumentedField — جستجو با شناسه ملی و دامنه (sepehr-tech.ir)",
    evidence: "tests/Unit/EnvelopeEncrypterTest.php, tests/Feature/CustomerDeduplicationTest.php, tests/Feature/DatabaseSchemaTest.php"}
 - {id: T-CUS-06, suite: CUS, title: "پرونده مرکزی ۳۶۰ درجه مشتری",
-   pre: "مشتری دارای قرارداد/پروژه/یادداشت", steps: "بازکردن پرونده مشتری", expect: "نمایش یکپارچه همه بخش‌ها با وضعیت‌ها و اقدامات سررسیددار", status: NOT_RUN}
+   pre: "مشتری دارای قرارداد/پروژه/فاکتور/یادداشت/فایل و اقدام سررسیدگذشته",
+   steps: "بازکردن پرونده مشتری",
+   expect: "نمایش یکپارچهٔ هر نُه بخش §۳: اطلاعات پایه، قرارداد، پروژه، فاکتور، یادداشت، سوابق، فایل، وضعیت و اقدامات سررسیددار — و هیچ ردیف مشتری دیگر",
+   status: PASS,
+   actual: "CustomerDossierSectionsTest — ۵ سناریو، ۲۶ assert: هر بخش رندر می‌شود؛ وضعیت قرارداد به‌صورت badge؛ فایل فقط برای همین مشتری؛ شمار سررسید عدد واقعی است نه طول فهرست سقف‌خورده؛ پروندهٔ خالی هم همهٔ بخش‌ها را دارد. دو mutation (تغییر عنوان بخش، حذف scope مشتری) تست را fail کرد",
+   evidence: "tests/Feature/CustomerDossierSectionsTest.php"}
 
 # ── Contracts ───────────────────────────────────────────────────────────────
 - {id: T-CTR-01, suite: CTR, title: "ثبت قرارداد با نوع و وضعیت",

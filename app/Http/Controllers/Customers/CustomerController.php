@@ -7,10 +7,13 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Customer\StoreCustomerRequest;
 use App\Http\Requests\Customer\UpdateCustomerRequest;
 use App\Models\Customer;
+use App\Models\FileObject;
+use App\Models\WorkItem;
 use App\Services\Security\AuditRecorder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 /**
@@ -171,6 +174,58 @@ class CustomerController extends Controller
 
         $totalValue = $customer->contracts()->live()->sum('amount');
 
+        /*
+         * §3 names FILES and DUE-DATED ACTIONS among the nine parts of the
+         * central dossier. Both were missing from this page while the traceability
+         * row said "four of five kinds" — the page had the four, and these two
+         * were simply never built. Adding them here rather than downgrading the
+         * requirement, because the data for both already exists:
+         *
+         *   • a file is attached to its subject through `attachable_type` /
+         *     `attachable_id` (a morph pair), so `FileObject` rows pointed at a
+         *     Customer ARE the customer's files;
+         *   • a work item reaches its customer through `project_id`, and
+         *     `WorkItem::scopeOverdue()` already defines what overdue means. Using
+         *     the scope matters: an inline `due_date < now()` here would be a
+         *     second definition, free to drift from the one the reports use.
+         *
+         * Both are capped and eager-loaded. A dossier that grew with every file
+         * and every work item would be slow on exactly the customers that matter
+         * most, and the caps match the 10 used by the four blocks above.
+         */
+        /*
+         * Guarded by table existence rather than assumed. The files migration is
+         * UNRESTRICTED today, so the table exists wherever this application runs
+         * — but this page is the busiest screen in the product, and an install
+         * whose schema is behind (a restore into an older database, the install
+         * path interrupted halfway) would get a 500 on every customer instead of
+         * a dossier without a files block. A missing optional section is
+         * survivable; a broken customer page is not.
+         */
+        $files = Schema::hasTable('file_objects')
+            ? FileObject::query()
+                ->where('attachable_type', (new Customer)->getMorphClass())
+                ->where('attachable_id', $customer->id)
+                ->orderByDesc('created_at')
+                ->limit(10)
+                ->get()
+            : collect();
+
+        $projectIds = $customer->projects()->select('id');
+
+        $overdueWork = WorkItem::query()
+            ->with('project')
+            ->overdue()
+            ->whereIn('project_id', $projectIds)
+            ->orderBy('due_date')
+            ->limit(10)
+            ->get();
+
+        $overdueCount = WorkItem::query()
+            ->overdue()
+            ->whereIn('project_id', $projectIds)
+            ->count();
+
         return view('customers.show', [
             'customer' => $customer,
             'stats' => $stats,
@@ -178,6 +233,9 @@ class CustomerController extends Controller
             'canSeeInvoices' => $canSeeInvoices,
             'totalValue' => \App\Support\Money::fromRial((int) $totalValue),
             'auditTrail' => $this->recentAudit($customer),
+            'files' => $files,
+            'overdueWork' => $overdueWork,
+            'overdueCount' => $overdueCount,
         ]);
     }
 

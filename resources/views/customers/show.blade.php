@@ -445,6 +445,75 @@
                     @endif
                 </div>
             </section>
+
+            {{--
+                §3 names DUE-DATED ACTIONS as part of the central dossier. The
+                number shown is the true overdue count, not the length of the
+                capped list below it — a customer with 40 overdue work items must
+                not display “10”.
+            --}}
+            <section class="v-card">
+                <header class="v-card__head">
+                    <h2 class="v-card__title">اقدامات سررسیددار</h2>
+                    @if ($overdueCount > 0)
+                        <x-badge tone="danger">{{ number_format($overdueCount) }} مورد عقب‌افتاده</x-badge>
+                    @endif
+                </header>
+                <div class="v-card__body v-card__body--flush">
+                    @if ($overdueWork->isEmpty())
+                        <x-empty-state title="اقدامی عقب نیفتاده" icon="check"
+                            description="کارهای سررسیدگذشتهٔ پروژه‌های این مشتری اینجا نمایش داده می‌شوند." />
+                    @else
+                        <ul class="v-list">
+                            @foreach ($overdueWork as $item)
+                                <li class="v-list__item">
+                                    <div class="v-list__main">
+                                        {{-- `title` is a computed accessor on WorkItem
+                                             («گزارش ماهانه اردیبهشت ۱۴۰۵»), not a
+                                             column — an obligation carries a kind and
+                                             a billing period. --}}
+                                        <span class="v-list__title">{{ $item->title }}</span>
+                                        <span class="v-list__meta">
+                                            {{ $item->project?->title }}
+                                            · سررسید <x-fa-date :value="$item->due_date" />
+                                        </span>
+                                    </div>
+                                    <x-badge tone="danger">عقب‌افتاده</x-badge>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </div>
+            </section>
+
+            {{-- §3 names FILES as part of the central dossier. --}}
+            <section class="v-card">
+                <header class="v-card__head">
+                    <h2 class="v-card__title">فایل‌ها</h2>
+                </header>
+                <div class="v-card__body v-card__body--flush">
+                    @if ($files->isEmpty())
+                        <x-empty-state title="فایلی پیوست نشده" icon="file"
+                            description="فایل‌های پیوست‌شده به این مشتری اینجا نمایش داده می‌شوند." />
+                    @else
+                        <ul class="v-list">
+                            @foreach ($files as $file)
+                                <li class="v-list__item">
+                                    <div class="v-list__main">
+                                        <span class="v-list__title">{{ $file->name }}</span>
+                                        <span class="v-list__meta">
+                                            {{ $file->mime }} · {{ number_format($file->size) }} بایت
+                                        </span>
+                                    </div>
+                                    @if ($file->is_confidential)
+                                        <x-badge tone="warning">محرمانه</x-badge>
+                                    @endif
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </div>
+            </section>
         </div>
 
         {{-- ── Side column ───────────────────────────────────────────── --}}

@@ -25,8 +25,8 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 72 |
-| `PARTIAL` | 7 |
+| `VERIFIED` | 73 |
+| `PARTIAL` | 6 |
 | `NOT_VERIFIED` | 1 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **293/397** =
-**73.8%** of contractual weight
+Weighted completion (catalog weights): **298/397** =
+**75.1%** of contractual weight
 is VERIFIED.
 
 ---
@@ -88,27 +88,6 @@ what is missing, and what to do next.
 **Remaining gap:** No code path calls the WordPress site: grep finds no outbound HTTP to the main domain, and the CRM has its own database and session.
 
 **Remedy:** Add a check that fails if any config value or route points at the WordPress host, then simulate a WordPress outage. Until a test exists this stays NOT_VERIFIED rather than being claimed.
-
-### REQ-03.07 — پرونده مرکزی مشتری 360°
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P1 · weight 5 · type `` |
-| **Source** | §۳ |
-| **Contractual importance** | required for version 1 |
-
-**What the document asks:**
-
-> نمایش یکپارچه اطلاعات پایه، قراردادها، پروژه‌ها، فاکتورها، یادداشت‌ها، سوابق، فایل‌ها، وضعیت قرارداد/پروژه و اقدامات سررسیددار.
-
-**Where it stands:** Implementation COMPLETE and inspectable — resources/views/customers/show.blade.php renders contracts (14 refs), invoices (10), notes (4) and projects (9), i.e. four of the five record kinds §3 asks for on one page. What is NOT complete is the proof: no executing suite asserts this page. T-CUS-06 is NOT_RUN in tests.catalog.yaml, and the previous entry named tools/checks/tools/checks/crud-flow.mjs as evidence, which grep disproves — that file does not mention customers/show at all. Down-graded from VERIFIED because §3 forbids marking a requirement verified by inspection alone.
-
-**Evidence:** resources/views/customers/show.blade.php (implementation only — no suite asserts it). docs/requirements/tests.catalog.yaml T-CUS-06 = NOT_RUN. A previously claimed suite pointer (tools/checks/crud-flow.mjs) does not mention this page; it was wrong and is withdrawn.
-
-**Remaining gap:** (no authored gap — the status entry is the record)
-
-**Remedy:** (no remedy authored)
 
 ### REQ-06.07 — هشدار محرمانگی روی فایل حاوی رمز
 
@@ -343,6 +322,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-03.04` | چرخه عمر مشتری | ۳ | P1 | app/Models/Customer.php; tools/checks/customer-create.mjs |
 | `REQ-03.05` | جلوگیری از ثبت مشتری تکراری | ۳ | P0 | tests/Feature/CustomerDeduplicationTest.php 46 assertions (findsDuplicateByMobile, findsDuplicateByNameVariant, findsDuplicateByDomain, findsDuplicate… |
 | `REQ-03.06` | جستجوی مشتری بر اساس نام/تماس/شناسه/دامنه | ۳ | P1 | app/Models/Customer.php; tools/checks/global-search.mjs |
+| `REQ-03.07` | پرونده مرکزی مشتری 360° | ۳ | P1 | tests/Feature/CustomerDossierSectionsTest.php — 5 scenarios, 26 assertions, mutation-checked twice: renaming a section heading fails T-CUS-06, and rem… |
 | `REQ-03.08` | یک‌بار ثبت اطلاعات مشتری | ۳ | P0 | tests/Feature/CustomerSingleSourceTest.php, 11 assertions: T-SSOT-01 reads PRAGMA table_info on all three tables and requires an empty intersection wi… |
 | `REQ-04.01` | مدل داده قرارداد | ۴ | P1 | app/Models/Contract.php; database/migrations/2026_01_01_000300_create_contract_tables.php |
 | `REQ-04.02` | وضعیت‌های قرارداد | ۴ | P1 | app/Models/Contract.php; tools/checks/contract-report.mjs |

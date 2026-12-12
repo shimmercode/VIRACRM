@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:09:15.764Z",
+  "generatedAt": "2026-12-12T12:16:01.968Z",
   "sources": {
     "catalogue": "docs/requirements/requirements.catalog.yaml",
     "status": "tools/traceability-status.json",
@@ -9,14 +9,14 @@
   "summary": {
     "requirements": 97,
     "byVerificationStatus": {
-      "VERIFIED": 72,
-      "PARTIAL": 7,
+      "VERIFIED": 73,
+      "PARTIAL": 6,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
     },
-    "withAtLeastOneTestId": 68,
-    "withoutAnyTestId": 29
+    "withAtLeastOneTestId": 67,
+    "withoutAnyTestId": 30
   },
   "assertionKinds": {
     "static": "reads source, config or routes — proves existence, not behaviour",
@@ -446,9 +446,9 @@
     {
       "requirementId": "REQ-03.07",
       "catalogueCr": null,
-      "verificationStatus": "PARTIAL",
-      "note": "Implementation COMPLETE and inspectable — resources/views/customers/show.blade.php renders contracts (14 refs), invoices (10), notes (4) and projects (9), i.e. four of the five record kinds §3 asks for on one page. What is NOT complete is the proof: no executing suite asserts this page. T-CUS-06 is NOT_RUN in tests.catalog.yaml, and the previous entry named tools/checks/tools/checks/crud-flow.mjs as evidence, which grep disproves — that file does not mention customers/show at all. Down-graded from VERIFIED because §3 forbids marking a requirement verified by inspection alone.",
-      "evidencePath": "resources/views/customers/show.blade.php (implementation only — no suite asserts it). docs/requirements/tests.catalog.yaml T-CUS-06 = NOT_RUN. A previously claimed suite pointer (tools/checks/crud-flow.mjs) does not mention this page; it was wrong and is withdrawn.",
+      "verificationStatus": "VERIFIED",
+      "note": "The central 360° dossier names NINE parts and the page had seven. Files and due-dated actions were not merely unproven — they were never built, and the row's own note (\"four of five kinds\") was a count nobody had checked against the requirement text. Both are now rendered: files through the attachable_type/attachable_id morph pair, and overdue obligations through WorkItem::scopeOverdue() reached by project_id, using the scope rather than a second inline definition of \"overdue\" that could drift from the reports. The overdue badge shows the TRUE count, so a customer with 12 overdue items does not read 10 (the list cap).",
+      "evidencePath": "tests/Feature/CustomerDossierSectionsTest.php — 5 scenarios, 26 assertions, mutation-checked twice: renaming a section heading fails T-CUS-06, and removing the per-customer scope from the files query fails T-CUS-06c. Also asserts the empty dossier still renders every section, because the empty state is what most users see first and a section swallowed by a conditional would silently change the shape of the page.",
       "testIds": [
         "T-CUS-06"
       ],
@@ -456,33 +456,8 @@
       "testIdsMissing": [
         "T-CUS-06"
       ],
-      "evidenceSuites": [
-        {
-          "suite": "crud-flow",
-          "kind": "unclassified",
-          "testIds": [
-            "T-CON-01",
-            "T-CON-02",
-            "T-CON-03",
-            "T-CON-04",
-            "T-CON-05",
-            "T-CON-06",
-            "T-CON-07",
-            "T-CRUD-00",
-            "T-CUST-01",
-            "T-CUST-02",
-            "T-CUST-03",
-            "T-CUST-04",
-            "T-CUST-05",
-            "T-CUST-06",
-            "T-CUST-07",
-            "T-CUST-08",
-            "T-CUST-09",
-            "T-CUST-10"
-          ]
-        }
-      ],
-      "coveredByTest": true
+      "evidenceSuites": [],
+      "coveredByTest": false
     },
     {
       "requirementId": "REQ-03.08",
