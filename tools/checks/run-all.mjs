@@ -299,6 +299,14 @@ const SUITES = (() => {
   // DB_DATABASE is otherwise valid. Without it the refusal test passed for the
   // wrong reason and the suite reported 13/14 from a clean environment.
   { id: 'migration-safety', label: 'Migration up/down/re-up on a disposable database', kind: 'node', script: 'tools/checks/migration-safety.mjs', required: true, env: SUITE_ENV },
+  /*
+   * REQ-15.04 said "upgrading without deleting data" could not be proven here
+   * because the product has only one schema generation. That was too narrow:
+   * the history is 22 ordered steps, so a database at step N is a previous
+   * version. This builds step N, inserts rows, upgrades, and requires the rows
+   * to survive by identity. Run across six different cut points.
+   */
+  { id: 'upgrade-preserves-data', label: 'REQ-15.04 — an upgrade over populated data keeps every row', kind: 'php', script: 'tools/checks/upgrade-preserves-data.php', required: true, env: SUITE_ENV },
   { id: 'admin-config', label: '§15 config screens and their effects (REQ-15.01)', kind: 'node', script: 'tools/checks/admin-config.mjs', required: true },
   { id: 'work-item-report', label: 'Due/done/overdue report + project owner filter (REQ-09.04)', kind: 'node', script: 'tools/checks/work-item-report.mjs', required: true },
   { id: 'phase4-integration', label: 'Phase 4 integration scenarios A–I end to end', kind: 'node', script: 'tools/checks/phase4-integration.mjs', required: true },

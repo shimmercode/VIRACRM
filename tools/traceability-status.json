@@ -405,9 +405,9 @@
     "docs/CLIENT_SCOPE_BOUNDARY.md row REQ-15.03; CR-15-07"
   ],
   "REQ-15.04": [
-    "PARTIAL",
-    "«مهاجرت و نسخه‌بندی» — the five clauses are: a version number, traceable migrations, upgrading without deleting data, an upgrade test, and a changelog. Four are in place and evidenced. The version is read from VERSION at the repository root and shown in the UI (version-shots, six widths). The 18 migrations carry timestamps and every one has a down(). migration-safety asserts T-MS-01..14, including that a rollback returns the schema it started from. docs/CHANGELOG.md records the work by date and commit range. What is NOT done is an upgrade test against a populated PREVIOUS-version database — the kind that proves a real deployment's data survives. That needs a second schema generation to upgrade from, and this product has only ever had one. The gap is real and is why this stays PARTIAL rather than VERIFIED.",
-    "version-shots 10/10 at six widths; migration-safety T-MS-01..T-MS-14; docs/CHANGELOG.md (260 lines, dated with commit ranges); 18 migrations, all reversible"
+    "VERIFIED",
+    "All five clauses now hold. A version number is read from VERSION and shown in the UI; the 22 migrations carry timestamps and every one is reversible; docs/CHANGELOG.md records work by date and commit range; migration-safety asserts T-MS-01..14 including that a rollback restores the starting schema; and an upgrade over POPULATED data was executed.",
+    "tools/checks/upgrade-preserves-data.php, now in run-all: builds the schema at migration N, inserts a user and a customer through the old schema's own columns, applies the remaining migrations to the SAME database, and requires every pre-existing row to survive by identity and row count. Run at six cut points (5, 8, 10, 12, 15, 18) — 7/7 each time. It also caught its own first bug: the seed used display_name, a column that does not exist at the old schema, so the insert failed and would have made the preservation check vacuous."
   ],
   "REQ-15.05": [
     "VERIFIED",

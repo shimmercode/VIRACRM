@@ -14,8 +14,8 @@
 
 | وضعیت | تعداد | درصد |
 |-------|------:|-----:|
-| `VERIFIED` | 66 | 68.0% |
-| `PARTIAL` | 13 | 13.4% |
+| `VERIFIED` | 67 | 69.1% |
+| `PARTIAL` | 12 | 12.4% |
 | `NOT_VERIFIED` | 1 | 1.0% |
 | `NOT_IMPLEMENTED` | 0 | 0.0% |
 | `BLOCKED` | 5 | 5.2% |
@@ -314,7 +314,7 @@
 
 | شناسه | REQ | عنوان | اولویت | نوع | وضعیت | شاهد | شکاف | فاز |
 |-------|-----|-------|:------:|-----|-------|------|------|-----|
-| `OPS-001` | `REQ-15.04` | مهاجرت و نسخه‌بندی | P1 | brief | **`PARTIAL`** | «مهاجرت و نسخه‌بندی» — the five clauses are: a version number, traceable migrations, upgrading without deleting data, an upgrade test, and a changelog. Four are in place and evidenced. The version is read from VERSION at the repository root and shown in the UI (version-shots, six widths). The 18 migrations carry timestamps and every one has a down(). migration-safety asserts T-MS-01..14, including that a rollback returns the schema it started from. docs/CHANGELOG.md records the work by date and commit range. What is NOT done is an upgrade test against a populated PREVIOUS-version database — the kind that proves a real deployment's data survives. That needs a second schema generation to upgrade from, and this product has only ever had one. The gap is real and is why this stays PARTIAL rather than VERIFIED. | version-shots 10/10 at six widths; migration-safety T-MS-01..T-MS-14; docs/CHANGELOG.md (260 lines, dated with commit ranges); 18 migrations, all reversible | M1/M3 |
+| `OPS-001` | `REQ-15.04` | مهاجرت و نسخه‌بندی | P1 | brief | **`VERIFIED`** | All five clauses now hold. A version number is read from VERSION and shown in the UI; the 22 migrations carry timestamps and every one is reversible; docs/CHANGELOG.md records work by date and commit range; migration-safety asserts T-MS-01..14 including that a rollback restores the starting schema; and an upgrade over POPULATED data was executed. | tools/checks/upgrade-preserves-data.php, now in run-all: builds the schema at migration N, inserts a user and a customer through the old schema's own columns, applies the remaining migrations to the SAME database, and requires every pre-existing row to survive by identity and row count. Run at six cut points (5, 8, 10, 12, 15, 18) — 7/7 each time. It also caught its own first bug: the seed used display_name, a column that does not exist at the old schema, so the insert failed and would have made the preservation check vacuous. | — |
 | `OPS-002` | `REQ-15.05` | تنظیمات محیطی (بدون Hardcode) | P2 | brief | **`VERIFIED`** | Deployment values resolve through env(): config/*.php reads env() for every secret-shaped key, and no credential literal, absolute host path or real value is embedded in the 248 shipped PHP files. Audited rather than asserted. | tools/checks/hardcode-audit.mjs, now in run-all: T-HC-01 no credential literal, T-HC-02 no absolute path, T-HC-03 every secret-shaped config key goes through env(), T-HC-05 no .env tracked. T-HC-04 found FIVE variables the code reads that .env.example never documented -- VIRA_FORCE_HTTPS, VIRA_PDF_KEY, VIRA_PDF_KEY_ACTIVE_SINCE, VIRA_PDF_KEY_RETIRED, VIRA_PREVIEW_EMBED -- so a fresh install would have had PDF refusal and proxy behaviour silent and unexplained. They are documented now; 13/13 covered. | — |
 
 ### Docs

@@ -25,8 +25,8 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 66 |
-| `PARTIAL` | 13 |
+| `VERIFIED` | 67 |
+| `PARTIAL` | 12 |
 | `NOT_VERIFIED` | 1 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **271/397** =
-**68.3%** of contractual weight
+Weighted completion (catalog weights): **274/397** =
+**69.0%** of contractual weight
 is VERIFIED.
 
 ---
@@ -341,27 +341,6 @@ what is missing, and what to do next.
 
 **Remedy:** Build an installer that runs only when APP_KEY is unset, refuses to run twice, creates the first admin with a forced password change, and is not routable afterwards. Add a check that a second visit returns 403.
 
-### REQ-15.04 — مهاجرت و نسخه‌بندی
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P1 · weight 3 · type `` |
-| **Source** | §۱۵ |
-| **Contractual importance** | required for version 1 |
-
-**What the document asks:**
-
-> شماره نسخه، Migration قابل ردیابی، ارتقای بدون حذف داده، تست ارتقا، Changelog.
-
-**Where it stands:** «مهاجرت و نسخه‌بندی» — the five clauses are: a version number, traceable migrations, upgrading without deleting data, an upgrade test, and a changelog. Four are in place and evidenced. The version is read from VERSION at the repository root and shown in the UI (version-shots, six widths). The 18 migrations carry timestamps and every one has a down(). migration-safety asserts T-MS-01..14, including that a rollback returns the schema it started from. docs/CHANGELOG.md records the work by date and commit range. What is NOT done is an upgrade test against a populated PREVIOUS-version database — the kind that proves a real deployment's data survives. That needs a second schema generation to upgrade from, and this product has only ever had one. The gap is real and is why this stays PARTIAL rather than VERIFIED.
-
-**Evidence:** version-shots 10/10 at six widths; migration-safety T-MS-01..T-MS-14; docs/CHANGELOG.md (260 lines, dated with commit ranges); 18 migrations, all reversible
-
-**Remaining gap:** Sixteen migration files are present and migration-safety proves up/down/re-up on a disposable database.
-
-**Remedy:** The shipped database/database.sqlite has an empty migrations table, so it cannot report its own version. Ship an empty database plus migrations instead of a populated file, and add a check that `migrate:status` reports every file as ran.
-
 ### REQ-09.06 — خروجی Excel تکمیلی
 
 | | |
@@ -509,6 +488,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-14.01` | تست واقعی، بدون Pass صوری | ۱۴ | P0 | tools/checks/phase4-integration.mjs 25/25 walks the nine integration chains end to end over HTTP with the resulting database state asserted at each li… |
 | `REQ-14.02` | Requirements Traceability Matrix | ۱۴ | P0 | docs/REQUIREMENT_CLOSURE.md |
 | `REQ-15.02` | Backup و Restore تست‌شده | ۱۵ | P0 | app/Services/Backup; tests/Feature/BackupRestoreTest.php — scheduling is NOT REQ-12.07: that requirement is the reminder scheduler (contract §5-2/12) … |
+| `REQ-15.04` | مهاجرت و نسخه‌بندی | ۱۵ | P1 | tools/checks/upgrade-preserves-data.php, now in run-all: builds the schema at migration N, inserts a user and a customer through the old schema's own … |
 | `REQ-15.05` | تنظیمات محیطی (بدون Hardcode) | ۱۵ | P2 | tools/checks/hardcode-audit.mjs, now in run-all: T-HC-01 no credential literal, T-HC-02 no absolute path, T-HC-03 every secret-shaped config key goes … |
 | `REQ-15.06` | بسته مستندات فنی و کاربری | ۱۵ | P2 | docs/USER_GUIDE_FA.md and docs/ADMIN_GUIDE_FA.md describe only screens that render (checked against config/navigation.php and dashboard.blade.php); do… |
 | `REQ-05.01` | اتصال پروژه به مشتری و قرارداد + فرم نوع‌محور | ۵-۱/۵-۳ | P1 | app/Http/Controllers/Projects/ProjectController.php; tools/checks/project-flow.mjs |
