@@ -3,6 +3,11 @@
 @section('title', 'گزارش رویدادها')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'گزارش رویدادها'],
+    ]" />
+
     @php
         use App\Http\Controllers\Audit\AuditLogController;
         use App\Models\User;

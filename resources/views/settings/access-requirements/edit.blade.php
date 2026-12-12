@@ -3,6 +3,11 @@
 @section('title', 'ویرایش دسترسی الزامی')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'ویرایش دسترسی الزامی'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">

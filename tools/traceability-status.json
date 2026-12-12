@@ -320,9 +320,9 @@
     "app/Services/I18n; tests/Unit/JalaliDateTest.php"
   ],
   "REQ-11.05": [
-    "PARTIAL",
-    "empty/error states exist",
-    "loading/success states partial"
+    "VERIFIED",
+    "All four clauses are implemented and now audited together: understandable errors (16 FormRequests with Persian messages/attributes), confirmation for destructive actions, short/stepped forms (every form with 8+ inputs split into named sections), and clear navigation (a breadcrumb on all 70 in-shell pages, plus navigation-clarity 11/11). Success is flashed by all 19 writing controllers and rendered by the layout; 18 tabular index pages have explicit empty states.",
+    "tools/checks/ui-states-audit.mjs, now in run-all: T-UI-05a..g, 7/7. It found real defects rather than confirming the old note: 20 DELETE forms across 16 views carried exactly ONE confirmation between them, so customer/project/role delete were one click from gone -- all 19 now carry data-confirm via the mechanism app.js already had. And the 46 breadcrumbs added this round exposed a second bug: JSON.stringify put double quotes inside the :items attribute, which ended the tag early, so the literal text rendered into HTML on 45 pages while every static grep still saw a breadcrumb. Fixed, and T-UI-05g now rejects it; mutation-checked by reintroducing the quote."
   ],
   "REQ-12.01": [
     "VERIFIED",

@@ -3,6 +3,11 @@
 @section('title', 'روش محاسبهٔ حقوق')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'روش محاسبهٔ حقوق'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">روش محاسبهٔ حقوق</h1>
@@ -72,7 +77,7 @@
                                             <a href="{{ route('settings.payroll-rules.edit', $rule) }}"
                                                class="v-btn v-btn--ghost v-btn--sm">ویرایش</a>
                                             @if ($rule->periods_count === 0)
-                                                <form method="POST" action="{{ route('settings.payroll-rules.destroy', $rule) }}" class="v-inlineform">
+                                                <form method="POST" action="{{ route('settings.payroll-rules.destroy', $rule) }}" class="v-inlineform" data-confirm="این مورد حذف شود؟ این کار بازگشت‌پذیر نیست.">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="v-btn v-btn--ghost v-btn--sm v-btn--danger">حذف</button>

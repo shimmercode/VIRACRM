@@ -3,6 +3,11 @@
 @section('title', 'انواع پروژه')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'انواع پروژه'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">انواع پروژه</h1>
@@ -64,7 +69,7 @@
                                             <a href="{{ route('settings.project-types.edit', $type) }}"
                                                class="v-btn v-btn--ghost v-btn--sm">ویرایش</a>
                                             @if ($type->projects_count === 0)
-                                                <form method="POST" action="{{ route('settings.project-types.destroy', $type) }}" class="v-inlineform">
+                                                <form method="POST" action="{{ route('settings.project-types.destroy', $type) }}" class="v-inlineform" data-confirm="این مورد حذف شود؟ این کار بازگشت‌پذیر نیست.">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="v-btn v-btn--ghost v-btn--sm v-btn--danger">حذف</button>

@@ -3,6 +3,11 @@
 @section('title', 'دسترسی‌های الزامی')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'دسترسی‌های الزامی'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">دسترسی‌های الزامی</h1>
@@ -61,7 +66,7 @@
                                         <td class="v-table__actions">
                                             <a href="{{ route('settings.access-requirements.edit', $requirement) }}"
                                                class="v-btn v-btn--ghost v-btn--sm">ویرایش</a>
-                                            <form method="POST" action="{{ route('settings.access-requirements.destroy', $requirement) }}" class="v-inlineform">
+                                            <form method="POST" action="{{ route('settings.access-requirements.destroy', $requirement) }}" class="v-inlineform" data-confirm="این مورد حذف شود؟ این کار بازگشت‌پذیر نیست.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="v-btn v-btn--ghost v-btn--sm v-btn--danger">حذف</button>

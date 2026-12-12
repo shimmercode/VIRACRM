@@ -3,6 +3,11 @@
 @section('title', 'ویرایش نقش')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'ویرایش نقش'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">ویرایش نقش: {{ $role->title }}</h1>

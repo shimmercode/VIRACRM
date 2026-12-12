@@ -303,7 +303,7 @@
                                                     </form>
                                                 </td>
                                                 <td class="v-table__num">
-                                                    <form method="POST" action="{{ route('projects.keywords.destroy', [$project, $keyword]) }}">
+                                                    <form method="POST" action="{{ route('projects.keywords.destroy', [$project, $keyword]) }}" data-confirm="این مورد حذف شود؟ این کار بازگشت‌پذیر نیست.">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="v-btn v-btn--ghost v-btn--sm v-btn--danger">حذف</button>
@@ -463,7 +463,7 @@
                                         </td>
                                         @if ($canAssign)
                                             <td class="v-table__num">
-                                                <form method="POST" action="{{ route('projects.assignments.destroy', [$project, $assignment]) }}">
+                                                <form method="POST" action="{{ route('projects.assignments.destroy', [$project, $assignment]) }}" data-confirm="این مورد حذف شود؟ این کار بازگشت‌پذیر نیست.">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="v-btn v-btn--ghost v-btn--sm v-btn--danger">حذف</button>

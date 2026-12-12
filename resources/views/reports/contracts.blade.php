@@ -3,6 +3,11 @@
 @section('title', 'گزارش قراردادها')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'گزارش قراردادها'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">گزارش قراردادها</h1>

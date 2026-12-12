@@ -3,6 +3,11 @@
 @section('title', 'تنظیمات سامانه')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'تنظیمات سامانه'],
+    ]" />
+
     @php
         $pd = fn ($v) => \App\Support\Money::toPersianDigits((string) $v);
         $err = fn (string $field) => $errors->has($field) ? ' is-invalid' : '';

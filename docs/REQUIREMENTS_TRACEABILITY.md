@@ -14,8 +14,8 @@
 
 | وضعیت | تعداد | درصد |
 |-------|------:|-----:|
-| `VERIFIED` | 68 | 70.1% |
-| `PARTIAL` | 11 | 11.3% |
+| `VERIFIED` | 69 | 71.1% |
+| `PARTIAL` | 10 | 10.3% |
 | `NOT_VERIFIED` | 1 | 1.0% |
 | `NOT_IMPLEMENTED` | 0 | 0.0% |
 | `BLOCKED` | 5 | 5.2% |
@@ -257,7 +257,7 @@
 | `UI-001` | `REQ-11.01` | UI فارسی RTL اختصاصی | P1 | doc | **`VERIFIED`** | dir=rtl, fa, 7 widths | resources/views/layouts/app.blade.php; tools/checks/ui-modules.mjs | — |
 | `UI-002` | `REQ-11.02` | Design System مشترک | P0 | doc | **`VERIFIED`** | 23 components + 21 DS asserts | resources/views/components; tools/checks/design-system.mjs | — |
 | `UI-003` | `REQ-11.03` | فونت فارسی پایدار و قانونی | P1 | brief | **`VERIFIED`** | Vazirmatn self-hosted, OFL licence shipped | public/build/fonts/OFL.txt; resources/css/tokens.css — security: resources/css/tokens.css:13-32 declares three @font-face rules for Vazirmatn (400/500/700) all pointing at local ../fonts/*.woff2 — Vazirmatn-Regular 50684 B, -Medium 51128 B, -Bold 51020 B all present. No fonts.googleapis.com or CDN reference anywhere in resources/css. font-display: swap keeps text visible while the font loads. The SIL Open Font License 1.1 for Vazirmatn ships at public/build/fonts/OFL.txt (93 lines, "Copyright 2015 The Vazirmatn Project Authors"), so the font is both self-hosted and licensed — the two things §11-3 asks for. Previous evidence ("licence not confirmed") was stale: the licence file was already in the repo. | — |
-| `UI-004` | `REQ-11.05` | حالت‌های Loading/Empty/Success/Error و اعتبارسنجی | P1 | doc | **`PARTIAL`** | empty/error states exist | loading/success states partial | M1/M3 |
+| `UI-004` | `REQ-11.05` | حالت‌های Loading/Empty/Success/Error و اعتبارسنجی | P1 | doc | **`VERIFIED`** | All four clauses are implemented and now audited together: understandable errors (16 FormRequests with Persian messages/attributes), confirmation for destructive actions, short/stepped forms (every form with 8+ inputs split into named sections), and clear navigation (a breadcrumb on all 70 in-shell pages, plus navigation-clarity 11/11). Success is flashed by all 19 writing controllers and rendered by the layout; 18 tabular index pages have explicit empty states. | tools/checks/ui-states-audit.mjs, now in run-all: T-UI-05a..g, 7/7. It found real defects rather than confirming the old note: 20 DELETE forms across 16 views carried exactly ONE confirmation between them, so customer/project/role delete were one click from gone -- all 19 now carry data-confirm via the mechanism app.js already had. And the 46 breadcrumbs added this round exposed a second bug: JSON.stringify put double quotes inside the :items attribute, which ended the tag early, so the literal text rendered into HTML on 45 pages while every static grep still saw a breadcrumb. Fixed, and T-UI-05g now rejects it; mutation-checked by reintroducing the quote. | — |
 
 ### Jalali
 

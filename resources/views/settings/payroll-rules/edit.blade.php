@@ -3,6 +3,11 @@
 @section('title', 'ویرایش قاعدهٔ حقوق')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'ویرایش قاعدهٔ حقوق'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">ویرایش قاعدهٔ حقوق: {{ $rule->title }}</h1>

@@ -3,6 +3,11 @@
 @section('title', 'انواع قرارداد')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'انواع قرارداد'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">انواع قرارداد</h1>
@@ -62,7 +67,7 @@
                                                  would silently wipe it off every contract written on
                                                  it. Only an unused type can be deleted. --}}
                                             @if ($type->contracts_count === 0)
-                                                <form method="POST" action="{{ route('settings.contract-types.destroy', $type) }}" class="v-inlineform">
+                                                <form method="POST" action="{{ route('settings.contract-types.destroy', $type) }}" class="v-inlineform" data-confirm="این مورد حذف شود؟ این کار بازگشت‌پذیر نیست.">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="v-btn v-btn--ghost v-btn--sm v-btn--danger">حذف</button>

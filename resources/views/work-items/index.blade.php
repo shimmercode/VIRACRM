@@ -3,6 +3,11 @@
 @section('title', 'کارتابل')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'کارتابل'],
+    ]" />
+
     @php use App\Support\Money; $pd = fn ($v) => Money::toPersianDigits((string) $v); @endphp
 
     <header class="v-pagehead">

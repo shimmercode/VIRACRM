@@ -12,6 +12,11 @@
 @section('title', 'دسترسی غیرمجاز')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'دسترسی غیرمجاز'],
+    ]" />
+
     <div class="v-errorpage">
         <span class="v-errorpage__icon"><x-icon name="lock" :size="30" /></span>
         <p class="v-errorpage__code">۴۰۳</p>

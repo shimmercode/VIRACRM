@@ -6,6 +6,11 @@
 
 @section('content')
 
+<x-breadcrumb :items="[
+    ['label' => 'داشبورد', 'url' => route('dashboard')],
+    ['label' => 'محیط بازبینی'],
+]" />
+
 <div class="v-review-hero">
     <div class="v-review-hero__brand">
         <img class="v-review-hero__logo" src="{{ asset('build/img/vira-logo.png') }}" alt="VIRA">

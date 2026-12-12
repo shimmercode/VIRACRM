@@ -3,6 +3,11 @@
 @section('title', 'حقوق و دستمزد')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'حقوق و دستمزد'],
+    ]" />
+
     @php use App\Support\Money; use App\Models\PayrollPeriod; @endphp
 
     <header class="v-pagehead">

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:54:13.565Z",
+  "generatedAt": "2026-12-12T11:03:23.677Z",
   "note": "One row per requirement. null means no source exists for that column; it is not an omission to be filled by guessing.",
   "counts": {
     "requirements": 97,
@@ -8,8 +8,8 @@
     "withTests": 93,
     "withEvidence": 97,
     "byStatus": {
-      "VERIFIED": 68,
-      "PARTIAL": 11,
+      "VERIFIED": 69,
+      "PARTIAL": 10,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
@@ -1242,8 +1242,8 @@
       "tests": [
         "T-UI-03"
       ],
-      "evidence": "empty/error states exist",
-      "status": "PARTIAL",
+      "evidence": "All four clauses are implemented and now audited together: understandable errors (16 FormRequests with Persian messages/attributes), confirmation for destructive actions, short/stepped forms (every form with 8+ inputs split into named sections), and clear navigation (a breadcrumb on all 70 in-shell pages, plus navigation-clarity 11/11). Success is flashed by all 19 writing controllers and rendered by the layout; 18 tabular index pages have explicit empty states.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {

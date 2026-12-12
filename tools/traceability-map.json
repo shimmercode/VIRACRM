@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:54:10.554Z",
+  "generatedAt": "2026-12-12T11:03:19.161Z",
   "sources": {
     "catalogue": "docs/requirements/requirements.catalog.yaml",
     "status": "tools/traceability-status.json",
@@ -9,14 +9,14 @@
   "summary": {
     "requirements": 97,
     "byVerificationStatus": {
-      "VERIFIED": 68,
-      "PARTIAL": 11,
+      "VERIFIED": 69,
+      "PARTIAL": 10,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
     },
-    "withAtLeastOneTestId": 67,
-    "withoutAnyTestId": 30
+    "withAtLeastOneTestId": 68,
+    "withoutAnyTestId": 29
   },
   "assertionKinds": {
     "static": "reads source, config or routes — proves existence, not behaviour",
@@ -2484,9 +2484,9 @@
     {
       "requirementId": "REQ-11.05",
       "catalogueCr": "CR-11-05",
-      "verificationStatus": "PARTIAL",
-      "note": "empty/error states exist",
-      "evidencePath": "loading/success states partial",
+      "verificationStatus": "VERIFIED",
+      "note": "All four clauses are implemented and now audited together: understandable errors (16 FormRequests with Persian messages/attributes), confirmation for destructive actions, short/stepped forms (every form with 8+ inputs split into named sections), and clear navigation (a breadcrumb on all 70 in-shell pages, plus navigation-clarity 11/11). Success is flashed by all 19 writing controllers and rendered by the layout; 18 tabular index pages have explicit empty states.",
+      "evidencePath": "tools/checks/ui-states-audit.mjs, now in run-all: T-UI-05a..g, 7/7. It found real defects rather than confirming the old note: 20 DELETE forms across 16 views carried exactly ONE confirmation between them, so customer/project/role delete were one click from gone -- all 19 now carry data-confirm via the mechanism app.js already had. And the 46 breadcrumbs added this round exposed a second bug: JSON.stringify put double quotes inside the :items attribute, which ended the tag early, so the literal text rendered into HTML on 45 pages while every static grep still saw a breadcrumb. Fixed, and T-UI-05g now rejects it; mutation-checked by reintroducing the quote.",
       "testIds": [
         "T-UI-03",
         "T-UI-06"
@@ -2496,8 +2496,22 @@
         "T-UI-03",
         "T-UI-06"
       ],
-      "evidenceSuites": [],
-      "coveredByTest": false
+      "evidenceSuites": [
+        {
+          "suite": "ui-states-audit",
+          "kind": "static",
+          "testIds": [
+            "T-UI-05a",
+            "T-UI-05b",
+            "T-UI-05c",
+            "T-UI-05d",
+            "T-UI-05e",
+            "T-UI-05f",
+            "T-UI-05g"
+          ]
+        }
+      ],
+      "coveredByTest": true
     },
     {
       "requirementId": "REQ-12.01",

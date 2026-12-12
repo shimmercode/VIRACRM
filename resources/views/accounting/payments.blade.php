@@ -3,6 +3,11 @@
 @section('title', 'دریافت و پرداخت')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'دریافت و پرداخت'],
+    ]" />
+
     @php
         $money = fn (int $v) => \App\Support\Money::fromRial($v)->formatPersian();
     @endphp

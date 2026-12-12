@@ -3,6 +3,11 @@
 @section('title', 'سامانه در دسترس نیست')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'سامانه در دسترس نیست'],
+    ]" />
+
     {{-- §8: a dedicated error page in the product's own language and layout,
          never Laravel's default English page. --}}
     <div class="v-errorpage">

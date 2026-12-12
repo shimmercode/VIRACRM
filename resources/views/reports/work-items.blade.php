@@ -3,6 +3,11 @@
 @section('title', 'گزارش فاکتورها و گزارش‌های موعددار')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'گزارش فاکتورها و گزارش‌های موعددار'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">گزارش فاکتورها و گزارش‌های موعددار</h1>

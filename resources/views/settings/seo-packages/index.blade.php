@@ -3,6 +3,11 @@
 @section('title', 'پکیج‌های سئو')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'پکیج‌های سئو'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">پکیج‌های سئو</h1>
@@ -68,7 +73,7 @@
                                                  deactivated: the projects must keep showing which
                                                  package they were sold on. --}}
                                             @if ($package->details_count === 0)
-                                                <form method="POST" action="{{ route('settings.seo-packages.destroy', $package) }}" class="v-inlineform">
+                                                <form method="POST" action="{{ route('settings.seo-packages.destroy', $package) }}" class="v-inlineform" data-confirm="این مورد حذف شود؟ این کار بازگشت‌پذیر نیست.">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="v-btn v-btn--ghost v-btn--sm v-btn--danger">حذف</button>

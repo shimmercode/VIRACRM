@@ -3,6 +3,11 @@
 @section('title', 'دسترسی الزامی جدید')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'دسترسی الزامی جدید'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">دسترسی الزامی جدید</h1>

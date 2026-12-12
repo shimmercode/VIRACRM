@@ -3,6 +3,11 @@
 @section('title', 'صفحه پیدا نشد')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'صفحه پیدا نشد'],
+    ]" />
+
     {{-- §8: a dedicated error page in the product's own language and layout,
          never Laravel's default English page. --}}
     <div class="v-errorpage">

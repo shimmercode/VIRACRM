@@ -3,6 +3,11 @@
 @section('title', 'ویرایش نوع پروژه')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'ویرایش نوع پروژه'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">ویرایش نوع پروژه: {{ $type->title }}</h1>

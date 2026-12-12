@@ -18,7 +18,7 @@
         @if (auth()->user()->hasPermission('notes.delete'))
             <div class="v-pagehead__actions">
                 <form method="POST" action="{{ route('notes.destroy', $note) }}"
-                      onsubmit="return confirm('این یادداشت حذف شود؟');">
+                      onsubmit="return confirm('این یادداشت حذف شود؟');" data-confirm="این مورد حذف شود؟ این کار بازگشت‌پذیر نیست.">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="v-btn v-btn--danger">

@@ -3,6 +3,11 @@
 @section('title', 'خطای غیرمنتظره')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'خطای غیرمنتظره'],
+    ]" />
+
     {{-- §8: a dedicated error page in the product's own language and layout,
          never Laravel's default English page.
 

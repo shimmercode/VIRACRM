@@ -25,8 +25,8 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 68 |
-| `PARTIAL` | 11 |
+| `VERIFIED` | 69 |
+| `PARTIAL` | 10 |
 | `NOT_VERIFIED` | 1 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **278/397** =
-**70.0%** of contractual weight
+Weighted completion (catalog weights): **281/397** =
+**70.8%** of contractual weight
 is VERIFIED.
 
 ---
@@ -235,27 +235,6 @@ what is missing, and what to do next.
 **Remaining gap:** (no authored gap — the status entry is the record)
 
 **Remedy:** (no remedy authored)
-
-### REQ-11.05 — حالت‌های Loading/Empty/Success/Error و اعتبارسنجی
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P1 · weight 3 · type `` |
-| **Source** | §۱۱ |
-| **Contractual importance** | required for version 1 |
-
-**What the document asks:**
-
-> پیام خطای قابل فهم، تأیید عملیات حساس، فرم‌های کوتاه/مرحله‌ای، ناوبری واضح.
-
-**Where it stands:** empty/error states exist
-
-**Evidence:** loading/success states partial
-
-**Remaining gap:** Empty and error states render; server-side validation returns Persian messages; sensitive actions ask for confirmation.
-
-**Remedy:** Add explicit loading and success affordances and assert them: a check that a destructive form carries a confirm, that a failed submit re-renders with the field error, and that an empty list shows the empty state rather than a blank table.
 
 ### REQ-13.02 — بازبینی و تأیید هاست مقصد
 
@@ -464,6 +443,7 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-11.02` | Design System مشترک | ۱۱ | P0 | resources/views/components; tools/checks/design-system.mjs |
 | `REQ-11.03` | فونت فارسی پایدار و قانونی | ۱۱ | P1 | public/build/fonts/OFL.txt; resources/css/tokens.css — security: resources/css/tokens.css:13-32 declares three @font-face rules for Vazirmatn (400/500… |
 | `REQ-11.04` | تاریخ شمسی ورود/نمایش + ذخیره استاندارد | ۱۱ | P0 | app/Services/I18n; tests/Unit/JalaliDateTest.php |
+| `REQ-11.05` | حالت‌های Loading/Empty/Success/Error و اعتبارسنجی | ۱۱ | P1 | tools/checks/ui-states-audit.mjs, now in run-all: T-UI-05a..g, 7/7. It found real defects rather than confirming the old note: 20 DELETE forms across … |
 | `REQ-13.01` | مرحله‌بندی و گیت تأیید | ۱۳ | P1 | docs/CRM_REVIEW_CLIENT_DECISIONS.md |
 | `REQ-14.01` | تست واقعی، بدون Pass صوری | ۱۴ | P0 | tools/checks/phase4-integration.mjs 25/25 walks the nine integration chains end to end over HTTP with the resulting database state asserted at each li… |
 | `REQ-14.02` | Requirements Traceability Matrix | ۱۴ | P0 | docs/REQUIREMENT_CLOSURE.md |

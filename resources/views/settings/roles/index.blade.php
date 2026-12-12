@@ -3,6 +3,11 @@
 @section('title', 'نقش‌ها و مجوزها')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'نقش‌ها و مجوزها'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">نقش‌ها و مجوزها</h1>
@@ -62,7 +67,7 @@
                                             <a href="{{ route('settings.roles.edit', $role) }}"
                                                class="v-btn v-btn--ghost v-btn--sm">ویرایش</a>
                                             @if ($role->users_count === 0 && ! $role->is_system)
-                                                <form method="POST" action="{{ route('settings.roles.destroy', $role) }}" class="v-inlineform">
+                                                <form method="POST" action="{{ route('settings.roles.destroy', $role) }}" class="v-inlineform" data-confirm="این مورد حذف شود؟ این کار بازگشت‌پذیر نیست.">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="v-btn v-btn--ghost v-btn--sm v-btn--danger">حذف</button>

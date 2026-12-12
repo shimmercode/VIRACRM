@@ -3,6 +3,11 @@
 @section('title', 'قراردادها')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'قراردادها'],
+    ]" />
+
     @php use App\Support\Money; @endphp
 
     <header class="v-pagehead">

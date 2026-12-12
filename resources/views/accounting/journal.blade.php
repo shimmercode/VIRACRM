@@ -5,6 +5,12 @@
 @section('content')
     @php $money = fn (int $v) => \App\Support\Money::fromRial($v)->formatPersian(); @endphp
 
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'حسابداری'],
+        ['label' => 'اسناد'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">اسناد حسابداری</h1>

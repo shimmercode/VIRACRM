@@ -3,6 +3,11 @@
 @section('title', 'گزارش بار کاری کارشناسان')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'گزارش بار کاری کارشناسان'],
+    ]" />
+
     <header class="v-pagehead">
         <div class="v-pagehead__text">
             <h1 class="v-pagehead__title">بار کاری کارشناسان</h1>

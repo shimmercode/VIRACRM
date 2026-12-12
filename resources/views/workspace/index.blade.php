@@ -125,7 +125,8 @@
                             @if (in_array(\App\Services\Files\FileCapability::DELETE, $caps, true))
                                 <form method="POST"
                                       action="{{ route('workspace.files.destroy', ['workspace' => $workspace->id, 'file' => $file->uuid]) }}"
-                                      data-delete>
+                                      data-delete
+                                      data-confirm="این فایل حذف شود؟ این کار بازگشت‌پذیر نیست.">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="v-btn v-btn--danger v-btn--sm">

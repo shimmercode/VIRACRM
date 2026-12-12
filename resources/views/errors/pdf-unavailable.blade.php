@@ -3,6 +3,11 @@
 @section('title', 'سند قابل تولید نیست')
 
 @section('content')
+    <x-breadcrumb :items="[
+        ['label' => 'داشبورد', 'url' => route('dashboard')],
+        ['label' => 'سند قابل تولید نیست'],
+    ]" />
+
     {{--
         A refused PDF export is not a 500. The user asked for a document that the
         product will not produce — a draft contract, an empty credentials file —

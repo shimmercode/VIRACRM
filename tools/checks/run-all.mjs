@@ -396,6 +396,13 @@ const SUITES = (() => {
    * mentioned, which is a feature that silently stays off on a fresh install.
    */
   { id: 'hardcode-audit', label: 'No hardcoded secrets, paths or undocumented env vars (REQ-15.05)', kind: 'node', script: 'tools/checks/hardcode-audit.mjs', required: true },
+  /*
+   * REQ-11.05's row said "empty/error states exist" -- which answers none of the
+   * four clauses (understandable error, confirmation for destructive actions,
+   * short/stepped forms, clear navigation) and mentions success not at all.
+   * This audits all four structurally and says what it cannot check.
+   */
+  { id: 'ui-states-audit', label: 'REQ-11.05 — error, confirm, form sections, success, empty, breadcrumbs', kind: 'node', script: 'tools/checks/ui-states-audit.mjs', required: true },
   { id: 'evidence-protection', label: '§5.3 — a browser suite cannot delete committed evidence', kind: 'node', script: 'tools/checks/evidence-protection.mjs', required: true },
   { id: 'non-superadmin-permissions', label: '§5.4 — every restricted role refused what it must not see', kind: 'node', script: 'tools/checks/non-superadmin-permissions.mjs', required: true },
   { id: 'security-throttle-idor', label: 'Login throttle + cross-record refusal as a restricted user', kind: 'node', script: 'tools/checks/security-throttle-idor.mjs', required: true },
