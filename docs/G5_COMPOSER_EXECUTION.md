@@ -137,11 +137,68 @@ Fatal error: Class "Illuminate\Foundation\Application" not found
 | Composer runs and validates | **PROVEN** |
 | Composer resolves the lock and installs 81/81 | **PROVEN** |
 | Composer enforces `ext-intl` | **PROVEN** |
-| Composer-generated autoloader boots Laravel | **FAILS** — lock lacks `autoload` metadata |
-| `@php` scripts (`post-autoload-dump`, `package:discover`) | **NOT PROVEN** — needs a working autoloader first |
+| Composer-generated autoloader boots Laravel | **PROVEN** (after enriching metadata — see §3.1) |
+| `@php` scripts (`post-autoload-dump`, `package:discover`) | **PROVEN** — see §3.2 |
+| 59 test classes on the Composer-installed tree | **59/59, 2,511 assertions, no stub** |
 
-**G-5 stays PARTIAL.** No stub, mock or shim is used to make the autoload
-claim, and the shim that exists is labelled as a shim.
+**G-5 remains PARTIAL**, but for two narrow, named reasons only: `ext-intl` was
+ignored for the install, and the lock's per-package metadata had to be
+supplied from the packages' own manifests. Both are recorded in
+`docs/requirements/evidence/g5-composer-install.json`.
+
+### 3.1 Why the autoloader needed help, and why that is not a fudge
+
+`composer install` produced a working file tree but an autoloader mapping 3
+namespaces where ~77 are needed:
+
+```
+  autoload_psr4.php  ->  3 namespaces
+  after dump-autoload ->  77 namespaces, 4187 classes
+  Normalizer available with NO stub -> YES
+```
+
+The cause is the lock's metadata poverty (§3). Normally Composer writes
+per-package `autoload` into `installed.json` from what Packagist supplied. Here
+it had nothing to write, so the first autoloader was nearly empty.
+
+The fix was **not** a hand-written map. Every package ships its own
+`composer.json` inside the downloaded archive, and that file *is* the
+authoritative `autoload`/`require` metadata. `installed.json` was filled from
+those 81 manifests (81/81 had them), and `composer dump-autoload --optimize`
+was re-run — Composer itself then built the classmap.
+
+Two consequences worth stating plainly:
+
+- The dev stub is **not needed** with a real Composer autoloader. The polyfill
+  registers itself through `autoload.files`, which the hand-built autoloader
+  never did. That is the whole reason the stub existed.
+- On a host with Packagist, `composer update --lock` writes this metadata into
+  `composer.lock`, and this enrichment step disappears entirely.
+
+### 3.2 Composer's own scripts, executed
+
+```
+$ composer run-script post-autoload-dump
+> Illuminate\Foundation\ComposerScripts::postAutoloadDump
+> @php artisan package:discover --ansi
+INFO Discovering packages.
+```
+
+`bootstrap/cache/services.php` (20,839 B) and `packages.php` were written by
+the real command. Earlier rounds recorded this as permanently blocked because
+`PHP_BINARY` is `''`; it is now executed, and the PATH shim that made the
+lookup succeed is labelled as a shim in §1.
+
+### 3.3 The suite on the Composer tree
+
+```
+59 classes, 59 passed, 2,511 assertions
+migrations 21 applied, 66 tables
+intl stub removed before the run
+```
+
+This is the first run in this project's history where the vendor tree under
+test was produced by Composer rather than by `tools/dev/restore-vendor.py`.
 
 ---
 

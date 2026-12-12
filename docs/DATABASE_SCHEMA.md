@@ -1439,7 +1439,7 @@ settings_history_key_index	CREATE INDEX "settings_history_key_index" on "setting
 
 | ستون | نوع | NULL مجاز | پیش‌فرض | کلید |
 |---|---|---|---|---|
-| `id` | INTEGER | خیر | — | PK |
+| `id` | INTEGER | بله | — | PK |
 | `migration` | varchar | خیر | — |  |
 | `batch` | INTEGER | خیر | — |  |
 

@@ -233,7 +233,33 @@ final class C4WebSecurityTest extends ViraTestCase
          * a check that fails for an environmental reason and would then be either
          * deleted or weakened, which is how a real gap gets buried.
          */
-        $r = $this->hit('POST', '/login', ['username' => 'x', 'password' => 'y'], false, false);
+        /*
+         * THE ENVIRONMENT IS SET HERE, DELIBERATELY, INSTEAD OF BEING ASSUMED.
+         *
+         * VerifyCsrfToken::handle() skips validation when
+         * `runningUnitTests()` is true, and in Laravel 12 that is exactly
+         * `$this['env'] === 'testing'`. tools/checks/php-suite.php sets
+         * APP_ENV=testing for the whole run, so the skip applies and a 419 is
+         * unreachable BY CONSTRUCTION whenever this class runs under the suite —
+         * while the same class run with --class, where no .env exists and the
+         * detected environment is 'local', does get 419. Same code, two answers,
+         * decided by how the class was invoked.
+         *
+         * A test whose verdict depends on the ambient environment is not
+         * measuring the product. So the environment is pinned to the one an
+         * operator actually deploys — not `testing` — for the duration of this
+         * assertion, and restored afterwards so the rest of the class sees what
+         * it saw before.
+         */
+        $app = app();
+        $previousEnv = $app['env'];
+        $app['env'] = 'local';
+
+        try {
+            $r = $this->hit('POST', '/login', ['username' => 'x', 'password' => 'y'], false, false);
+        } finally {
+            $app['env'] = $previousEnv;
+        }
 
         /*
          * THE PARAGRAPH ABOVE USED TO BE WRONG, AND SO DID THIS ASSERTION.
@@ -263,7 +289,14 @@ final class C4WebSecurityTest extends ViraTestCase
 
         /* A tokened POST must NOT be rejected — otherwise 419 above could be
          * any unrelated failure wearing CSRF's clothes. */
-        $ok = $this->hit('POST', '/login', ['username' => 'x', 'password' => 'y'], false, true);
+        $app['env'] = 'local';
+
+        try {
+            $ok = $this->hit('POST', '/login', ['username' => 'x', 'password' => 'y'], false, true);
+        } finally {
+            $app['env'] = $previousEnv;
+        }
+
         $this->assertNotSame(
             419,
             $ok['status'],

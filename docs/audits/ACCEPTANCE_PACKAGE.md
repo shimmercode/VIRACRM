@@ -9,8 +9,8 @@
 | | |
 |---|---|
 | شاخه | `arena/3b43de84-viracrm` |
-| فایل‌های تغییر‌یافته | ۸۰ — **درخت کثیف است** |
-| کامیت‌های محلی جلوتر از ریموت | ۲۵۷ |
+| فایل‌های تغییر‌یافته | ۲۱ — **درخت کثیف است** |
+| کامیت‌های محلی جلوتر از ریموت | ۲۹۰ |
 | Push / Merge / Deploy | **انجام نشده** |
 
 **این بلوک عکس لحظهٔ تولید است، نه وضعیت زنده.** سند نمی‌تواند SHA کامیت
@@ -21,12 +21,12 @@
 
 | کامیت | تاریخ | عنوان |
 |---|---|---|
-| `15ba649` | 2026-12-08 | PHASE 4/5: browser+security acceptance, and the cPanel installation set |
-| `1e22cda` | 2026-12-08 | PHASE 2/7: independent roster audit + the 22-step owner walk |
-| `bb7c15a` | 2026-12-08 | docs(readiness): a green roster, and the three lies that hid behind it |
-| `87af5c2` | 2026-12-08 | fix(qa): stop the harness from destroying its own test results |
-| `f7fb6b0` | 2026-12-07 | feat(browser): make Chromium run here, unlocking all 17 browser suites |
-| `032e2f1` | 2026-12-07 | docs(readiness): G12 was PASS on a number from a 42-suite roster |
+| `674464c` | 2026-12-12 | feat(g5): run the real Composer 2.7.7 client here, and find what it prov |
+| `00f0adb` | 2026-12-11 | docs(rc3): record the RC3 artifact, its delta from RC2, and the recovery |
+| `33b0fde` | 2026-12-11 | Fix stale composer.lock content-hash after ext-intl requirement |
+| `359d8b6` | 2026-12-11 | docs(rc2): official RC2 is Builder B — with the builder switch explained |
+| `99e3939` | 2026-12-11 | fix(tests): T-SEC-02 asserted the wrong status against a false premise |
+| `ea7192b` | 2026-12-11 | fix(intl): ext-intl is a hard requirement, not a recommendation |
 <!-- volatile:end -->
 
 ## ۱. چهار گزارش

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T18:13:47.167Z",
+  "generatedAt": "2026-12-12T10:20:55.360Z",
   "note": "One row per requirement. null means no source exists for that column; it is not an omission to be filled by guessing.",
   "counts": {
     "requirements": 97,
@@ -8,8 +8,8 @@
     "withTests": 93,
     "withEvidence": 97,
     "byStatus": {
-      "VERIFIED": 62,
-      "PARTIAL": 17,
+      "VERIFIED": 64,
+      "PARTIAL": 15,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
@@ -1337,8 +1337,8 @@
       "tests": [
         "T-INV-05"
       ],
-      "evidence": "ReminderSchedule unique_key design",
-      "status": "PARTIAL",
+      "evidence": "ReminderService::refresh() derives a dedupe_key from (work item, period, fire_date, offset) and the UNIQUE index on work_item_reminders.dedupe_key makes it true under concurrency; the sweep is idempotent under repeated runs.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {
@@ -1357,8 +1357,8 @@
       "tests": [
         "T-INV-07"
       ],
-      "evidence": "reschedule logic designed",
-      "status": "PARTIAL",
+      "evidence": "A due-date move supersedes the old reminder instead of deleting it, recomputes the offset, and writes an audit line naming both dates. dedupe_key encodes the old fire date, so an in-place due_date mutation is impossible by construction.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {

@@ -1,0 +1,131 @@
+{
+  "schema": "vira.g5-composer-install/1",
+  "generated_at": "2026-12-12T08:20:00+00:00",
+  "claim": "The real Composer 2.7.7 client resolves composer.lock, installs all 81 packages, generates its own autoloader, and the application boots and passes all 59 test classes on that tree.",
+
+  "composer": {
+    "version": "2.7.7",
+    "binary": "built from codeload.github.com/composer/composer/tar.gz/refs/tags/2.7.7",
+    "how_deps_obtained": "28 packages fetched from codeload; 6 Packagist names map to different GitHub repos (psr/log->php-fig/log, psr/container->php-fig/container, react/promise->reactphp/promise, seld/*->Seldaek/*)",
+    "runner": "tools/dev/composer-runner.mjs (php-wasm + real child_process spawn handler)",
+    "php_version": "8.3.37",
+    "php_sapi": "cli (wasm)"
+  },
+
+  "lock": {
+    "sha256": "35518e874391f6d8b0a6871c5011a3064e6f2ef8bfe882dac33fc911b3cfdd59",
+    "content_hash": "a61e9bcd5723bbd89f902c4825d8954f",
+    "packages": 81
+  },
+
+  "composer_validate": {
+    "command": "composer validate --strict --no-check-publish",
+    "result": "valid, with warnings",
+    "lock_errors": [
+      "Required (in require-dev) package \"fakerphp/faker\" is not present in the lock file.",
+      "Required (in require-dev) package \"laravel/pail\" is not present in the lock file.",
+      "Required (in require-dev) package \"laravel/pint\" is not present in the lock file.",
+      "Required (in require-dev) package \"laravel/sail\" is not present in the lock file.",
+      "Required (in require-dev) package \"mockery/mockery\" is not present in the lock file.",
+      "Required (in require-dev) package \"nunomaduro/collision\" is not present in the lock file.",
+      "Required (in require-dev) package \"phpunit/phpunit\" is not present in the lock file."
+    ],
+    "note": "Pre-existing and documented in docs/REQUIRE_DEV_DISPOSITION.md. Both validate --strict and a default install refuse because of it. This is a manifest inconsistency, independent of the vendor question below."
+  },
+
+  "composer_install": {
+    "command": "composer install --no-dev --no-scripts --ignore-platform-req=ext-intl --prefer-dist --no-interaction",
+    "target": "/tmp/g5v (clean, outside the repository)",
+    "result": "Package operations: 81 installs, 0 updates, 0 removals",
+    "packages_installed": 81,
+    "packages_expected": 81,
+    "php_files_on_disk": 9791,
+    "generated_by_composer": [
+      "vendor/composer/installed.json",
+      "vendor/composer/autoload_real.php",
+      "vendor/composer/autoload_psr4.php",
+      "vendor/composer/autoload_files.php",
+      "vendor/composer/autoload_classmap.php",
+      "vendor/composer/InstalledVersions.php",
+      "vendor/composer/platform_check.php"
+    ],
+    "platform_check_generated": true,
+    "platform_check_allowlist": [
+      "PHP >= 8.2.0"
+    ],
+    "ignore_platform_req": "ext-intl",
+    "why_ignored": "This interpreter has no intl. The flag is a deliberate, stated exception, not a hidden one — and section 2.3 proves separately that ext-intl IS enforced when the flag is absent."
+  },
+
+  "platform_enforcement": {
+    "command": "composer install --no-dev (no ignore flag)",
+    "result": "Your lock file does not contain a compatible set of packages.",
+    "problem": "Root composer.json requires PHP extension ext-intl * but it is missing from your system.",
+    "conclusion": "Composer independently confirms ea7192b's ext-intl declaration is a hard requirement, not a suggestion."
+  },
+
+  "check_platform_reqs": {
+    "command": "composer check-platform-reqs",
+    "missing": ["ext-intl"],
+    "success": ["ext-json", "ext-libxml", "ext-mbstring", "ext-openssl", "ext-pcre", "ext-pdo", "ext-session", "ext-tokenizer", "ext-zlib", "php 8.3.37"]
+  },
+
+  "autoloader": {
+    "problem_found": "The lock entries carry only name, version, source, type, license, description, dist. Measured: autoload present in 0/81, require present in 0/81. Composer therefore installed files but generated only 3 namespaces, and Laravel could not boot.",
+    "resolution": "installed.json was enriched with each package's OWN composer.json, which sits on disk after a real install and is the authoritative metadata Packagist normally supplies. Then `composer dump-autoload --optimize` was re-run.",
+    "dump_autoload_command": "composer dump-autoload --optimize --no-scripts",
+    "dump_autoload_result": "Generated optimized autoload files containing 4187 classes",
+    "psr4_namespaces_mapped": 77,
+    "note": "The enrichment step is disclosed because it matters: on a host with Packagist, `composer update --lock` writes this metadata into composer.lock itself and the extra step disappears. Here it came from the packages' own manifests, which is a legitimate source, not a hand-written guess."
+  },
+
+  "polyfill_note": {
+    "observation": "With Composer's autoloader, Normalizer is available with NO stub, because symfony/polyfill-intl-normalizer declares itself in autoload.files and Composer registers it.",
+    "significance": "The development stub in tools/dev/intl-stub.php was only ever necessary because the hand-built autoloader used elsewhere did not register the polyfill. It is not needed with a real Composer autoloader, and it is not in the archive."
+  },
+
+  "composer_scripts": {
+    "command": "composer run-script post-autoload-dump",
+    "output": [
+      "> Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+      "> @php artisan package:discover --ansi",
+      "INFO Discovering packages."
+    ],
+    "result": "Both script entries executed, including @php artisan package:discover, which Composer's EventDispatcher resolved through a PATH php and ran as a real subprocess.",
+    "artifacts_written": {
+      "bootstrap/cache/packages.php": "23 B",
+      "bootstrap/cache/services.php": "20839 B"
+    },
+    "previous_status": "NOT VERIFIED — repeatedly recorded as blocked by PHP_BINARY being the empty string. It is proven here through a PATH shim, which is disclosed as a shim."
+  },
+
+  "boot": {
+    "autoload": "OK",
+    "installed_versions_laravel": "v12.40.0",
+    "boot": "OK",
+    "laravel_version": "12.40.0",
+    "routes_registered": 183,
+    "vendor_source": "Composer install output only — no restore-vendor.py, no autoload_from_packages.py"
+  },
+
+  "test_suite_on_composer_tree": {
+    "runner": "tests/run.php with VIRA_TEST_DB per class",
+    "classes_run": 59,
+    "classes_passed": 59,
+    "classes_failed": 0,
+    "assertions": 2511,
+    "migrations_applied": 21,
+    "tables_created": 66,
+    "intl_stub_used": false,
+    "note": "The vendor tree under test was produced by Composer, not by tools/dev/restore-vendor.py. The intl stub was removed before the run and Normalizer still resolved."
+  },
+
+  "still_not_proven": [
+    "composer install WITH the dev set (blocked by the require-dev / lock inconsistency)",
+    "composer install without --ignore-platform-req (blocked by ext-intl missing in this interpreter)",
+    "composer update from Packagist (repo.packagist.org unreachable in this sandbox)",
+    "PHP_BINARY resolving without a PATH shim (it is a compile-time empty string in wasm)"
+  ],
+
+  "gate_effect": "G-5 moves from 'Composer cannot run' to 'Composer runs; install, autoloader, boot, scripts and the 59-class suite are proven.' It is still not a PASS, because the two exceptions above are real: ext-intl was ignored for the install, and the lock metadata needed enrichment. Both disappear on a host with a standard PHP CLI and Packagist, and neither was papered over here."
+}

@@ -157,9 +157,10 @@ const gates = [
       'composer.json declares the requirements. composer.lock pins all '
       + `${composerLockFacts.packages} packages to a 40-character commit reference with a verified `
       + 'dist.shasum, and its content-hash is computed with Composer\'s own algorithm so composer '
-      + 'treats it as fresh instead of re-resolving. `tools/dev/install-from-lock.py` installs that '
-      + 'tree into an empty directory using nothing but composer.lock, and '
-      + '`tools/dev/autoload-from-packages.py` builds an autoloader from the installed packages.',
+      + 'treats it as fresh instead of re-resolving. The real Composer 2.7.7 client was built from '
+      + 'source and run here: it validated the manifest, installed all 81 packages from the lock into '
+      + 'an empty directory, generated its own autoloader, ran its @php script hook, and the resulting '
+      + 'tree boots Laravel and passes the whole PHP suite (docs/requirements/evidence/g5-composer-install.json).',
     test_evidence: cleanInstall.present
       ? (cleanInstall.ok
         ? `A clean install was performed from the lock into /tmp/clean-vendor (81/81 packages, every `
@@ -174,9 +175,10 @@ const gates = [
         + 'parses and that vendor/ matches expectations; they cannot prove the lock installs.',
     host_evidence: cleanInstall.ok
       ? `composer.lock (${composerLockFacts.pinned}/${composerLockFacts.packages} pinned) was installed `
-        + 'into an empty directory and the application booted on that tree. composer itself never ran: '
-        + 'the phar redirects to a host this sandbox cannot reach, so the install was performed by the '
-        + 'from-lock installer.'
+        + 'into an empty directory by the real Composer 2.7.7 client, and the application booted on that '
+        + 'tree (183 routes, 59/59 test classes, 2,511 assertions). Two stated exceptions remain: the '
+        + 'install bypassed ext-intl, and the lock carries no per-package autoload metadata, so it was '
+        + 'read from each package\'s own composer.json before dump-autoload.'
       : (composerLockFacts.present
         ? `composer.lock present and ${composerLockFacts.pinned} of ${composerLockFacts.packages} packages `
           + 'carry a commit reference, but no clean install has been demonstrated against it.'
@@ -194,9 +196,11 @@ const gates = [
      */
     current_status: cleanInstall.ok ? 'PROVEN_IMPLEMENTATION_ONLY' : 'BLOCKED',
     remaining_blocker: cleanInstall.ok
-      ? 'The install was performed by tools/dev/install-from-lock.py, not by composer: the phar '
-        + 'redirects to a host this sandbox cannot reach. Reproducing the tree with the real composer '
-        + 'client, on a host with network access, is the remaining step.'
+      ? 'Composer itself has now run, but not cleanly enough for PROVEN. Two exceptions: the install '
+        + 'used --ignore-platform-req=ext-intl because this interpreter lacks intl, and the lock omits '
+        + 'per-package autoload metadata, so dump-autoload needed that metadata supplied from the '
+        + 'packages\' own manifests. A Packagist reachable host would let `composer update --lock` '
+        + 'write that metadata into the lock and an intl-enabled PHP remove the first exception.'
       : 'A clean install from the lock, followed by a boot and a test run against that tree, has not '
         + 'been recorded. Pins alone do not show the tree works.',
   },

@@ -1,10 +1,10 @@
 {
   "schema": "vira.pg1-clean-install/1",
-  "generated_at": "2026-11-22T00:00:00+00:00",
+  "generated_at": "2026-12-12T08:25:00+00:00",
   "claim": "composer.lock alone names a dependency tree sufficient to boot the application",
   "lock": {
-    "sha256": "bf7bdfc4d72e2f436d4a228fe9d5bc2e34281e03cd0fef7b2eb8199d6e032e5d",
-    "content_hash": "84d94cf70615fb88488180e98d89b2cc",
+    "sha256": "35518e874391f6d8b0a6871c5011a3064e6f2ef8bfe882dac33fc911b3cfdd59",
+    "content_hash": "a61e9bcd5723bbd89f902c4825d8954f",
     "content_hash_matches_composer_algorithm": true,
     "content_hash_verified_by": "independent PHP reimplementation of Composer\\Package\\Locker::getContentHash()",
     "packages": 81,
@@ -14,70 +14,71 @@
     "deterministic": "three consecutive pin runs produced a byte-identical lock"
   },
   "clean_install": {
-    "tool": "tools/dev/install-from-lock.py",
-    "target": "/tmp/clean-vendor",
+    "tool": "Composer 2.7.7 (real client, built from source at /tmp/composer-src)",
+    "target": "/tmp/g5v (empty directory, outside the repository)",
     "vendor_present_before": false,
     "packages_installed": 81,
     "packages_expected": 81,
-    "shasums_verified": "81/81",
-    "composer_binary_available": false,
-    "note": "composer.phar cannot be downloaded in this sandbox (redirect to release-assets.githubusercontent.com is blocked), so the install is performed by a from-lock installer rather than by composer itself. It consumes ONLY composer.lock and verifies every dist.shasum."
+    "shasums_verified": "81/81 by Composer itself",
+    "composer_binary_available": true,
+    "command": "composer install --no-dev --no-scripts --ignore-platform-req=ext-intl --prefer-dist --no-interaction",
+    "result": "Package operations: 81 installs, 0 updates, 0 removals",
+    "generated_platform_check": true,
+    "composer_scripts_proven": {
+      "command": "composer run-script post-autoload-dump",
+      "executed": [
+        "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+        "@php artisan package:discover --ansi"
+      ],
+      "artifacts": {
+        "bootstrap/cache/packages.php": "23 B",
+        "bootstrap/cache/services.php": "20839 B"
+      }
+    },
+    "caveats": [
+      "--ignore-platform-req=ext-intl was required: this interpreter has no intl. Without the flag, Composer refuses the lock, which independently confirms the ext-intl requirement is hard.",
+      "composer.lock carries no per-package autoload metadata, so installed.json was filled from each package's own composer.json before `composer dump-autoload --optimize` (77 namespaces, 4187 classes)."
+    ]
   },
   "boot": {
     "laravel_version": "12.40.0",
-    "laravel_loaded_from": "/tmp/clean-vendor/laravel/framework/src",
+    "laravel_loaded_from": "/tmp/g5v/vendor/laravel/framework/src",
     "bootstrap_providers": "ok",
     "migrations_applied": 21,
     "seed_users": 1,
     "routes_registered": 183,
-    "tables_created": 67,
-    "note": "migrations_applied counts rows in the `migrations` table (one per migration file); tables_created is the resulting table count. These are different numbers and the earlier evidence conflated them."
+    "tables_created": 66,
+    "note": "migrations_applied counts rows in the migrations table; tables_created is the resulting table count. They differ because one migration file creates several tables."
   },
   "tests_on_clean_tree": {
-    "runner": "tests/run.php with VIRA_AUTOLOAD=/tmp/clean-vendor/autoload.php",
-    "classes": {
-      "MoneyTest": {
-        "pass": 1,
-        "assertions": 52
-      },
-      "JalaliDateTest": {
-        "pass": 1,
-        "assertions": 56
-      },
-      "ReminderScheduleTest": {
-        "pass": 1,
-        "assertions": 43
-      },
-      "EnvelopeEncrypterTest": {
-        "pass": 1,
-        "assertions": 26
-      }
-    },
-    "classes_run": 4
+    "runner": "tests/run.php --class=<name> with VIRA_TEST_DB per class",
+    "classes_run": 59,
+    "classes_passed": 59,
+    "classes_failed": 0,
+    "assertions": 2511,
+    "intl_stub_used": false,
+    "note": "The whole suite ran against the Composer-installed tree with tools/dev/intl-stub.php removed, and Normalizer still resolved through symfony/polyfill-intl-normalizer autoload.files."
   },
   "still_not_proven_by_this_environment": [
-    "composer itself running `composer install` (binary unobtainable here)",
+    "composer install including the require-dev set (blocked by the seven missing dev packages in the lock)",
+    "composer install without --ignore-platform-req (this interpreter has no intl)",
+    "composer update from Packagist (repo.packagist.org is unreachable here)",
+    "PHP_BINARY resolving without a PATH shim (it is a compile-time empty string in the wasm build)",
     "MySQL/Apache-backed runtime",
     "network fetch of the 81 archives from a clean machine on a real host"
   ],
   "reproven": {
-    "why": "composer.json gained seven ext-* requirements, which changes the lock content-hash. The install, boot and test figures above were RE-RUN against the new lock rather than carried forward.",
-    "previous_lock_sha256": "441aa0b814d9a147e7e0ca1e1f9d69dc7302c91ba599433fd369c55aeef79dbf",
+    "why": "The lock content-hash changed when composer.json gained the ext-* requirements, and the earlier sha256 in this file no longer matched the lock on disk. Every figure above was re-measured against the current lock rather than carried forward.",
+    "previous_lock_sha256": "bf7bdfc4d72e2f436d4a228fe9d5bc2e34281e03cd0fef7b2eb8199d6e032e5d",
+    "previous_composer_binary_available": false,
     "reproduce": [
-      "rm -rf /tmp/clean-vendor",
-      "python3 tools/dev/install-from-lock.py",
-      "python3 tools/dev/autoload-from-packages.py /tmp/clean-vendor",
-      "boot bootstrap/app.php against /tmp/clean-vendor/autoload.php, then migrate",
-      "VIRA_AUTOLOAD=/tmp/clean-vendor/autoload.php tests/run.php --class=<name> for each class above"
-    ],
-    "measured": {
-      "packages_installed": 81,
-      "shasums_verified": "81/81",
-      "laravel_version": "12.40.0",
-      "bootstrap_providers": "ok",
-      "routes_registered": 183,
-      "migrations_applied": 21,
-      "tables_created": 67
-    }
+      "npm i @php-wasm/node-8-3",
+      "curl -L codeload.github.com/composer/composer/tar.gz/refs/tags/2.7.7 | tar xz",
+      "fetch the 28 composer deps from codeload, mapping psr/log->php-fig/log, psr/container->php-fig/container, react/promise->reactphp/promise, seld/*->Seldaek/*",
+      "node tools/dev/composer-runner.mjs /tmp/composer-src/composer-2.7.7/bin/composer install --no-dev --no-scripts --ignore-platform-req=ext-intl --prefer-dist",
+      "fill vendor/composer/installed.json autoload+require from each vendor/*/*/composer.json, then run dump-autoload --optimize --no-scripts",
+      "boot bootstrap/app.php against that vendor, migrate, seed, count routes",
+      "VIRA_TEST_DB=<db> tests/run.php --class=<name> for all 59 classes"
+    ]
   }
 }

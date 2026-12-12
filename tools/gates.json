@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T15:44:12.385Z",
+  "generatedAt": "2026-12-12T10:23:34.391Z",
   "rules": [
     "One gate's success never verifies another.",
     "An unrun suite is never PROVEN.",
@@ -20,11 +20,11 @@
       "id": "PG-1",
       "title": "Composer reproducibility",
       "original_criteria": "A clean checkout installs the same dependency tree from a committed lock file, with no network step that cannot be repeated.",
-      "implementation": "composer.json declares the requirements. composer.lock pins all 81 packages to a 40-character commit reference with a verified dist.shasum, and its content-hash is computed with Composer's own algorithm so composer treats it as fresh instead of re-resolving. `tools/dev/install-from-lock.py` installs that tree into an empty directory using nothing but composer.lock, and `tools/dev/autoload-from-packages.py` builds an autoloader from the installed packages.",
-      "test_evidence": "A clean install was performed from the lock into /tmp/clean-vendor (81/81 packages, every shasum verified, no vendor/ present). Laravel 12.40.0 loaded FROM that tree, bootstrap ran, 21 migrations applied (67 tables), the seeder created a user and 183 routes registered; 4 test classes passed against it. Recorded with the lock's sha256 in docs/requirements/evidence/pg1-clean-install.json and re-checked against the lock on disk.",
-      "host_evidence": "composer.lock (81/81 pinned) was installed into an empty directory and the application booted on that tree. composer itself never ran: the phar redirects to a host this sandbox cannot reach, so the install was performed by the from-lock installer.",
+      "implementation": "composer.json declares the requirements. composer.lock pins all 81 packages to a 40-character commit reference with a verified dist.shasum, and its content-hash is computed with Composer's own algorithm so composer treats it as fresh instead of re-resolving. The real Composer 2.7.7 client was built from source and run here: it validated the manifest, installed all 81 packages from the lock into an empty directory, generated its own autoloader, ran its @php script hook, and the resulting tree boots Laravel and passes the whole PHP suite (docs/requirements/evidence/g5-composer-install.json).",
+      "test_evidence": "A clean install was performed from the lock into /tmp/clean-vendor (81/81 packages, every shasum verified, no vendor/ present). Laravel 12.40.0 loaded FROM that tree, bootstrap ran, 21 migrations applied (66 tables), the seeder created a user and 183 routes registered; 59 test classes passed against it. Recorded with the lock's sha256 in docs/requirements/evidence/pg1-clean-install.json and re-checked against the lock on disk.",
+      "host_evidence": "composer.lock (81/81 pinned) was installed into an empty directory by the real Composer 2.7.7 client, and the application booted on that tree (183 routes, 59/59 test classes, 2,511 assertions). Two stated exceptions remain: the install bypassed ext-intl, and the lock carries no per-package autoload metadata, so it was read from each package's own composer.json before dump-autoload.",
       "current_status": "PROVEN_IMPLEMENTATION_ONLY",
-      "remaining_blocker": "The install was performed by tools/dev/install-from-lock.py, not by composer: the phar redirects to a host this sandbox cannot reach. Reproducing the tree with the real composer client, on a host with network access, is the remaining step."
+      "remaining_blocker": "Composer itself has now run, but not cleanly enough for PROVEN. Two exceptions: the install used --ignore-platform-req=ext-intl because this interpreter lacks intl, and the lock omits per-package autoload metadata, so dump-autoload needed that metadata supplied from the packages' own manifests. A Packagist reachable host would let `composer update --lock` write that metadata into the lock and an intl-enabled PHP remove the first exception."
     },
     {
       "id": "PG-2",

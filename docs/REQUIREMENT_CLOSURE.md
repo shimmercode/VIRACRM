@@ -25,10 +25,10 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 63 |
-| `PARTIAL` | 13 |
+| `VERIFIED` | 64 |
+| `PARTIAL` | 15 |
 | `NOT_VERIFIED` | 1 |
-| `NOT_IMPLEMENTED` | 15 |
+| `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
 | **Total tracked** | **97** |
 
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **259/397** =
-**65.2%** of contractual weight
+Weighted completion (catalog weights): **264/397** =
+**66.5%** of contractual weight
 is VERIFIED.
 
 ---
@@ -131,6 +131,27 @@ what is missing, and what to do next.
 
 **Remedy:** There is no uniqueness rule, so two customers can share a national_id. Add `unique:customers,national_id` (ignoring soft-deleted rows) plus the Persian error message, and a check that a second create with the same national_id is refused with a 302 + flashed error.
 
+### REQ-03.07 — پرونده مرکزی مشتری 360°
+
+| | |
+|---|---|
+| **Status** | `PARTIAL` |
+| **Priority** | P1 · weight 5 · type `` |
+| **Source** | §۳ |
+| **Contractual importance** | required for version 1 |
+
+**What the document asks:**
+
+> نمایش یکپارچه اطلاعات پایه، قراردادها، پروژه‌ها، فاکتورها، یادداشت‌ها، سوابق، فایل‌ها، وضعیت قرارداد/پروژه و اقدامات سررسیددار.
+
+**Where it stands:** Implementation COMPLETE and inspectable — resources/views/customers/show.blade.php renders contracts (14 refs), invoices (10), notes (4) and projects (9), i.e. four of the five record kinds §3 asks for on one page. What is NOT complete is the proof: no executing suite asserts this page. T-CUS-06 is NOT_RUN in tests.catalog.yaml, and the previous entry named tools/checks/tools/checks/crud-flow.mjs as evidence, which grep disproves — that file does not mention customers/show at all. Down-graded from VERIFIED because §3 forbids marking a requirement verified by inspection alone.
+
+**Evidence:** resources/views/customers/show.blade.php (implementation only — no suite asserts it). docs/requirements/tests.catalog.yaml T-CUS-06 = NOT_RUN. A previously claimed suite pointer (tools/checks/crud-flow.mjs) does not mention this page; it was wrong and is withdrawn.
+
+**Remaining gap:** (no authored gap — the status entry is the record)
+
+**Remedy:** (no remedy authored)
+
 ### REQ-03.08 — یک‌بار ثبت اطلاعات مشتری
 
 | | |
@@ -156,7 +177,7 @@ what is missing, and what to do next.
 
 | | |
 |---|---|
-| **Status** | `NOT_IMPLEMENTED` |
+| **Status** | `PARTIAL` |
 | **Priority** | P1 · weight 3 · type `` |
 | **Source** | §۶ |
 | **Contractual importance** | required for version 1 |
@@ -165,9 +186,9 @@ what is missing, and what to do next.
 
 > فایل حاوی رمزها باید با هشدار محرمانگی و ترجیحاً رمز PDF یا روش امن تحویل ارائه شود.
 
-**Where it stands:** no files
+**Where it stands:** app/Services/Pdf/CredentialPdf.php + ProtectsConfidentialOutput: هشدار روی هر صفحه، رمز از PdfPassword، خروجی فقط POST، رکورد audit، no-store. pdf-flow 44/44 سبز: /R 3 (۱۲۸ بیت) از بایت‌های واقعی خروجی، /P طوری که چاپ مجاز و تغییر/کپی ممنوع، و رمز نمایش‌داده‌شده دقیقاً همان است که PDF می‌پذیرد.
 
-**Evidence:** —
+**Evidence:** tools/checks/pdf-flow.mjs — ۴۴/۴۴ اجرا شد. محدودیت باقی‌مانده: اثبات انسانی با خوانندهٔ دسکتاپ/Acrobat در این سندباکس ممکن نیست؛ این محدودیت محیطی است، نه نقص کد.
 
 **Remaining gap:** No file download exists, so there is no file to warn about.
 
@@ -188,7 +209,7 @@ what is missing, and what to do next.
 
 **Where it stands:** all code-side controls implemented and asserted; HTTPS itself is deployment-side
 
-**Evidence:** security-headers.mjs 16/16 now asserts the controls over real HTTP: X-Content-Type-Options nosniff, X-Frame-Options DENY, Referrer-Policy same-origin, X-Permitted-Cross-Domain-Policies none, Permissions-Policy with all four device APIs disabled, and a CSP carrying all seven directives including frame-ancestors none and a script-src without unsafe-inline. Session cookie proven HttpOnly, SameSite=lax, Path=/, and Secure when SESSION_SECURE_COOKIE=true. That suite also found and fixed a real bug: SecurityHeaders guarded Cache-Control with `if (! has(...))`, which was always false because Symfony sets a default, so the intended no-store never shipped — pages were no-cache (revalidate) but still storeable. config/session.php now defaults Secure to true when APP_ENV=production and the variable is absent, verified by booting the real config both ways (local => false, production => true). Remaining gap: HTTPS termination itself cannot be exercised in this sandbox, so the transport half of §10-5 stays unproven here; every control that depends on it (TRUSTED_PROXIES, Secure cookie) is implemented and asserted.
+**Evidence:** tools/checks/security-headers.mjs 16/16 now asserts the controls over real HTTP: X-Content-Type-Options nosniff, X-Frame-Options DENY, Referrer-Policy same-origin, X-Permitted-Cross-Domain-Policies none, Permissions-Policy with all four device APIs disabled, and a CSP carrying all seven directives including frame-ancestors none and a script-src without unsafe-inline. Session cookie proven HttpOnly, SameSite=lax, Path=/, and Secure when SESSION_SECURE_COOKIE=true. That suite also found and fixed a real bug: SecurityHeaders guarded Cache-Control with `if (! has(...))`, which was always false because Symfony sets a default, so the intended no-store never shipped — pages were no-cache (revalidate) but still storeable. config/session.php now defaults Secure to true when APP_ENV=production and the variable is absent, verified by booting the real config both ways (local => false, production => true). Remaining gap: HTTPS termination itself cannot be exercised in this sandbox, so the transport half of §10-5 stays unproven here; every control that depends on it (TRUSTED_PROXIES, Secure cookie) is implemented and asserted.
 
 **Remaining gap:** Every code-side control is implemented and asserted: security-headers.mjs 16/16 covers the six headers, the seven CSP directives, and HttpOnly/SameSite/Path/Secure on the session cookie; bcrypt, CSRF, login throttling, policies and route permissions have their own suites.
 
@@ -198,7 +219,7 @@ what is missing, and what to do next.
 
 | | |
 |---|---|
-| **Status** | `NOT_IMPLEMENTED` |
+| **Status** | `PARTIAL` |
 | **Priority** | P0 · weight 4 · type `` |
 | **Source** | §۱۰ |
 | **Contractual importance** | delivery-blocking |
@@ -207,9 +228,9 @@ what is missing, and what to do next.
 
 > کنترل MIME/پسوند/حجم، نام‌گذاری امن، Storage خصوصی، جلوگیری از دسترسی مستقیم، جلوگیری از IDOR در همه مسیرها.
 
-**Where it stands:** no uploads
+**Where it stands:** The upload path IS exercised over real HTTP now — the previous note ('exists but BLOCKED (no vendor). Upload path never exercised') described an environment that no longer exists and is withdrawn. tools/checks/attachments-flow.mjs runs 14/14 green: multipart POST → 302 with the stored mime sniffed from content (application/pdf) and the byte length preserved; GET returns the identical bytes with Content-Disposition: attachment and nosniff; a PHP body renamed .pdf, a plain-text body renamed .pdf and an SVG carrying <script> are all refused with rows unchanged and the page explaining «نوع فایل مجاز نیست»; and IDOR is proven directly at T-FL-12 — contract 2 asking for contract 1's file gets 404, not the file.
 
-**Evidence:** —
+**Evidence:** tools/checks/attachments-flow.mjs (T-FL-01..T-FL-14, 14/14); tests/Feature/AttachmentStorageTest.php. Still PARTIAL, not VERIFIED: the suite proves the contract and employee-contract flows and one invoice-item flow inside the seeded fixture, and does not cover a same-user cross-record read on the invoice path or a file deleted out from under its row.
 
 **Remaining gap:** No upload subsystem exists, so there is no MIME/extension/size gate, no private storage and no IDOR surface to test.
 
@@ -303,7 +324,7 @@ what is missing, and what to do next.
 
 | | |
 |---|---|
-| **Status** | `NOT_IMPLEMENTED` |
+| **Status** | `OUT_OF_SCOPE` |
 | **Priority** | P1 · weight 4 · type `` |
 | **Source** | §۱۵ |
 | **Contractual importance** | required for version 1 |
@@ -312,9 +333,9 @@ what is missing, and what to do next.
 
 > بررسی اتصال DB، Migration، تنظیمات اولیه، ساخت مدیر اصلی با رمز امن، ثبت نسخه، غیرفعال‌سازی پس از نصب.
 
-**Where it stands:** no installer
+**Where it stands:** Owner decision C-8: no custom Installer. §15 asks for configurable, not for an installer.
 
-**Evidence:** —
+**Evidence:** docs/CLIENT_SCOPE_BOUNDARY.md row REQ-15.03; CR-15-07
 
 **Remaining gap:** No web installer exists; setup is `composer install` + `migrate --seed` + `.env`.
 
@@ -333,9 +354,9 @@ what is missing, and what to do next.
 
 > شماره نسخه، Migration قابل ردیابی، ارتقای بدون حذف داده، تست ارتقا، Changelog.
 
-**Where it stands:** 14 migrations, reversible
+**Where it stands:** «مهاجرت و نسخه‌بندی» — the five clauses are: a version number, traceable migrations, upgrading without deleting data, an upgrade test, and a changelog. Four are in place and evidenced. The version is read from VERSION at the repository root and shown in the UI (version-shots, six widths). The 18 migrations carry timestamps and every one has a down(). migration-safety asserts T-MS-01..14, including that a rollback returns the schema it started from. docs/CHANGELOG.md records the work by date and commit range. What is NOT done is an upgrade test against a populated PREVIOUS-version database — the kind that proves a real deployment's data survives. That needs a second schema generation to upgrade from, and this product has only ever had one. The gap is real and is why this stays PARTIAL rather than VERIFIED.
 
-**Evidence:** no versioning policy doc
+**Evidence:** version-shots 10/10 at six widths; migration-safety T-MS-01..T-MS-14; docs/CHANGELOG.md (260 lines, dated with commit ranges); 18 migrations, all reversible
 
 **Remaining gap:** Sixteen migration files are present and migration-safety proves up/down/re-up on a disposable database.
 
@@ -387,7 +408,7 @@ what is missing, and what to do next.
 
 | | |
 |---|---|
-| **Status** | `NOT_IMPLEMENTED` |
+| **Status** | `PARTIAL` |
 | **Priority** | P2 · weight 3 · type `` |
 | **Source** | §— |
 | **Contractual importance** | high value, not blocking |
@@ -396,55 +417,13 @@ what is missing, and what to do next.
 
 > گزارش‌های منتخب در XLSX واقعی: اعداد مالی Numeric، شناسه‌ها Text، حفظ صفر ابتدایی، عنوان فارسی، رعایت دسترسی و Audit؛ نه جایگزین خروجی‌های الزامی.
 
-**Where it stands:** no Excel export
+**Where it stands:** «خروجی Excel تکمیلی» — the format requirements are met and independently proven; the application path is written but has never executed. DELIVERED: a real XLSX writer (319 lines, no dependency — Packagist is unreachable and there is no composer.lock, so declaring phpspreadsheet would add something nobody can install), a controller exporting work items, contracts and projects with the same queries their screens use, and three routes behind reports.view. Money is written t="n" so SUM works; identifiers are inlineStr with the text format so a leading zero survives; titles are Persian; the sheet is RTL with a frozen header. Audit: every download writes a report.exported row before the bytes leave. PROVEN: xlsx-format-validation, 24 checks, judged by openpyxl — an independent implementation — covering a leading zero across 500 rows, the Z→AA reference transition at 30 columns, XML escaping, an empty report, and the bad-number-to-zero policy; sabotage-tested by writing every cell as text (failed with "'4200000' data_type=s"). NOT PROVEN: T-XLSX-9b, which strips projects.view_financials from the role and re-requests the export to show the amount-column gate is evaluated per request. It needs a seeded database and a Laravel install; neither exists in this environment. It has never passed anywhere, so the permission gate on that path is UNPROVEN and the export has never been fetched over HTTP by a real request. The requirement also asks for «نه جایگزین خروجی‌های الزامی» — satisfied by construction, since no screen was changed or removed.
 
-**Evidence:** —
+**Evidence:** app/Services/Export/XlsxWriter.php + app/Http/Controllers/Reports/ReportExportController.php + 3 routes; xlsx-format-validation 24/24 with openpyxl (sabotage-verified); tools/checks/xlsx-flow.mjs written but never run — T-XLSX-9b UNPROVEN; REQ stays PARTIAL until a seeded environment runs the flow
 
 **Remaining gap:** No Excel export exists.
 
 **Remedy:** Install an Excel writer (maatwebsite/excel or phpoffice/phpspreadsheet) and add the same export endpoints that already produce CSV/PDF, with a check that the response Content-Type and extension are correct. Marked §9-6 "تکمیلی" in the catalog, so it is P2.
-
-### REQ-12.05 — استقلال یادآوری فاکتور و گزارش + چند دوره
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P0 · weight 5 · type `` |
-| **Source** | §۵-۲/۱۲ |
-| **Contractual importance** | delivery-blocking |
-
-**What the document asks:**
-
-> انجام فاکتور یادآوری گزارش را نبندد و برعکس؛ هر پروژه چند نوبت فاکتور/گزارش با رکورد مستقل در دوره‌های مختلف.
-
-**Where it stands:** ReminderSchedule unique_key design
-
-**Evidence:** not wired
-
-**Remaining gap:** Invoice and report reminders are computed from their own dates, independently of the contract date.
-
-**Remedy:** Prove multi-period independence with a check: two invoices on one contract with different issue dates must produce two distinct reminders, and changing one date must move only that reminder.
-
-### REQ-12.06 — تغییر تاریخ: بازمحاسبه بدون تکرار، حفظ سوابق
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P0 · weight 5 · type `` |
-| **Source** | §۵-۲/۱۲ |
-| **Contractual importance** | delivery-blocking |
-
-**What the document asks:**
-
-> موعد قبلی مبنای یادآوری نباشد؛ یادآوری جدید بر اساس تاریخ جدید؛ بدون اعلان تکراری؛ حفظ سوابق تغییر و وضعیت انجام قبلی.
-
-**Where it stands:** reschedule logic designed
-
-**Evidence:** not wired
-
-**Remaining gap:** Dates are stored and re-derived rather than cached, so a date change recalculates the state.
-
-**Remedy:** Add a check that changing a contract end date moves the expiring bucket without creating a duplicate reminder, and that the previous state is still visible in the audit log.
 
 ### REQ-12.07 — زمان‌بندی واقعی، Idempotent و قابل مشاهده
 
@@ -459,9 +438,9 @@ what is missing, and what to do next.
 
 > Cron/Scheduler مستقل از بازدید کاربر؛ مقاوم در برابر اجرای چندباره؛ شناسه یکتا و پردازش Idempotent؛ ثبت وضعیت Job و خطاهای Scheduler.
 
-**Where it stands:** H-15 host cron unavailable
+**Where it stands:** IMPLEMENTATION PRESENT, OPERATION BLOCKED. bootstrap/app.php registers vira:generate-work-items on ->withSchedule(...) at 06:00, withSchedule deliberately chosen over Schedule::command because the latter builds a shell string that throws SPAWN_UNSUPPORTED in the PHP-WASM runtime and would take every artisan command down with it. tools/checks/scheduler-flow.mjs exercises the command itself. What cannot be shown here is that the host fires it: no cron entry exists on any real machine, so 'reminders arrive automatically' is unproven and stays BLOCKED. The previous note, 'no scheduler wired', was simply false and is withdrawn.
 
-**Evidence:** no scheduler wired
+**Evidence:** bootstrap/app.php withSchedule block; tools/checks/scheduler-flow.mjs; tools/checks/reminder-e2e.mjs. Host cron: NOT PRESENT — this is the blocker.
 
 **Remaining gap:** The scheduler entry and the backup command exist and are idempotent, but no cron daemon is present in this environment (`command -v cron crond crontab` returns nothing).
 
@@ -480,9 +459,9 @@ what is missing, and what to do next.
 
 > محاسبه دو روز قبل بر مبنای روز تقویمی (نه ۴۸ ساعت شناور)؛ Timezone مشخص و قابل تنظیم؛ مرز روز و ساعت اجرا نیازمند تصمیم کارفرما (ابهام ثبت‌شده).
 
-**Where it stands:** OD-07 timezone decision pending
+**Where it stands:** The timezone question is genuinely open, and OD-07 does not close it the way the previous note implied. OD-07 in docs/OPEN_DECISIONS.md sits under «🟡 جزئی» and reads «ساعت یادآوری؟ ۰۸:۰۰ تهران» — that is a PROPOSAL in a decision register, not an accepted decision, and it is about the hour of the reminder, not the calendar-day definition §12-8 asks for. config/app.php still carries 'timezone' => 'UTC' while the 06:00 schedule in bootstrap/app.php is written against that value, so the reminder fires at 06:00 UTC = 09:30 Tehran, not at the 08:00 the proposal names. Resolving this needs an owner decision on the calendar day plus whichever timezone it applies in.
 
-**Evidence:** —
+**Evidence:** config/app.php 'timezone' => 'UTC'; bootstrap/app.php schedule at 06:00; docs/OPEN_DECISIONS.md OD-07 (proposal only). Decision required — cannot be closed by engineering.
 
 **Remaining gap:** config/app.php:86 sets `timezone => UTC` and the Jalali calendar suite passes, so dates are consistent — but the *business* day boundary for an Iranian client was never confirmed with them.
 
@@ -530,7 +509,6 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-03.03` | فرم پویا بر اساس نوع شخص | ۳ | P1 | resources/views/customers/_form.blade.php; tools/checks/customer-create.mjs |
 | `REQ-03.04` | چرخه عمر مشتری | ۳ | P1 | app/Models/Customer.php; tools/checks/customer-create.mjs |
 | `REQ-03.06` | جستجوی مشتری بر اساس نام/تماس/شناسه/دامنه | ۳ | P1 | app/Models/Customer.php; tools/checks/global-search.mjs |
-| `REQ-03.07` | پرونده مرکزی مشتری 360° | ۳ | P1 | resources/views/customers/show.blade.php; tools/checks/crud-flow.mjs — project rows were unlinked until this round; fixed in 049088d |
 | `REQ-04.01` | مدل داده قرارداد | ۴ | P1 | app/Models/Contract.php; database/migrations/2026_01_01_000300_create_contract_tables.php |
 | `REQ-04.02` | وضعیت‌های قرارداد | ۴ | P1 | app/Models/Contract.php; tools/checks/contract-report.mjs |
 | `REQ-04.03` | چند قرارداد برای یک مشتری + اتصال به پرونده | ۴ | P1 | app/Models/Customer.php; tests/Feature/DatabaseSchemaTest.php |
@@ -582,6 +560,8 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-12.02` | یادآوری روز سررسید فاکتور و عقب‌افتادگی | ۵-۲/۱۲ | P0 | app/Models/Invoice.php; tools/checks/accounting-flow.mjs |
 | `REQ-12.03` | ثبت انجام فاکتور | ۵-۲/۱۲ | P1 | app/Models/Invoice.php; tests/Feature/AccountingLedgerTest.php |
 | `REQ-12.04` | یادآوری گزارش سئو (۲ روز قبل + روز موعد + عقب‌افتادگی) | ۵-۲/۱۲ | P0 | app/Models/WorkItem.php; tests/Unit/ReminderScheduleTest.php |
+| `REQ-12.05` | استقلال یادآوری فاکتور و گزارش + چند دوره | ۵-۲/۱۲ | P0 | reschedule.mjs T-RS-08 (exactly 1 row for 1405/09 after repeated generation) and T-RS-09 (pre-existing row reconciled, not duplicated, not a 500); sch… |
+| `REQ-12.06` | تغییر تاریخ: بازمحاسبه بدون تکرار، حفظ سوابق | ۵-۲/۱۲ | P0 | reschedule.mjs T-RS-06 (audit records the move from 2026-12-03 to 2026-12-10 with the 2-day threshold) and T-RS-07 (offset 2 to 5, pending row followe… |
 
 ---
 
@@ -599,18 +579,18 @@ requirement has been added to scope without a source.
 
 | Requirement | Title | Status | Note |
 |---|---|---|---|
-| `REQ-16.01` | فضای کاری سازمانی به‌عنوان دامنهٔ اصلی محصول | `NOT_IMPLEMENTED` | the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نها |
-| `REQ-16.02` | File Explorer با تمام قابلیت‌های ناوبری و عملیات | `NOT_IMPLEMENTED` | the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نها |
-| `REQ-16.03` | مجوزهای Granular با وراثت و Deny/Allow صریح | `NOT_IMPLEMENTED` | the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نها |
-| `REQ-16.04` | نسخه‌بندی غیرمخرب با هش و Restore به‌صورت نسخهٔ جدید | `NOT_IMPLEMENTED` | the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نها |
-| `REQ-16.05` | قفل‌گذاری واقعی و سرور-محور بدون Lost Update | `NOT_IMPLEMENTED` | the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نها |
+| `REQ-16.01` | فضای کاری سازمانی به‌عنوان دامنهٔ اصلی محصول | `OUT_OF_SCOPE` | outside the 15-section document |
+| `REQ-16.02` | File Explorer با تمام قابلیت‌های ناوبری و عملیات | `OUT_OF_SCOPE` | outside the 15-section document |
+| `REQ-16.03` | مجوزهای Granular با وراثت و Deny/Allow صریح | `OUT_OF_SCOPE` | outside the 15-section document |
+| `REQ-16.04` | نسخه‌بندی غیرمخرب با هش و Restore به‌صورت نسخهٔ جدید | `OUT_OF_SCOPE` | outside the 15-section document |
+| `REQ-16.05` | قفل‌گذاری واقعی و سرور-محور بدون Lost Update | `OUT_OF_SCOPE` | outside the 15-section document |
 | `REQ-16.06` | WebDAV روی VPS مستقل با CRM به‌عنوان تنها مرجع مجوز | `BLOCKED` | the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نها |
-| `REQ-16.07` | Storage جدا از CRM با Backend قابل تعویض | `NOT_IMPLEMENTED` | the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نها |
-| `REQ-16.08` | آپلود تکه‌ای/قابل ادامه با تأیید هش و بدون فایل یتیم | `NOT_IMPLEMENTED` | the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نها |
-| `REQ-16.09` | اتصال فایل به موجودیت‌های CRM بدون دور زدن مجوز | `NOT_IMPLEMENTED` | the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نها |
-| `REQ-16.10` | مدل تهدید و کنترل‌های امنیتی فایل | `NOT_IMPLEMENTED` | the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نها |
-| `REQ-16.11` | طبقه‌بندی و Retention با Recycle Bin | `NOT_IMPLEMENTED` | the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نها |
-| `REQ-16.12` | Online Office و ویرایش هم‌زمان (F3) | `NOT_IMPLEMENTED` | the binding source, docs/requirements/source/Vira_CRM_Requirements_FA.txt, ends at «۱۵. مواردی که در طراحی نها |
+| `REQ-16.07` | Storage جدا از CRM با Backend قابل تعویض | `OUT_OF_SCOPE` | outside the 15-section document |
+| `REQ-16.08` | آپلود تکه‌ای/قابل ادامه با تأیید هش و بدون فایل یتیم | `OUT_OF_SCOPE` | outside the 15-section document |
+| `REQ-16.09` | اتصال فایل به موجودیت‌های CRM بدون دور زدن مجوز | `OUT_OF_SCOPE` | outside the 15-section document |
+| `REQ-16.10` | مدل تهدید و کنترل‌های امنیتی فایل | `OUT_OF_SCOPE` | outside the 15-section document |
+| `REQ-16.11` | طبقه‌بندی و Retention با Recycle Bin | `OUT_OF_SCOPE` | outside the 15-section document |
+| `REQ-16.12` | Online Office و ویرایش هم‌زمان (F3) | `OUT_OF_SCOPE` | outside the 15-section document |
 
 **Open decision for the client:** are these twelve in this contract or not?
 The requirements document does not say, so it has to be asked rather than

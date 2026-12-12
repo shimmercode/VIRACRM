@@ -14,8 +14,8 @@
 
 | وضعیت | تعداد | درصد |
 |-------|------:|-----:|
-| `VERIFIED` | 62 | 63.9% |
-| `PARTIAL` | 17 | 17.5% |
+| `VERIFIED` | 64 | 66.0% |
+| `PARTIAL` | 15 | 15.5% |
 | `NOT_VERIFIED` | 1 | 1.0% |
 | `NOT_IMPLEMENTED` | 0 | 0.0% |
 | `BLOCKED` | 5 | 5.2% |
@@ -26,12 +26,12 @@
 
 | وضعیت | تعداد |
 |-------|------:|
-| `VERIFIED` | 20 |
-| `PARTIAL` | 7 |
+| `VERIFIED` | 22 |
+| `PARTIAL` | 5 |
 | `BLOCKED` | 4 |
 | `OUT_OF_SCOPE` | 9 |
 
-**نتیجه:** از ۴۰ نیازمندی حیاتی، **۲۰ مورد اثبات‌شده** و **۰ مورد پیاده‌سازی‌نشده** است.
+**نتیجه:** از ۴۰ نیازمندی حیاتی، **۲۲ مورد اثبات‌شده** و **۰ مورد پیاده‌سازی‌نشده** است.
 
 ### نگاشت شناسه‌ها
 
@@ -275,8 +275,8 @@
 
 | شناسه | REQ | عنوان | اولویت | نوع | وضعیت | شاهد | شکاف | فاز |
 |-------|-----|-------|:------:|-----|-------|------|------|-----|
-| `REM-001` | `REQ-12.05` | استقلال یادآوری فاکتور و گزارش + چند دوره | P0 | doc | **`PARTIAL`** | ReminderSchedule unique_key design | not wired | M1/M3 |
-| `REM-002` | `REQ-12.06` | تغییر تاریخ: بازمحاسبه بدون تکرار، حفظ سوابق | P0 | doc | **`PARTIAL`** | reschedule logic designed | not wired | M1/M3 |
+| `REM-001` | `REQ-12.05` | استقلال یادآوری فاکتور و گزارش + چند دوره | P0 | doc | **`VERIFIED`** | ReminderService::refresh() derives a dedupe_key from (work item, period, fire_date, offset) and the UNIQUE index on work_item_reminders.dedupe_key makes it true under concurrency; the sweep is idempotent under repeated runs. | reschedule.mjs T-RS-08 (exactly 1 row for 1405/09 after repeated generation) and T-RS-09 (pre-existing row reconciled, not duplicated, not a 500); scheduler-flow T-SCHED-02 (9 then 9 rows) and T-SCHED-03 (UNIQUE index over (project_id, kind, period)). | — |
+| `REM-002` | `REQ-12.06` | تغییر تاریخ: بازمحاسبه بدون تکرار، حفظ سوابق | P0 | doc | **`VERIFIED`** | A due-date move supersedes the old reminder instead of deleting it, recomputes the offset, and writes an audit line naming both dates. dedupe_key encodes the old fire date, so an in-place due_date mutation is impossible by construction. | reschedule.mjs T-RS-06 (audit records the move from 2026-12-03 to 2026-12-10 with the 2-day threshold) and T-RS-07 (offset 2 to 5, pending row followed); T-RS-05 (a cancelled item is not revived). | — |
 
 ### Scheduler
 

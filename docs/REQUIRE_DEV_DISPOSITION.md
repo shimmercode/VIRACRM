@@ -43,10 +43,21 @@ resolve them. That is an accurate report of a real inconsistency, not a false
 alarm.
 
 Resolving it requires generating a lock that includes `packages-dev`, which
-requires `composer update`, which requires a real Composer with a real PHP CLI.
-That is not available here: PHP in this environment is php-wasm and there is no
-native PHP binary, so `composer update` and `composer install` cannot be run as
-standard processes. **This is one of the reasons G-5 stays PARTIAL.**
+requires `composer update` to reach a package repository.
+
+**An earlier version of this paragraph said that was impossible because there
+is no PHP CLI. That was wrong, and it was corrected by doing the work:** a real
+Composer 2.7.7 client was built from source and run under php-wasm, and it did
+perform `composer install` — 81 packages, its own autoloader, its own `@php`
+script hook, 59/59 test classes on the resulting tree
+(`docs/G5_COMPOSER_EXECUTION.md`, `docs/requirements/evidence/g5-composer-install.json`).
+
+The actual blocker is narrower and is a network fact, not a missing binary:
+`composer update` must resolve 7 packages against `repo.packagist.org`, and that
+host is unreachable from this sandbox (http: curl 52 "Empty reply"; https: curl
+35 `SSL_ERROR_SYSCALL`). Installing from an existing lock needs no resolution
+and therefore works; resolving a new one does not. **This is one of the reasons
+G-5 stays PARTIAL.**
 
 It is deliberately *not* papered over. The options that would make the error go
 away without doing the work — deleting the 7 from `composer.json`, or writing a

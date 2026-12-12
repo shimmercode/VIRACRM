@@ -345,14 +345,14 @@
     "app/Models/WorkItem.php; tests/Unit/ReminderScheduleTest.php"
   ],
   "REQ-12.05": [
-    "PARTIAL",
-    "ReminderSchedule unique_key design",
-    "not wired"
+    "VERIFIED",
+    "ReminderService::refresh() derives a dedupe_key from (work item, period, fire_date, offset) and the UNIQUE index on work_item_reminders.dedupe_key makes it true under concurrency; the sweep is idempotent under repeated runs.",
+    "reschedule.mjs T-RS-08 (exactly 1 row for 1405/09 after repeated generation) and T-RS-09 (pre-existing row reconciled, not duplicated, not a 500); scheduler-flow T-SCHED-02 (9 then 9 rows) and T-SCHED-03 (UNIQUE index over (project_id, kind, period))."
   ],
   "REQ-12.06": [
-    "PARTIAL",
-    "reschedule logic designed",
-    "not wired"
+    "VERIFIED",
+    "A due-date move supersedes the old reminder instead of deleting it, recomputes the offset, and writes an audit line naming both dates. dedupe_key encodes the old fire date, so an in-place due_date mutation is impossible by construction.",
+    "reschedule.mjs T-RS-06 (audit records the move from 2026-12-03 to 2026-12-10 with the 2-day threshold) and T-RS-07 (offset 2 to 5, pending row followed); T-RS-05 (a cancelled item is not revived)."
   ],
   "REQ-12.07": [
     "BLOCKED",
