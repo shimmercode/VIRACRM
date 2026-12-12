@@ -25,8 +25,8 @@
 
 | Status | Count |
 |---|---:|
-| `VERIFIED` | 64 |
-| `PARTIAL` | 15 |
+| `VERIFIED` | 66 |
+| `PARTIAL` | 13 |
 | `NOT_VERIFIED` | 1 |
 | `NOT_IMPLEMENTED` | 0 |
 | `BLOCKED` | 5 |
@@ -36,8 +36,8 @@ In scope of the binding 15-section document: **85**.
 Outside it (the §16 file-workspace set, which the client document does not
 contain): **12** — tracked, but see the last section.
 
-Weighted completion (catalog weights): **264/397** =
-**66.5%** of contractual weight
+Weighted completion (catalog weights): **271/397** =
+**68.3%** of contractual weight
 is VERIFIED.
 
 ---
@@ -362,48 +362,6 @@ what is missing, and what to do next.
 
 **Remedy:** The shipped database/database.sqlite has an empty migrations table, so it cannot report its own version. Ship an empty database plus migrations instead of a populated file, and add a check that `migrate:status` reports every file as ran.
 
-### REQ-15.05 — تنظیمات محیطی (بدون Hardcode)
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P2 · weight 3 · type `` |
-| **Source** | §۱۵ |
-| **Contractual importance** | high value, not blocking |
-
-**What the document asks:**
-
-> تمام تنظیمات محیط/دیتابیس/کلیدها از .env؛ .env خارج از وب و Git؛ فایل نمونه بدون مقدار محرمانه.
-
-**Where it stands:** .env driven
-
-**Evidence:** no hardcode audit
-
-**Remaining gap:** No hard-coded secrets: keys come from .env, and .env.example documents each one. VIRA_BACKUP_KEY, VIRA_CREDENTIAL_KEY, APP_KEY, SESSION_SECURE_COOKIE and TRUSTED_PROXIES are all env-driven.
-
-**Remedy:** Add a check that fails if a secret-looking literal appears in app/ or config/, and verify the repository contains no real values (a secret scan is in the acceptance evidence).
-
-### REQ-15.06 — بسته مستندات فنی و کاربری
-
-| | |
-|---|---|
-| **Status** | `PARTIAL` |
-| **Priority** | P2 · weight 4 · type `` |
-| **Source** | §۱۵ |
-| **Contractual importance** | high value, not blocking |
-
-**What the document asks:**
-
-> Architecture، ERD، Schema، Installation، Deployment، Env، Backup/Restore، Security، User/Admin Guide، Test Report، RTM، Changelog، Known Issues، Migration.
-
-**Where it stands:** docs/ extensive
-
-**Evidence:** user manual missing
-
-**Remaining gap:** Developer documentation is extensive (deployment, backup architecture, schema, security report, traceability).
-
-**Remedy:** There is no *end-user* manual. Write one per module — customer, contract, project, payroll, reports, settings — with screenshots from the UI audit, and add a docs-integrity check that each module has a page.
-
 ### REQ-09.06 — خروجی Excel تکمیلی
 
 | | |
@@ -551,6 +509,8 @@ re-run with one command. Evidence strings are reproduced verbatim from
 | `REQ-14.01` | تست واقعی، بدون Pass صوری | ۱۴ | P0 | tools/checks/phase4-integration.mjs 25/25 walks the nine integration chains end to end over HTTP with the resulting database state asserted at each li… |
 | `REQ-14.02` | Requirements Traceability Matrix | ۱۴ | P0 | docs/REQUIREMENT_CLOSURE.md |
 | `REQ-15.02` | Backup و Restore تست‌شده | ۱۵ | P0 | app/Services/Backup; tests/Feature/BackupRestoreTest.php — scheduling is NOT REQ-12.07: that requirement is the reminder scheduler (contract §5-2/12) … |
+| `REQ-15.05` | تنظیمات محیطی (بدون Hardcode) | ۱۵ | P2 | tools/checks/hardcode-audit.mjs, now in run-all: T-HC-01 no credential literal, T-HC-02 no absolute path, T-HC-03 every secret-shaped config key goes … |
+| `REQ-15.06` | بسته مستندات فنی و کاربری | ۱۵ | P2 | docs/USER_GUIDE_FA.md and docs/ADMIN_GUIDE_FA.md describe only screens that render (checked against config/navigation.php and dashboard.blade.php); do… |
 | `REQ-05.01` | اتصال پروژه به مشتری و قرارداد + فرم نوع‌محور | ۵-۱/۵-۳ | P1 | app/Http/Controllers/Projects/ProjectController.php; tools/checks/project-flow.mjs |
 | `REQ-05.02` | فیلدهای پروژه سئو | ۵-۱/۵-۳ | P1 | tools/checks/seo-website.mjs 14/14: bare domain accepted (Laravel's own `url` rule would reject it), URL with port/path/query/fragment stored as typed… |
 | `REQ-05.03` | مدیریت ساختارمند کلمات کلیدی | ۵-۱/۵-۳ | P1 | app/Http/Controllers/Projects/ProjectController.php; tools/checks/project-keyword.mjs |

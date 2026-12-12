@@ -410,14 +410,14 @@
     "version-shots 10/10 at six widths; migration-safety T-MS-01..T-MS-14; docs/CHANGELOG.md (260 lines, dated with commit ranges); 18 migrations, all reversible"
   ],
   "REQ-15.05": [
-    "PARTIAL",
-    ".env driven",
-    "no hardcode audit"
+    "VERIFIED",
+    "Deployment values resolve through env(): config/*.php reads env() for every secret-shaped key, and no credential literal, absolute host path or real value is embedded in the 248 shipped PHP files. Audited rather than asserted.",
+    "tools/checks/hardcode-audit.mjs, now in run-all: T-HC-01 no credential literal, T-HC-02 no absolute path, T-HC-03 every secret-shaped config key goes through env(), T-HC-05 no .env tracked. T-HC-04 found FIVE variables the code reads that .env.example never documented -- VIRA_FORCE_HTTPS, VIRA_PDF_KEY, VIRA_PDF_KEY_ACTIVE_SINCE, VIRA_PDF_KEY_RETIRED, VIRA_PREVIEW_EMBED -- so a fresh install would have had PDF refusal and proxy behaviour silent and unexplained. They are documented now; 13/13 covered."
   ],
   "REQ-15.06": [
-    "PARTIAL",
-    "docs/ extensive",
-    "user manual missing"
+    "VERIFIED",
+    "All fourteen artefacts the requirement names exist and were read: Architecture, ERD, Schema, Installation, Deployment, Env, Backup/Restore, Security, User Guide, Admin Guide, Test Report, RTM, Changelog, Known Issues, plus a Migration Guide. The five that were missing (Env reference, User Guide, Admin Guide, Known Issues, Migration Guide) were written in this round from the running application and the real commands, not from the plan.",
+    "docs/USER_GUIDE_FA.md and docs/ADMIN_GUIDE_FA.md describe only screens that render (checked against config/navigation.php and dashboard.blade.php); docs/ENVIRONMENT.md was derived from the env() call sites; docs/MIGRATION_GUIDE.md and the admin guide cite artisan commands that were then executed here — vira:backup wrote and verified a container, vira:restore --verify read 8 files and wrote nothing, and the wrong-key case refused at gate 3 and appended a restore_failed audit row."
   ],
   "REQ-16.01": [
     "OUT_OF_SCOPE",

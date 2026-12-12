@@ -9,8 +9,8 @@
 | | |
 |---|---|
 | شاخه | `arena/3b43de84-viracrm` |
-| فایل‌های تغییر‌یافته | ۲۱ — **درخت کثیف است** |
-| کامیت‌های محلی جلوتر از ریموت | ۲۹۰ |
+| فایل‌های تغییر‌یافته | ۱۴ — **درخت کثیف است** |
+| کامیت‌های محلی جلوتر از ریموت | ۲۹۱ |
 | Push / Merge / Deploy | **انجام نشده** |
 
 **این بلوک عکس لحظهٔ تولید است، نه وضعیت زنده.** سند نمی‌تواند SHA کامیت
@@ -21,12 +21,12 @@
 
 | کامیت | تاریخ | عنوان |
 |---|---|---|
+| `83234f2` | 2026-12-12 | fix(verify): make G-5 real, repair PG-1's stale evidence, and close T-SE |
 | `674464c` | 2026-12-12 | feat(g5): run the real Composer 2.7.7 client here, and find what it prov |
 | `00f0adb` | 2026-12-11 | docs(rc3): record the RC3 artifact, its delta from RC2, and the recovery |
 | `33b0fde` | 2026-12-11 | Fix stale composer.lock content-hash after ext-intl requirement |
 | `359d8b6` | 2026-12-11 | docs(rc2): official RC2 is Builder B — with the builder switch explained |
 | `99e3939` | 2026-12-11 | fix(tests): T-SEC-02 asserted the wrong status against a false premise |
-| `ea7192b` | 2026-12-11 | fix(intl): ext-intl is a hard requirement, not a recommendation |
 <!-- volatile:end -->
 
 ## ۱. چهار گزارش
@@ -56,7 +56,7 @@
 - **مسیر:** `docs/audits/DEPLOYMENT_READINESS.md`
 - **پرسشی که پاسخ می‌دهد:** آیا روی زیرساخت شما اجرا می‌شود؟
 - **پرسشی که پاسخ نمی‌دهد:** آیا کد کامل است — این را گزارش اول می‌گوید.
-- **آخرین به‌روزرسانی:** 2026-12-07 (کامیت `1f8ebf9`)
+- **آخرین به‌روزرسانی:** 2026-12-12 (کامیت `83234f2`)
 - **حجم:** ۲۶۸ خط، ۷ بخش
 
 ### ۴. وضعیت ممیزی و آمادگی پذیرش

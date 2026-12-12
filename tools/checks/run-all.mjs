@@ -380,6 +380,14 @@ const SUITES = (() => {
    * downgraded by a request, a suite cannot delete committed evidence, and a
    * view-only role is refused the surfaces it must not see. */
   { id: 'app-env-immutability', label: '§5.2 — a request cannot downgrade APP_ENV', kind: 'node', script: 'tools/checks/app-env-immutability.mjs', required: true },
+  /*
+   * REQ-15.05 asked that deployment values come from the environment. The
+   * status row said ".env driven" beside "no hardcode audit" -- a claim nobody
+   * tested. This audits secrets, machine paths, env() usage and template
+   * coverage. It found five variables the code requires that .env.example never
+   * mentioned, which is a feature that silently stays off on a fresh install.
+   */
+  { id: 'hardcode-audit', label: 'No hardcoded secrets, paths or undocumented env vars (REQ-15.05)', kind: 'node', script: 'tools/checks/hardcode-audit.mjs', required: true },
   { id: 'evidence-protection', label: '§5.3 — a browser suite cannot delete committed evidence', kind: 'node', script: 'tools/checks/evidence-protection.mjs', required: true },
   { id: 'non-superadmin-permissions', label: '§5.4 — every restricted role refused what it must not see', kind: 'node', script: 'tools/checks/non-superadmin-permissions.mjs', required: true },
   { id: 'security-throttle-idor', label: 'Login throttle + cross-record refusal as a restricted user', kind: 'node', script: 'tools/checks/security-throttle-idor.mjs', required: true },

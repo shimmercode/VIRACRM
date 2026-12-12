@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:20:55.360Z",
+  "generatedAt": "2026-12-12T10:31:17.753Z",
   "note": "One row per requirement. null means no source exists for that column; it is not an omission to be filled by guessing.",
   "counts": {
     "requirements": 97,
@@ -8,8 +8,8 @@
     "withTests": 93,
     "withEvidence": 97,
     "byStatus": {
-      "VERIFIED": 64,
-      "PARTIAL": 15,
+      "VERIFIED": 66,
+      "PARTIAL": 13,
       "NOT_VERIFIED": 1,
       "BLOCKED": 5,
       "OUT_OF_SCOPE": 12
@@ -1569,8 +1569,8 @@
       "tests": [
         "T-SEC-17"
       ],
-      "evidence": ".env driven",
-      "status": "PARTIAL",
+      "evidence": "Deployment values resolve through env(): config/*.php reads env() for every secret-shaped key, and no credential literal, absolute host path or real value is embedded in the 248 shipped PHP files. Audited rather than asserted.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {
@@ -1584,8 +1584,8 @@
         "app/Services/Pdf/PdfTemplates.php"
       ],
       "tests": [],
-      "evidence": "docs/ extensive",
-      "status": "PARTIAL",
+      "evidence": "All fourteen artefacts the requirement names exist and were read: Architecture, ERD, Schema, Installation, Deployment, Env, Backup/Restore, Security, User Guide, Admin Guide, Test Report, RTM, Changelog, Known Issues, plus a Migration Guide. The five that were missing (Env reference, User Guide, Admin Guide, Known Issues, Migration Guide) were written in this round from the running application and the real commands, not from the plan.",
+      "status": "VERIFIED",
       "verdict_source": "tools/traceability-status.json"
     },
     {
