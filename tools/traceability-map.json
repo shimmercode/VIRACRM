@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:42:09.749Z",
+  "generatedAt": "2026-12-12T22:35:34.771Z",
   "sources": {
     "catalogue": "docs/requirements/requirements.catalog.yaml",
     "status": "tools/traceability-status.json",
@@ -1982,7 +1982,8 @@
             "T-PDF-27",
             "T-PDF-28",
             "T-PDF-29",
-            "T-PDF-30"
+            "T-PDF-30",
+            "T-PDF-31"
           ]
         }
       ],
