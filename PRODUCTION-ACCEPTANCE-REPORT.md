@@ -62,9 +62,9 @@ assertions 2564 reported · 2564 passed
 آرشیو در `/tmp` استخراج شد (نه در مخزن) و از **همان مسیر** boot شد:
 
 ```
-T-ZIP-01  readable ZIP — 7694 entries
+T-ZIP-01  readable ZIP — 7701 entries
 T-ZIP-02  no real .env; .env.example present
-T-ZIP-03  vendor/ bundled — 29 packages   (host has no Composer)
+T-ZIP-03  vendor/ bundled — 29 dirs, 81 declared in installed.json
 T-ZIP-04  built assets bundled — app.css 200 KB   (host has no Node)
 T-ZIP-05  font licence travels with the fonts
 T-ZIP-06  no install state shipped
@@ -107,6 +107,57 @@ T-ZIP-10  .htaccess denies secrets and serves the app
 | یک page tree با ۲۶ kid | ✅ |
 | یک catalog | ✅ |
 
+### ۳٫۴٫۱ چرخهٔ کامل پشتیبان‌گیری و بازیابی — روی SQLite اجرا شد
+
+این یکی از دو مورد فهرست «شکاف‌های باز» بود. **حالا اجرا و تأیید شد** (روی
+SQLite؛ MySQL همچنان BLOCKED است چون سروری در دسترس نیست):
+
+| گام | فرمان | نتیجه |
+|---|---|---|
+| پشتیبان | `vira:backup --path=/tmp/rtbk` | کانتینر `1.13 MB` + `.sha256` |
+| تأیید | `vira:restore <file> --verify` | ۶۶ جدول · ۳۰۶ ردیف · ۳۴۸ فایل · **هیچ نوشتنی** |
+| بازیابی | `vira:restore <file> --force` | «restore complete» + دیتابیس قبلی با پسوند `.pre-restore-*` |
+
+صحت داده پس از بازیابی: ۶ مشتری، ۵ قرارداد، ۱ کاربر، ۱۶ setting — و هر سه
+کلید `backup.retain_*` سرجایشان. تأیید تعاملی پیش‌فرض **no** دارد و در حالت
+بدون ورودی چیزی نمی‌نویسد؛ با `yes` بازیابی شد.
+
+### ۳٫۴٫۲ چیزهایی که در آرشیو نبودند و باید نباشند
+
+آرشیو **پس از ساخته‌شدن** فهرست شد، نه فقط قبل از آن:
+
+```
+storage/installer.token   absent
+storage/installer.lock    absent
+.env                      absent (فقط .env.example)
+storage/logs/laravel.log  absent
+storage/app/pdf-tmp/      absent  ← ۴۴۵ entry در build قبلی بود
+```
+
+**مورد آخر یک نقص واقعی بود.** `pdf-tmp` پوشهٔ موقت mPDF است که هنگام رندر
+ساخته و پس از آن پاک می‌شود؛ چون رندر PDF راهنما وسط کار قطع شده بود، پاک‌سازی
+اجرا نشد و ۳۳۳ فایل + ۱۱۲ ورودی پوشه به آرشیو رفت. راز نبود، ولی محصول هم
+نبود: scratch مخصوص یک اجرا، وابسته به مسیر موقتی که روی هاست وجود ندارد.
+
+درس ثبت‌شده: denylist از «آنچه یک بسته *باید* داشته باشد» ساخته می‌شود، پس
+پوشه‌ای که *تصادفاً* ساخته شود در آن دیده نمی‌شود. این یکی با فهرست‌کردن
+**آرشیو تمام‌شده** پیدا شد، نه working tree.
+
+### ۳٫۴٫۳ فرمان‌های راهنما — تک‌تک آزموده شد
+
+یک فرمان در راهنما غلط بود: `vira:backup --force`. آن دستور **گزینهٔ
+`--force` ندارد** (`vira:restore` دارد). در ۵ جای راهنما و یادداشت‌ها آمده بود،
+از جمله یک خط crontab که هر شب بی‌صدا شکست می‌خورد. اصلاح شد.
+
+برای اینکه «یکی که پیدا شد یعنی ممکن است بیشتر باشند» را جدی بگیرم، همه چیز
+خودکار بررسی شد:
+
+| بررسی | نتیجه |
+|---|---|
+| ۱۰ دستور `artisan` نام‌برده در راهنما | **همه موجود** |
+| `migrate --force` / `migrate:rollback --step` / `vira:install-check --json` / `vira:restore --verify|--force` | **همه واقعی** |
+| مسیرهای فایل نام‌برده (`.htaccess`، `artisan`، فونت، `public/index.php`) | **همه موجود** |
+
 ### ۳٫۵ امنیت آرشیو
 
 denylist روی **آرشیو ساخته‌شده** بازبینی می‌شود، نه فقط هنگام جمع‌آوری:
@@ -126,11 +177,11 @@ cléهای رمزنگاری.
 | مورد | مقدار |
 |---|---|
 | نام فایل | `VIRA-CRM-FINAL-CPANEL.zip` |
-| حجم | ۲۳٫۴ MB (پس از کاهش از ۱۰۳٫۵ MB) |
-| Entry | ۷٬۶۹۴ |
+| حجم | ۲۳٫۶۷ MB (پس از کاهش از ۱۰۳٫۵ MB) |
+| Entry | ۷٬۷۰۱ · فایل منبع ۶٬۷۱۵ |
 | SHA-256 | در `VIRA-CRM-FINAL-SHA256.txt` |
 | Builder | `tools/release/build-package.mjs` (Builder B) |
-| Vendor | ۸۱/۸۱ بستهٔ lock |
+| Vendor | ۸۱/۸۱ بستهٔ lock · `installed.json` نوشته شد |
 | `myclabs/deep-copy` | ✅ (وابستگی runtime `mpdf`) |
 | `nunomaduro/termwind` | ✅ (وابستگی `laravel/framework`) |
 
@@ -178,6 +229,68 @@ cléهای رمزنگاری.
 
 ---
 
+## ۶٫۵ مهم‌ترین یافته: آزمونی که پاس می‌شد و چیزی اندازه نمی‌گرفت
+
+این بخش مهم‌ترین چیزی است که در این دور پیدا شد، چون **از قبل سبز بود**.
+
+### چه اتفاقی افتاده بود
+
+آرشیو `vendor/` را از `tools/dev/restore-vendor.py` می‌گرفت — ابزاری که یک
+autoloader دست‌ساز می‌نویسد و فایل‌های metadata کامپوزر را تولید نمی‌کند.
+اندازه‌گیری روی build قبلی:
+
+```
+vendor/composer/autoload_real.php      موجود
+vendor/composer/installed.json         غایب
+vendor/composer/InstalledVersions.php  غایب
+bootstrap/cache/packages.php           <?php return array ();
+```
+
+### چرا خطرناک بود
+
+`php artisan package:discover` یک بند پذیرش §۵ است. کد `PackageManifest`:
+
+```php
+if ($this->files->exists($path = $this->vendorPath.'/composer/installed.json')) {
+    $packages = $installed['packages'] ?? $installed;
+}
+```
+
+وقتی فایل نباشد، `$packages` همان `[]` می‌ماند. فرمان **کار می‌کند**، **exit 0**
+می‌دهد، و **صفر بسته** کشف می‌کند. یک تیک سبز که هیچ‌چیز را اندازه نگرفته بود.
+
+اندازه‌گیری شد که هر ۸۱ پوشهٔ بسته روی دیسک بودند — کافی برای اینکه
+`T-ZIP-03` پاس شود، چون آن تست فقط **پوشه‌ها را می‌شمرد**.
+
+### چه چیزی اصلاح شد
+
+۱. Builder حالا `installed.json` را از `composer.lock` بازمی‌سازد، محدود به
+   بسته‌هایی که واقعاً روی دیسک‌اند. هیچ فیلدی اختراع نشده — `name`،
+   `version`، `type`، `autoload`، `license` همه از lock خوانده می‌شوند.
+۲. `T-ZIP-03` حالا `installed.json` را **الزام** می‌کند، فهرست خالی را رد
+   می‌کند، و برای هر بستهٔ اعلام‌شده کد روی دیسک می‌خواهد.
+
+### اثبات اینکه تست جدید کار می‌کند
+
+| دستکاری | نتیجه |
+|---|---|
+| آرشیو دست‌نخورده | **PASS** — ۲۹ پوشه، ۸۱ بسته اعلام‌شده |
+| حذف `installed.json` | **FAIL** — «vendor/ was not produced by Composer» |
+| حذف `vendor/laravel/framework` | **FAIL** — «no code on disk: laravel/framework» |
+
+دستکاری اول همان نقصی است که **قبلاً تحویل شده بود و probe آن را پاس می‌کرد**.
+
+### تأیید عملکرد
+
+```
+installed.json        ۸۱ بسته
+package:discover      ۸۱ خواند، ۰ provider
+```
+
+صفر provider **درست است**: هیچ بسته‌ای در این lock کلید `extra.laravel`
+ندارد. تفاوت بین «صفر پیدا کردم چون چیزی نبود» و «صفر پیدا کردم چون فایل را
+ندیدم» تمام ماجراست — و حالا اولی اثبات‌شدنی است.
+
 ## ۷. آنچه در این دور ساخته شد
 
 ### دو تصمیم مالک، به‌جای حدس
@@ -218,6 +331,7 @@ Installer اعداد اپراتور را در آن‌ها می‌نویسد، و
 | ۴ | بازیابی MySQL دستی است | طراحی | خیر (مستند) |
 | ۵ | `RetentionPolicy` سطح سالانه ندارد | قابلیت | خیر (تصمیم مالک) |
 | ۶ | WebDAV بدون VPS پیکربندی نمی‌شود | دسترسی | خیر (خارج از دامنهٔ نصب) |
+| ۷ | `vendor/autoload.php` مقدار برنمی‌گرداند | ساختاری | خیر (Laravel نمی‌خواند) |
 
 ---
 
@@ -249,8 +363,8 @@ Installer اعداد اپراتور را در آن‌ها می‌نویسد، و
 
 | فایل | حجم | توضیح |
 |---|---|---|
-| `VIRA-CRM-FINAL-CPANEL.zip` | ۲۳٫۴ MB | بستهٔ نصب |
-| `VIRA-CRM-FINAL-MANIFEST.json` | — | فهرست ۷٬۶۹۴ entry + hash |
+| `VIRA-CRM-FINAL-CPANEL.zip` | ۲۳٫۶۷ MB | بستهٔ نصب |
+| `VIRA-CRM-FINAL-MANIFEST.json` | — | فهرست ۷٬۷۰۱ entry + hash |
 | `VIRA-CRM-FINAL-SHA256.txt` | — | SHA-256 آرشیو |
 | `CPANEL-INSTALLATION-GUIDE-FA.md` | ۲۵ KB | راهنمای نصب |
 | `CPANEL-INSTALLATION-GUIDE-FA.pdf` | ۲۴۸ KB | همان، ۲۶ صفحه |

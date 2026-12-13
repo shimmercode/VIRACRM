@@ -65,6 +65,25 @@ const DENY = [
   /^storage\/logs\//,
   /^storage\/framework\/(cache|sessions|views)\//,
   /^storage\/(\*\.key|app\/private)\//,
+
+  /*
+   * storage/app/pdf-tmp/ — mPDF's scratch directory, created by PdfEngine on
+   * every render and normally deleted after one run.
+   *
+   * IT SHIPPED, 333 FILES AND 112 DIRECTORY ENTRIES, because the release was
+   * built right after a PDF was generated for evidence and the process was
+   * killed mid-render (the render hung on a Persian-inside-LTR-code-block and
+   * was interrupted), so the per-run cleanup never ran. Each file is a JSON or
+   * DAT copy of Vazirmatn's parsed font tables — not a secret, but not the
+   * product either: it is per-run scratch tied to a temp path that will not
+   * exist on the host, and it grew the archive by entries that no acceptance
+   * criterion claims.
+   *
+   * The general lesson, recorded because it is the second time: the denylist was
+   * assembled from what a release is EXPECTED to contain, so directories created
+   * by accident were invisible to it. This one was found by listing the finished
+   * archive rather than the working tree. */
+  /^storage\/app\/pdf-tmp\//,
   /^bootstrap\/cache\//,
 
   /* F8 installation identity (ADR-C4-13). Per-host secret: shipping it inside a

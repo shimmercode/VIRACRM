@@ -53,7 +53,22 @@ PDF فارسی پس از کاهش هم تأیید شد (Vazirmatn با `FontFile
 سرور درست refuse کرد، و هشت check **محصول** را متهم کرد. حالا `queryAll()`
 وجود دارد و fallback حذف شده — نبودنش خطا می‌دهد، نه «کمتر تست کردن».
 
-**۴. `seed-pdf-templates.php` با `group` حذف می‌کرد و با `key` می‌نوشت.**
+**۴. آرشیو metadata کامپوزر نداشت — و تست آن را نمی‌دید.** `vendor/` از
+`tools/dev/restore-vendor.py` می‌آمد که `installed.json` نمی‌نویسد. نتیجه:
+`package:discover` (بند پذیرش §۵) فایل را نمی‌یافت، فهرست خالی برمی‌گرداند،
+`exit 0` می‌داد و **صفر بسته** کشف می‌کرد. `T-ZIP-03` هم پاس می‌شد چون فقط
+پوشه‌ها را می‌شمرد. Builder حالا `installed.json` را از `composer.lock`
+بازمی‌سازد و تست حالا نبودنش را FAIL می‌کند — با هر دو دستکاری اثبات شد.
+
+**۵. فرمانی در راهنما وجود نداشت.** `vira:backup --force` در ۵ جا نوشته شده
+بود، از جمله یک خط crontab. آن دستور گزینهٔ `--force` ندارد. اصلاح شد و بعد
+همهٔ ۱۰ دستور `artisan` و همهٔ گزینه‌های نام‌برده در راهنما خودکار بررسی شدند.
+
+**۶. `storage/app/pdf-tmp` وارد بسته شده بود.** ۳۳۳ فایل + ۱۱۲ ورودی. رندر
+PDF راهنما وسط کار قطع شده بود و mPDF پوشهٔ موقتش را پاک نکرده بود. به
+denylist اضافه شد: **۸٬۱۴۶ ← ۷٬۷۰۱ entry**.
+
+**۷. `seed-pdf-templates.php` با `group` حذف می‌کرد و با `key` می‌نوشت.**
 یک ردیف drift‌شده جان سالم به در می‌برد و insert روی unique key trap می‌کرد
 (پیام گم می‌شد، هشت check پشتش می‌افتاد). حذف حالا همان کلیدها را می‌نامد.
 
@@ -97,7 +112,7 @@ PDF فارسی پس از کاهش هم تأیید شد (Vazirmatn با `FontFile
 راهنمای کامل: `CPANEL-INSTALLATION-GUIDE-FA.md` §۱۳.
 
 ```bash
-cd ~/vira-crm && php artisan vira:backup --force   # FIRST
+cd ~/vira-crm && php artisan vira:backup   # FIRST
 cd ~ && mv vira-crm vira-crm.old
 # extract the new ZIP as vira-crm
 cp vira-crm.old/.env vira-crm/.env

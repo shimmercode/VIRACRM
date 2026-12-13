@@ -428,7 +428,7 @@ cPanel → **Cron Jobs** → **Add New Cron Job**
 ### ۹٫۱ پشتیبان روزانه — ساعت ۲ بامداد
 
 ```
-0 2 * * * /usr/local/bin/php /home/USERNAME/vira-crm/artisan vira:backup --force >> /home/USERNAME/vira-crm/storage/logs/cron-backup.log 2>&1
+0 2 * * * /usr/local/bin/php /home/USERNAME/vira-crm/artisan vira:backup >> /home/USERNAME/vira-crm/storage/logs/cron-backup.log 2>&1
 ```
 
 > **مسیر `php` را بررسی کنید.** در اکثر هاست‌های cPanel:
@@ -589,7 +589,7 @@ Document Root به `public` اشاره نمی‌کند. → §۲٫۲
 ls -l /usr/local/bin/php
 
 # run it by hand
-/usr/local/bin/php ~/vira-crm/artisan vira:backup --force
+/usr/local/bin/php ~/vira-crm/artisan vira:backup
 ```
 
 اگر دستی کار کرد ولی Cron نه: مسیر را کامل بنویسید (Cron مسیر کوتاه ندارد).
@@ -602,7 +602,7 @@ ls -l /usr/local/bin/php
 
 ```bash
 cd ~/vira-crm
-php artisan vira:backup --force
+php artisan vira:backup
 ```
 
 شمارهٔ فایل را یادداشت کنید و **آن را از هاست دانلود کنید.**
@@ -688,7 +688,7 @@ php artisan vira:restore ~/backups/vira-YYYYMMDD-HHMMSS.vbk1
 
 ```bash
 cd ~/vira-crm
-php artisan vira:backup --force
+php artisan vira:backup
 ```
 
 خروجی محل فایل را می‌گوید (پیش‌فرض `storage/app/backups/`).
