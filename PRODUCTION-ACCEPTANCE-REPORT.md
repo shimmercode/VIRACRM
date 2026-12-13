@@ -1,6 +1,6 @@
 # گزارش پذیرش تولید — Vira CRM 1.0.0
 
-**تاریخ:** ۲ آذر ۱۴۰۵ · **Commit:** `6a10c6458d23` · **شاخه:** `arena/3b43de84-viracrm`
+**تاریخ:** ۲ آذر ۱۴۰۵ · **Commit:** `f7c10c540bcb` · **شاخه:** `arena/3b43de84-viracrm`
 
 ---
 
@@ -51,8 +51,17 @@ subprocess). این «همان زبان» است، نه «همان محیط». �
 
 ```
 suites     111 total · 111 executed · 111 passed · 0 failed · 0 skipped
-assertions 2564 reported · 2564 passed
+assertions 2564 reported · 2564 passed · 0 failed
+isolation  shared database untouched, every pass
+exit       0
 ```
+
+خروجی خام `run-all.mjs` روی درخت `f7c10c540bcb`، با Chromium واقعی
+(`VIRA_PLAYWRIGHT=/tmp/browser/node_modules`, `VIRA_CHROMIUM=/tmp/chromium`,
+`VIRA_CHROMIUM_LIBS=/tmp/nsslib`). هفت سوئیت عدد گزارش نمی‌دهند
+(authorization، composer-lock، composer-lock-fresh، unstyled، calendar،
+credential-shots، xlsx-format) و runner آن‌ها را **اعلام می‌کند**، نه پنهان —
+عدد ۲۵۶۴ متعلق به ۱۰۴ سوئیت است.
 
 با **Chromium 158 واقعی** — نه headless mock. اسکرین‌شات‌ها در
 `docs/evidence/`.
@@ -177,7 +186,7 @@ cléهای رمزنگاری.
 | مورد | مقدار |
 |---|---|
 | نام فایل | `VIRA-CRM-FINAL-CPANEL.zip` |
-| حجم | ۲۳٫۶۷ MB (پس از کاهش از ۱۰۳٫۵ MB) |
+| حجم | ۲۳٫۶۸ MB (پس از کاهش از ۱۰۳٫۵ MB) |
 | Entry | ۷٬۷۰۱ · فایل منبع ۶٬۷۱۵ |
 | SHA-256 | در `VIRA-CRM-FINAL-SHA256.txt` |
 | Builder | `tools/release/build-package.mjs` (Builder B) |
@@ -363,7 +372,7 @@ Installer اعداد اپراتور را در آن‌ها می‌نویسد، و
 
 | فایل | حجم | توضیح |
 |---|---|---|
-| `VIRA-CRM-FINAL-CPANEL.zip` | ۲۳٫۶۷ MB | بستهٔ نصب |
+| `VIRA-CRM-FINAL-CPANEL.zip` | ۲۳٫۶۸ MB | بستهٔ نصب |
 | `VIRA-CRM-FINAL-MANIFEST.json` | — | فهرست ۷٬۷۰۱ entry + hash |
 | `VIRA-CRM-FINAL-SHA256.txt` | — | SHA-256 آرشیو |
 | `CPANEL-INSTALLATION-GUIDE-FA.md` | ۲۵ KB | راهنمای نصب |
