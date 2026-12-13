@@ -1,8 +1,8 @@
 {
   "product": "Vira CRM",
   "version": "1.0.0",
-  "head": "f7c10c540bcb",
-  "built_at": "2026-12-13T13:11:25.668Z",
+  "head": "34f2f491287a",
+  "built_at": "2026-12-13T13:11:49.894Z",
   "vendor_included": true,
   "file_count": 6715,
   "runtime": {
@@ -11,7 +11,7 @@
     "database": "MySQL 5.7+ / MariaDB 10.2.7+ (utf8mb4)"
   },
   "zip": "VIRA-CRM-FINAL-CPANEL.zip",
-  "sha256": "bba965e0159b16af52aab51b46579465706b8a524f6f8adc77106784be504538",
+  "sha256": "0ae0cea22b5e7ff806fe5d56dca91c09c63a789338b948ba29145660e2ccaef9",
   "size_mb": 23.68,
   "entries": 7701
 }
