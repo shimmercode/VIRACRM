@@ -191,6 +191,36 @@ final class Installer
             );
         }
 
+        /*
+         * ext-intl IS A FAIL, NOT A WARNING — MEASURED, NOT ASSUMED.
+         *
+         * It was missing from this list entirely, which meant an install could
+         * pass every preflight gate on a host where `artisan` cannot start:
+         * symfony/console and symfony/string both touch \Normalizer, and
+         * composer.json declares ext-intl in `require` — so on a host without it
+         * every artisan command dies with "Class Normalizer not found" before it
+         * prints anything, install-check included.
+         *
+         * The failure mode is what makes this a FAIL rather than a WARN: the
+         * installer would happily finish, the admin would log in, and the first
+         * scheduled backup or console command would fail with a message that
+         * names a class, not the missing extension. A gate that reports PASS and
+         * leaves that waiting is worse than no gate.
+         *
+         * cPanel ships intl as a toggle under «Select PHP Version» → Extensions,
+         * so the fix is one click and the message says exactly where.
+         */
+        $checks[] = $this->check(
+            'ext_intl',
+            'افزونهٔ intl',
+            extension_loaded('intl') ? 'PASS' : 'FAIL',
+            extension_loaded('intl')
+                ? 'بارگذاری شده (intl ' . (defined('INTL_ICU_VERSION') ? INTL_ICU_VERSION : '?') . ')'
+                : 'بارگذاری نشده',
+            'intl برای اجرای artisan و قالب‌بندی فارسی لازم است و در composer.json اجباری است. '
+            . 'در cPanel: «Select PHP Version» ← Extensions ← intl را تیک بزنید و Save کنید.'
+        );
+
         /* MySQL is what a cPanel host offers; sqlite is what this development
          * checkout uses. Either is acceptable, and saying which driver is
          * actually in use is more useful than a bare pass. */

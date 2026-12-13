@@ -814,7 +814,7 @@ if (payslipId !== '') {
 
   fs.writeFileSync(probePath, NOTICE_PROBE_PHP);
 
-  const run = await runPhp(probePath, []);
+  const run = await runPhp(probePath, [], { env: { DB_DATABASE: flow.db } });
   const payload = JSON.parse(run.out.trim() || '{}');
 
   fs.unlinkSync(probePath);
@@ -881,7 +881,8 @@ if (payslipId !== '') {
 
   fs.writeFileSync(probePath, NOTICE_EDITABLE_PHP);
 
-  const run = await runPhp(probePath, []);
+  /* flow.db, not the shared database: this probe WRITES to settings. */
+  const run = await runPhp(probePath, [], { env: { DB_DATABASE: flow.db } });
   const out = JSON.parse((run.out || '{}').trim() || '{}');
 
   fs.unlinkSync(probePath);

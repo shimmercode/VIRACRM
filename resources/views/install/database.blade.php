@@ -68,6 +68,72 @@
             <p class="v-auth__help">با https، بدون اسلش انتهایی.</p>
         </div>
 
+        {{--
+            TIMEZONE IS THE OWNER'S DECISION, SO THE INSTALLER ASKS FOR IT.
+
+            config/app.php shipped `'timezone' => 'UTC'` as a hardcoded literal,
+            which meant every Persian user saw Gregorian timestamps offset from
+            their working day and no deploy could change it without editing a
+            tracked file. The value is a business decision — the client's working
+            hours, their backup window, and what "today" means in a report all
+            depend on it — so it is neither guessed here nor left at UTC.
+
+            The list is a fixed shortlist rather than all ~600 IANA zones: this
+            screen is used once, by an operator, and a dropdown of 600 entries is
+            how the wrong one gets picked. `Asia/Tehran` is first because this is
+            a Persian product, but it is NOT preselected — a default would be a
+            decision made by the software, which is exactly what the requirement
+            forbids.
+        --}}
+        <div class="v-field">
+            <label class="v-label" for="timezone">منطقهٔ زمانی</label>
+            <select id="timezone" name="timezone"
+                    class="v-input @error('timezone') is-invalid @enderror" required>
+                <option value="" disabled {{ old('timezone') ? '' : 'selected' }}>— انتخاب کنید —</option>
+                @foreach (['Asia/Tehran' => 'تهران (Asia/Tehran)', 'Asia/Dubai' => 'دوبی (Asia/Dubai)', 'Asia/Istanbul' => 'استانبول (Asia/Istanbul)', 'Europe/London' => 'لندن (Europe/London)', 'Europe/Berlin' => 'برلین (Europe/Berlin)', 'UTC' => 'UTC'] as $tz => $label)
+                    <option value="{{ $tz }}" {{ old('timezone') === $tz ? 'selected' : '' }}>{{ $label }}</option>
+                @endforeach
+            </select>
+            @error('timezone')<p class="v-error">{{ $message }}</p>@enderror
+            <p class="v-auth__help">
+                «امروز» در گزارش‌ها، پنجرهٔ یادآوری‌ها و ساعت اجرای پشتیبان‌گیری به این مقدار
+                وابسته است. بعد از نصب از «تنظیمات» هم قابل تغییر است.
+            </p>
+        </div>
+
+        {{--
+            BACKUP RETENTION — three counts, deliberately blank.
+
+            The old default lived in config/vira.php as 7/4/6 while the decision
+            register recorded 30/15/7/3; neither was ever approved by the owner,
+            and the two contradict each other. Shipping either as a default would
+            silently decide how long the client's data is kept — a retention
+            decision is a compliance question, not a housekeeping one.
+
+            So the operator types the numbers. They are validated as integers and
+            written to `settings`, where the settings screen can change them later
+            like every other §15 value. No placeholder is prefilled.
+        --}}
+        <fieldset class="v-field" style="border:0;padding:0;margin:0">
+            <legend class="v-label">نگهداری پشتیبان (تعداد نسخه)</legend>
+            <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.4rem">
+                @foreach (['daily' => 'روزانه', 'weekly' => 'هفتگی', 'monthly' => 'ماهانه'] as $key => $label)
+                    <label style="flex:1 1 8rem">
+                        <span class="v-auth__help">{{ $label }}</span>
+                        <input name="retention_{{ $key }}" type="number" min="0" max="365" required
+                               dir="ltr" class="v-input @error('retention_' . $key) is-invalid @enderror"
+                               value="{{ old('retention_' . $key) }}">
+                    </label>
+                @endforeach
+            </div>
+            @error('retention_daily')<p class="v-error">{{ $message }}</p>@enderror
+            <p class="v-auth__help">
+                مثلاً ۳۰ / ۱۵ / ۷ به ترتیب ۳۰ نسخهٔ روزانه، ۱۵ هفتگی و ۷ ماهانه نگه می‌دارد.
+                عدد ۰ یعنی آن سطح نگه داشته نشود. این کار پیش‌فرض انجام نمی‌شود چون مدت
+                نگهداری دادهٔ مشتری تصمیم شماست، نه تنظیم کارخانه.
+            </p>
+        </fieldset>
+
         <button type="submit" class="v-btn v-btn--primary v-btn--block">آزمایش اتصال و ادامه</button>
     </form>
 @endsection

@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Setting;
 use App\Services\Backup\BackupCipher;
 use App\Services\Backup\RetentionPolicy;
 use App\Services\Security\AuditRecorder;
@@ -203,7 +204,35 @@ final class BackupDatabase extends Command
             return 0;
         }
 
-        $decision = RetentionPolicy::select($files, (array) config('vira.backup_retention', []));
+        /*
+         * THE SETTINGS ROWS WIN; config/vira.php IS THE FALLBACK.
+         *
+         * Retention was read only from `config('vira.backup_retention')` — three
+         * env-var defaults that no screen could change and that contradicted the
+         * decision register. The settings rows (`backup.retain_*`) are the ones
+         * the administrator can see, edit and audit, and the installer writes
+         * them from the owner's answers, so they are consulted first.
+         *
+         * The fallback is not dead code and must stay: `Setting::get()` returns
+         * the default when the table has no such row, which is the normal state
+         * during an upgrade before `db:seed` runs, and on any install whose
+         * seeder predates these keys. Falling back to the config keeps such an
+         * installation pruning exactly as it did yesterday instead of suddenly
+         * keeping nothing (a null limit) or everything.
+         *
+         * Precedence is per-key, so a partially-migrated database still behaves.
+         */
+        $limits = (array) config('vira.backup_retention', []);
+
+        foreach (['daily', 'weekly', 'monthly'] as $class) {
+            $stored = Setting::get('backup.retain_' . $class);
+
+            if ($stored !== null && $stored !== '') {
+                $limits[$class] = (int) $stored;
+            }
+        }
+
+        $decision = RetentionPolicy::select($files, $limits);
 
         $removed = 0;
 

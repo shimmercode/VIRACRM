@@ -21,11 +21,22 @@
         // After a failed submit the typed values must come back, or the user
         // re-types a form they already filled in.
         $val = fn ($setting) => old($field($setting), $setting->value);
+        /*
+         * EVERY GROUP THE SEEDER WRITES MUST HAVE A TITLE HERE.
+         *
+         * The fallback is `$groupTitles[$group] ?? $group`, so a group with no
+         * entry does not fail — it renders the raw database key as a section
+         * heading. That is how `backup` would have appeared: a legend reading
+         * "backup" in an otherwise Persian screen, with no indication of what it
+         * controls. The fallback stays (a new group should not blank the page),
+         * but the four seeded groups and this one are all named.
+         */
         $groupTitles = [
             'general' => 'عمومی',
             'contracts' => 'قراردادها',
             'reminders' => 'یادآوری‌ها',
             'pdf' => 'قالب‌های PDF',
+            'backup' => 'پشتیبان‌گیری',
         ];
     @endphp
 

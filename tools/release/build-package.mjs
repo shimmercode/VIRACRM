@@ -187,6 +187,73 @@ const DENY = [
   /(^|\/)\.vscode\//,
   /\.swp$/,
   /~$/,
+
+  /*
+   * ── DELIVERY SIZE (63 MB of docs, found by measuring the finished archive) ──
+   *
+   * The first vendor-inclusive build was 103.5 MB, which is over the upload
+   * ceiling of every route the client has (Drive connector: 100 MB; cPanel File
+   * Manager: 50–100 MB depending on the host). An archive that cannot be
+   * delivered is not a release, so this is a hard requirement, not tidiness.
+   *
+   * Where the weight was — measured on that build, not guessed:
+   *     docs/design/visual-audit/captures   29 MB  screenshots of our own audit
+   *     docs/evidence                       18 MB  PNGs and PDFs of test runs
+   *     docs/phase-2                         8 MB  phase reports
+   *     vendor/mpdf/mpdf/ttfonts            88 MB  (see below)
+   *
+   * None of those is read at runtime. A customer does not need our screenshots
+   * of our own UI, our test evidence, or our internal phase reports — and the
+   * denylist already excludes the audit reports for the same reason. The
+   * operator guides DO ship and stay on the ALLOW list.
+   *
+   * WHAT IS DELIBERATELY KEPT FROM docs/:
+   *   docs/assets/fonts      RUNTIME. PdfEngine::fontDir() reads the Vazirmatn
+   *                          TTFs from here to embed them in every PDF. Dropping
+   *                          it produces "empty boxes" PDFs, so it is called out
+   *                          in ALLOW rather than left to the broad rule.
+   *   docs/tools/php-cli.mjs build-time harness, referenced by the builders —
+   *                          not needed on the host, but small and harmless;
+   *                          kept so an operator can reproduce a diagnostic.
+   */
+  /^docs\/design\//,
+  /^docs\/evidence\//,
+  /^docs\/phase-\d+\//,
+  /^docs\/diagrams\//,
+  /^docs\/audits\//,
+  /^docs\/src\//,
+  /^docs\/fixtures\//,
+  /^docs\/requirements\//,
+  /^docs\/gates\//,
+  /^docs\/ci\//,
+  /^docs\/qa-toolchain-validation\.md$/,
+
+  /* Delivery-file names live in dist/ and docs/; the archive must not carry a
+   * previous release's hash file, which would contradict its own. */
+  /(^|\/)SHA256SUMS[^/]*$/,
+  /^docs\/VIRA_(SHA256SUMS|GIT_AUDIT)/,
+
+  /*
+   * ── mPDF's EXOTIC FONT PAYLOAD: 88 MB of the 129 MB vendor/ ──────────────
+   *
+   * mpdf/ttfonts ships ~90 Unicode fonts for scripts this product never
+   * renders: Sun-ExtA/B (22 + 17 MB, CJK extension planes), UnBatang_0613
+   * (6.7 MB, Korean), Aegyptus (5.6 MB, Egyptian hieroglyphs), Akkadian,
+   * Jomolhari (Tibetan), Quivira, and so on.
+   *
+   * Vira CRM renders Persian and Latin through ONE font that it embeds itself:
+   * PDFs use Vazirmatn from docs/assets/fonts (PdfEngine::fontDir), and the
+   * web UI uses the same family through public/build/fonts. Nothing in app/,
+   * config/ or resources/ names any bundled mpdf font — verified by grep, not
+   * assumed.
+   *
+   * mPDF only reads a file from ttfonts when a document asks for that family
+   * by name, and mPDF's own default (dejavusans) has its OWN entries that must
+   * survive. So this is a denylist of named non-Latin families, NOT a blanket
+   * `rm ttfonts/*` — the latter would break the default font and every test
+   * that renders without an explicit family.
+   */
+  /^vendor\/mpdf\/mpdf\/ttfonts\/(Sun-Ext[AB]|UnBatang_0613|Aegyptus|Aegean|Akkadian|Jomolhari|Quivira|Garuda|Loma|Norasi|Pothana|Sawasdee|TlwgTypo|TlwgTypist|TlwgMono|umpush|Umpush|waree|Waree|XB Riyaz|XBRiyaz|khmer|KhmerOS|Kaputaala|Fahkwang|Kinnari|Laksaman|Manop|Purisa|Rachana|Sarabun|Sriracha|Tanuki|YaHei|ysam|Z003)[^/]*$/,
 ];
 
 /* vendor/ is denied unless explicitly requested. */
@@ -257,6 +324,23 @@ const ALLOW = [
   /^docs\/BACKUP_RESTORE_GUIDE_FA\.md$/,
   /^docs\/OPERATIONS_RUNBOOK_FA\.md$/,
   /^docs\/RELEASE_CHANGELOG\.md$/,
+
+  /* RUNTIME, not documentation: PdfEngine::fontDir() loads these to embed the
+   * Persian font in every generated PDF. Denying the docs tree without this
+   * exception produces a release whose PDFs render as empty boxes. */
+  /^docs\/assets\/fonts\//,
+
+  /* Build tooling referenced by the builders and by the operator's diagnostic
+   * procedure; tiny, and keeping it makes a failure reproducible on the host. */
+  /^docs\/tools\/php-cli\.mjs$/,
+
+  /* The client-facing install guide, under the delivery name the owner asked
+   * for. It lives at the repository root because it is also the artifact that
+   * accompanies the ZIP, outside the archive. */
+  /^CPANEL-INSTALLATION-GUIDE-FA\.(md|pdf)$/,
+  /^RELEASE-NOTES-FA\.md$/,
+  /^PRODUCTION-ACCEPTANCE-REPORT\.md$/,
+
   /^\.env\.example$/,
 ];
 

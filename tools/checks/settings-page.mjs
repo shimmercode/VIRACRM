@@ -93,15 +93,27 @@ await flow.login('admin', PASSWORD, { expectRedirect: true });
 /* ── T-SET-01/02: the screen renders every seeded setting ─────────────── */
 const page = await flow.render({ uri: '/settings' });
 
-const keys = await flow.queryAll
-  ? await flow.queryAll('select key from settings order by id')
-  : null;
+/*
+ * THE KEY LIST COMES FROM THE DATABASE — THERE IS NO FALLBACK ANY MORE.
+ *
+ * It used to be `flow.queryAll ? … : [four hardcoded keys]`, because the
+ * harness had no queryAll and the fallback kept the suite running. That
+ * fallback is what broke when three `backup.retain_*` settings were seeded:
+ * the form posts every rendered field and all of them are `required`, so a
+ * payload built from four keys out of seven was correctly refused by the
+ * server — and every T-SET-04…08 check reported the PRODUCT as failing to
+ * save. A test that silently narrows its own fixture to whatever the harness
+ * happens to support will always eventually blame the wrong thing.
+ *
+ * queryAll() now exists, so this reads the real keys. If it ever goes missing
+ * again the suite must fail loudly here rather than quietly test less.
+ */
+if (typeof flow.queryAll !== 'function') {
+  throw new Error('settings-page needs flow.queryAll() — the settings key list must come from the database');
+}
 
-// Fall back to a per-key probe when the harness has no queryAll.
-const seededKeys = keys
-  ? keys.map((r) => (typeof r === 'object' ? r.key : String(r)))
-  : ['contracts.expiry_warning_days', 'general.company_name',
-     'reminders.invoice_offset_days', 'calendar.display'];
+const seededKeys = (await flow.queryAll('select key from settings order by id'))
+  .map((r) => r.key);
 
 check('T-SET-01', page.status === 200 && page.body.includes('تنظیمات سامانه'),
   `GET /settings -> ${page.status}`);

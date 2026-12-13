@@ -56,6 +56,40 @@ class SettingsSeeder extends Seeder
             ['key' => 'calendar.display', 'value' => 'jalali', 'type' => 'string',
              'group' => 'general', 'title' => 'تقویم نمایشی',
              'description' => 'همیشه شمسی. همهٔ تاریخ‌های رابط کاربری از یک مسیر شمسی نمایش داده می‌شوند و مسیر میلادی وجود ندارد.'],
+
+            /*
+             * ── BACKUP RETENTION — THE OWNER'S THREE NUMBERS ────────────────
+             *
+             * These rows are why the settings screen can show and change retention
+             * at all. Before them, the only retention value in the product was
+             * `config/vira.php` => [daily 7, weekly 4, monthly 6], a hardcoded
+             * array nothing on the screen could reach — while the decision
+             * register recorded a different answer (30/15/7/3) that the owner had
+             * never approved either. Two contradictory numbers, neither editable,
+             * neither decided.
+             *
+             * The values seeded here are those same legacy defaults, and that is
+             * deliberate: an UPGRADE must not silently change how long an existing
+             * installation keeps its backups. On a FRESH install the installer
+             * overwrites all three with what the operator typed (see
+             * InstallController::finish), so the shipped number is only ever a
+             * starting point for a brand-new system, never a decision imposed on
+             * an existing one.
+             *
+             * type=integer is what makes the save path reject "abc" and the
+             * settings screen render a number input rather than a free-text box.
+             */
+            ['key' => 'backup.retain_daily', 'value' => '7', 'type' => 'integer',
+             'group' => 'backup', 'title' => 'نگهداری نسخهٔ روزانه (تعداد)',
+             'description' => 'تعداد نسخهٔ روزانهٔ پشتیبان که نگه داشته می‌شود. صفر یعنی این سطح نگه داشته نشود.'],
+
+            ['key' => 'backup.retain_weekly', 'value' => '4', 'type' => 'integer',
+             'group' => 'backup', 'title' => 'نگهداری نسخهٔ هفتگی (تعداد)',
+             'description' => 'تعداد نسخهٔ هفتگی که نگه داشته می‌شود؛ از هر هفتهٔ ISO جدیدترین نسخه انتخاب می‌شود.'],
+
+            ['key' => 'backup.retain_monthly', 'value' => '6', 'type' => 'integer',
+             'group' => 'backup', 'title' => 'نگهداری نسخهٔ ماهانه (تعداد)',
+             'description' => 'تعداد نسخهٔ ماهانه که نگه داشته می‌شود؛ از هر ماه جدیدترین نسخه انتخاب می‌شود.'],
         ];
 
         /*

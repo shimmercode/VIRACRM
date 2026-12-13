@@ -76,11 +76,41 @@ const FLOW_ROOT = process.env.VIRA_FLOW_ROOT || path.join(ROOT, '.arena/flows');
  */
 
 /** Run one PHP script through the WASM CLI and return its stdout. */
+/**
+ * Run one PHP script.
+ *
+ * ── THE DATABASE ARGUMENT IS THE POINT ──────────────────────────────────────
+ *
+ * `env` defaults to DB_DATABASE pointing at the FLOW's database, not the shared
+ * one and not `database/database.sqlite`.
+ *
+ * It used to default to nothing, and `php(probePath, [])` — the shape every
+ * probe in pdf-flow uses — then booted Laravel with whatever DB_DATABASE the
+ * CALLING SHELL happened to export. Two consequences, both measured:
+ *
+ *   1. An interactive run that had `DB_DATABASE=...` exported for some other
+ *      reason pointed a probe at THAT database. T-PDF-31 mutates `settings`
+ *      (blanks a row, then deletes it) and restores it afterwards — against the
+ *      base fixture, not the flow's throwaway copy. The check passed while
+ *      quietly editing the database every other suite shares.
+ *   2. With nothing exported, `database_path('database.sqlite')` does not exist
+ *      in this checkout, and the first query died inside the wasm runtime as
+ *      `RuntimeError: unreachable` — an unreadable failure that reads as a
+ *      broken product.
+ *
+ * So the default is explicit. A caller that genuinely needs a different
+ * database still overrides it through `env`.
+ */
 export function php(script, args = [], { env = {}, input = null } = {}) {
   return new Promise((resolve) => {
     const child = spawn(NODE, [PHP_CLI, script, ...args], {
       cwd: ROOT,
-      env: { ...process.env, PHP_WASM_PATH, ...env },
+      env: {
+        ...process.env,
+        PHP_WASM_PATH,
+        DB_DATABASE: BASE_DB,
+        ...env,
+      },
     });
 
     /*
@@ -515,6 +545,31 @@ export class Flow {
     const result = await php(path.join(ROOT, 'tools/checks/flow-query.php'), [this.db, sql]);
 
     return result.out.trim();
+  }
+
+  /**
+   * Every row of a SELECT, as objects — for assertions about WHICH rows, not
+   * how many.
+   *
+   * `query()` returns one scalar. A suite that needs the list (settings-page
+   * builds a whole-form payload from the seeded keys) had to hardcode it, and
+   * the hardcoded list silently went stale when a setting was added: the test
+   * then posted a partial form, the server correctly rejected it, and the
+   * failure read as "saving does not persist".
+   *
+   * SELECT-only, like `query()`, and for the same reason.
+   */
+  async queryAll(sql) {
+    const result = await php(path.join(ROOT, 'tools/checks/flow-query-all.php'), [this.db, sql]);
+    const text = result.out.trim();
+
+    if (text === '') return [];
+
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new Error(`${this.name}: queryAll could not parse the result: ${text.slice(0, 200)}${result.err || ''}`);
+    }
   }
 
   /**

@@ -121,6 +121,26 @@ class InstallController extends Controller
             'db_user' => ['required', 'string', 'max:64', 'regex:/^[A-Za-z0-9_.-]+$/'],
             'db_pass' => ['nullable', 'string', 'max:255'],
             'app_url' => ['required', 'string', 'max:255'],
+            /*
+             * The two owner decisions. `required` on the timezone is the whole
+             * point: an empty value would fall back to config/app.php's UTC, and
+             * silently installing UTC is the behaviour this field exists to end.
+             *
+             * `in:` rather than `timezone:` — the list is the six the installer
+             * offers, and accepting any IANA zone would mean accepting a value
+             * this screen never showed. An operator who needs another zone sets
+             * it in Settings after install, where it is validated the same way.
+             */
+            'timezone' => ['required', 'string', 'in:Asia/Tehran,Asia/Dubai,Asia/Istanbul,Europe/London,Europe/Berlin,UTC'],
+            'retention_daily' => ['required', 'integer', 'between:0,365'],
+            'retention_weekly' => ['required', 'integer', 'between:0,365'],
+            'retention_monthly' => ['required', 'integer', 'between:0,365'],
+        ], [
+            'timezone.required' => 'منطقهٔ زمانی را انتخاب کنید؛ مقدار پیش‌فرضی وجود ندارد.',
+            'timezone.in' => 'منطقهٔ زمانی از فهرست انتخاب شود.',
+            'retention_daily.required' => 'تعداد نسخهٔ روزانه را وارد کنید (۰ = نگه نداشته باش).',
+            'retention_weekly.required' => 'تعداد نسخهٔ هفتگی را وارد کنید (۰ = نگه نداشته باش).',
+            'retention_monthly.required' => 'تعداد نسخهٔ ماهانه را وارد کنید (۰ = نگه نداشته باش).',
         ]);
 
         $probe = $this->installer->testConnection(
@@ -170,6 +190,11 @@ class InstallController extends Controller
                 'DB_DATABASE' => $data['db_name'],
                 'DB_USERNAME' => $data['db_user'],
                 'DB_PASSWORD' => (string) ($data['db_pass'] ?? ''),
+
+                /* config/app.php reads `env('APP_TIMEZONE', 'UTC')`; writing the
+                 * key here is what makes the operator's choice take effect for
+                 * every request, artisan command and cron run from now on. */
+                'APP_TIMEZONE' => $data['timezone'],
             ]);
         } catch (Throwable $e) {
             return back()
@@ -244,6 +269,39 @@ class InstallController extends Controller
         }
 
         $steps[] = 'داده‌های پایه (نقش‌ها، مجوزها، تنظیمات) ایجاد شدند.';
+
+        /*
+         * THE OWNER'S RETENTION NUMBERS, WRITTEN AS ROWS — NOT AS CONFIG.
+         *
+         * They are stored in `settings` rather than in .env or config/vira.php
+         * for three reasons:
+         *
+         *   1. §15 makes retention an administrator-editable value, and the
+         *      settings screen already reads `backup.*` keys with history and an
+         *      audit row. A config constant would be a second source of truth
+         *      that the screen cannot show and the audit log cannot explain.
+         *   2. RetentionPolicy::apply() takes these as its $limits array, so the
+         *      screen, the installer and the sweep all read the same rows.
+         *   3. A .env value cannot be changed without filesystem access, and the
+         *      person who owns the retention policy is not always the person who
+         *      can edit .env on a cPanel box.
+         *
+         * Written with Setting::set() so each one produces a settings_history
+         * row naming this install as the change — the same guarantee an
+         * administrator's later edit gets.
+         */
+        foreach ([
+            'backup.retain_daily' => $data['retention_daily'],
+            'backup.retain_weekly' => $data['retention_weekly'],
+            'backup.retain_monthly' => $data['retention_monthly'],
+        ] as $key => $value) {
+            \App\Models\Setting::set($key, (int) $value);
+        }
+
+        $steps[] = 'مدت نگهداری پشتیبان ثبت شد: '
+            . $data['retention_daily'] . ' روزانه، '
+            . $data['retention_weekly'] . ' هفتگی، '
+            . $data['retention_monthly'] . ' ماهانه.';
 
         $admin = $this->installer->createSuperadmin(
             $data['username'],
