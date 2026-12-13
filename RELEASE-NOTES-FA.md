@@ -1,0 +1,111 @@
+# یادداشت انتشار — Vira CRM 1.0.0
+
+**تاریخ انتشار:** ۲ آذر ۱۴۰۵ · **نسخه:** ۱٫۰٫۰
+**Commit:** `6a10c6458d23` · **شاخه:** `arena/3b43de84-viracrm`
+
+---
+
+## این نسخه چیست
+
+بستهٔ نصب کامل روی cPanel. شامل `vendor/` (۸۱ بسته)، دارایی‌های ساخته‌شده
+(CSS/JS/فونت)، و Installer وب.
+
+**حکم:** `FINAL APPROVED` صادر **نشده است**. دلیل در
+[`PRODUCTION-ACCEPTANCE-REPORT.md`](PRODUCTION-ACCEPTANCE-REPORT.md) §۱ آمده:
+نصب روی Staging cPanel واقعی انجام نشده، چون به هاست دسترسی نداریم.
+بسته از نظر ساختار و خودآزمایی سالم است، ولی «نصب‌شده روی cPanel» ادعایی است
+که بدون cPanel قابل اثبات نیست.
+
+---
+
+## تغییرات این نسخه
+
+### نصب
+
+| مورد | قبل | حالا |
+|---|---|---|
+| منطقهٔ زمانی | `'UTC'` هاردکد در `config/app.php` | `env('APP_TIMEZONE','UTC')` + پرسش در Installer |
+| مدت نگهداری پشتیبان | `config/vira.php` = ۷/۴/۶، غیرقابل تغییر | سه تنظیم `backup.retain_*` + پرسش در Installer |
+| بررسی `ext-intl` | **غایب** از preflight | `FAIL` با مسیر دقیق اصلاح در cPanel |
+| گروه تنظیمات «پشتیبان‌گیری» | بدون عنوان ⇒ نمایش `backup` خام | «پشتیبان‌گیری» |
+
+### اصلاحاتی که در مسیر ساخت پیدا شد
+
+**۱. بسته ۱۰۳٫۵ MB بود و قابل تحویل نبود.** سقف آپلود Google Drive ۱۰۰ MB و
+cPanel File Manager ۵۰–۱۰۰ MB است. اندازه‌گیری نشان داد ۸۸ MB آن فونت‌های
+غیرلاتین mPDF است (Sun-ExtA/B خط چینی، UnBatang کره‌ای، Aegyptus هیروگلیف)
+که Vira CRM هرگز رندر نمی‌کند — محصول فقط Vazirmatn را از
+`docs/assets/fonts` جاسازی می‌کند. به‌علاوه ۶۳ MB مستندات داخلی
+(اسکرین‌شات‌های audit، evidence، گزارش‌های فاز) همراه بسته می‌رفت.
+
+**نتیجه: ۱۰۳٫۵ MB ← ۲۳٫۴ MB**، و بسته برابر ۱۲/۱۲ probe نصب سالم ماند.
+PDF فارسی پس از کاهش هم تأیید شد (Vazirmatn با `FontFile2` + `ToUnicode`).
+
+**۲. `runPhp()` فاقد `DB_DATABASE` بود.** دو probe در `pdf-flow` بدون دیتابیس
+اجرا می‌شدند و از هر چه shell صدور داده بود ارث می‌بردند. `T-PDF-31` یک ردیف
+`settings` را خالی می‌کند و حذف می‌کند تا ثابت کند هشدار محرمانگی از بین
+نمی‌رود — و این کار را روی **دیتابیس مشترک** انجام می‌داد، نه کپی flow.
+بدون متغیر هم به wasm trap می‌خورد. حالا `DB_DATABASE` پیش‌فرض صریح است و هر
+دو probe با `flow.db` اجرا می‌شوند. **هش دیتابیس مشترک قبل و بعد یکسان ماند.**
+
+**۳. `settings-page` فهرست کلیدها را حدس می‌زد.** وقتی `flow.queryAll` نبود،
+از چهار کلید هاردکد استفاده می‌کرد. افزودن سه تنظیم جدید payload را ناقص کرد،
+سرور درست refuse کرد، و هشت check **محصول** را متهم کرد. حالا `queryAll()`
+وجود دارد و fallback حذف شده — نبودنش خطا می‌دهد، نه «کمتر تست کردن».
+
+**۴. `seed-pdf-templates.php` با `group` حذف می‌کرد و با `key` می‌نوشت.**
+یک ردیف drift‌شده جان سالم به در می‌برد و insert روی unique key trap می‌کرد
+(پیام گم می‌شد، هشت check پشتش می‌افتاد). حذف حالا همان کلیدها را می‌نامد.
+
+### مستندات
+
+- `CPANEL-INSTALLATION-GUIDE-FA.md` — راهنمای گام‌به‌گام فارسی (۱۵ بخش)
+- `CPANEL-INSTALLATION-GUIDE-FA.pdf` — همان سند، ۲۶ صفحه، فارسی راست‌به‌چپ
+- `RELEASE-NOTES-FA.md` — این فایل
+- `PRODUCTION-ACCEPTANCE-REPORT.md` — گزارش پذیرش
+
+---
+
+## آزمون
+
+| مورد | نتیجه |
+|---|---|
+| سوئیت کامل (۱۱۱) | **۱۱۱/۱۱۱** |
+| Assertion | **۲٬۵۶۴/۲٬۵۶۴** |
+| Skip | **۰** |
+| ZIP install probe | **۱۲/۱۲** |
+| Requirements | ۸۰ VERIFIED · ۵ BLOCKED · ۱۲ OUT_OF_SCOPE · ۰ PARTIAL |
+| PDF محرمانه | ۴ صفحه، ۷ ویژگی، band غیرقابل‌حذف |
+| PDF راهنما | ۲۶ صفحه، ساختار معتبر |
+
+---
+
+## محدودیت‌های شناخته‌شده
+
+1. **بازیابی MySQL دستی است.** `vira:restore` روی MySQL فایل را با ۷ gate
+   تأیید می‌کند و بعد می‌گوید با `mysql` کلاینت اجرا کنید. بازنویسی دیتابیس
+   زنده بدون سرور برای تأیید، ریسکی است که فرمان نمی‌پذیرد. راهنما §۱۴.
+2. **`RetentionPolicy` سطح سالانه ندارد.** OD-35 مقدار «۳۰/۱۵/۷/۳» ثبت کرده
+   بود؛ کد فقط سه سطح روزانه/هفتگی/ماهانه دارد. Installer سه عدد می‌پرسد و
+   سطح چهارم ساخته **نشده** — چون افزودنش یک قابلیت جدید است، نه رفع ایراد.
+3. **WebDAV مقصد پیکربندی ندارد** مگر روی VPS جدا. راهنما §۹٫۴.
+
+---
+
+## ارتقا از نسخهٔ قبلی
+
+راهنمای کامل: `CPANEL-INSTALLATION-GUIDE-FA.md` §۱۳.
+
+```bash
+cd ~/vira-crm && php artisan vira:backup --force   # FIRST
+cd ~ && mv vira-crm vira-crm.old
+# extract the new ZIP as vira-crm
+cp vira-crm.old/.env vira-crm/.env
+cp -r vira-crm.old/storage/app/* vira-crm/storage/app/
+cd vira-crm && php artisan migrate --force
+php artisan config:cache && php artisan route:cache && php artisan view:cache
+php artisan vira:install-check
+```
+
+**`.env` را هرگز از ZIP جدید برندارید** — `APP_KEY` و کلیدهای رمزنگاری شما
+در آن نیست.

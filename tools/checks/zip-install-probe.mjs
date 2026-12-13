@@ -139,7 +139,36 @@ try {
     assert(existsSync(rel('vendor/autoload.php')), 'vendor/autoload.php missing');
     const n = readdirSync(rel('vendor')).length;
     assert(n > 10, `vendor has only ${n} entries`);
-    return `${n} vendor packages`;
+
+    /* COUNTING DIRECTORIES IS NOT ENOUGH — and this check proved it by passing
+     * while the archive was unshippable. The previous build had all 81 package
+     * directories and a working autoloader, yet no `vendor/composer/
+     * installed.json` and no `InstalledVersions`. Consequences measured then:
+     * `package:discover` read a missing file, returned an empty list and exited
+     * 0, so a §5 acceptance item reported success while discovering nothing.
+     *
+     * Composer always writes installed.json. Its absence means the tree was not
+     * produced by Composer, and what else that builder skipped is unknowable
+     * from here. */
+    const installedJson = rel('vendor/composer/installed.json');
+    assert(existsSync(installedJson), 'vendor/composer/installed.json missing — vendor/ was not produced by Composer');
+    let meta;
+    try {
+      meta = JSON.parse(readFileSync(installedJson, 'utf8'));
+    } catch (e) {
+      assert(false, `vendor/composer/installed.json is not valid JSON: ${e.message}`);
+    }
+    const listed = (meta.packages || []).length;
+    assert(listed > 0, 'installed.json lists zero packages — package:discover would find nothing');
+
+    /* Every listed package must have its code on disk, or `composer show` and
+     * platform checks describe a tree that is not there. */
+    const missing = (meta.packages || [])
+      .map((p) => p.name)
+      .filter((name) => !existsSync(rel(`vendor/${name}`)));
+    assert(missing.length === 0, `${missing.length} package(s) in installed.json have no code on disk: ${missing.slice(0, 3).join(', ')}`);
+
+    return `${n} vendor packages, ${listed} declared in installed.json`;
   });
 
   // ── T-ZIP-04 ────────────────────────────────────────────────────────────
