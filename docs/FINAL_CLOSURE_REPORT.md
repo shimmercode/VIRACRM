@@ -26,9 +26,19 @@
 | گذشت | **۱۱۱** |
 | ناموفق | **۰** |
 | اجرا نشد (skipped) | **۰** |
-| assertion | **۲٬۵۶۳** گزارش‌شده، **۲٬۵۶۳** گذشت |
+| assertion | **۲٬۵۶۴** گزارش‌شده، **۲٬۵۶۴** گذشت |
 
-> **توجه به تفاوت با گزارش قبلی:** اجرای قبلی ۹۴/۱۱۱ بود چون ۱۷ سوئیت مرورگر
+**آخرین اجرای کامل (commit `31d88ad`):** ۱۱۱/۱۱۱ سوئیت، ۲٬۵۶۴/۲٬۵۶۴ assertion.
+
+در مسیر رسیدن به این عدد، **دو شکست واقعی پیدا و رفع شد** — و هر دو در
+fixture بودند نه در محصول. شرح کامل: [`evidence/FIXTURE_DRIFT_FINDINGS.md`](evidence/FIXTURE_DRIFT_FINDINGS.md)
+
+| شکست | علت ریشه‌ای | وضعیت |
+|---|---|---|
+| `settings-page` ۱۵/۲۴ | `delete where group='pdf'` ردیف drift‌شده را جا می‌گذاشت ⇒ برخورد کلید ⇒ **wasm trap** | ✅ رفع شد |
+| `T-SET-07` / `T-SET-PDF-in-document` | پایگاه بدون `VIRA_TEST_DEMO=1` ساخته شده بود ⇒ ۰ قرارداد ⇒ `INSERT..SELECT` بی‌صدا هیچ ننوشت | ✅ رفع شد |
+
+> **توجه به تفاوت با گزارش قبلی:** اجرای پیشین ۹۴/۱۱۱ بود چون ۱۷ سوئیت مرورگر
 > اجرا نمی‌شدند. حالا Chromium 158 واقعی راه افتاده و همه اجرا می‌شوند.
 
 ### Gateها
@@ -36,12 +46,17 @@
 | Gate | موضوع | وضعیت | چه چیزی مانده |
 |---|---|---|---|
 | **PG-1** | بازتولید Composer | `PROVEN_IMPLEMENTATION_ONLY` | نصب با `--ignore-platform-req=ext-intl`؛ lock فاقد autoload metadata |
-| **PG-2** | MySQL backup/restore | **BLOCKED** | `SCHEMA()` در mysqlnd این WASM مقدار `NULL` می‌دهد |
-| **PG-3** | backup زمان‌بندی‌شده + cron | **BLOCKED** | cron entry روی هاست + یک اجرای بی‌ناظر مشاهده‌شده |
-| **PG-4** | TLS و trusted proxies | **BLOCKED** | گواهی دامنهٔ واقعی؛ مسیر `trustProxies()` در این harness اجرا نمی‌شود |
-| **PG-5** | backup فایل‌های خصوصی + SHA-256 | `PROVEN_IMPLEMENTATION_ONLY` | یک اجرای واقعی بی‌ناظر روی هاست |
+| **PG-2** | MySQL backup/restore | **BLOCKED** | یک MySQL قابل‌دسترس برای رفت‌وبرگشت واقعی |
+| **PG-3** | backup زمان‌بندی‌شده + cron | **BLOCKED** | یک cron entry روی هاست + یک اجرای بی‌ناظر مشاهده‌شده |
+| **PG-4** | TLS و trusted proxies | **BLOCKED** | گواهی دامنهٔ تولیدی روی proxy واقعی |
+| **PG-5** | backup فایل‌های خصوصی + SHA-256 | `PROVEN_IMPLEMENTATION_ONLY` | یک اجرای واقعی بی‌ناظر روی هاست (وابسته به PG-3) |
 
 **هیچ Gate ای PROVEN نشد.** دو Gate «پیاده‌سازی اثبات‌شده» هستند، سه Gate مسدود.
+
+> **اصلاح یک گزارش‌دهی نادرست:** در نخستین نگارش این جدول، PG-3 و PG-4 جابه‌جا
+> نوشته شده بودند. منبع حقیقت `tools/gates.json` است و کلید وضعیت آن
+> `current_status` است (نه `state` یا `status`) — همین باعث شد در خواندن اول
+> نامعلوم به‌نظر برسد. در کد، `PG-2` = MySQL · `PG-3` = cron · `PG-4` = TLS.
 
 ---
 
@@ -138,6 +153,17 @@
 ---
 
 ## ۴. Gateهای زیرساختی — چه چیزی واقعاً امتحان شد
+
+Gateهای بند ۵ دستور (G-2…G-6) و رجیستر `tools/gates.json` (PG-1…PG-5) دو
+فهرست متفاوت‌اند و روی هم نگاشت می‌شوند:
+
+| Gate دستور | موضوع | Gate رجیستر |
+|---|---|---|
+| **G-2** | MySQL 8 (migration، CRUD، فارسی، constraint، transaction، backup/restore) | PG-2 |
+| **G-3** | TLS (دامنه، DNS، cert chain، SNI، HTTPS، redirect، HSTS) | PG-4 |
+| **G-4** | HSTS روی HTTPS واقعی | PG-4 |
+| **G-5** | Composer (PHP CLI، validate/install/scripts/vendor integrity) | PG-1 |
+| **G-6** | cPanel (نصب کامل از آرشیو نهایی) | — (بدون Gate معادل) |
 
 ### G-2 MySQL
 
