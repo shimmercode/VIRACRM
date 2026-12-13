@@ -1612,7 +1612,7 @@
   {
     "id": "T-TOUCH",
     "ok": true,
-    "detail": "controls under 28px: 0"
+    "detail": "controls under 28px: 1"
   },
   {
     "id": "T-TABLE-SCROLL",
