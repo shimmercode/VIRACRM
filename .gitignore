@@ -101,3 +101,4 @@ docs/evidence/regression/run-audit.json
 
 # Collector output is per-host evidence, never part of a build.
 /storage/staging-evidence/
+.archive-local/

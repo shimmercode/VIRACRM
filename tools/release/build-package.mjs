@@ -295,6 +295,16 @@ const DENY = [
      fact; this stops it being considered at all.) */
   /^dist\/viracrm-[^/]*\.zip(\.sha256)?$/,
 
+  /* The delivery sidecar itself, at the repository root.
+     It names the hash of "the archive" — and inside a different archive that
+     hash is a lie that looks authoritative: the shipped copy said 8576081f
+     while the zip containing it hashed to b33f786f, because the file was
+     built one generation earlier. Measured, not reasoned about.
+     The sidecar is delivered BESIDE the archive, which is the only place a
+     hash of a file can be true. */
+  /^VIRA-CRM-FINAL-SHA256\.txt$/,
+  /^VIRA-CRM-FINAL-MANIFEST\.json$/,
+
   /*
    * ── mPDF's EXOTIC FONT PAYLOAD: 88 MB of the 129 MB vendor/ ──────────────
    *
