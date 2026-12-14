@@ -294,6 +294,7 @@ const DENY = [
      should never see. (The separate nested-zip guard catches it after the
      fact; this stops it being considered at all.) */
   /^dist\/viracrm-[^/]*\.zip(\.sha256)?$/,
+  /^\.archive-local\//,
 
   /* The delivery sidecar itself, at the repository root.
      It names the hash of "the archive" — and inside a different archive that
@@ -302,6 +303,10 @@ const DENY = [
      built one generation earlier. Measured, not reasoned about.
      The sidecar is delivered BESIDE the archive, which is the only place a
      hash of a file can be true. */
+  /* Legacy generations parked in .archive-local/ so dist/ holds only the two
+     deliverables. They are 120 MB of superseded zips; without this the builder
+     nests them inside the new archive (it did, and the nested-zip guard caught
+     it on the finished file rather than the tree). */
   /^VIRA-CRM-FINAL-SHA256\.txt$/,
   /^VIRA-CRM-FINAL-MANIFEST\.json$/,
 
