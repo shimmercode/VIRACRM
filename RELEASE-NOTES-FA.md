@@ -1,7 +1,7 @@
 # یادداشت انتشار — Vira CRM 1.0.0
 
 **تاریخ انتشار:** ۲ آذر ۱۴۰۵ · **نسخه:** ۱٫۰٫۰
-**Commit:** `f7c10c540bcb` · **شاخه:** `arena/3b43de84-viracrm`
+**Commit:** `492c791` · **شاخه:** `arena/3b43de84-viracrm`
 
 ---
 
@@ -19,6 +19,39 @@
 ---
 
 ## تغییرات این نسخه
+
+### ابزار پذیرش — بازنویسی برای هاست بدون SSH
+
+| مورد | قبل | حالا |
+|---|---|---|
+| Collector | `tools/staging/collect-evidence.sh` (bash) | `tools/staging/cpanel/collect-evidence.php` |
+| Verifier | `tools/staging/verify-evidence.mjs` (Node) | `tools/staging/cpanel/verify-evidence.php` |
+| اجرا | ترمینال | **Advanced → Cron Jobs**، یک بار |
+| پیش‌نیاز روی هاست | `bash` + Node ۱۸ | فقط PHP CLI ۸٫۳ |
+| تعداد probe | ۴۱ | ۷۸ |
+| حکم | فقط Gateها | Gateها **و** الزامات — هر دو در exit code |
+| اثبات ضد PASS کاذب | ۵ آزمون در فایل جدا | ۱۴ آزمون + `simulate-cpanel-host.php` |
+
+**سه یافتهٔ واقعی که خودِ آزمون‌ها پیدا کردند** (همه در محیط توسعه، با اجرای
+واقعی — نه با بازبینی کد):
+
+1. **Verifier الزامات را چاپ می‌کرد و نادیده می‌گرفت.** بسته‌ای که `.env` را
+   روی HTTP سرو می‌کرد، `ext-intl` نداشت و Installer باز بود، `exit 0` و
+   «هر Gate گذشت» می‌داد. پنج آزمون منفی (T8..T12) درست همین را می‌کوبیدند.
+2. **`REQ-10.09-retention` روی هاست سالم FAIL می‌داد.** مقدار را از
+   `artisan tinker` می‌پرسید و `laravel/tinker` در `composer.json` نیست —
+   دستور روی بستهٔ پذیرفته‌شده وجود ندارد.
+3. **`REQ-12.08-timezone` روی نصب دستی FAIL می‌داد.** نصب‌کننده این کلید را
+   می‌نویسد ولی `.env.example` ندارد؛ حالا غیبت آن SKIPPED با دلیل است، نه
+   FAIL — و مقدار نامعتبر همچنان FAIL.
+
+به‌علاوه هنگام آزمون آرشیو ساخته‌شده سه اشکال بسته‌بندی پیدا شد: پوشهٔ ابزار
+توسط `walk()` هرس می‌شد، `vendor/` برای `Normalizer` به
+`tools/dev/intl-stub.php` وابسته بود (و `tools/` در بسته نیست ⇒ fatal روی
+هاست بدون `ext-intl`)، و `storage/staging-evidence/` با
+`.collector.done` با خود بسته می‌شد (اجرای اول اپراتور «already collected»
+می‌گرفت). هر سه اصلاح و با استخراج دوبارهٔ بسته آزموده شدند.
+
 
 ### نصب
 

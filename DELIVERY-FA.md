@@ -1,6 +1,6 @@
 # تحویل نهایی — Vira CRM 1.0.0
 
-**Commit:** `11c07fd6a5c8` · **شاخه:** `arena/3b43de84-viracrm` · **تاریخ:** ۲ آذر ۱۴۰۵
+**Commit:** `492c791` · **شاخه:** `arena/3b43de84-viracrm` · **تاریخ:** ۱ آذر ۱۴۰۵
 
 ---
 
@@ -12,8 +12,10 @@
 دسترس نیست»). سه Gate از پنج Gate هم به همان علت BLOCKED مانده‌اند.
 صادقانه، دلیلی برای «خاتمه‌یافته» وجود ندارد.
 
-آنچه **انجام شد:** بسته‌ای که ۱۲/۱۲ probe نصب را پاس می‌کند، ۱۱۱/۱۱۱ سوئیت و
-۲٬۵۶۴/۲٬۵۶۴ assertion، و روی نسخهٔ re-downloaded از Drive هم boot می‌کند.
+**تغییر این نسل:** ابزارهای پذیرش از Bash/Node به PHP بازنویسی شدند، چون
+هاست تحویل SSH و Terminal ندارد — ابزار قبلی آپلود می‌شد و هرگز اجرا نمی‌شد.
+هر دو بستهٔ زیر از نو ساخته و آزموده شده‌اند؛ جزئیات در
+`tools/staging/cpanel/CPANEL-NO-SSH-GUIDE-FA.md` و در گزارش پذیرش.
 
 ---
 
@@ -21,14 +23,17 @@
 
 | # | فایل | حجم | تطبیق |
 |---|---|---|---|
-| ۰ | [STAGING-PROCEDURE-FA.md](https://docs.google.com/document/d/1JtDsvXGG3S3kVVAlPylZYjfDwQGsFUfi/edit) — **راهنمای بستن ۵ Gate** | داخل ZIP | `tools/staging/` |
-| ۱ | [VIRA-CRM-FINAL-CPANEL.zip](https://drive.google.com/file/d/1uBckflaFMV5X-LQJ8mis8tJXGjM0a_2P/view) | ۲۳٫۷۰ MB | `VIRA-CRM-FINAL-SHA256.txt` |
-| ۲ | [VIRA-CRM-FINAL-MANIFEST.json](https://drive.google.com/file/d/1lZeEJsKw0xbfxUUU-x5sqs-CTK4EsHFc/view) | ۴۵۱ B | ۷٬۷۰۷ entry |
-| ۳ | [VIRA-CRM-FINAL-SHA256.txt](https://drive.google.com/file/d/1SpEz0LptKkyHLk7eP_-1CEZvA49cWy4u/view) | ۹۲ B | — |
-| ۴ | [CPANEL-INSTALLATION-GUIDE-FA.pdf](https://drive.google.com/file/d/15CeWoYBp0jzQOLUc4Q1gKcVDwkd_wXg3/view) | ۲۴۸ KB | ۲۶ صفحه |
-| ۵ | [CPANEL-INSTALLATION-GUIDE-FA.md](https://docs.google.com/document/d/1JtDsvXGG3S3kVVAlPylZYjfDwQGsFUfi/edit) | ۲۵ KB | — |
-| ۶ | [RELEASE-NOTES-FA.md](https://docs.google.com/document/d/1xc9R05mOySgG-J6iQ86j35tQAKFGzvQF/edit) | ۷٫۴ KB | — |
-| ۷ | [PRODUCTION-ACCEPTANCE-REPORT.md](https://docs.google.com/document/d/1iyXuMyiYr3g6ey-0_BddmNX0h1SI2AyK/edit) | ۱۸ KB | — |
+| ۰ | [VIRA-CRM-STAGING-TOOLS-cpanel.zip](#۰) — **ابزار پذیرش + راهنمای فارسی** | ۴۲ KB | `VIRA-CRM-STAGING-TOOLS-cpanel.zip.sha256` |
+| ۱ | [VIRA-CRM-FINAL-CPANEL.zip](#۱) — خود برنامه | ۲۳٫۷۳ MB | `VIRA-CRM-FINAL-SHA256.txt` |
+| ۲ | [VIRA-CRM-FINAL-MANIFEST.json](#۲) | ۴۹۰ B | ۷٬۷۱۱ entry |
+| ۳ | [VIRA-CRM-FINAL-SHA256.txt](#۳) | ۹۲ B | — |
+| ۴ | [CPANEL-INSTALLATION-GUIDE-FA.pdf](#۴) | ۲۶۴ KB | ۲۶ صفحه |
+| ۵ | [CPANEL-INSTALLATION-GUIDE-FA.md](#۵) | ۲۸ KB | — |
+| ۶ | [RELEASE-NOTES-FA.md](#۶) | ۷٫۵ KB | — |
+| ۷ | [PRODUCTION-ACCEPTANCE-REPORT.md](#۷) | ۱۹ KB | — |
+
+> لینک‌های Drive پس از آپلود در همین بخش جایگزین می‌شوند. تا آن لحظه،
+> نام فایل‌ها مرجع است و sidecar هر بسته هش را می‌گوید.
 
 **SHA-256:** در `VIRA-CRM-FINAL-SHA256.txt` — و **به‌عمد در این سند تکرار نشده**.
 این فایل داخل همان آرشیوی است که توصیف می‌کند؛ هر عددی که اینجا نوشته شود
@@ -38,17 +43,32 @@
 
 ## اثبات چرخهٔ آپلود
 
-| گام | نتیجه |
+**این نسل هنوز آپلود نشده است.** جدول زیر مربوط به نسل قبل
+(`89c6b74e…`) است و عمداً مانده تا سابقه پاک نشود؛ بعد از آپلود این نسل،
+جدول با اعداد جدید جایگزین می‌شود. تا آن لحظه، «آپلود‌شده» یعنی نسل قبل، و
+هش این نسل فقط در `VIRA-CRM-FINAL-SHA256.txt` است.
+
+| گام | نسل قبل (`89c6b74e…`) |
 |---|---|
 | آپلود به Drive | `success` — ۲۴٬۸۴۷٬۳۷۵ بایت |
-| re-download | ۲۴٬۸۴۷٬۳۷۵ بایت |
-| SHA-256 آپلودشده | مطابق sidecar |
-| SHA-256 محلی | مطابق sidecar |
-| **تطبیق** | **یکسان** |
-| extract + boot از نسخهٔ دانلودشده | ۱۸۳ route · ۳۵ provider · ۸۱ بسته · ۳ فونت |
+| re-download | ۲۴٬۸۴۷٬۳۷۵ بایت، هش یکسان |
+| extract + boot از نسخهٔ دانلودشده | ۱۸۳ route · ۸۱ بسته |
 | probe نصب روی نسخهٔ دانلودشده | **۱۲/۱۲ PASS** |
 
-قطعه‌بندی لازم نبود: ۲۳٫۷۰ MB < سقف ۱۰۰ MB. آپلود تک‌قطعه بود.
+این نسل (`70cf0d3c…`) در همین محیط استخراج و اجرا شد: `artisan --version`
+بدون `ext-intl`، و اجرای کامل Collector/Verifier از داخل خود آرشیو
+(جدول زیر). آپلود و بازدانلود بعد از این مرحله انجام می‌شود.
+
+| آزمون روی آرشیو استخراج‌شدهٔ این نسل | نتیجه |
+|---|---|
+| `artisan --version` (PHP بدون intl) | `Laravel Framework 12.40.0` |
+| `selftest.php` | ۱۴/۱۴ |
+| `collect-evidence.php` | ۷۸ probe، یک بار، بدون اجرای دوم |
+| `verify-evidence.php` | `NOT ACCEPTED` — ۰ PASS · ۲ FAIL · ۳ UNKNOWN |
+| `simulate-cpanel-host.php` → allpass | `ACCEPTED`, exit 0 |
+| همان، یک probe کم | `NOT ACCEPTED`, exit 1 (PG-4, SECURITY-headers = UNKNOWN) |
+| بدون sidecar | `REFUSED`, exit 2 |
+| نشت مقدار راز در گزارش | هیچ (فقط SET/UNSET و طول) |
 
 ---
 
@@ -57,10 +77,10 @@
 | مورد | مقدار |
 |---|---|
 | Version | ۱٫۰٫۰ |
-| Commit | `11c07fd6a5c8` |
-| SHA-256 | `…) ← در `VIRA-CRM-FINAL-SHA256.txt` (` |
-| Size | ۲۳٫۷۰ MB (از ۱۰۳٫۵ MB کاهش یافت) |
-| Entries | ۷٬۷۰۷ (۶٬۷۱۹ فایل) |
+| Commit | `492c791` (بسته از همین درخت ساخته شد) |
+| SHA-256 | در `VIRA-CRM-FINAL-SHA256.txt` — عمداً اینجا تکرار نشده |
+| Size | ۲۳٫۷۳ MB (از ۱۰۳٫۵ MB کاهش یافت) |
+| Entries | ۷٬۷۱۱ (۶٬۷۲۲ فایل) |
 | Builder | `tools/release/build-package.mjs` |
 | PHP (اثبات) | ۸٫۳٫۳۷ — php-wasm |
 | MySQL | ۵٫۷٫۲۹ فقط — **۸ اثبات نشد** |
@@ -68,7 +88,7 @@
 | سوئیت | **۱۱۱/۱۱۱** |
 | Assertion | **۲٬۵۶۴/۲٬۵۶۴** |
 | Skip | **۰** |
-| ZIP probe | **۱۲/۱۲** |
+| ZIP probe | **۱۲/۱۲** (نسل قبل؛ این نسل جدول بالا را دارد) |
 | Requirements | ۸۰ VERIFIED · ۵ BLOCKED · ۱۲ OUT_OF_SCOPE · **۰ PARTIAL** |
 
 ---
