@@ -22,9 +22,9 @@
 | # | فایل | حجم | تطبیق |
 |---|---|---|---|
 | ۰ | [STAGING-PROCEDURE-FA.md](https://docs.google.com/document/d/1JtDsvXGG3S3kVVAlPylZYjfDwQGsFUfi/edit) — **راهنمای بستن ۵ Gate** | داخل ZIP | `tools/staging/` |
-| ۱ | [VIRA-CRM-FINAL-CPANEL.zip](https://drive.google.com/file/d/1Es7lgMlPSd4J_JlsM6lsOMYOjvFf2b2O/view) | ۲۳٫۷۰ MB | `VIRA-CRM-FINAL-SHA256.txt` |
+| ۱ | [VIRA-CRM-FINAL-CPANEL.zip](https://drive.google.com/file/d/1uBckflaFMV5X-LQJ8mis8tJXGjM0a_2P/view) | ۲۳٫۷۰ MB | `VIRA-CRM-FINAL-SHA256.txt` |
 | ۲ | [VIRA-CRM-FINAL-MANIFEST.json](https://drive.google.com/file/d/1lZeEJsKw0xbfxUUU-x5sqs-CTK4EsHFc/view) | ۴۵۱ B | ۷٬۷۰۷ entry |
-| ۳ | [VIRA-CRM-FINAL-SHA256.txt](https://drive.google.com/file/d/1QcjyRlfmzDGA6k3m3_hVBM_tAAJP7qtx/view) | ۹۲ B | — |
+| ۳ | [VIRA-CRM-FINAL-SHA256.txt](https://drive.google.com/file/d/1SpEz0LptKkyHLk7eP_-1CEZvA49cWy4u/view) | ۹۲ B | — |
 | ۴ | [CPANEL-INSTALLATION-GUIDE-FA.pdf](https://drive.google.com/file/d/15CeWoYBp0jzQOLUc4Q1gKcVDwkd_wXg3/view) | ۲۴۸ KB | ۲۶ صفحه |
 | ۵ | [CPANEL-INSTALLATION-GUIDE-FA.md](https://docs.google.com/document/d/1JtDsvXGG3S3kVVAlPylZYjfDwQGsFUfi/edit) | ۲۵ KB | — |
 | ۶ | [RELEASE-NOTES-FA.md](https://docs.google.com/document/d/1xc9R05mOySgG-J6iQ86j35tQAKFGzvQF/edit) | ۷٫۴ KB | — |
@@ -40,8 +40,8 @@
 
 | گام | نتیجه |
 |---|---|
-| آپلود به Drive | `success` — ۲۴٬۸۴۷٬۳۷۰ بایت |
-| re-download | ۲۴٬۸۴۷٬۳۷۰ بایت |
+| آپلود به Drive | `success` — ۲۴٬۸۴۷٬۳۷۵ بایت |
+| re-download | ۲۴٬۸۴۷٬۳۷۵ بایت |
 | SHA-256 آپلودشده | مطابق sidecar |
 | SHA-256 محلی | مطابق sidecar |
 | **تطبیق** | **یکسان** |
