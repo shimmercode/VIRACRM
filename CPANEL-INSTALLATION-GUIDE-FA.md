@@ -27,6 +27,9 @@
 14. [بازگردانی (Rollback)](#۱۴-بازگردانی-rollback)
 15. [پشتیبان و بازیابی](#۱۵-پشتیبان-و-بازیابی)
 
+> **بدون SSH؟** گام ۱۰٫۱ و پروندهٔ `tools/staging/cpanel/CPANEL-NO-SSH-GUIDE-FA.md`
+> برای همین حالت نوشته شده‌اند: همه‌چیز از File Manager و Cron Jobs.
+
 ---
 
 ## ۱. چه چیزی لازم است
@@ -434,7 +437,11 @@ cPanel → **Cron Jobs** → **Add New Cron Job**
 > **مسیر `php` را بررسی کنید.** در اکثر هاست‌های cPanel:
 > `/usr/local/bin/php` یا `/opt/cpanel/ea-php83/root/usr/bin/php`
 >
-> با SSH پیدا کنید: `which php` یا `ls /opt/cpanel/ea-php83/root/usr/bin/php`
+> **بدون SSH:** cPanel → **MultiPHP Manager** نسخهٔ فعال را نشان می‌دهد؛
+> مسیر CLI همان نسخه `/opt/cpanel/ea-phpNN/root/usr/bin/php` است (مثلاً برای
+> ۸٫۳: `ea-php83`). اگر `php -v` را جایی ندیده‌اید، همین مسیر را در دستور
+> بگذارید — راهنمای `tools/staging/cpanel/CPANEL-NO-SSH-GUIDE-FA.md` یک
+> تست یک‌خطی برای پیدا کردنش دارد.
 
 ### ۹.۲ Scheduler — هر دقیقه
 
@@ -509,6 +516,21 @@ READY — every check passed.
 ```
 
 **هر `FAIL` باید صفر شود.**
+
+### ۱۰٫۱ بدون SSH: همان بررسی، از Cron
+
+`php artisan` دستور خط فرمان می‌خواهد و شما Terminal ندارید. Collector پذیرش
+همان بررسی‌ها را به‌صورت Probe می‌پرسد و یک JSON می‌نویسد. دو گام تفاوت دارد:
+
+* **گام ۵** فرم Cron با دستور `collect-evidence.php`
+* **گام ۶** فرم Cron با دستور `verify-evidence.php`
+
+هر دو در `tools/staging/cpanel/CPANEL-NO-SSH-GUIDE-FA.md` با دستور کامل و
+مسیر واقعی PHP آمده‌اند. خروجی این دو، جای `install-check` را در مستندسازی
+می‌گیرد و برای بستن PG-2 تا PG-5 مدرک است.
+
+> اگر Cron روی حساب شما نیست، همان سند می‌گوید کدام Gate باید BLOCKED ثبت
+> شود. اجرای دستی از یک صفحهٔ وبی جانشین Cron نیست.
 
 ---
 

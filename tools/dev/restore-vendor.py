@@ -194,6 +194,23 @@ if (! class_exists('Normalizer', false)) {{
     $__viraIntlStub = __DIR__ . '/../../tools/dev/intl-stub.php';
     if (is_file($__viraIntlStub)) {{
         require_once $__viraIntlStub;
+    }} else {{
+        /*
+         * No tools/ (a --vendor archive does not ship it). symfony/polyfill's
+         * stub declares the same global class against the polyfill's pure-PHP
+         * implementation, so the constants resolve and the application boots.
+         *
+         * Without this branch the archive fatals on the FIRST Str call on a
+         * host whose CLI has no ext-intl:
+         *   PHP Fatal error: Uncaught Error: Class "Normalizer" not found
+         * which is read as "the installer is broken", not "install intl".
+         * Measured by extracting the built archive and running artisan.
+         */
+        $__viraPolyfillDir = __DIR__ . '/../symfony/polyfill-intl-normalizer';
+        if (is_file($__viraPolyfillDir . '/Resources/stubs/Normalizer.php')) {{
+            require_once $__viraPolyfillDir . '/Normalizer.php';
+            require_once $__viraPolyfillDir . '/Resources/stubs/Normalizer.php';
+        }}
     }}
 }}
 

@@ -265,6 +265,24 @@ const DENY = [
   /^docs\/ci\//,
   /^docs\/qa-toolchain-validation\.md$/,
 
+  /*
+   * RUNTIME STATE THAT MUST NEVER BE PACKAGED.
+   *
+   * storage/staging-evidence/ is the cPanel collector's output directory. It is
+   * not gitignored (the collector has to be able to create it on the host), so
+   * a collector run in this workspace — which is how the tool is tested — left
+   * a report, a SUMMARY.txt and, worst of all, `.collector.done` in the
+   * archive. That marker is the once-only guard: an operator who extracted the
+   * archive and followed the guide would have got "already collected" on the
+   * FIRST run, pointing at a report about the build machine.
+   *
+   * Measured, not noticed: extracting the built archive and running the
+   * collector produced "already collected: evidence-20261214T073631Z-...".
+   *
+   * Denied as a directory so nothing inside can be re-allowed by a later rule.
+   */
+  /^storage\/staging-evidence\//,
+
   /* Delivery-file names live in dist/ and docs/; the archive must not carry a
    * previous release's hash file, which would contradict its own. */
   /(^|\/)SHA256SUMS[^/]*$/,
@@ -376,7 +394,44 @@ const ALLOW = [
    * It is read-only apart from the JSON bundle it writes, and it prints no
    * secret values (see its header). Both files are plain sh/node with no
    * dependencies, so neither adds a runtime requirement to the host. */
-  /^tools\/staging\/(collect-evidence\.sh|verify-evidence\.mjs)$/,
+  /* The sh/mjs pair is NO LONGER SHIPPED.
+   *
+   * It was the first version of this kit, and it is correct for a host with a
+   * shell. The owner's host has no SSH, no Terminal and no Node, so in the
+   * archive these two files are a trap: they extract cleanly, look runnable,
+   * and cannot be run. The PHP trio below is the replacement, and the guide
+   * says so. Both files stay in the repository for CI and for a VPS target;
+   * they are just not part of what an operator is handed.
+   *
+   * (Deleting the rule rather than the files: a future VPS package can bring
+   * the rule back without resurrecting anything.) */
+
+  /* THE PHP TOOLS — the ones that actually work on the owner's host.
+   *
+   * The sh/mjs pair above needs a shell and Node, and the host has neither:
+   * there is no SSH and no Terminal, so a bash collector can be uploaded and
+   * can never be run. These three files are the same questionnaire in PHP,
+   * which is the one interpreter a cPanel account is guaranteed to have, and
+   * they are started from Advanced -> Cron Jobs.
+   *
+   * selftest.php ships too, on purpose: it contains no secrets, needs no
+   * database, and lets the operator prove on the host - before trusting a
+   * green report - that the verifier refuses an incomplete bundle. Shipping
+   * the attack is part of shipping the tool.
+   *
+   * Both runtime tools also refuse to run over HTTP (403), so if the tools
+   * directory ever ends up inside the Document Root by mistake, the files are
+   * inert rather than web endpoints that can read .env. */
+  /^tools\/staging\/cpanel\/collect-evidence\.php$/,
+  /^tools\/staging\/cpanel\/verify-evidence\.php$/,
+  /^tools\/staging\/cpanel\/selftest\.php$/,
+  /^tools\/staging\/cpanel\/simulate-cpanel-host\.php$/,
+  /^tools\/staging\/cpanel\/CPANEL-NO-SSH-GUIDE-FA\.md$/,
+  /* NOT the sidecar. A hash of the archive cannot live inside that archive
+     without naming a different build, and the DENY rule above for SHA256SUMS
+     exists for exactly this reason. The sidecar is delivered in the small
+     tools kit and placed beside the extracted application by the operator;
+     the collector reads it from there. */
   /*
    * THE PARENT DIRECTORIES HAVE TO BE ALLOWED TOO, AND THAT IS NOT OBVIOUS.
    *
@@ -392,6 +447,12 @@ const ALLOW = [
    */
   /^tools\/$/,
   /^tools\/staging\/$/,
+  /* ...and the level below, for the same reason, measured the same way:
+     denied('tools/staging/cpanel/') returned TRUE with only the rules above,
+     so walk() pruned the PHP tools directory and every file rule for it was
+     dead code. The regression was caught by probing each directory level
+     instead of trusting the file-level ALLOW entries. */
+  /^tools\/staging\/cpanel\/$/,
 
   /* Build tooling referenced by the builders and by the operator's diagnostic
    * procedure; tiny, and keeping it makes a failure reproducible on the host. */

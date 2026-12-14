@@ -61,48 +61,52 @@
 
 ## گام ۲ — اجرای جمع‌آورنده
 
-```bash
-cd ~/vira-crm
+> **این رویه برای هاست‌های با SSH نوشته شده و دیگر بستهٔ اصلی نیست.**
+> هاست تحویل بدون SSH و بدون Terminal است، و اسکریپت `bash`/`Node.js` روی
+> آن اجرا نمی‌شود. اگر هاست شما SSH دارد و `bash` و Node ۱۸+ هم دارد، همان
+> `tools/staging/collect-evidence.sh` کار می‌کند. در غیر این صورت — و این
+> حالتِ هاست واقعی است — **راهنمای جایگزین را دنبال کنید:**
+> `tools/staging/cpanel/CPANEL-NO-SSH-GUIDE-FA.md`.
+>
+> تفاوت‌ها فقط در ابزار اجرا نیست: نسخهٔ PHP سه Probe را درست‌تر می‌پرسد
+> (retention از `artisan tinker` پرسیده نمی‌شود — tinker اصلاً نصب نیست — و
+> `APP_TIMEZONE` غایب UNKNOWN می‌شود نه FAIL). حکمِ نسخهٔ PHP معیار است.
 
-export VIRA_SITE_URL="https://crm-staging.example.com"   # دامنهٔ واقعی شما
-bash tools/staging/collect-evidence.sh
-```
-
-**۴۱ probe خوانده می‌شود و چیزی تغییر نمی‌دهد** — جز فایل JSON که در
-`staging-evidence/` می‌نویسد.
-
-اگر `php` روی PATH نیست:
-
-```bash
-VIRA_PHP=/opt/cpanel/ea-php83/root/usr/bin/php bash tools/staging/collect-evidence.sh
-```
+نسخهٔ PHP، بدون هیچ دستور خط فرمانی، از **cPanel → Advanced → Cron Jobs**
+اجرا می‌شود و ۷۸ probe می‌خواند. خروجی در
+`storage/staging-evidence/` نوشته می‌شود و CLI هرگز مقدار رازی چاپ نمی‌کند
+(فقط SET/UNSET و طول).
 
 ### چه چیزی اندازه می‌گیرد
 
 | گروه | probe |
 |---|---|
-| پلتفرم | نسخهٔ PHP، SAPI، ICU |
-| افزونه‌ها | intl، pdo_mysql، mbstring، gd، zip، openssl، fileinfo، json |
-| PG-1 | Composer، `validate --strict`، `check-platform-reqs` |
+| پلتفرم | نسخهٔ PHP، SAPI، ICU، مسیر باینری |
+| افزونه‌ها | intl + Collator فا، pdo_mysql، mbstring، gd، zip، openssl، fileinfo، json |
+| PG-1 | Composer حاضر، `validate --strict`، `install --dry-run`، اجرای واقعی `post-autoload-dump` |
 | برنامه | `artisan --version`، `vira:install-check` |
-| PG-2 | **نسخهٔ خود سرور** MySQL (نه نظر کلاینت)، درایور فعال |
+| PG-2 | **نسخهٔ خود سرور** MySQL (نه نظر کلاینت)، درایور فعال، جدول‌ها |
 | رازها | فقط SET/UNSET و طول — **هرگز مقدار** |
-| پیکربندی | APP_ENV، APP_DEBUG، APP_TIMEZONE |
-| PG-4 | تاریخ گواهی، redirect از http، HSTS، trusted proxies |
-| PG-3 | دو ورودی crontab، تازگی آخرین کانتینر پشتیبان |
+| پیکربندی | APP_ENV، APP_DEBUG، APP_URL، APP_TIMEZONE |
+| PG-4 | گواهی TLS، redirect از http، HSTS، دسترسی‌پذیری https |
+| PG-3 | اجرا از cron، تازگی آخرین کانتینر پشتیبان، اجرای scheduler |
 | PG-5 | تطبیق SHA-256 کانتینر با sidecar |
-| الزامات | retention، installer.lock، حذف token، مسیرهای نوشتنی |
+| الزامات | retention، installer.lock، حذف token، مسیرهای نوشتنی، نشت HTTP |
 
 ---
 
 ## گام ۳ — حکم
 
 ```bash
-# روی همان هاست
-node tools/staging/verify-evidence.mjs staging-evidence/evidence-*.json
+php tools/staging/cpanel/verify-evidence.php storage/staging-evidence/evidence-*.json
 ```
 
-یا فایل را برای من بفرستید تا با هم بخوانیم.
+(روی هاست با SSH؛ بدون SSH، همان فرمان در یک Cron یک‌بارهٔ دیگر — راهنمای
+cPanel، گام ۶.)
+
+هر دو Gate و الزامات در حکم شریک‌اند: گاهی هر پنج Gate سبزند ولی یک الزام
+باز است (مثلاً `.env` از HTTP خوانده می‌شود) و حکم در آن حالت `NOT ACCEPTED`
+است، نه PASS.
 
 ### قواعد حکم
 
@@ -196,8 +200,12 @@ UNKNOWN می‌گذارد، نه PASS.
 
 | فایل | نقش |
 |---|---|
-| `tools/staging/collect-evidence.sh` | جمع‌آورندهٔ ۴۱ probe |
-| `tools/staging/verify-evidence.mjs` | حکم PG-1..PG-5 + `--self-test` |
+| `tools/staging/cpanel/CPANEL-NO-SSH-GUIDE-FA.md` | **راهنمای اصلی** — اجرا از Cron، بدون SSH |
+| `tools/staging/cpanel/collect-evidence.php` | جمع‌آورندهٔ ۷۸ probe (PHP CLI) |
+| `tools/staging/cpanel/verify-evidence.php` | حکم Gate + الزامات + `--self-test` |
+| `tools/staging/cpanel/selftest.php` | ۱۴ آزمون منفی — اثبات اینکه UNKNOWN به PASS تبدیل نمی‌شود |
+| `tools/staging/collect-evidence.sh` | نسخهٔ قدیمی، فقط برای هاست با SSH (در بستهٔ تحویل نیست) |
+| `tools/staging/verify-evidence.mjs` | نسخهٔ قدیمی (Node)، در بستهٔ تحویل نیست |
 | `CPANEL-INSTALLATION-GUIDE-FA.md` | راهنمای نصب |
 | `PRODUCTION-ACCEPTANCE-REPORT.md` | وضعیت فعلی و دلیل BLOCKED |
 | `docs/ACCEPTANCE_PROCEDURE_G6_CPANEL.md` | چک‌لیست ۱۴ بندی cPanel (قبلی) |

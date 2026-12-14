@@ -98,3 +98,6 @@ docs/evidence/regression/run-audit.json
 # instead of one their own host generated and only they can read.
 /storage/installer.token
 /storage/installer.lock
+
+# Collector output is per-host evidence, never part of a build.
+/storage/staging-evidence/
