@@ -349,6 +349,32 @@ const ALLOW = [
    * exception produces a release whose PDFs render as empty boxes. */
   /^docs\/assets\/fonts\//,
 
+  /* The staging evidence collector. Unlike tools/dev and tools/checks, this is
+   * an OPERATOR tool: it runs on the customer's host, inside the extracted
+   * archive, and produces the evidence that decides whether the five open
+   * gates pass. Shipping it is the point — an operator who has to fetch a
+   * script from somewhere else is an operator who runs a different script.
+   *
+   * It is read-only apart from the JSON bundle it writes, and it prints no
+   * secret values (see its header). Both files are plain sh/node with no
+   * dependencies, so neither adds a runtime requirement to the host. */
+  /^tools\/staging\/(collect-evidence\.sh|verify-evidence\.mjs)$/,
+  /*
+   * THE PARENT DIRECTORIES HAVE TO BE ALLOWED TOO, AND THAT IS NOT OBVIOUS.
+   *
+   * walk() prunes a subtree by testing the directory path WITH a trailing slash
+   * against `denied()` and skipping the whole tree when it matches. Long before
+   * tools/staging/ is ever considered, tools/ is tested — and `^tools\/` denies
+   * it — so recursion never enters and the file-level ALLOW above is dead code.
+   *
+   * Measured, because the comment alone was not enough: with only the two rules
+   * above, `denied('tools/staging/')` returned false (allowed) while the build
+   * still shipped zero files under tools/. A rule that reads correct and never
+   * runs is worse than a missing rule, because it looks handled.
+   */
+  /^tools\/$/,
+  /^tools\/staging\/$/,
+
   /* Build tooling referenced by the builders and by the operator's diagnostic
    * procedure; tiny, and keeping it makes a failure reproducible on the host. */
   /^docs\/tools\/php-cli\.mjs$/,
