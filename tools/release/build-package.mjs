@@ -60,6 +60,15 @@ const DENY = [
   /^\.env$/,
   /^\.env\..+/,
   /^\.git\//,
+  /* A GIT WORKTREE HAS .git AS A FILE, NOT A DIRECTORY.
+     The rule above is directory-only, so building from a worktree checkout
+     shipped a "viracrm-1.0.0/.git" entry containing the absolute path of the
+     repository that built it. Found by extracting a worktree build and listing
+     its entries — the build log said "denylist verified, 0 leaks" because the
+     leak was not one of the patterns it checks.
+     Also deny git's own scratch files that reference absolute paths. */
+  /^\.git$/,
+  /^vendor\/composer\/autoload_static\.php$/,
   /^node_modules\//,
   /^dist\//,
   /^storage\/logs\//,
