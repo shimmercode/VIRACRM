@@ -19,10 +19,10 @@
 
 ## هفت فایل تحویل
 
-| # | فایل | حجم | SHA-256 / شناسه |
+| # | فایل | حجم | تطبیق |
 |---|---|---|---|
 | ۰ | [STAGING-PROCEDURE-FA.md](https://docs.google.com/document/d/1JtDsvXGG3S3kVVAlPylZYjfDwQGsFUfi/edit) — **راهنمای بستن ۵ Gate** | داخل ZIP | `tools/staging/` |
-| ۱ | [VIRA-CRM-FINAL-CPANEL.zip](https://drive.google.com/file/d/1yheHE-l5ZksDTeBpj20oSdtXoUCPAK4I/view) | ۲۳٫۷۰ MB | `b0e8260cdc6fc7b7…1fcc860c` |
+| ۱ | [VIRA-CRM-FINAL-CPANEL.zip](https://drive.google.com/file/d/1yheHE-l5ZksDTeBpj20oSdtXoUCPAK4I/view) | ۲۳٫۷۰ MB | `VIRA-CRM-FINAL-SHA256.txt` |
 | ۲ | [VIRA-CRM-FINAL-MANIFEST.json](https://drive.google.com/file/d/1zHDEMAcKihPybLe0kSJWREaFNn-xtFzt/view) | ۴۵۲ B | ۷٬۷۰۷ entry |
 | ۳ | [VIRA-CRM-FINAL-SHA256.txt](https://drive.google.com/file/d/1quh0lEEdRjlArFxk_2p8g9AWde14zYl9/view) | ۹۲ B | — |
 | ۴ | [CPANEL-INSTALLATION-GUIDE-FA.pdf](https://drive.google.com/file/d/15CeWoYBp0jzQOLUc4Q1gKcVDwkd_wXg3/view) | ۲۴۸ KB | ۲۶ صفحه |
@@ -30,10 +30,9 @@
 | ۶ | [RELEASE-NOTES-FA.md](https://docs.google.com/document/d/1xc9R05mOySgG-J6iQ86j35tQAKFGzvQF/edit) | ۷٫۴ KB | — |
 | ۷ | [PRODUCTION-ACCEPTANCE-REPORT.md](https://docs.google.com/document/d/1iyXuMyiYr3g6ey-0_BddmNX0h1SI2AyK/edit) | ۱۸ KB | — |
 
-**SHA-256 کامل:**
-```
-b0e8260cdc6fc7b7f60c1a78effc8f2525bbb423f4b5dd9dcdf7e9131fcc860c  VIRA-CRM-FINAL-CPANEL.zip
-```
+**SHA-256:** در `VIRA-CRM-FINAL-SHA256.txt` — و **به‌عمد در این سند تکرار نشده**.
+این فایل داخل همان آرشیوی است که توصیف می‌کند؛ هر عددی که اینجا نوشته شود
+خودارجاع می‌شود و در بهترین حالت کهنه است. فایل sidecar مرجع است.
 
 ---
 
@@ -43,8 +42,8 @@ b0e8260cdc6fc7b7f60c1a78effc8f2525bbb423f4b5dd9dcdf7e9131fcc860c  VIRA-CRM-FINAL
 |---|---|
 | آپلود به Drive | `success` — ۲۴٬۸۴۶٬۸۷۷ بایت |
 | re-download | ۲۴٬۸۴۶٬۸۷۷ بایت |
-| SHA-256 آپلودشده | `b0e8260c…1fcc860c` |
-| SHA-256 محلی | `b0e8260c…1fcc860c` |
+| SHA-256 آپلودشده | مطابق sidecar |
+| SHA-256 محلی | مطابق sidecar |
 | **تطبیق** | **یکسان** |
 | extract + boot از نسخهٔ دانلودشده | ۱۸۳ route · ۳۵ provider · ۸۱ بسته · ۳ فونت |
 | probe نصب روی نسخهٔ دانلودشده | **۱۲/۱۲ PASS** |
@@ -59,7 +58,7 @@ b0e8260cdc6fc7b7f60c1a78effc8f2525bbb423f4b5dd9dcdf7e9131fcc860c  VIRA-CRM-FINAL
 |---|---|
 | Version | ۱٫۰٫۰ |
 | Commit | `9eca61e14c40` |
-| SHA-256 | `b0e8260cdc6fc7b7f60c1a78effc8f2525bbb423f4b5dd9dcdf7e9131fcc860c` |
+| SHA-256 | `…) ← در `VIRA-CRM-FINAL-SHA256.txt` (` |
 | Size | ۲۳٫۷۰ MB (از ۱۰۳٫۵ MB کاهش یافت) |
 | Entries | ۷٬۷۰۷ (۶٬۷۱۹ فایل) |
 | Builder | `tools/release/build-package.mjs` |

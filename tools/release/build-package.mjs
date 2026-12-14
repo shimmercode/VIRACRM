@@ -154,6 +154,24 @@ const DENY = [
   /\.(backup|pre-restore|pre-restore-\d+)(\.|$)/,
   /backup-\d+/,
 
+  /*
+   * THE DOWNLOAD DIRECTORY OF THE CONNECTOR THAT UPLOADS THE RELEASE.
+   *
+   * A 24.8 MB copy of the previous build shipped INSIDE this build:
+   *
+   *   viracrm-1.0.0/google_drive/VIRA-CRM-FINAL-CPANEL-v2-staging-tools.zip
+   *
+   * Total size went 23.7 MB -> 47.4 MB while entries moved by two. The tell was
+   * that arithmetic: a doubling in bytes with a near-static entry count means
+   * one large file, not many.
+   *
+   * The denylist was built from what a release is EXPECTED to contain, and a
+   * directory the upload step creates moments earlier was not in that picture.
+   * It is also self-amplifying: each build that follows an upload would carry
+   * the previous one, then the previous two.
+   */
+  /^google_drive\//,
+
   /* Databases — the operational one above all. */
   /\.sqlite$/,
   /\.sqlite-(wal|shm|journal)$/,
@@ -718,7 +736,50 @@ const sizeMb = (fs.statSync(zipPath).size / 1048576).toFixed(2);
 fs.writeFileSync(zipPath + '.sha256', `${sha}  ${path.basename(zipPath)}\n`);
 
 /*
- * THE DELIVERY NAME.
+ * ── the archive cannot contain itself ──────────────────────────────────────
+ *
+ * A build shipped a 24.8 MB copy of the PREVIOUS build inside itself, under
+ * google_drive/ — the folder the upload step writes to. Bytes doubled (23.7 ->
+ * 47.4 MB) while entries moved by two, and nothing failed: the denylist ran on
+ * a list that did not include the folder, the hash was correct for the file
+ * that existed, and the probe checked structure rather than size.
+ *
+ * Two rules, because one of them was not enough:
+ *
+ *   1. No file in the archive may be a ZIP. A release contains source, vendor
+ *      and built assets; a nested archive is either a mistake or an attempt to
+ *      smuggle bytes past review, and neither belongs in a delivery.
+ *   2. A single file larger than 8 MB is suspicious in this product. The
+ *      largest legitimate entries are mPDF's FreeSerif.ttf at 3.3 MB and the
+ *      mPDF data tables at ~1 MB. Catching it by size means the NEXT accidental
+ *      directory — there is always a next one — is caught too, without waiting
+ *      for someone to name it in a deny list.
+ */
+{
+  const nested = listing.filter((p) => /\.zip$/i.test(p));
+  if (nested.length > 0) {
+    console.error('REFUSING TO SHIP — the archive contains a nested ZIP:');
+    for (const p of nested.slice(0, 5)) console.error(`  ${p}`);
+    console.error('  A release ships source and vendor, not other archives.');
+    process.exit(1);
+  }
+
+  const big = [];
+  for (const p of listing) {
+    if (p.endsWith('/')) continue;
+    const st = fs.statSync(path.join(stage, p));
+    if (st.size > 8 * 1024 * 1024) big.push([p, st.size]);
+  }
+  if (big.length > 0) {
+    console.error('REFUSING TO SHIP — file(s) larger than 8 MB in the archive:');
+    for (const [p, n] of big.slice(0, 5)) console.error(`  ${(n / 1048576).toFixed(1)} MB  ${p}`);
+    console.error('  The largest legitimate entry is 3.3 MB (vendor/mpdf FreeSerif.ttf).');
+    console.error('  A larger file is almost always a build artefact or a nested copy.');
+    process.exit(1);
+  }
+}
+
+/* THE DELIVERY NAME.
  *
  * The internal name is `viracrm-<version>-<head>.zip`, which is what the tests,
  * the probe and the docs reference. The client, however, receives a file whose
