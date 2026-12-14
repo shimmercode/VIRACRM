@@ -1,6 +1,6 @@
 # تحویل نهایی — Vira CRM 1.0.0
 
-**Commit:** `34f2f491287a` · **شاخه:** `arena/3b43de84-viracrm` · **تاریخ:** ۲ آذر ۱۴۰۵
+**Commit:** `9eca61e14c40` · **شاخه:** `arena/3b43de84-viracrm` · **تاریخ:** ۲ آذر ۱۴۰۵
 
 ---
 
@@ -21,8 +21,9 @@
 
 | # | فایل | حجم | SHA-256 / شناسه |
 |---|---|---|---|
-| ۱ | [VIRA-CRM-FINAL-CPANEL.zip](https://drive.google.com/file/d/1_i92vnMIiBeNog5ynDQ3gSP7jyaIvuHO/view) | ۲۳٫۶۸ MB | `0ae0cea22b5e7ff8…2ccaef9` |
-| ۲ | [VIRA-CRM-FINAL-MANIFEST.json](https://drive.google.com/file/d/1zHDEMAcKihPybLe0kSJWREaFNn-xtFzt/view) | ۴۵۲ B | — |
+| ۰ | [STAGING-PROCEDURE-FA.md](https://docs.google.com/document/d/1JtDsvXGG3S3kVVAlPylZYjfDwQGsFUfi/edit) — **راهنمای بستن ۵ Gate** | داخل ZIP | `tools/staging/` |
+| ۱ | [VIRA-CRM-FINAL-CPANEL.zip](https://drive.google.com/file/d/1yheHE-l5ZksDTeBpj20oSdtXoUCPAK4I/view) | ۲۳٫۷۰ MB | `b0e8260cdc6fc7b7…1fcc860c` |
+| ۲ | [VIRA-CRM-FINAL-MANIFEST.json](https://drive.google.com/file/d/1zHDEMAcKihPybLe0kSJWREaFNn-xtFzt/view) | ۴۵۲ B | ۷٬۷۰۷ entry |
 | ۳ | [VIRA-CRM-FINAL-SHA256.txt](https://drive.google.com/file/d/1quh0lEEdRjlArFxk_2p8g9AWde14zYl9/view) | ۹۲ B | — |
 | ۴ | [CPANEL-INSTALLATION-GUIDE-FA.pdf](https://drive.google.com/file/d/15CeWoYBp0jzQOLUc4Q1gKcVDwkd_wXg3/view) | ۲۴۸ KB | ۲۶ صفحه |
 | ۵ | [CPANEL-INSTALLATION-GUIDE-FA.md](https://docs.google.com/document/d/1JtDsvXGG3S3kVVAlPylZYjfDwQGsFUfi/edit) | ۲۵ KB | — |
@@ -31,7 +32,7 @@
 
 **SHA-256 کامل:**
 ```
-0ae0cea22b5e7ff806fe5d56dca91c09c63a789338b948ba29145660e2ccaef9  VIRA-CRM-FINAL-CPANEL.zip
+b0e8260cdc6fc7b7f60c1a78effc8f2525bbb423f4b5dd9dcdf7e9131fcc860c  VIRA-CRM-FINAL-CPANEL.zip
 ```
 
 ---
@@ -40,15 +41,15 @@
 
 | گام | نتیجه |
 |---|---|
-| آپلود به Drive | `success` — ۲۴٬۸۲۶٬۴۱۷ بایت |
-| re-download | ۲۴٬۸۲۶٬۴۱۷ بایت |
-| SHA-256 آپلودشده | `0ae0cea2…2ccaef9` |
-| SHA-256 محلی | `0ae0cea2…2ccaef9` |
+| آپلود به Drive | `success` — ۲۴٬۸۴۶٬۸۷۷ بایت |
+| re-download | ۲۴٬۸۴۶٬۸۷۷ بایت |
+| SHA-256 آپلودشده | `b0e8260c…1fcc860c` |
+| SHA-256 محلی | `b0e8260c…1fcc860c` |
 | **تطبیق** | **یکسان** |
 | extract + boot از نسخهٔ دانلودشده | ۱۸۳ route · ۳۵ provider · ۸۱ بسته · ۳ فونت |
 | probe نصب روی نسخهٔ دانلودشده | **۱۲/۱۲ PASS** |
 
-قطعه‌بندی لازم نبود: ۲۳٫۶۸ MB < سقف ۱۰۰ MB. آپلود تک‌قطعه بود.
+قطعه‌بندی لازم نبود: ۲۳٫۷۰ MB < سقف ۱۰۰ MB. آپلود تک‌قطعه بود.
 
 ---
 
@@ -57,10 +58,10 @@
 | مورد | مقدار |
 |---|---|
 | Version | ۱٫۰٫۰ |
-| Commit | `34f2f491287a` |
-| SHA-256 | `0ae0cea22b5e7ff806fe5d56dca91c09c63a789338b948ba29145660e2ccaef9` |
-| Size | ۲۳٫۶۸ MB (از ۱۰۳٫۵ MB کاهش یافت) |
-| Entries | ۷٬۷۰۱ (۶٬۷۱۵ فایل) |
+| Commit | `9eca61e14c40` |
+| SHA-256 | `b0e8260cdc6fc7b7f60c1a78effc8f2525bbb423f4b5dd9dcdf7e9131fcc860c` |
+| Size | ۲۳٫۷۰ MB (از ۱۰۳٫۵ MB کاهش یافت) |
+| Entries | ۷٬۷۰۷ (۶٬۷۱۹ فایل) |
 | Builder | `tools/release/build-package.mjs` |
 | PHP (اثبات) | ۸٫۳٫۳۷ — php-wasm |
 | MySQL | ۵٫۷٫۲۹ فقط — **۸ اثبات نشد** |
