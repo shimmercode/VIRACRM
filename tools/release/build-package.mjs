@@ -287,6 +287,13 @@ const DENY = [
    * previous release's hash file, which would contradict its own. */
   /(^|\/)SHA256SUMS[^/]*$/,
   /^docs\/VIRA_(SHA256SUMS|GIT_AUDIT)/,
+  /* Earlier generations of the package itself, left in dist/ by --out runs.
+     They are 24 MB each and none of them is this archive, but a builder that
+     walks the tree will happily put them inside the new one — a ZIP of ZIPs
+     that inflates the size and makes the manifest describe files the operator
+     should never see. (The separate nested-zip guard catches it after the
+     fact; this stops it being considered at all.) */
+  /^dist\/viracrm-[^/]*\.zip(\.sha256)?$/,
 
   /*
    * ── mPDF's EXOTIC FONT PAYLOAD: 88 MB of the 129 MB vendor/ ──────────────
