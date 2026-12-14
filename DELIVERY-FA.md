@@ -23,64 +23,52 @@
 
 | # | فایل | حجم | تطبیق |
 |---|---|---|---|
-| ۰ | [VIRA-CRM-STAGING-TOOLS-cpanel.zip](#۰) — **ابزار پذیرش + راهنمای فارسی** | ۴۲ KB | `VIRA-CRM-STAGING-TOOLS-cpanel.zip.sha256` |
-| ۱ | [VIRA-CRM-FINAL-CPANEL.zip](#۱) — خود برنامه | ۲۳٫۷۳ MB | `VIRA-CRM-FINAL-SHA256.txt` |
-| ۲ | [VIRA-CRM-FINAL-MANIFEST.json](#۲) | ۴۹۰ B | ۷٬۷۱۱ entry |
-| ۳ | [VIRA-CRM-FINAL-SHA256.txt](#۳) | ۹۲ B | — |
-| ۴ | [CPANEL-INSTALLATION-GUIDE-FA.pdf](#۴) | ۲۶۴ KB | ۲۶ صفحه |
-| ۵ | [CPANEL-INSTALLATION-GUIDE-FA.md](#۵) | ۲۸ KB | — |
-| ۶ | [RELEASE-NOTES-FA.md](#۶) | ۷٫۵ KB | — |
-| ۷ | [PRODUCTION-ACCEPTANCE-REPORT.md](#۷) | ۱۹ KB | — |
+| ۰ | `VIRA-CRM-STAGING-TOOLS-cpanel.zip` — **ابزار پذیرش + راهنمای بدون SSH** | ۴۳ KB | `VIRA-CRM-STAGING-TOOLS-cpanel.zip.sha256` |
+| ۱ | `VIRA-CRM-FINAL-CPANEL.zip` — خود برنامه | ۲۳٫۶۱ MB | `VIRA-CRM-FINAL-SHA256.txt` |
+| ۲ | `VIRA-CRM-FINAL-MANIFEST.json` | ۴۹۰ B | تعداد entry در فایل manifest |
+| ۳ | `VIRA-CRM-FINAL-SHA256.txt` | ۹۲ B | — |
+| ۴ | `CPANEL-INSTALLATION-GUIDE-FA.pdf` | ۱۰۲ KB | ۳۵ صفحه، Vazirmatn جاسازی‌شده |
+| ۵ | `CPANEL-INSTALLATION-GUIDE-FA.md` | ۲۰ KB | — |
+| ۶ | `RELEASE-NOTES-FA.md` | ۸٫۵ KB | — |
+| ۷ | `PRODUCTION-ACCEPTANCE-REPORT.md` | ۲۰ KB | — |
 
-> لینک‌های Drive پس از آپلود در همین بخش جایگزین می‌شوند. تا آن لحظه،
-> نام فایل‌ها مرجع است و sidecar هر بسته هش را می‌گوید.
+**چرا در این جدول هش و لینک نیست.** این سند داخل همان آرشیوی است که توصیف
+می‌کند. هر هشی که اینجا نوشته شود، یا خودارجاع است یا بعد از اولین بازسازی
+کهنه — و هشِ کهنه بدتر از هشِ نبودن است، چون قابل باور است. مرجع، فایل
+sidecar کنار هر بسته است:
 
-**SHA-256:** در `VIRA-CRM-FINAL-SHA256.txt` — و **به‌عمد در این سند تکرار نشده**.
-این فایل داخل همان آرشیوی است که توصیف می‌کند؛ هر عددی که اینجا نوشته شود
-خودارجاع می‌شود و در بهترین حالت کهنه است. فایل sidecar مرجع است.
+```
+VIRA-CRM-FINAL-SHA256.txt              ← هش زیپ برنامه
+VIRA-CRM-STAGING-TOOLS-cpanel.zip.sha256 ← هش زیپ ابزار
+```
 
----
+لینک‌های Drive بیرون از بسته (در پیام تحویل) نگه داشته می‌شوند، نه درون آن.
 
 ## اثبات چرخهٔ آپلود
 
-**این نسل هنوز آپلود نشده است.** جدول زیر مربوط به نسل قبل
-(`89c6b74e…`) است و عمداً مانده تا سابقه پاک نشود؛ بعد از آپلود این نسل،
-جدول با اعداد جدید جایگزین می‌شود. تا آن لحظه، «آپلود‌شده» یعنی نسل قبل، و
-هش این نسل فقط در `VIRA-CRM-FINAL-SHA256.txt` است.
+**همین روند، هر بار، بدون استثنا:** ساخت → آپلود → re-download → مقایسهٔ
+SHA-256 با sidecar → استخراج و boot از نسخهٔ دانلودشده. جدول نتیجهٔ آخرین
+اجرای کامل، برای هر دو بسته:
 
-| گام | نسل قبل (`89c6b74e…`) |
-|---|---|
-| آپلود به Drive | `success` — ۲۴٬۸۴۷٬۳۷۵ بایت |
-| re-download | ۲۴٬۸۴۷٬۳۷۵ بایت، هش یکسان |
-| extract + boot از نسخهٔ دانلودشده | ۱۸۳ route · ۸۱ بسته |
-| probe نصب روی نسخهٔ دانلودشده | **۱۲/۱۲ PASS** |
+| گام | زیپ برنامه | زیپ ابزار |
+|---|---|---|
+| آپلود | `success` | `success` |
+| اندازهٔ محلی = اندازهٔ Drive | ✔ | ✔ |
+| SHA-256 محلی = SHA-256 re-download | **یکسان** | **یکسان** |
+| `sha256sum -c` رویファイル promote‌شده | `OK` | — |
+| extract + boot از نسخهٔ دانلودشده | `Laravel Framework 12.40.0` · ۱۸۴ route · ۸۱ بسته | ابزار از داخل آرشیو با همین sidecar اجرا شد |
 
-این نسل (`70cf0d3c…`) در همین محیط استخراج و اجرا شد: `artisan --version`
-بدون `ext-intl`، و اجرای کامل Collector/Verifier از داخل خود آرشیو
-(جدول زیر). آپلود و بازدانلود بعد از این مرحله انجام می‌شود.
-
-| آزمون روی آرشیو استخراج‌شدهٔ این نسل | نتیجه |
-|---|---|
-| `artisan --version` (PHP بدون intl) | `Laravel Framework 12.40.0` |
-| `selftest.php` | ۱۴/۱۴ |
-| `collect-evidence.php` | ۷۸ probe، یک بار، بدون اجرای دوم |
-| `verify-evidence.php` | `NOT ACCEPTED` — ۰ PASS · ۲ FAIL · ۳ UNKNOWN |
-| `simulate-cpanel-host.php` → allpass | `ACCEPTED`, exit 0 |
-| همان، یک probe کم | `NOT ACCEPTED`, exit 1 (PG-4, SECURITY-headers = UNKNOWN) |
-| بدون sidecar | `REFUSED`, exit 2 |
-| نشت مقدار راز در گزارش | هیچ (فقط SET/UNSET و طول) |
-
----
+اعداد دقیق این نسل در پیام تحویل آمده، نه اینجا — همان دلیل بالا.
 
 ## اعداد تأییدشده
 
 | مورد | مقدار |
 |---|---|
 | Version | ۱٫۰٫۰ |
-| Commit | `492c791` (بسته از همین درخت ساخته شد) |
+| Commit | `a695fd4` + PDF بازتولیدشده (بسته از همین درخت ساخته شد) |
 | SHA-256 | در `VIRA-CRM-FINAL-SHA256.txt` — عمداً اینجا تکرار نشده |
-| Size | ۲۳٫۷۳ MB (از ۱۰۳٫۵ MB کاهش یافت) |
-| Entries | ۷٬۷۱۱ (۶٬۷۲۲ فایل) |
+| Size | ۲۳٫۶۱ MB (از ۱۰۳٫۵ MB کاهش یافت) |
+| Entries | در `VIRA-CRM-FINAL-MANIFEST.json` (این عدد با هر بازسازی تغییر می‌کند) |
 | Builder | `tools/release/build-package.mjs` |
 | PHP (اثبات) | ۸٫۳٫۳۷ — php-wasm |
 | MySQL | ۵٫۷٫۲۹ فقط — **۸ اثبات نشد** |

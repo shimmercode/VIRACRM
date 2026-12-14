@@ -11,8 +11,8 @@
     "database": "MySQL 5.7+ / MariaDB 10.2.7+ (utf8mb4)"
   },
   "zip": "VIRA-CRM-FINAL-CPANEL.zip",
-  "sha256": "de7b01ae70b11ecc0827b58bc29491c11b4f2e51597a4c98e4e2555eb81eed15",
-  "size_mb": 23.73,
+  "sha256": "8576081f19c5a264d7fab741e94c731d1652ac892e24fc6ce671024566218e35",
+  "size_mb": 23.61,
   "entries": 7711,
   "delivery": {
     "sha256_sidecar": "VIRA-CRM-FINAL-SHA256.txt",
